@@ -15,8 +15,8 @@ import json
 import sys
 
 # User-editable experiment settings; existing args.py is not modified.
-model_date = "20260801"
-model_time = "072958"
+model_date = "20261104"
+model_time = "174041"
 model_name = "best_loss_joint"
 checkpoint = ""  # empty: resolve using existing args.py checkpoint convention
 compression = "SparsePCGC"       # codec used for BOTH RD curves
@@ -37,18 +37,22 @@ def parse_args(argv=None):
     from utils.bdrate.codecs import ROOT, default_points, validate_points
     from models.utils.config.args import _LOG_ROOT
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--input", nargs="+", default=point_clouds, help="Explicit GT files (no recursive implicit dataset)")
+    p.add_argument("--input", nargs="+", default=point_clouds, help="Explicit held-out Original GT files; alternative: --input-dir")
+    p.add_argument("--input-dir", help="Explicit evaluation dataset directory; never inferred from --dataset")
+    p.add_argument("--input-pattern", default="**/*.ply", help="Glob relative to --input-dir (default: recursive PLY)")
+    p.add_argument("--max-clouds", type=int, help="Optional limit after stable relative-path sorting; default: all matches")
     p.add_argument("--normals", nargs="*", default=normals_files, help="One unit-normal PLY per GT, in same order")
+    p.add_argument("--normals-dir", help="GT-normal directory mirroring --input-dir filenames and subdirectories")
     p.add_argument("--resolution", type=float, default=geometry_resolution, help="MPEG intrinsic resolution, not guessed from bounding box")
     p.add_argument("--d1-only", action="store_true", default=d1_only)
     p.add_argument("--codec", choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"), default=compression)
     p.add_argument("--network-codec", default=network_compression, choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"))
-    p.add_argument("--network-dataset", default=network_dataset, choices=("8i", "MVUB", "UVG"))
+    p.add_argument("--network-dataset", default=network_dataset, choices=("8i", "MVUB", "UVG"), help="Dataset family used for MINE inference configuration, not an input-directory selector")
     p.add_argument("--model-date", default=model_date)
     p.add_argument("--model-time", default=model_time)
     p.add_argument("--model-name", default=model_name)
     p.add_argument("--checkpoint", default=checkpoint)
-    p.add_argument("--dataset", default=dataset_name)
+    p.add_argument("--dataset", default=dataset_name, help="Dataset label recorded in Excel/logs; select actual GT via --input or --input-dir")
     p.add_argument("--points-json", help="JSON file containing explicit RD setting dicts; supports 10-15 points")
     p.add_argument("--coarse-indices", type=int, nargs="+", default=coarse_point_indices, help="Six zero-based dense-point indices")
     p.add_argument("--output", default=output_directory)
@@ -79,6 +83,11 @@ def parse_args(argv=None):
     else:
         extra = []
     args = p.parse_args(tokens)
+    from utils.bdrate.inputs import resolve_evaluation_inputs
+    try:
+        resolve_evaluation_inputs(args)
+    except (ValueError, OSError) as exc:
+        p.error(str(exc))
     if args.checkpoint:
         import re
         match = re.search(r"/(\d{8})/(?:MyNetwork_train|Mynetwork_train)/(?:pretrained/)?(\d{6})_[^/]+/([^/]+)\.pth$", str(Path(args.checkpoint).expanduser().resolve()))

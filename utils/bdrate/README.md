@@ -3,6 +3,7 @@
 Entry point: `../../test_BDrate.py` (from the repository root, `test_BDrate.py`).
 No training/codec source is changed. Modules are intentionally independent:
 
+- `inputs.py`: explicit GT-directory selection, stable ordering and matching normal paths.
 - `io.py`: existing binary PLY IO, exact coordinates, durable exclusive artifacts/hashes.
 - `codecs.py`: existing G-PCC/Draco command builders plus independent native decode.
 - `learned_worker.py`: isolated OA / SparsePCGC physical-stream encode/decode wrappers.
@@ -87,3 +88,108 @@ differs from paper conventions and is explicitly identified in every result.
 Neither wrapper changes the underlying codec/checkpoint. A standards-native
 container overhead comparison would be a separate protocol, not a free omission
 of decoder-required information.
+
+## 実行方法とExcel出力（2026-11-15確認）
+
+日時指定は `--model-date YYYYMMDD --model-time HHMMSS --model-name STEM`。
+`STEM`は拡張子を除いたcheckpoint名で、`100`なら`100.pth`を指定する。
+既存argsのpath resolverで、例えば次を探す。
+
+```text
+/data/maejima/log/YYYYMMDD/MyNetwork_train/pretrained/HHMMSS_SparsePCGC/STEM.pth
+```
+
+`--checkpoint`に実ファイルを直接指定することも可能で、その指定が優先される。
+`test_BDrate.py`冒頭の `model_date` / `model_time` / `model_name`でも設定できる。
+`args.py`の同名変数を編集しても、この評価script独自の既定値は自動更新されない。
+
+データ指定は次の3つを区別する。
+
+| オプション | 意味 |
+|---|---|
+| `--network-dataset 8i/MVUB/UVG` | 学習済みNetworkに対応する推論設定 |
+| `--dataset 任意の名前` | Excelとログに記録する評価セット名。入力の選択は行わない |
+| `--input FILE ...` または `--input-dir DIR` | 実際に評価するOriginal GT |
+
+`--input-dir`は明示指定したフォルダ内のPLYだけを選ぶ。
+`--input-pattern 'loot/*.ply'`などで絞れ、既定は`**/*.ply`で再帰検索する。
+相対パス順に固定し、`--max-clouds 1`なら先頭1ファイルだけを評価する。
+上限を省略すると一致した全ファイルを評価する。
+訓練・評価splitを推測して自動決定することはない。
+GT以外の出力PLYやnormal PLYを同じ入力treeに置いている場合はpatternで除外する。
+
+### SparsePCGCの指定例
+
+次は存在を確認した20261113/150727のMVUB向けcheckpoint `100.pth`を、
+8iの10bit GT 1frameで評価する**異なるdataset間の指定例**。
+通常の同一datasetでの評価では、checkpoint、`--network-dataset`、入力、resolutionを
+研究条件に合わせる。モデルの存在確認を、推論互換性や評価完了の確認とは扱わない。
+
+```bash
+cd /home/maejima/MasterEx/myNet
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 \
+/home/maejima/miniconda3/envs/myOA/bin/python -B test_BDrate.py \
+  --codec SparsePCGC --network-codec SparsePCGC \
+  --model-date 20261113 --model-time 150727 --model-name 100 \
+  --network-dataset MVUB --dataset 8i_selected \
+  --input-dir /data/maejima/data/ground/8i \
+  --input-pattern 'loot/loot_vox10_1150.ply' \
+  --resolution 1023 --d1-only \
+  --sparse-python /home/maejima/miniconda3/envs/sparsepcgc/bin/python \
+  --codec-device cuda \
+  -- --test_route true --test_force_single_plan_student false
+```
+
+最後の`--`以降は既存test.pyへの設定で、上例では自律探索経路のcheckpointを
+評価時のgreedy経路で使用する。学習時の設計が異なる場合はその設定に合わせる。
+未学習Studentの検査を無効にしてStudentを評価する指定ではない。
+
+このGTは法線がないことを確認しているため、例は明示的にD1-onlyとした。
+また、このファイルが選択モデルの訓練に使われていないことまで自動保証しない。
+修論の評価には独立性を確認したGTを指定する。
+
+### D1とD2の両方を評価する場合
+
+上の`--d1-only`を削除し、`--normals GT_NORMALS.ply`を指定する。
+ディレクトリ評価では `--normals-dir DIR`も使える。
+例えばGTが `GT_ROOT/loot/a.ply`なら、対応normalは
+`NORMAL_ROOT/loot/a.ply`という同じ相対パスに置く。
+座標・点順序がOriginal GTと一致し、`nx,ny,nz`が単位法線であることを検査する。
+normalがない場合に架空のD2値を出すことはない。
+GT自身に正しいnormal propertyがある場合は別ファイルを省略できる。
+
+`resolution=1023`は10bit入力の指定例であり、MVUB/UVGへ無条件に流用する既定値ではない。
+評価用GTのgeometry resolutionを明示する。実測bboxから勝手に推定しない。
+
+### 出力
+
+既定出力は次の新規ディレクトリ。`--output DIR`で変更可能だが、既存DIRは上書きしない。
+
+```text
+/data/maejima/log/YYYYMMDD/MyNetwork_test_BDrate/SparsePCGC/HHMMSS_RUNID/
+  results.xlsx
+  summary.json
+  run_status.json
+  rd_points.jsonl
+  run.log
+  rd_0000.png
+  cloud_0000/...       # MINE PLY、実stream、復号PLY、pc_errorの出力
+```
+
+Excelのsheet:
+
+- `Run status`: 成功/失敗、完了件数。
+- `BD-rate`: D1/D2別、点群別、dataset平均、共通PSNR区間、警告。
+- `RD points`: Baseline/MINE、圧縮設定、GT/MINE/復号点数、実bits、bpp、PSNR等。
+- `Sampling validation`: 密なRD点と粗いRD点の比較（指定時）。
+- `Provenance`: モデル日時・名前・hash、入力条件、Version、Codec設定等。
+
+通常は6 RD点×Baseline/MINEで1点群につき12回の圧縮・復号・測定を行う。
+Networkの編集結果は1点群につき1回生成し、各RD点へ共通して使う。
+失敗時もExcelのエラー報告が出るので、`results.xlsx`の存在だけで完了判定しない。
+`run_status.json`の`status=success`と最終`[SUCCESS]`表示を確認する。
+
+今回の確認は44テスト（実MPEGツールでの既知平面D1/D2、BD-rateの解析値、
+一時Excelの保存・再読込、CLI選択等）。学習済みNetworkの全RD評価は未実行。
+20260801/072958の旧checkpointは、過去の実ロードで現行構成との不一致が報告されている。
+厳密な互換性検査を通るcheckpoint・推論設定を指定し、shape補完やランダム重みで代用しない。
