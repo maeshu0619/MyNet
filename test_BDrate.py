@@ -40,7 +40,14 @@ d1_only = True  # 既定GTに法線がないためD1のみ。D2は正しいGT法
 
 # ---------- 4. Codec・RD曲線・出力 ----------
 codec_device = "cuda"  # CPUで実行する場合は"cpu"。
-rate_points = None  # None => codec's documented six-point preset; or list of dicts
+# 選択モデル20261104/174041の訓練条件。AE/SRはRD点間で変更しない。
+sparsepcgc_scale_ae = 0
+sparsepcgc_scale_sr = 2
+sparsepcgc_native_bit_depth = 10  # 訓練時m=8。mはbit_depth-AE-SRで整合させる。
+# AE/SR固定でBD-rateを測るためのCodec量子化設定。Native実装のvoxel_sizeを使う。
+# 1.0の点が訓練時の量子化条件。他の点はRD曲線用に量子化だけを変更する。
+sparsepcgc_voxel_sizes = [1.0, 1.25, 1.5, 2.0, 3.0, 4.0]
+rate_points = None  # None=上記の固定AE/SR sweep。他Codecは既存preset。明示listは優先。
 coarse_point_indices = None  # Dense run: select six indices for interpolation audit
 output_directory = ""  # empty: existing log_root/YYYYMMDD/MyNetwork_test_BDrate/codec/run
 
@@ -89,6 +96,14 @@ def parse_args(argv=None):
     p.add_argument("--sp-checkpoint", default=str(ROOT / "SparsePCGC/ckpts/dense/epoch_last.pth"))
     p.add_argument("--sp-ae-checkpoint", default=str(ROOT / "SparsePCGC/ckpts/dense_slne/epoch_last.pth"))
     p.add_argument("--sp-sr-checkpoint", default=str(ROOT / "SparsePCGC/ckpts/dense_1stage/epoch_last.pth"))
+    p.add_argument("--sp-scale-ae", type=int, choices=(0, 1), default=sparsepcgc_scale_ae,
+                   help="Trained SparsePCGC AE; fixed across default RD points and MINE inference")
+    p.add_argument("--sp-scale-sr", type=int, default=sparsepcgc_scale_sr,
+                   help="Trained SparsePCGC SR; fixed across default RD points and MINE inference")
+    p.add_argument("--sp-native-bit-depth", type=int, default=sparsepcgc_native_bit_depth,
+                   help="MINE native input depth; m=depth-AE-SR (distinct from PSNR resolution)")
+    p.add_argument("--sp-voxel-sizes", type=float, nargs="+", default=sparsepcgc_voxel_sizes,
+                   help="Codec voxel_size RD settings with the trained AE/SR fixed; at least four distinct values")
     # Everything after -- is forwarded to the original test.py argument parser.
     tokens = list(sys.argv[1:] if argv is None else argv)
     if "--" in tokens:
@@ -123,6 +138,18 @@ def parse_args(argv=None):
             # never accidentally label an October checkpoint as the August one.
             args.model_date, args.model_time, args.model_name = match.groups()
     args.network_extra_args = list(network_extra_args) + extra
+    if args.network_codec == 'SparsePCGC':
+        from utils.bdrate.rd_settings import sparsepcgc_network_switches
+        native_flags = ('--sparsepcgc_scale_ae', '--sparsepcgc_scale_sr', '--sparsepcgc_scale_m',
+                        '--sparsepcgc_native_bit_depth', '--sparsepcgc_dense_scale_ae_list',
+                        '--sparsepcgc_dense_scale_sr_list')
+        if any(token.split('=')[0] in native_flags for token in args.network_extra_args):
+            p.error('Set SparsePCGC AE/SR/depth via the dedicated file settings or --sp-scale-ae/--sp-scale-sr/--sp-native-bit-depth')
+        try:
+            args.network_extra_args += sparsepcgc_network_switches(
+                args.sp_scale_ae, args.sp_scale_sr, args.sp_native_bit_depth)
+        except ValueError as exc:
+            p.error(str(exc))
     if args.resolution is None and (configured_inputs or file_points):
         args.resolution = geometry_resolution
     if args.d1_only is None:
@@ -141,7 +168,19 @@ def parse_args(argv=None):
         p.error("Choose D1-only OR explicit D2 normals, not both")
     if args.timeout <= 0 or args.threads < 1 or args.minimum_overlap_db < 0:
         p.error("Invalid timeout/threads/minimum overlap")
-    args.points = json.loads(Path(args.points_json).read_text()) if args.points_json else (rate_points or default_points(args.codec))
+    if args.points_json:
+        args.points = json.loads(Path(args.points_json).read_text())
+        args.rd_point_source = 'explicit_points_json_overrides_file_sweep'
+    elif rate_points is not None:
+        args.points = rate_points
+        args.rd_point_source = 'explicit_file_rate_points_overrides_sweep'
+    elif args.codec == 'SparsePCGC':
+        from utils.bdrate.rd_settings import fixed_sparsepcgc_points
+        args.points = fixed_sparsepcgc_points(args.sp_scale_ae, args.sp_scale_sr, args.sp_voxel_sizes)
+        args.rd_point_source = 'fixed_ae_sr_codec_voxel_size_sweep'
+    else:
+        args.points = default_points(args.codec)
+        args.rd_point_source = 'codec_default'
     validate_points(args.codec, args.points)
     if args.coarse_indices is None:
         import numpy as np
@@ -159,6 +198,9 @@ def main(argv=None):
         len(args.input), "D1 only (D2 not measured)" if args.d1_only else "D1 + D2", args.resolution), flush=True)
     for path in args.input:
         print("[INPUT] " + path, flush=True)
+    print('[RD SOURCE] ' + args.rd_point_source, flush=True)
+    for index, point in enumerate(args.points, 1):
+        print('[RD {}/{}] {}'.format(index, len(args.points), point), flush=True)
     return run(args)
 
 

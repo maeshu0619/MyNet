@@ -150,7 +150,8 @@ class ExcelExportTests(unittest.TestCase):
             write_report(tmp, rows, summary, diagnostics, metadata)
             workbook = load_workbook(Path(tmp) / 'results.xlsx', read_only=True, data_only=True)
             self.assertEqual(workbook.sheetnames,
-                             ['Run status', 'BD-rate', 'RD points', 'Sampling validation', 'Provenance'])
+                             ['Run status', 'BD-rate', 'RD points', 'Sampling validation', 'Provenance',
+                              'Rate changes', 'RD gap analysis'])
             measured_rows = list(workbook['RD points'].values)
             self.assertEqual(len(measured_rows), 13)
             first = dict(zip(measured_rows[0], measured_rows[1]))

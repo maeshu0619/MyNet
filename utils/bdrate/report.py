@@ -53,15 +53,18 @@ def _cell(value):
     return value
 
 
-def write_report(folder, rows, summaries, diagnostics, metadata):
+def write_report(folder, rows, summaries, diagnostics, metadata, *, additional_sheets=()):
     from openpyxl import Workbook
+    from .rd_diagnostics import rate_differences, rd_gap_decomposition
     folder = Path(folder)
     save_json(folder / "summary.json", dict(metadata=metadata, summary=summaries, sampling=diagnostics))
     workbook = Workbook()
     workbook.remove(workbook.active)
     for name, items in (("Run status", [metadata.get("evaluation_status", {"status": "not recorded"})]),
                         ("BD-rate", summaries), ("RD points", rows), ("Sampling validation", diagnostics),
-                        ("Provenance", [dict(key=k, value=v) for k, v in metadata.items()])):
+                        ("Provenance", [dict(key=k, value=v) for k, v in metadata.items()]),
+                        ("Rate changes", rate_differences(rows)),
+                        ("RD gap analysis", rd_gap_decomposition(rows))) + tuple(additional_sheets):
         sheet = workbook.create_sheet(name)
         keys = list(dict.fromkeys(k for r in items for k in r))
         if keys:

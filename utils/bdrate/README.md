@@ -18,6 +18,48 @@ existing network and learned codecs retain their original runtime requirements.
 The codec-only SparsePCGC environment can use existing binary PLY IO without
 plyfile. No automatic environment installation or CUDA-process management occurs.
 
+## AE/SRを訓練時の値へ固定する（現在の既定）
+
+`test_BDrate.py`冒頭で次を設定する。
+
+```python
+sparsepcgc_scale_ae = 0
+sparsepcgc_scale_sr = 2
+sparsepcgc_native_bit_depth = 10
+sparsepcgc_voxel_sizes = [1.0, 1.25, 1.5, 2.0, 3.0, 4.0]
+```
+
+`20261104/174041`の訓練条件はAE=0、SR=2、m=8。
+MINE推論へも同じAE/SRを渡し、`m = native_bit_depth - AE - SR`を導出する。
+矛盾したmを渡したり、Networkだけ別のAE/SRにしたりしない。
+bit depthはPSNRのpeak値やbboxから推測せず、学習時のNative設定に合わせる。
+
+RD曲線はAE/SRを変えず、Native Codecに実在する`voxel_size`で6点測定する。
+これはユーザーが選択した評価方式であり、従来のAE/SR混合6点とは異なるRD条件。
+`voxel_size=1.0`だけが訓練時の量子化条件に一致する。
+MINEの前処理出力は従来通り元GTから1回生成して共通使用し、Codec側で量子化条件を変える。
+全点を訓練時と完全に同じ量子化に固定して、同一設定6回からBD-rateを作ることはしない。
+
+CLIでの上書きも可能:
+
+```bash
+python test_BDrate.py --sp-scale-ae 0 --sp-scale-sr 2 \
+  --sp-native-bit-depth 10 --sp-voxel-sizes 1 1.25 1.5 2 3 4
+```
+
+引数なしでも同じ設定を使う。各RD設定は起動時の`[RD ...]`とExcelの`parameters`に記録する。
+`rate_points`または`--points-json`を明示した場合はそのRD設定listを優先し、
+起動表示・provenanceへ上書き元を記録する。以前のAE/SR混合presetを再現する際もこの明示指定を使う。
+少なくとも4つの異なるRD点が必要であり、1点・重複点のBD-rateを捏造しない。
+
+変更後の確認: 評価関連62テスト成功、全体500テスト成功（CUDA用5件skip）。
+実MINE推論でAE=0/SR=2/m=8を確認した。
+longdress1201の固定AE/SR・6 voxel_sizeで12件の実測点とExcelを検証した
+（新規8 codec roundtripと既存4実測点を使用。保存済みMINEを共通使用）。
+出力: `/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/`。
+この1フレームのD1 BD-rateは+0.257436%。4系列の新条件全体を再測定した結果ではない。
+以前のAE/SR混合curveとはPSNR範囲も違うため、数値差をそのまま性能改善とは扱わない。
+
 ## 引数なしで起動する（2026-11-15更新）
 
 ```bash
@@ -37,7 +79,7 @@ python test_BDrate.py
 | 選択フレーム | longdress1201 / loot1150 / redandblack1600 / soldier0686 |
 | Geometry resolution | `1023`（選択した8i vox10用） |
 | 指標 | D1のみ。既定GTに法線がないためD2を捏造しない |
-| RD点 | SparsePCGC既存の6設定、Baseline/MINE合わせて48回の圧縮・復号・測定 |
+| RD点 | AE=0/SR=2固定、上記6 voxel_size。Baseline/MINE合わせて48回の圧縮・復号・測定 |
 | Excel | 従来通り新規logディレクトリの`results.xlsx`へ自動保存 |
 
 選択4フレームが当該runの`174041_training_frames.json`の100訓練フレームに
@@ -229,6 +271,8 @@ Excelのsheet:
 - `RD points`: Baseline/MINE、圧縮設定、GT/MINE/復号点数、実bits、bpp、PSNR等。
 - `Sampling validation`: 密なRD点と粗いRD点の比較（指定時）。
 - `Provenance`: モデル日時・名前・hash、入力条件、Version、Codec設定等。
+- `Rate changes`: 同じ圧縮設定での符号量差、PSNR差、MSE比、stream内訳。BD-rateとは別の指標。
+- `RD gap analysis`: 同じPSNR共通区間での仮想的な対数rate差の分解。独立した実測性能と混同しない。
 
 通常は6 RD点×Baseline/MINEで1点群につき12回の圧縮・復号・測定を行う。
 Networkの編集結果は1点群につき1回生成し、各RD点へ共通して使う。
@@ -237,12 +281,23 @@ Networkの編集結果は1点群につき1回生成し、各RD点へ共通して
 
 フォルダ指定追加時は44テストのみだったが、引数なし起動への修正後は
 評価関連52テスト、全体490テスト（CUDA用5件skip）が成功した。
-さらに2026-11-15に、引数なしでMINE推論4件・Actual encode/decode 48件・PSNR測定48件を
+AE/SR固定への変更前の2026-11-15評価では、MINE推論4件・Actual encode/decode 48件・PSNR測定48件を
 完走し、終了コード0と`[SUCCESS]`を確認した。約21.4分。
 出力は `/data/maejima/log/20261115/MyNetwork_test_BDrate/SparsePCGC/074021_1a71ecaa/`。
 Excelを再読込し、48 RD行とD1 BD-rate集計、実streamサイズとbitsの一致、
 864成果物のmanifest hash一致を確認した。訓練・評価sourceとcheckpointの不変検査も成功した。
-選択checkpointのD1平均BD-rateは **+3.9397606719631%（悪化）**。
+この**旧AE/SR混合preset**でのD1平均BD-rateは **+3.9397606719631%（悪化）**。
 評価完了を圧縮性能改善の証拠とはしない。D2は法線不足のため未測定で、空欄と理由を保存した。
 20260801/072958の旧checkpointは、過去の実ロードで現行構成との不一致が報告されている。
 厳密な互換性検査を通るcheckpoint・推論設定を指定し、shape補完やランダム重みで代用しない。
+
+## 訓練約−5%とBD-rateの差の追加調査
+
+20261104/174041モデルは、訓練と同じAE=0/SR=2では4フレーム平均−4.970181%を再現した。
+しかし他のRD設定の削減は小さく、復号後PSNRも変化するため、6点のD1 BD-rateは+3.939761%。
+PSNR差1 dB以内を同値に丸める処理は行わない。
+独立実験でも、Native観測のSR整合だけではBD-rate約−5%を達成できなかった。
+詳細・数値・今後の学習設計案は
+[`20261115_bdrate_training_gap_analysis.md`](../../reports/20261115_bdrate_training_gap_analysis.md)。
+追加分析Excelは `/data/maejima/log/independent_experiments/20261115_bdrate_training_gap_final/results.xlsx`。
+既存48測定の再解析と圧縮前PSNRの追加実測を区別して記録し、元の結果を上書きしていない。
