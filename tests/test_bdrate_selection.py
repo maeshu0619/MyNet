@@ -4,11 +4,15 @@ import io
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
+from unittest.mock import Mock
+from types import SimpleNamespace
 
 import numpy as np
 
 import test_BDrate
 from utils.bdrate.report import summarize, write_report
+from utils.bdrate.inputs import select_dataset_frames
 
 
 class EvaluationSelectionTests(unittest.TestCase):
@@ -71,6 +75,60 @@ class EvaluationSelectionTests(unittest.TestCase):
             self.assert_invalid(['--input-dir', str(root)])
 
 
+class FilePresetTests(unittest.TestCase):
+    def test_no_arguments_use_file_settings_and_select_each_sequence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for sequence in ('loot', 'soldier'):
+                (root / sequence).mkdir()
+                for index in range(3):
+                    (root / sequence / ('frame%02d.ply' % index)).touch()
+            with patch.multiple(test_BDrate, evaluation_root=str(root),
+                                evaluation_sequences=None, evaluation_frame_indices=[1],
+                                point_clouds=[], normals_files=[], d1_only=True,
+                                geometry_resolution=1023, dataset_name='my_selected_frames'):
+                args = test_BDrate.parse_args([])
+            self.assertEqual(args.input, [str(root / seq / 'frame01.ply') for seq in ('loot', 'soldier')])
+            self.assertEqual(args.input_selection['source'], 'file_dataset_preset')
+            self.assertEqual(args.dataset, 'my_selected_frames')
+            self.assertEqual(args.resolution, 1023)
+            self.assertTrue(args.d1_only)
+
+    def test_explicit_cli_input_does_not_inherit_file_preset_metric_mode(self):
+        with patch.multiple(test_BDrate, evaluation_root='/must/not/be/accessed',
+                            point_clouds=[], d1_only=True, geometry_resolution=1023):
+            args = test_BDrate.parse_args(['--input', '/explicit/gt.ply', '--resolution', '511'])
+        self.assertEqual(args.input, ['/explicit/gt.ply'])
+        self.assertEqual(args.resolution, 511)
+        self.assertFalse(args.d1_only)  # explicit CLI retains the existing D1+D2 default
+
+    def test_d1_d2_flag_overrides_the_file_d1_only_preset(self):
+        with patch.multiple(test_BDrate, point_clouds=['/configured/gt.ply'],
+                            normals_files=[], d1_only=True):
+            args = test_BDrate.parse_args(['--d1-d2', '--normals', '/configured/normals.ply'])
+        self.assertFalse(args.d1_only)
+        self.assertEqual(args.normals, ['/configured/normals.ply'])
+
+    def test_explicit_directory_overrides_configured_file_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            gt = Path(tmp) / 'frame.ply'
+            gt.touch()
+            with patch.object(test_BDrate, 'point_clouds', ['/old/configured/file.ply']):
+                args = test_BDrate.parse_args(['--input-dir', tmp, '--resolution', '1023', '--d1-only'])
+            self.assertEqual(args.input, [str(gt)])
+
+    def test_frame_selection_never_substitutes_an_unavailable_frame(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'sequence').mkdir()
+            (root / 'sequence/a.ply').touch()
+            with self.assertRaisesRegex(ValueError, 'out of range'):
+                select_dataset_frames(root, [150])
+            self.assertEqual(select_dataset_frames(root, None), [str(root / 'sequence/a.ply')])
+            with self.assertRaisesRegex(ValueError, 'Duplicate'):
+                select_dataset_frames(root, [0, 0])
+
+
 class ExcelExportTests(unittest.TestCase):
     def test_excel_keeps_rd_values_model_identity_status_and_bd_rate(self):
         from openpyxl import load_workbook
@@ -111,6 +169,54 @@ class ExcelExportTests(unittest.TestCase):
             workbook.close()
             with self.assertRaises(FileExistsError):
                 write_report(tmp, rows, summary, diagnostics, metadata)
+
+
+class InferenceContextTests(unittest.TestCase):
+    def test_autonomous_route_reuses_the_training_context_builder(self):
+        import torch
+        from utils.bdrate.native_context import inference_voxel_context
+        args = SimpleNamespace(compress='SparsePCGC', test_route=True,
+                               heuristic_guidance_mode='ana_den6_online')
+        points = torch.zeros(1, 6, 5)
+        legacy = Mock(side_effect=AssertionError('legacy point keys cannot enter this route'))
+        expected = {'global_voxel_coords': torch.ones(1, 3, 5)}
+        with patch('models.utils.training.train_runtime._build_full_cloud_octree_context_for_train',
+                   return_value=expected) as builder:
+            self.assertIs(inference_voxel_context(points, args, legacy), expected)
+            builder.assert_called_once()
+            torch.testing.assert_close(builder.call_args[0][0], points[:, :3, :])
+        legacy.assert_not_called()
+
+    def test_other_routes_keep_the_existing_test_builder(self):
+        import torch
+        from utils.bdrate.native_context import inference_voxel_context
+        for codec, experimental in [('SparsePCGC', False), ('G-PCC', False), ('OctAttention', False)]:
+            args = SimpleNamespace(compress=codec, test_route=experimental,
+                                   heuristic_guidance_mode='ana_den6_online')
+            legacy = Mock(return_value=object())
+            points = torch.zeros(1, 3, 5)
+            self.assertIs(inference_voxel_context(points, args, legacy), legacy.return_value)
+            legacy.assert_called_once_with(points, args)
+
+    def test_native_observation_adapter_uses_gt_only_and_closes_its_worker(self):
+        import torch
+        from utils.bdrate.native_context import InferenceNativeContext
+        args = SimpleNamespace()
+        owner = InferenceNativeContext(args)
+        encoder = Mock()
+        encoder.encode_bits.return_value = {'bit': 128, 'point_count': 5}
+        points = torch.arange(30).reshape(1, 6, 5).float()
+        with patch('models.utils.loss.actual_encoder.build_actual_encoder', return_value=encoder) as build:
+            result = owner._encode_actual_batch(args, points[:, :3, :])
+            self.assertEqual(result['bit'], 128)
+            torch.testing.assert_close(encoder.encode_bits.call_args[0][0], points[0, :3, :])
+            owner._store_cached_actual_gt('gt', result)
+            self.assertEqual(owner._get_cached_actual_gt('gt'), result)
+            self.assertIs(owner._get_actual_encoder(args), encoder)
+            build.assert_called_once()
+        owner.close()
+        encoder.close.assert_called_once()
+        self.assertIsNone(owner.encoder)
 
 
 if __name__ == '__main__':

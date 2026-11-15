@@ -38,6 +38,7 @@ def _network_output(args, gt, folder, checkpoint):
         "--input_dir_test", str(inputs), "--save_ply_dir", str(folder / "mine"), "--save_test_ply", "true",
         "--output_log", str(folder / "profile.csv"), "--log_root", str(folder / "network_log"),
         "--max_test_samples", "1", "--test_inference_mode", "full_cloud", "--num_workers", "0",
+        "--sparsepcgc_python", args.sparse_python,
         "--use_amp", "false", "--use_tf32", "false", "--use_uniform_noise", "false"]
     save_json(folder / "request.json", dict(folder=str(folder), original_gt=str(gt), network_args=switches, threads=args.threads))
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=str(args.threads), MKL_NUM_THREADS=str(args.threads),

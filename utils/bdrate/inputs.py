@@ -2,6 +2,47 @@
 from pathlib import Path
 
 
+def select_dataset_frames(root, frame_indices, sequences=None):
+    """Select configured zero-based frame indices independently in each sequence.
+
+    This is an explicit evaluation preset, not automatic train/test splitting.
+    Files are ordered by filename; out-of-range indices fail rather than picking
+    substitute frames. ``None`` indices means every original PLY in each sequence.
+    """
+    root = Path(root).expanduser().resolve()
+    if not root.is_dir():
+        raise ValueError('Configured Original GT directory not found: ' + str(root))
+    if frame_indices is not None:
+        if not frame_indices or any(isinstance(i, bool) or not isinstance(i, int) or i < 0
+                                    for i in frame_indices):
+            raise ValueError('evaluation_frame_indices must contain nonnegative integer indices, or None')
+        if len(set(frame_indices)) != len(frame_indices):
+            raise ValueError('Duplicate evaluation_frame_indices')
+    if sequences is None:
+        directories = sorted(path for path in root.iterdir() if path.is_dir())
+    else:
+        if not sequences or len(set(sequences)) != len(sequences):
+            raise ValueError('evaluation_sequences must contain unique sequence names, or None')
+        if any(Path(name).is_absolute() or len(Path(name).parts) != 1
+               or name in ('.', '..') for name in sequences):
+            raise ValueError('evaluation_sequences must be direct subdirectory names')
+        directories = [root / name for name in sequences]
+    if not directories:
+        raise ValueError('No sequence directory found in: ' + str(root))
+    selected = []
+    for directory in directories:
+        frames = sorted(path for path in directory.glob('*.ply') if path.is_file())
+        if not frames:
+            raise ValueError('No Original GT PLY found in sequence: ' + str(directory))
+        indices = range(len(frames)) if frame_indices is None else frame_indices
+        for index in indices:
+            if index >= len(frames):
+                raise ValueError('Configured frame index {} is out of range for {} ({} files)'.format(
+                    index, directory, len(frames)))
+            selected.append(str(frames[index].resolve()))
+    return selected
+
+
 def resolve_evaluation_inputs(args):
     """Populate input/normals lists in stable order; no inference or file writes.
 

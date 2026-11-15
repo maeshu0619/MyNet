@@ -18,6 +18,52 @@ existing network and learned codecs retain their original runtime requirements.
 The codec-only SparsePCGC environment can use existing binary PLY IO without
 plyfile. No automatic environment installation or CUDA-process management occurs.
 
+## 引数なしで起動する（2026-11-15更新）
+
+```bash
+cd /home/maejima/MasterEx/myNet
+python test_BDrate.py
+```
+
+`test_BDrate.py`冒頭に、モデル・評価フレーム・指標・Codec・出力の設定をまとめた。
+現在の既定値は次の通り。
+
+| 設定 | 値 |
+|---|---|
+| モデル日時 | `20261104 / 174041`（ユーザー指定を維持） |
+| checkpoint名 | `candidate_loss_joint.pth`。このrunには`best_loss_joint.pth`がないため実在する保存名を明記 |
+| Network経路 | `test_route=True`、単一Studentへ強制変更しない |
+| Original GT | `data/ground/8i`、4系列の各index150（ファイル名順、0始まり） |
+| 選択フレーム | longdress1201 / loot1150 / redandblack1600 / soldier0686 |
+| Geometry resolution | `1023`（選択した8i vox10用） |
+| 指標 | D1のみ。既定GTに法線がないためD2を捏造しない |
+| RD点 | SparsePCGC既存の6設定、Baseline/MINE合わせて48回の圧縮・復号・測定 |
+| Excel | 従来通り新規logディレクトリの`results.xlsx`へ自動保存 |
+
+選択4フレームが当該runの`174041_training_frames.json`の100訓練フレームに
+含まれないことを照合した。他モデルや他の評価集合の独立性まで自動保証するものではない。
+`candidate_loss_joint`は保存された学習済み状態であり、名称をbestへ変えたり、
+最良性能・論文採用適格性を保証したりしていない。
+
+評価数は`evaluation_frame_indices`で変更する。
+例えば`[50, 100, 150, 200, 250]`なら各系列5フレーム、`None`なら全フレーム。
+`evaluation_sequences=["loot"]`なら1系列に限定できる。
+`point_clouds`へパスを明示すれば、そのlistを優先する。
+`evaluation_root`が空なら`data/ground/{network_dataset}`を使用する。
+既存`data/test`には`*_Mine.ply`や`*_cd.ply`が混在するため、Original GTとして自動採用しない。
+
+引数なしの指標は冒頭の`d1_only`を使う。法線を用意したD1+D2評価は、
+`d1_only=False`と`normals_files`を設定するか、CLIで`--d1-d2 --normals ...`を指定する。
+明示CLI入力では従来通りresolutionを指定し、指標の既定もD1+D2のままとする。
+引数なしのD1設定を、明示CLI入力へ暗黙に適用しない。
+
+SparsePCGC自律経路の推論にはGTのNative contextが必要である。
+評価worker内で既存`prepare_codec_context`と訓練用canonical builderを再利用する。
+これによるGT encodeは固定の入力観測であり、編集候補のActual oracle選択や学習更新は行わない。
+このencodeの論理bit数をBD-rateへ流用せず、RD評価では従来通り実streamと復号点群を測る。
+準備記録は`cloud_XXXX/network/native_context_provenance.json`に保存する。
+評価用cacheは当該run配下に置き、訓練用cache・checkpointを変更しない。
+
 ## Dense point configuration
 
 `--points-json FILE` accepts a JSON list, not invented codec quality switches:
@@ -189,7 +235,14 @@ Networkの編集結果は1点群につき1回生成し、各RD点へ共通して
 失敗時もExcelのエラー報告が出るので、`results.xlsx`の存在だけで完了判定しない。
 `run_status.json`の`status=success`と最終`[SUCCESS]`表示を確認する。
 
-今回の確認は44テスト（実MPEGツールでの既知平面D1/D2、BD-rateの解析値、
-一時Excelの保存・再読込、CLI選択等）。学習済みNetworkの全RD評価は未実行。
+フォルダ指定追加時は44テストのみだったが、引数なし起動への修正後は
+評価関連52テスト、全体490テスト（CUDA用5件skip）が成功した。
+さらに2026-11-15に、引数なしでMINE推論4件・Actual encode/decode 48件・PSNR測定48件を
+完走し、終了コード0と`[SUCCESS]`を確認した。約21.4分。
+出力は `/data/maejima/log/20261115/MyNetwork_test_BDrate/SparsePCGC/074021_1a71ecaa/`。
+Excelを再読込し、48 RD行とD1 BD-rate集計、実streamサイズとbitsの一致、
+864成果物のmanifest hash一致を確認した。訓練・評価sourceとcheckpointの不変検査も成功した。
+選択checkpointのD1平均BD-rateは **+3.9397606719631%（悪化）**。
+評価完了を圧縮性能改善の証拠とはしない。D2は法線不足のため未測定で、空欄と理由を保存した。
 20260801/072958の旧checkpointは、過去の実ロードで現行構成との不一致が報告されている。
 厳密な互換性検査を通るcheckpoint・推論設定を指定し、shape補完やランダム重みで代用しない。

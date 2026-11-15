@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Actual encode/decode + MPEG D1/D2 + BD-rate. Edit defaults below or use CLI.
+"""Actual encode/decode + MPEG D1/D2 + BD-rate, with automatic Excel export.
 
-Example (holdout GT and its matching unit-normal PLY are explicitly selected):
-  python -B test_BDrate.py --input /data/holdout/loot.ply \
-      --normals /data/holdout/loot_normals.ply --resolution 1023 \
-      --codec G-PCC --network-codec SparsePCGC --checkpoint /path/model.pth
+Run: python test_BDrate.py
+The editable settings below select the checkpoint, Original GT and metrics.
+CLI --input / --input-dir overrides the configured dataset-frame selection.
 
 Use --identity-control for a codec/metric self-test, NOT trained MINE evidence.
 See reports/20261019_bdrate_evaluation.md for protocol and limitations.
@@ -14,28 +13,41 @@ import argparse
 import json
 import sys
 
-# User-editable experiment settings; existing args.py is not modified.
+# ---------- 1. 学習済みモデル（日時・保存名・学習時の推論経路） ----------
+# Existing args.py, Network, training code and checkpoints are not modified.
 model_date = "20261104"
 model_time = "174041"
-model_name = "best_loss_joint"
+model_name = "candidate_loss_joint"  # このrunに実在する保存名。bestへの昇格を意味しない。
 checkpoint = ""  # empty: resolve using existing args.py checkpoint convention
 compression = "SparsePCGC"       # codec used for BOTH RD curves
 network_compression = "SparsePCGC"  # architecture/config under which MINE was trained
 network_dataset = "8i"  # Original test.py dataset family (8i / MVUB / UVG)
-dataset_name = "explicit_holdout"
-point_clouds = []  # Explicit held-out PLY paths. Never silently select training data.
+network_extra_args = ["--test_route", "true", "--test_force_single_plan_student", "false"]
+
+# ---------- 2. 評価するOriginal GT（Networkの出力PLYを入力しない） ----------
+dataset_name = ""  # 空ならdataset familyと選択条件をExcelの評価名へ記録する。
+evaluation_root = ""  # 空なら既存のdata/ground/{network_dataset}。
+evaluation_sequences = None  # None=全sequence。例: ["loot", "soldier"]。
+evaluation_frame_indices = [150]  # 各sequenceをファイル名順に並べた0始まりのindex。
+# 既定8iは4sequence×1frame。増やす例: [50, 100, 150, 200, 250]。
+# Noneなら全frame。訓練との独立性は対象モデルのmanifestで確認すること。
+point_clouds = []  # 任意のGTを直接指定する場合。このlistを優先する。
+
+# ---------- 3. Geometry評価 ----------
 normals_files = []  # Same order/coordinates as GT; omit only with d1_only=True.
-geometry_resolution = None  # e.g. 1023 for a confirmed 10-bit geometry dataset
-d1_only = False
+geometry_resolution = 1023  # 既定の8i vox10。別の座標精度へ変更したら明示的に合わせる。
+d1_only = True  # 既定GTに法線がないためD1のみ。D2は正しいGT法線と共に明示指定する。
+
+# ---------- 4. Codec・RD曲線・出力 ----------
+codec_device = "cuda"  # CPUで実行する場合は"cpu"。
 rate_points = None  # None => codec's documented six-point preset; or list of dicts
 coarse_point_indices = None  # Dense run: select six indices for interpolation audit
 output_directory = ""  # empty: existing log_root/YYYYMMDD/MyNetwork_test_BDrate/codec/run
-network_extra_args = []  # Original test.py args required to reproduce trained design
 
 
 def parse_args(argv=None):
     from utils.bdrate.codecs import ROOT, default_points, validate_points
-    from models.utils.config.args import _LOG_ROOT
+    from models.utils.config.args import _LOG_ROOT, _DATA_ROOT
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--input", nargs="+", default=point_clouds, help="Explicit held-out Original GT files; alternative: --input-dir")
     p.add_argument("--input-dir", help="Explicit evaluation dataset directory; never inferred from --dataset")
@@ -43,8 +55,10 @@ def parse_args(argv=None):
     p.add_argument("--max-clouds", type=int, help="Optional limit after stable relative-path sorting; default: all matches")
     p.add_argument("--normals", nargs="*", default=normals_files, help="One unit-normal PLY per GT, in same order")
     p.add_argument("--normals-dir", help="GT-normal directory mirroring --input-dir filenames and subdirectories")
-    p.add_argument("--resolution", type=float, default=geometry_resolution, help="MPEG intrinsic resolution, not guessed from bounding box")
-    p.add_argument("--d1-only", action="store_true", default=d1_only)
+    p.add_argument("--resolution", type=float, help="MPEG intrinsic resolution; file preset uses geometry_resolution")
+    metric_mode = p.add_mutually_exclusive_group()
+    metric_mode.add_argument("--d1-only", action="store_true", dest="d1_only", default=None)
+    metric_mode.add_argument("--d1-d2", action="store_false", dest="d1_only", help="Require D1 and D2 with valid GT normals")
     p.add_argument("--codec", choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"), default=compression)
     p.add_argument("--network-codec", default=network_compression, choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"))
     p.add_argument("--network-dataset", default=network_dataset, choices=("8i", "MVUB", "UVG"), help="Dataset family used for MINE inference configuration, not an input-directory selector")
@@ -60,7 +74,7 @@ def parse_args(argv=None):
     p.add_argument("--minimum-overlap-db", type=float, default=0.0)
     p.add_argument("--timeout", type=float, default=3600)
     p.add_argument("--threads", type=int, default=2)
-    p.add_argument("--codec-device", default="cpu", choices=("cpu", "cuda"))
+    p.add_argument("--codec-device", default=codec_device, choices=("cpu", "cuda"))
     p.add_argument("--network-python", default=sys.executable)
     p.add_argument("--oa-python", default=sys.executable)
     p.add_argument("--sparse-python", default="/home/maejima/miniconda3/envs/sparsepcgc/bin/python")
@@ -83,8 +97,21 @@ def parse_args(argv=None):
     else:
         extra = []
     args = p.parse_args(tokens)
-    from utils.bdrate.inputs import resolve_evaluation_inputs
+    from utils.bdrate.inputs import resolve_evaluation_inputs, select_dataset_frames
+    configured_inputs = not args.input_dir and not args.input
+    # Explicit --input-dir also overrides a populated point_clouds file preset.
+    input_switches = {token.split('=')[0] for token in tokens}
+    if args.input_dir and "--input" not in input_switches:
+        args.input = []
+    file_points = bool(point_clouds) and "--input" not in input_switches and not args.input_dir
     try:
+        if configured_inputs:
+            root = Path(evaluation_root).expanduser() if evaluation_root else _DATA_ROOT / "ground" / args.network_dataset
+            args.input = select_dataset_frames(root, evaluation_frame_indices, evaluation_sequences)
+            args.input_selection = dict(source="file_dataset_preset", root=str(root),
+                                        sequences=evaluation_sequences, frame_indices=evaluation_frame_indices)
+        else:
+            args.input_selection = dict(source="file_points" if file_points else "explicit_cli")
         resolve_evaluation_inputs(args)
     except (ValueError, OSError) as exc:
         p.error(str(exc))
@@ -96,6 +123,14 @@ def parse_args(argv=None):
             # never accidentally label an October checkpoint as the August one.
             args.model_date, args.model_time, args.model_name = match.groups()
     args.network_extra_args = list(network_extra_args) + extra
+    if args.resolution is None and (configured_inputs or file_points):
+        args.resolution = geometry_resolution
+    if args.d1_only is None:
+        args.d1_only = bool(d1_only) if (configured_inputs or file_points) else False
+        if args.normals:
+            args.d1_only = False
+    if not args.dataset:
+        args.dataset = args.network_dataset + ("_configured_frames" if configured_inputs else "_selected")
     if not args.input:
         p.error("Explicit held-out --input files are required")
     if args.resolution is None or not 0 < args.resolution < float("inf"):
@@ -118,7 +153,13 @@ def parse_args(argv=None):
 
 def main(argv=None):
     from utils.bdrate.runner import run
-    return run(parse_args(argv))
+    args = parse_args(argv)
+    print("[CONFIG] model={}/{}/{}; codec={}; dataset={}; clouds={}; metrics={}; resolution={}".format(
+        args.model_date, args.model_time, args.model_name, args.codec, args.dataset,
+        len(args.input), "D1 only (D2 not measured)" if args.d1_only else "D1 + D2", args.resolution), flush=True)
+    for path in args.input:
+        print("[INPUT] " + path, flush=True)
+    return run(args)
 
 
 if __name__ == "__main__":

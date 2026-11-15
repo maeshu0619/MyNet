@@ -1,4 +1,8 @@
-"""Reuse test.py's loader, preprocessing, inference, hardening and saving verbatim."""
+"""Reuse test.py inference with the existing autonomous GT-context preparation.
+
+The isolated wrapper supplies train's canonical context only for that route;
+Network weights, editing logic and geometry saving stay in existing code.
+"""
 import argparse
 import datetime
 import json
@@ -32,6 +36,16 @@ def main():
     parser.add_argument("--trainORtest", default="test")
     args = existing.parse_pugan_args(parser, day, stamp)
     args.trainORtest = "test"
+    # Evaluation caches stay under this new run, never in training cache roots.
+    for name, subdir in (
+        ("heuristic_guidance_online_cache_dir", "native_context"),
+        ("heuristic_guidance_tensor_disk_cache_dir", "guidance_tensors"),
+        ("structure_fixed_disk_cache_dir", "structure"),
+        ("point_transformer_feature_disk_cache_dir", "encoder_features"),
+        ("sparsepcgc_actual_gt_disk_cache_dir", "actual_gt"),
+        ("sparsepcgc_tmp_dir", "codec_tmp"),
+    ):
+        setattr(args, name, str(folder / "cache" / subdir))
     if str(args.compress).lower().replace("-", "") == "sparsepcgc" and args.test_force_single_plan_student:
         args.heuristic_guidance_mode = "single_plan_student"
         args.heuristic_guidance_enabled = False
@@ -39,6 +53,8 @@ def main():
         args.single_plan_training_stage = "actual_calibration"
     existing._configure_mp_start_method(args)
     writer = Writing(args, day, stamp, "MyNetwork_test_BDrate", flush_every=1, log_root=str(folder / "network_log"))
+    from utils.bdrate.native_context import InferenceNativeContext, inference_voxel_context
+    native_context = InferenceNativeContext(args, writer=writer)
     try:
         runtime = existing.configure_knn_backend(args, writer=writer)
         existing.network_module.KNN_BACKEND = runtime
@@ -70,9 +86,25 @@ def main():
         def canonical_downsample(points, config, cache_key):
             return downsample(points, config, str(Path(cache_key).resolve()))
         def canonical_inference(mode, net, points, config, path, *rest, **kwargs):
-            return inference(mode, net, points, config, str(Path(path).resolve()), *rest, **kwargs)
+            canonical_path = str(Path(path).resolve())
+            from models.utils.loss.autonomous_codec_context import codec_context_enabled
+            if codec_context_enabled(config):
+                observed = native_context.prepare(points, canonical_path)
+                save_json(folder / "native_context_provenance.json", dict(
+                    path=observed, sha256=sha256(observed),
+                    source="unchanged Original GT, existing prepare_codec_context",
+                    training=False, edited_alternatives_evaluated=0,
+                    note="Frozen input observation, not an RD measurement"))
+            return inference(mode, net, points, config, canonical_path, *rest, **kwargs)
         existing._downsample_input_batch = canonical_downsample
         existing._run_named_inference_mode = canonical_inference
+        # The legacy test builder adds point-key metadata incompatible with
+        # autonomous node alignment. Reuse train's canonical builder for that
+        # route only, inside this isolated evaluation process.
+        from models.utils.testing import utils as testing_utils
+        legacy_context_builder = testing_utils._build_full_cloud_canonical_context_for_test
+        testing_utils._build_full_cloud_canonical_context_for_test = lambda points, config: inference_voxel_context(
+            points, config, legacy_context_builder)
         # test.test disables training exploration and uses model.eval()/inference_mode.
         # Persist effective args AFTER test() because it applies its own overrides.
         existing.test(model, args, writer)
@@ -83,8 +115,9 @@ def main():
             test_py_sha256=sha256(REPO / "test.py"), exact_checkpoint_shape_and_values=True,
             seed=0, eval=True, training_exploration=False,
             frozen_encoder_checkpoint_sha256=sha256(REPO / "repkpu_model/ckpt-best.pth") if (REPO / "repkpu_model/ckpt-best.pth").is_file() else None,
-            note="Existing test.py pipeline; strict checkpoint check added in standalone wrapper"))
+            note="Existing test.py inference; strict checkpoint check and required autonomous GT context in standalone wrapper"))
     finally:
+        native_context.close()
         writer.close()
 
 
