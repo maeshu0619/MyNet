@@ -13,7 +13,7 @@ def autonomous_search_enabled(args):
     codec = str(getattr(args, 'compress', '')).lower().replace('-', '').replace('_', '')
     return (codec == 'sparsepcgc'
             and str(getattr(args, 'heuristic_guidance_mode', '')).lower() == 'ana_den6_online'
-            and bool(getattr(args, 'test_route', False)))
+            and bool(getattr(args, 'autonomous_route', getattr(args, 'test_route', False))))
 
 
 def autonomous_amount_bins(max_ratio):
@@ -27,7 +27,7 @@ def autonomous_amount_bins(max_ratio):
 
 
 def configure_autonomous_search(args):
-    if not bool(getattr(args, 'test_route', False)):
+    if not bool(getattr(args, 'autonomous_route', getattr(args, 'test_route', False))):
         return args
     if not autonomous_search_enabled(args):
         raise ValueError('test_route requires SparsePCGC ana_den6_online')
@@ -200,8 +200,11 @@ def validation_fingerprint(args, loss, frame):
 
 
 def validation_measurement(args, loss, frame, actual_percent, geometry):
-    return dict(validation_fingerprint(args, loss, frame), actual_percent=float(actual_percent),
-                geometry=float(geometry))
+    result = dict(validation_fingerprint(args, loss, frame), actual_percent=float(actual_percent),
+                  geometry=float(geometry))
+    if bool(getattr(args,'multi_condition_training',False)):
+        result['decoded_d1_mse'] = float(args._conditional_last_measurement['sparsepcgc_decoded_d1_mse'])
+    return result
 
 
 def autonomous_checkpoint_status(args):
@@ -213,11 +216,22 @@ def autonomous_checkpoint_status(args):
         reference = json.loads(Path(reference_path).read_text())['measurements']
         candidate = getattr(args, '_autonomous_validation_measurements', [])
         expected = int(getattr(args, 'train_full_cloud_val_frames', len(reference)))
+        if bool(getattr(args,'multi_condition_training',False)):
+            from .compression_conditions import SPARSE_CONDITIONS
+            expected *= len(SPARSE_CONDITIONS)
         if expected <= 0 or len(reference) != expected or len(candidate) != expected:
             return dict(eligible=False, reason='incomplete fixed validation or reference')
         for row in reference + list(candidate):
             if not row.get('input_sha256') or not row.get('geometry_setting'):
                 raise ValueError('validation fingerprint missing')
+        if bool(getattr(args,'multi_condition_training',False)):
+            by_condition = {(r['frame'],r['codec_setting']):r for r in reference}
+            for row in candidate:
+                prior = by_condition.get((row['frame'],row['codec_setting']))
+                if prior is None or 'decoded_d1_mse' not in prior or 'decoded_d1_mse' not in row:
+                    return dict(eligible=False,reason='missing matched decoded-quality reference')
+                if row['decoded_d1_mse'] > prior['decoded_d1_mse']:
+                    return dict(eligible=False,reason='decoded D1 quality regressed')
         return validation_promotion(candidate, reference)
     except (OSError, ValueError, TypeError, KeyError) as error:
         return dict(eligible=False, reason='invalid autonomous reference: ' + str(error))

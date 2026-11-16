@@ -926,7 +926,7 @@ class _SparsePCGCActualEncoder:
         self._proc.stdin.write(json.dumps(request, sort_keys=True) + "\n")
         self._proc.stdin.flush()
         pool_prefetch = None
-        if request.get('command', 'encode') == 'encode' and bool(getattr(self.args, 'test_route', False)):
+        if request.get('command', 'encode') == 'encode' and bool(getattr(self.args, 'autonomous_route', getattr(self.args, 'test_route', False))):
             from ..training.sparsepcgc_autonomous_policy import autonomous_search_enabled
             if autonomous_search_enabled(self.args):
                 from ..pointcloud.autonomous_proposals import prefetch_autonomous_pool
@@ -1038,6 +1038,8 @@ class _SparsePCGCActualEncoder:
 
     def _codec_cache_fingerprint(self):
         """実測bitを変えうるcodec条件をLRU keyへ固定する。"""
+        if bool(getattr(self.args, 'multi_condition_training', False)):
+            self._codec_fingerprint = None
         if self._codec_fingerprint is not None:
             return self._codec_fingerprint
         checkpoint_fields = (
@@ -1076,6 +1078,8 @@ class _SparsePCGCActualEncoder:
         schema = autonomous_rate_schema(self.args)
         if schema is not None:
             payload['rate_semantics'] = schema
+        if bool(getattr(self.args, 'multi_condition_training', False)):
+            payload['rate_semantics'] = 'conditional_physical_MYSP0001_decoded_v1'
         self._codec_fingerprint = hashlib.sha256(
             json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
@@ -1248,6 +1252,17 @@ class _SparsePCGCActualEncoder:
                 ),
             }
             from .autonomous_codec_context import codec_context_enabled
+            if bool(getattr(self.args, 'multi_condition_training', False)):
+                from ..training.compression_conditions import condition
+                request['conditional_point'] = condition(self.args)
+                request['conditional_gt'] = str(self.args._current_input_file)
+                request['conditional_settings'] = dict(
+                    codec_device=str(getattr(self.args, 'sparsepcgc_device', 'auto')),
+                    resolution=float(self.args.sparsepcgc_psnr_resolution),
+                    native_bit_depth=int(self.args.sparsepcgc_native_bit_depth),
+                    sp_checkpoint=str(self.args.sparsepcgc_ckptdir),
+                    sp_sr_checkpoint=str(self.args.sparsepcgc_ckptdir_sr),
+                    sp_ae_checkpoint=str(self.args.sparsepcgc_ckptdir_ae))
             if codec_context_enabled(self.args) and getattr(self.args, '_native_codec_context_output', ''):
                 request['native_context_output'] = str(self.args._native_codec_context_output)
                 request['native_context_metadata'] = dict(self.args._native_codec_context_metadata)
@@ -1290,6 +1305,8 @@ class _SparsePCGCActualEncoder:
                     f"{response.get('message', response)}. See stderr log: {self._stderr_path}"
                 )
             result = response.get("result", {})
+            if bool(getattr(self.args, 'multi_condition_training', False)):
+                self.last_condition_result = dict(result)
             result["sparsepcgc_scale_m"] = int(getattr(self.args, "sparsepcgc_scale_m", 8))
             result["sparsepcgc_scale_ae"] = int(getattr(self.args, "sparsepcgc_scale_ae", 0))
             result["sparsepcgc_scale_sr"] = int(getattr(self.args, "sparsepcgc_scale_sr", 2))

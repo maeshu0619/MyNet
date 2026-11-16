@@ -402,7 +402,12 @@ class SurrogateCompressionLossMixin:
             ).to(device=gen_xyz.device, dtype=torch.float32)
             features.append(torch.cat([torch.stack(global_feat), *level_feat, qstep_feat, codec_feat], dim=0))
 
-        return torch.stack(features, dim=0).to(device=gen_xyz.device, dtype=torch.float32)
+        result = torch.stack(features, dim=0).to(device=gen_xyz.device, dtype=torch.float32)
+        if bool(getattr(args, 'multi_condition_training', False)):
+            from ..training.compression_conditions import condition_features
+            code = condition_features(args, result).view(1,3).expand(result.shape[0],-1)
+            result = torch.cat((result, code), dim=1)
+        return result
 
     def _cached_surrogate_reference_features(self, args, gt_xyz, cache_key):
         """GTのみから決まるSurrogate特徴を同一入力・設定で厳密に再利用する。"""
@@ -419,6 +424,8 @@ class SurrogateCompressionLossMixin:
                 args, self._surrogate_backend_label(args).replace("_surrogate", "")
             )),
         )
+        if bool(getattr(args, 'multi_condition_training', False)):
+            key += (int(args.sparsepcgc_scale_ae), int(args.sparsepcgc_scale_sr))
         cached = cache.get(key)
         if torch.is_tensor(cached):
             return cached.to(device=gt_xyz.device), True
@@ -614,6 +621,9 @@ class SurrogateCompressionLossMixin:
 
     def _surrogate_target_cache_key(self, args, cache_key):
         backend = self._surrogate_backend_label(args)
+        if bool(getattr(args, 'multi_condition_training', False)):
+            backend += '|v={}:ae={}:sr={}'.format(args.sparsepcgc_voxel_size,
+                                                args.sparsepcgc_scale_ae,args.sparsepcgc_scale_sr)
         return f"{backend}|{cache_key or ''}"
 
     def _surrogate_target_is_current_step(self, args, entry):

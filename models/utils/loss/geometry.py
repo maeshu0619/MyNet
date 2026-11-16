@@ -522,7 +522,7 @@ class GeometryLossMixin:
                     args, gen_pts_f, gt_inlinear_f, final_w_f
                 ) if out_label is None else None
                 fast_terms = None
-                if sparse_edit is None and bool(getattr(args, 'test_route', False)):
+                if sparse_edit is None and bool(getattr(args, 'autonomous_route', getattr(args, 'test_route', False))):
                     from ..training.sparsepcgc_autonomous_policy import autonomous_search_enabled
                     if autonomous_search_enabled(args):
                         from .autonomous_exact_geometry import chamfer_terms

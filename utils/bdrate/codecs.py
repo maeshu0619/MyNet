@@ -111,5 +111,9 @@ def encode_decode(codec, source, folder, point, settings):
     if codec in ("G-PCC", "Draco"):
         metadata["native_version_banner"] = (folder / "encode.stdout.txt").read_text().splitlines()[:6]
     bits, artifacts = measure_streams(streams)
-    return dict(bits=bits, decoded_path=str(decoded), decoded_points=len(reconstructed),
-                decoded_sha256=sha256(decoded), streams=artifacts, codec_metadata=metadata)
+    result = dict(bits=bits, decoded_path=str(decoded), decoded_points=len(reconstructed),
+                  decoded_sha256=sha256(decoded), streams=artifacts, codec_metadata=metadata)
+    for key in ('sopa_main_bits', 'slne_side_bits', 'wrapper_bits'):
+        if key in metadata:
+            result[key] = metadata[key]
+    return result

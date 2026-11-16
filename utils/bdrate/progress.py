@@ -39,6 +39,7 @@ def completion_status(rows, summary, metadata, requested):
     if metadata.get("psnr_measurements_completed", 0) != requested:
         reasons.append("PSNR measurements completed {}/{}".format(metadata.get("psnr_measurements_completed", 0), requested))
     expected_inferences = 0 if metadata["mode"] == "IDENTITY_CONTROL_NOT_TRAINED_MINE" else len(metadata["config"]["input"])
+    expected_inferences = metadata.get('expected_mine_inferences', expected_inferences)
     if metadata.get("mine_inferences_completed", 0) != expected_inferences:
         reasons.append("MINE inference completed {}/{}".format(metadata.get("mine_inferences_completed", 0), expected_inferences))
     okay = bool(required) and all(r["status"] == "ok" for r in required) and measured == requested and not reasons

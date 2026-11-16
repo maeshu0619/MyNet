@@ -429,7 +429,7 @@ def main() -> int:
 
             context_output = request.get('native_context_output', '')
             if context_output:
-                if not bool(getattr(args, 'exact_logical_rate', False)) or int(args.scale_ae) != 0:
+                if not request.get('conditional_point') and (not bool(getattr(args, 'exact_logical_rate', False)) or int(args.scale_ae) != 0):
                     raise ValueError('Native context recording requires the autonomous dense AE=0 route')
                 recorder = getattr(encoder, '_autonomous_context_recorder', None)
                 if recorder is None:
@@ -437,22 +437,37 @@ def main() -> int:
                         from .autonomous_codec_context import NativeOccupancyRecorder
                     except ImportError:
                         from autonomous_codec_context import NativeOccupancyRecorder
-                    recorder = NativeOccupancyRecorder(encoder)
+                    recorder = NativeOccupancyRecorder(encoder, extended=bool(request.get('conditional_point')))
                     encoder._autonomous_context_recorder = recorder
                 recorder.begin(context_output, request['native_context_metadata'])
 
             with contextlib.redirect_stdout(sys.stderr):
-                result = encoder.encode_one(
-                    input_file,
-                    output_dir,
-                    occupancy_debug=bool(request.get("occupancy_debug", False)),
-                    occupancy_low_prob_threshold=float(request.get("occupancy_low_prob_threshold", 0.1)),
-                    exact_occupancy=bool(request.get("exact_occupancy", False)),
-                    exact_teacher_mode=str(request.get("exact_teacher_mode", "auto")),
-                    exact_teacher_uses_full_context=bool(request.get("exact_teacher_uses_full_context", False)),
-                    exact_teacher_fallback_reason=str(request.get("exact_teacher_fallback_reason", "")),
-                )
+                if request.get('conditional_point'):
+                    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+                    # Native SparsePCGC owns the top-level `models` package
+                    # in this isolated process. Import the sibling wrapper.
+                    try:
+                        from .conditional_codec import encode_condition
+                    except ImportError:
+                        from conditional_codec import encode_condition
+                    result = encode_condition(encoder, request)
+                else:
+                    result = encoder.encode_one(
+                        input_file,
+                        output_dir,
+                        occupancy_debug=bool(request.get("occupancy_debug", False)),
+                        occupancy_low_prob_threshold=float(request.get("occupancy_low_prob_threshold", 0.1)),
+                        exact_occupancy=bool(request.get("exact_occupancy", False)),
+                        exact_teacher_mode=str(request.get("exact_teacher_mode", "auto")),
+                        exact_teacher_uses_full_context=bool(request.get("exact_teacher_uses_full_context", False)),
+                        exact_teacher_fallback_reason=str(request.get("exact_teacher_fallback_reason", "")),
+                    )
             if context_output:
+                recorder.path = Path(context_output)
+                if request.get('conditional_point'):
+                    recorder.extra.update(context_input_points=result['point_count'],
+                        sopa_main_bits=result['sparsepcgc_sopa_main_bits'],
+                        slne_actual_bits=result['sparsepcgc_slne_bits'])
                 result['native_context_file'] = recorder.finish()
 
             # 現行encoder_multipleはencode_one内部の_run_tracked終了時に
@@ -478,9 +493,10 @@ def main() -> int:
                 internal_cuda_cleanup
             )
 
-            result["sparsepcgc_scale_m"] = int(args.scale_m)
-            result["sparsepcgc_scale_ae"] = int(args.scale_ae)
-            result["sparsepcgc_scale_sr"] = int(args.scale_sr)
+            setting = request.get('conditional_point', dict(scale_ae=args.scale_ae, scale_sr=args.scale_sr))
+            result["sparsepcgc_scale_m"] = int(args.scale_m) if not request.get('conditional_point') else int(request['conditional_settings']['native_bit_depth'])-int(setting['scale_ae'])-int(setting['scale_sr'])
+            result["sparsepcgc_scale_ae"] = int(setting['scale_ae'])
+            result["sparsepcgc_scale_sr"] = int(setting['scale_sr'])
             result["sparsepcgc_mode_effective"] = str(args.mode)
             result.setdefault("sparsepcgc_rate_definition", result.get("rate_definition", "physical_bin_bits"))
             completed_requests += 1

@@ -60,6 +60,8 @@ class Loss(
         """Surrogate圧縮設定"""
         self.surrogate_levels = self._parse_surrogate_levels(args) # Surrogateが参照するOctree階層レベルを設定から解析
         self.surrogate_feature_dim = 22 + 5 * len(self.surrogate_levels) # Surrogateへ入力する特徴量次元の設定
+        if bool(getattr(args, 'multi_condition_training', False)):
+            self.surrogate_feature_dim += 3
         self.compression_surrogate = _CompressionSurrogateNet( # 実圧縮結果を近似するSurrogateNetworkの作成
             in_dim=self.surrogate_feature_dim,
             hidden_dim=int(getattr(args, "compression_surrogate_hidden_dim", 128)),

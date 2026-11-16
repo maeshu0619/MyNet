@@ -6541,6 +6541,11 @@ def run_episode_full_cloud_validation(
     amp_dtype,
     diagnostic_policy_override=None,
 ):
+    if bool(getattr(args, 'multi_condition_training', False)) and not getattr(args, '_inside_condition_validation', False):
+        from .compression_conditions import validate_all_conditions
+        return validate_all_conditions(run_episode_full_cloud_validation, model=model,args=args,loss=loss,
+            writer=writer,seq_datasets=seq_datasets,episode=episode,global_step=global_step,
+            use_cuda=use_cuda,use_amp=use_amp,amp_dtype=amp_dtype,diagnostic_policy_override=diagnostic_policy_override)
     from models.utils.training.sparsepcgc_autonomous_policy import autonomous_search_enabled, validation_measurement
     effective_diagnostic = (diagnostic_policy_override if diagnostic_policy_override is not None
                             else getattr(args, 'heuristic_guidance_online_diagnostic_policy', 'normal'))
@@ -6589,6 +6594,7 @@ def run_episode_full_cloud_validation(
 
     values = []
     geometry_values = []
+    decoded_quality_penalties = []
     geometry_edit_penalties = []
     sample_names = []
     was_training = bool(model.training)
@@ -6797,6 +6803,10 @@ def run_episode_full_cloud_validation(
                     )
                     if value is not None:
                         values.append(float(value))
+                        if bool(getattr(args, 'multi_condition_training', False)):
+                            from .compression_conditions import prepare_quality_credit
+                            _, _, decoded_penalty = prepare_quality_credit(args, loss, cache_key)
+                            decoded_quality_penalties.append(decoded_penalty)
                         sample_names.append(os.path.basename(str(file_path)))
                         if validation_geometry_value is not None:
                             if autonomous_validation:
@@ -6846,6 +6856,10 @@ def run_episode_full_cloud_validation(
     validation_signature = hashlib.sha256(
         "\n".join(str(Path(path).expanduser().resolve()) for _, path in fixed_records[:max_frames]).encode("utf-8")
     ).hexdigest()
+    if fixed_objective is not None and bool(getattr(args, 'multi_condition_training', False)):
+        if len(decoded_quality_penalties) != len(values):
+            raise RuntimeError('Incomplete decoded-quality fixed validation')
+        fixed_objective += args.conditional_decoded_quality_weight*sum(decoded_quality_penalties)/len(decoded_quality_penalties)
     writer.write(
         "FullCloudValidationSummary: "
         f"policy={str(diagnostic_policy_override or 'network')}, "

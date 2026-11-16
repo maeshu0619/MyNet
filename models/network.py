@@ -155,6 +155,12 @@ class Network(nn.Module):
         # 2. 特徴統合: structure40 + causes8 + policy7 + priority1 = 56ch。
         fused_dim = int(getattr(self.args, "fused_feat_dim", getattr(self.args, "out_dim", 64))) # Encoderが出す統合特徴の次元数
         structure_dim = int(self.structure_analyzer.feature_dim) # Octree構造解析モジュールが出す構造特徴の次元数
+        self.compression_condition_adapter = None
+        if bool(getattr(args, 'multi_condition_training', False)):
+            from .modules.compression_condition_adapter import CompressionConditionAdapter
+            # Preserve initialization of all existing heads.
+            with torch.random.fork_rng(devices=[], enabled=True):
+                self.compression_condition_adapter = CompressionConditionAdapter(structure_dim)
         hidden_dim = int(getattr(self.args, "structure_hidden_dim", 96)) # 構造診断・方策選択モジュール内部の隠れ層次元
         self.point_transformer_node_features = bool(
             getattr(self.args, "point_transformer_node_features", True)
@@ -5360,7 +5366,7 @@ class Network(nn.Module):
             raise RuntimeError(
                 "network_only_codec_policy received forbidden den/teacher/oracle payload"
             )
-        if bool(getattr(self.args, 'test_route', False)):
+        if bool(getattr(self.args, 'autonomous_route', getattr(self.args, 'test_route', False))):
             setattr(self.args, '_autonomous_policy_training', bool(self.training))
         if bool(getattr(self.args, "heuristic_guidance_enabled", True)):
             if guidance_mode == "ana_den6_online":
@@ -5780,6 +5786,8 @@ class Network(nn.Module):
                     runtime_diag_end = time.time()
                     runtime_diagnosis_total += runtime_diag_end - runtime_diag_start
                 structure_feat_b = structure_b["features"].to(device=pts_xyz.device, dtype=fused_feat_b.dtype) # 構造解析結果から構造特徴を取り出す
+                if self.compression_condition_adapter is not None:
+                    structure_feat_b = self.compression_condition_adapter(structure_feat_b, analysis_xyz_b, self.args)
                 
                 """圧縮非効率原因推定器"""
                 cause_targets_b = structure_b["cause_targets"].to(device=pts_xyz.device, dtype=fused_feat_b.dtype) # 構造解析結果から原因教師を取り出し、DeviceとDtypeを合わせることで、原因推定損失の教師信号として扱う
@@ -6030,6 +6038,8 @@ class Network(nn.Module):
                 runtime_diag_end = time.time()
                 runtime_diagnosis_total += runtime_diag_end - runtime_diag_start
             structure_feat = structure["features"].to(device=pts_xyz.device, dtype=fused_feat.dtype)
+            if self.compression_condition_adapter is not None:
+                structure_feat = self.compression_condition_adapter(structure_feat, analysis_xyz, self.args)
             cause_targets = structure["cause_targets"].to(device=pts_xyz.device, dtype=fused_feat.dtype)
 
             if direct_structure_targets:

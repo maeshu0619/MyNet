@@ -754,6 +754,10 @@ class CompressionLossMixin:
         return os.path.join(os.path.expanduser(root), f"{digest}.json")
 
     def _get_actual_encoder(self, args):
+        if bool(getattr(args, 'multi_condition_training', False)) and self.actual_encoder is not None:
+            # Models are identical for all conditions. The request carries the
+            # current setting; keep ONE worker, not six resident model copies.
+            return self.actual_encoder
         backend = self._compression_loss_backend(args)
         compress_key = str(getattr(args, "compress", "OctAttention")).strip().lower().replace("_", "").replace("-", "")
         if backend.startswith("sparsepcgc") or compress_key == "sparsepcgc":
@@ -866,6 +870,8 @@ class CompressionLossMixin:
             with torch.inference_mode():
                 stats = dict(encoder.encode_bits(pts_b))
                 stats = self._attach_octree_aux_stats(args, pts_b, stats)
+                if bool(getattr(args, 'multi_condition_training', False)):
+                    args._conditional_last_measurement = dict(encoder.last_condition_result)
             stats_list.append(stats)
         total_bit = sum(s["bit"] for s in stats_list)
         total_single = sum(s["single"] for s in stats_list)
@@ -1090,6 +1096,11 @@ class CompressionLossMixin:
                     "sparsepcgc_exact_teacher_invalid_reason": str(exact_teacher_invalid_reason),
                 }
             )
+        if bool(getattr(args, 'multi_condition_training', False)):
+            if len(stats_list) != 1:
+                raise ValueError('Conditional full-cloud training requires batch_size=1')
+            result.update({k:v for k,v in stats_list[0].items() if k.startswith((
+                'sparsepcgc_decoded_', 'sparsepcgc_sopa_', 'sparsepcgc_slne_', 'sparsepcgc_wrapper_'))})
         return result
 
     def _encode_actual_many(self, args, xyz_list, attach_aux_indices=None):

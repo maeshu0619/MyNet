@@ -186,7 +186,7 @@ def train(model, args, loss, writer, plot, notifier=None):
                 "tools/build_exact_teacher_cache.pyでfingerprint検証済みcacheを構築すること。"
                 "旧datasetへのsilent fallbackは許可しない"
             )
-    elif bool(getattr(args, 'test_route', False)):
+    elif bool(getattr(args, 'autonomous_route', getattr(args, 'test_route', False))):
         writer.write(
             "TrainingPerformanceContract: route=autonomous_joint_v2, den6_amount_prior=0, "
             "den6_where_prior=0, independent_add_prune_adjust_amounts=True, "
@@ -290,7 +290,7 @@ def train(model, args, loss, writer, plot, notifier=None):
         )
     _configure_streaming_exact_caches(args, seq_datasets, writer)
     total_train_files = sum(len(dataset) for _, dataset in seq_datasets) * matched_frame_repeats(args)
-    if bool(getattr(args, "test_route", False)):
+    if bool(getattr(args, "autonomous_route", getattr(args, "test_route", False))):
         args._fixed_episode_steps = int(total_train_files)
     den6_prefetch_lookahead = max(
         int(getattr(args, "heuristic_guidance_online_prefetch_lookahead", 0)), 0
@@ -671,6 +671,9 @@ def train(model, args, loss, writer, plot, notifier=None):
                 # den6 v2 manifestは入力PLYのSHA256とcodec設定で厳密照合する。
                 # proxyや別frameへ黙ってfallbackさせないため、各Stepで実ファイルを明示する。
                 args._current_input_file = str(Path(file_path).expanduser().resolve())
+                if bool(getattr(args, 'multi_condition_training', False)):
+                    from models.utils.training.compression_conditions import select_training_condition
+                    select_training_condition(args, global_train_step)
                 cache_key = make_step_cache_key(file_path, args) # ファイルパスと設定から一意なキーを作り、前処理結果、Codec結果、Patch情報などのキャッシュ参照に使う
                 raw_pts_num = int(pts.shape[1] if pts.dim() == 3 else pts.shape[0]) # 受け取ったデータの元点数を数え、点数比較やログに使用
                 sparsepcgc_training_mode = str(
@@ -2612,6 +2615,14 @@ def train(model, args, loss, writer, plot, notifier=None):
                     online_policy_objective = L_downstream.new_tensor(
                         float(actual_policy_value)
                     )
+                    if bool(getattr(args, 'multi_condition_training', False)):
+                        from models.utils.training.compression_conditions import record_step
+                        record_step(args, base_model_for_policy, loss, compression_cache_key, L_geom, writer)
+                        # Actual decoded distortion is nondifferentiable. Its
+                        # value belongs to the displayed objective; its gradient
+                        # is supplied by the joint score-function loss below.
+                        L_total = L_total + L_total.new_tensor(
+                            args.conditional_decoded_quality_weight*args._conditional_quality_penalty)
                     online_policy_loss = policy_loss_fn(
                         online_policy_objective,
                         geometry=L_geom.detach(),
@@ -5947,7 +5958,7 @@ def train(model, args, loss, writer, plot, notifier=None):
             "fixed_objective": None,
             "count": 0,
         }
-        if (not bool(getattr(args, 'test_route', False))) and str(getattr(
+        if (not bool(getattr(args, 'autonomous_route', getattr(args, 'test_route', False)))) and str(getattr(
             args, "heuristic_guidance_mode", ""
         )).strip().lower() == "ana_den6_online":
             # This is a plan-level deterministic baseline, not a candidate
@@ -6551,9 +6562,9 @@ def main():
     log_training_setup( writer, args, file_day, file_time)
     if str(getattr(args, "compress", "")).lower() == "sparsepcgc":
         writer.write(
-            "TrainingRoute: test_route=" + str(bool(getattr(args, "test_route", False)))
-            + (" (experimental autonomous Amount/Where)"
-               if bool(getattr(args, "test_route", False)) else " (original den6)")
+            'TrainingRoute: test_route=' + str(args.test_route)
+            + (' (conditional AE/SR experiment)' if args.multi_condition_training else
+               ' (main autonomous Amount/Where)' if args.autonomous_route else ' (legacy den6)')
         )
     # ============================================================
     # Direct Network Prune 起動確認

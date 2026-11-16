@@ -18,7 +18,7 @@ except (OSError, AttributeError):
 
 
 def host_recovery_enabled(args):
-    return (bool(getattr(args, 'test_route', False))
+    return (bool(getattr(args, 'autonomous_route', getattr(args, 'test_route', False)))
             and str(getattr(args, 'compress', '')).lower().replace('-', '').replace('_', '') == 'sparsepcgc'
             and bool(getattr(args, 'sparsepcgc_host_pressure_recovery', True)))
 

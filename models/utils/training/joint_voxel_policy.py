@@ -155,6 +155,15 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
     # train.py's pre-existing backward-only scale is canceled exactly once.
     L_compression_policy = -policy_weight * (compression_loss_weight * (float(bc) - actual_compression_percent)) * lp / policy_backward_scale
     L_geometry_policy = -policy_weight * (geometry_loss_weight * (float(bg) - geometry_penalty)) * lp / policy_backward_scale
+    L_decoded_quality = zero
+    decoded_cost = 0.
+    if bool(getattr(args, 'multi_condition_training', False)):
+        penalty = getattr(args, '_conditional_quality_penalty', None)
+        if penalty is None or not math.isfinite(float(penalty)):
+            raise RuntimeError('Conditional policy needs a fresh decoded-quality teacher')
+        decoded_cost = float(args.conditional_decoded_quality_weight)*float(penalty)
+        baseline_quality = float(previous.get('ema_decoded_cost', 0.)) if previous else 0.
+        L_decoded_quality = policy_weight*(decoded_cost-baseline_quality)*lp/policy_backward_scale
     alpha = float(getattr(args, 'heuristic_guidance_online_reward_ema', .1))
     from .autonomous_conditional_baseline import conditional_where_baseline
     (where_bc, where_bg), where_control = conditional_where_baseline(
@@ -180,6 +189,9 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
     memory[key] = dict(compression=float(actual_compression_percent), geometry=float(geometry_distortion), operation_ratio=ratio,
                        ema_c=(1. - alpha) * global_bc + alpha * float(actual_compression_percent) if previous else float(actual_compression_percent),
                        ema_g=(1. - alpha) * global_bg + alpha * float(geometry_penalty) if previous else float(geometry_penalty))
+    if bool(getattr(args, 'multi_condition_training', False)):
+        memory[key]['ema_decoded_cost'] = ((1.-alpha)*baseline_quality+alpha*decoded_cost
+                                         if previous else decoded_cost)
     if conditional_baseline:
         family_history[family] = dict(
             c=(1.-alpha)*bc+alpha*float(actual_compression_percent) if family_previous else float(actual_compression_percent),
@@ -203,8 +215,13 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
     critic_feature = feature.detach() + mask * (feature - feature.detach())
     predicted_plan_cost = model.actuator.den6_plan_critic(critic_feature.unsqueeze(0))[0, 0]
     measured_rd_cost = compression_loss_weight * actual_compression_percent + geometry_loss_weight * geometry_penalty
+    if bool(getattr(args, 'multi_condition_training', False)):
+        measured_rd_cost = measured_rd_cost + decoded_cost
     from .autonomous_actual_replay import measured_plan_replay, bound_replay_memory
-    L_measured_plan_replay, replacement, replay_debug = measured_plan_replay(debug, previous, actual_compression_percent, geometry_distortion, args)
+    replay_geometry = geometry_distortion
+    if bool(getattr(args, 'multi_condition_training', False)):
+        replay_geometry = geometry_distortion + decoded_cost/max(geometry_loss_weight, 1e-12)
+    L_measured_plan_replay, replacement, replay_debug = measured_plan_replay(debug, previous, actual_compression_percent, replay_geometry, args)
     if previous is not None and previous.get('best_action'):
         memory[key]['best_action'] = previous['best_action']
     if replacement is not None:
@@ -217,10 +234,16 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
     phase = float(debug['exploration_multiplier'])
     L_policy_entropy = -float(getattr(args, 'heuristic_guidance_online_entropy_weight', .001)) * phase * debug['_joint_entropy'] / policy_backward_scale
     L_joint_policy = L_compression_policy + L_geometry_policy + L_edit_efficiency + L_plan_value + L_policy_entropy + L_measured_plan_replay
+    geometry_source = L_geometry_policy
+    if bool(getattr(args, 'multi_condition_training', False)):
+        L_joint_policy = L_joint_policy + L_decoded_quality
+        geometry_source = geometry_source + L_decoded_quality
     model._den6_policy_source_losses = dict(
         actual_compression_policy=L_compression_policy + L_plan_value,
-        geometry=L_geometry_policy, proxy=zero, efficiency=L_edit_efficiency, entropy=L_policy_entropy,
+        geometry=geometry_source, proxy=zero, efficiency=L_edit_efficiency, entropy=L_policy_entropy,
         actual_joint_replay=L_measured_plan_replay)
+    if bool(getattr(args, 'multi_condition_training', False)):
+        model._den6_policy_source_losses['decoded_quality'] = L_decoded_quality
     model.last_discrete_policy_debug = dict(
         joint_policy=True, actual_group_pair_available=False,
         joint_frame_baseline_available=previous is not None,

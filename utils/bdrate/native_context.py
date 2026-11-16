@@ -42,6 +42,8 @@ class InferenceNativeContext:
 
     def prepare(self, points, cache_key):
         from models.utils.loss.autonomous_codec_context import prepare_codec_context
+        if bool(getattr(self.args, 'multi_condition_training', False)):
+            self.args._current_input_file = str(cache_key).split('|', 1)[0]
         return prepare_codec_context(self.args, self, points[:, :3, :], cache_key)
 
     def close(self):

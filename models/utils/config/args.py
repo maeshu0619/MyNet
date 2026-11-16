@@ -26,14 +26,14 @@ method_com = "SparsePCGC"
 # method_com = "G-PCC"
 method_name = "Mine"
 
-# False: 現在のden6設計。True: 2026-10-27 14:07のAmount/Where自律探索実験。
+# False: 単一条件の自律Amount/Where本筋。True: 6条件を共有する実験。
 test_route = False
 
 model_name = "best_loss_joint"
 
-# dataname = "8i"
+dataname = "8i"
 # dataname = "MVUB"
-dataname = "UVG"
+# dataname = "UVG"
 
 dataset_name = "longdress"
 # dataset_name = "loot"
@@ -3610,7 +3610,9 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--checkpoint_min_optimizer_step_ratio', default=0.20, type=float, help='この割合未満しかoptimizer更新できないepisodeはbest/guard対象外')
     parser.add_argument('--max_train_steps', default=0, type=int, help='デバッグ用: 0より大きい場合、そのglobal step数でtrain loopを早期終了する')
     parser.add_argument('--sparsepcgc_matched_frame_repeats', default=2, type=int, choices=[1, 2], help='train_fixed_episode_frames=0の診断時だけSparsePCGC ana_den6学習を同一frameの2-viewへ拡張する。固定Episodeでは指定値によらず各frameを1回処理する')
-    parser.add_argument('--test_route', default=test_route, type=str2bool, help='実験用：dataset別den6 priorを使わず、合法近傍poolと絶対AmountをNetworkが選ぶ。Actual/幾何の非劣化確認前は標準方策へ昇格しない')
+    parser.add_argument('--test_route', default=test_route, type=str2bool, help='SparsePCGCの複数圧縮条件を学ぶ実験ルート。Falseの通常訓練も従来の自律Amount/Where方策を使用する')
+    parser.add_argument('--legacy_route', default=False, type=str2bool, help='移行前のden6固定priorルートを明示的に再現する。test_routeとは併用しない')
+    parser.add_argument('--conditional_decoded_quality_weight', default=1., type=float, help='実験ルート：Baseline比の復号後D1 MSE増加率[%%]に対するActual方策の重み')
     parser.add_argument('--test_route_max_operation_ratio', default=0.03, type=float, help='True専用：各Add/Prune/Adjustの探索上限。0.03は各操作3%%。合計への固定配分は行わない')
     parser.add_argument('--test_route_frozen_cache_memory_mb', default=128, type=int, help='True専用：固定Encoder特徴の損失なし圧縮RAM cache上限MB。0で無効。学習対象特徴は保存しない')
     parser.add_argument('--test_route_frozen_cache_max_entries', default=128, type=int, help='True専用：損失なし固定特徴RAM cacheの最大frame数')
@@ -8120,7 +8122,25 @@ def parse_pugan_args(parser, file_day, file_time):
     if compress_key in {"gpcc", "octattention"}:
         from .geometry_codec import configure_geometry_codec
         args = configure_geometry_codec(args, _cli_option_was_provided)
-    if args.test_route:
+    if args.test_route and args.legacy_route:
+        raise ValueError('test_route and legacy_route cannot both be enabled')
+    args.autonomous_route = (not args.legacy_route and compress_key == 'sparsepcgc'
+                             and args.heuristic_guidance_mode == 'ana_den6_online')
+    if args.autonomous_route:
         from ..training.sparsepcgc_autonomous_policy import configure_autonomous_search
         args = configure_autonomous_search(args)
+    args.multi_condition_training = bool(args.test_route)
+    if args.multi_condition_training:
+        if not args.autonomous_route:
+            raise ValueError('The multi-condition experiment requires the SparsePCGC autonomous policy')
+        if args.conditional_decoded_quality_weight < 0:
+            raise ValueError('conditional_decoded_quality_weight must be nonnegative')
+        if (not args.test_route_codec_context or args.sparsepcgc_pos_quantscale != 1
+                or args.sparsepcgc_mode != 'dense_lossy'):
+            raise ValueError('Conditional training needs native context, dense_lossy and pos_quantscale=1')
+        # Separate feature schema and saved optimizer from the original 47ch
+        # pretrained Surrogate. Never overwrite or misload a single-rate model.
+        args.surrogate_pretrained_root = str(Path(args.surrogate_pretrained_root)/'conditional_v1')
+        args.surrogate_pretrain_cache_dir = str(Path(args.surrogate_pretrain_cache_dir)/'conditional_v1')
+        args.sparsepcgc_cpu_actual_overlap = False
     return args

@@ -22,7 +22,10 @@ checkpoint = ""  # empty: resolve using existing args.py checkpoint convention
 compression = "SparsePCGC"       # codec used for BOTH RD curves
 network_compression = "SparsePCGC"  # architecture/config under which MINE was trained
 network_dataset = "8i"  # Original test.py dataset family (8i / MVUB / UVG)
-network_extra_args = ["--test_route", "true", "--test_force_single_plan_student", "false"]
+network_extra_args = ["--test_route", "false", "--test_force_single_plan_student", "false"]
+# True only for a NEW shared-condition checkpoint trained by --test_route True.
+# Existing 20261104/174041 remains a single-condition checkpoint.
+conditioned_network = False
 
 # ---------- 2. 評価するOriginal GT（Networkの出力PLYを入力しない） ----------
 dataset_name = ""  # 空ならdataset familyと選択条件をExcelの評価名へ記録する。
@@ -68,6 +71,8 @@ def parse_args(argv=None):
     metric_mode.add_argument("--d1-d2", action="store_false", dest="d1_only", help="Require D1 and D2 with valid GT normals")
     p.add_argument("--codec", choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"), default=compression)
     p.add_argument("--network-codec", default=network_compression, choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"))
+    p.add_argument('--conditioned-network', action='store_true', default=conditioned_network,
+                   help='New conditional checkpoint: infer a separate MINE for each of six AE/SR settings')
     p.add_argument("--network-dataset", default=network_dataset, choices=("8i", "MVUB", "UVG"), help="Dataset family used for MINE inference configuration, not an input-directory selector")
     p.add_argument("--model-date", default=model_date)
     p.add_argument("--model-time", default=model_time)
@@ -138,6 +143,10 @@ def parse_args(argv=None):
             # never accidentally label an October checkpoint as the August one.
             args.model_date, args.model_time, args.model_name = match.groups()
     args.network_extra_args = list(network_extra_args) + extra
+    if args.conditioned_network:
+        if args.codec != 'SparsePCGC' or args.network_codec != 'SparsePCGC':
+            p.error('Conditioned evaluation currently supports SparsePCGC only')
+        args.network_extra_args += ['--test_route', 'true']
     if args.network_codec == 'SparsePCGC':
         from utils.bdrate.rd_settings import sparsepcgc_network_switches
         native_flags = ('--sparsepcgc_scale_ae', '--sparsepcgc_scale_sr', '--sparsepcgc_scale_m',
@@ -175,9 +184,13 @@ def parse_args(argv=None):
         args.points = rate_points
         args.rd_point_source = 'explicit_file_rate_points_overrides_sweep'
     elif args.codec == 'SparsePCGC':
-        from utils.bdrate.rd_settings import fixed_sparsepcgc_points
-        args.points = fixed_sparsepcgc_points(args.sp_scale_ae, args.sp_scale_sr, args.sp_voxel_sizes)
-        args.rd_point_source = 'fixed_ae_sr_codec_voxel_size_sweep'
+        if args.conditioned_network:
+            args.points = [dict(p, voxel_size=1.) for p in default_points('SparsePCGC')]
+            args.rd_point_source = 'conditional_six_native_ae_sr_settings'
+        else:
+            from utils.bdrate.rd_settings import fixed_sparsepcgc_points
+            args.points = fixed_sparsepcgc_points(args.sp_scale_ae, args.sp_scale_sr, args.sp_voxel_sizes)
+            args.rd_point_source = 'fixed_ae_sr_codec_voxel_size_sweep'
     else:
         args.points = default_points(args.codec)
         args.rd_point_source = 'codec_default'

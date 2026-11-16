@@ -104,7 +104,7 @@ def octattention(request):
                 qs=qs, octree_depth=int(level), symbols=int(n))
 
 
-def sparsepcgc(request):
+def sparsepcgc(request, encoder=None):
     import importlib.util
     import numpy as np
     from types import SimpleNamespace
@@ -116,7 +116,7 @@ def sparsepcgc(request):
     args = SimpleNamespace(device=s["codec_device"], mode="dense_lossy",
         ckptdir=Path(s["sp_checkpoint"]), ckptdir_sr=Path(s["sp_sr_checkpoint"]),
         ckptdir_ae=Path(s["sp_ae_checkpoint"]))
-    encoder = module.SparsePCGCEncoder(args)
+    encoder = module.SparsePCGCEncoder(args) if encoder is None else encoder
     torch = encoder.torch
     # All loaded codec components must be deterministic evaluation models.
     for model in (encoder.coder.basic_coder.model, encoder.coder.model_AE, encoder.coder.model_SR):
@@ -136,6 +136,11 @@ def sparsepcgc(request):
         x_low, ae_bytes, counts = encoder.coder.downscale(x, scale_AE=ae, scale_SR=sr)
         stream = folder / "occupancy.bin"
         basic.pack_bitstream(basic.encode(x_low), str(stream))
+        # The optional training observer records encoder context only. Never
+        # treat decoder predictions without source labels as GT observations.
+        recorder = getattr(encoder, '_autonomous_context_recorder', None)
+        if recorder is not None:
+            recorder.path = None
         # Counts are decoder inputs, not guessed 4-bit estimates. Serialize uint64.
         side = folder / "geometry.side.bin"
         ae_bytes = b"" if ae_bytes is None else bytes(ae_bytes)
@@ -163,6 +168,8 @@ def sparsepcgc(request):
                 ae_checkpoint_sha256=sha256(s["sp_ae_checkpoint"]),
                 rate_definition="physical basic stream + serialized stage counts/AE bytes/coordinate side record",
                 quantization_note=quantization_note, scale_ae=ae, scale_sr=sr,
+                sopa_main_bits=stream.stat().st_size*8, slne_side_bits=len(ae_bytes)*8,
+                wrapper_bits=(side.stat().st_size-len(ae_bytes))*8,
                 compatibility_note="MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention")
 
 

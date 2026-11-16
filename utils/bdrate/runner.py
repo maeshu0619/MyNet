@@ -19,7 +19,7 @@ from .preflight import check_prerequisites
 from .progress import completion_status, print_completion, timed_stage
 
 
-def _network_output(args, gt, folder, checkpoint):
+def _network_output(args, gt, folder, checkpoint, point=None):
     folder.mkdir()
     # PlyDirDataset requires .../<dataset>/<sequence>. Preserve that convention
     # for explicitly selected arbitrary GT locations, without scanning other data.
@@ -40,6 +40,10 @@ def _network_output(args, gt, folder, checkpoint):
         "--max_test_samples", "1", "--test_inference_mode", "full_cloud", "--num_workers", "0",
         "--sparsepcgc_python", args.sparse_python,
         "--use_amp", "false", "--use_tf32", "false", "--use_uniform_noise", "false"]
+    if point is not None:
+        from .rd_settings import sparsepcgc_network_switches
+        switches += sparsepcgc_network_switches(int(point['scale_ae']), int(point['scale_sr']), args.sp_native_bit_depth)
+        switches += ['--sparsepcgc_voxel_size', str(point.get('voxel_size', 1.))]
     save_json(folder / "request.json", dict(folder=str(folder), original_gt=str(gt), network_args=switches, threads=args.threads))
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=str(args.threads), MKL_NUM_THREADS=str(args.threads),
                PYTHONHASHSEED="0", CUBLAS_WORKSPACE_CONFIG=":4096:8")
@@ -101,7 +105,11 @@ def run(args):
                     created_at_jst=now.isoformat(), config=vars(args), versions=_versions(),
                     protected_source_hashes=before, source_sha256={str(p.relative_to(REPO)): sha256(p) for p in [REPO / "test_BDrate.py"] + list(Path(__file__).parent.glob("*.py"))},
                     evaluation_protocol="Original GT versus final decoded geometry; physical geometry streams including decoder side data; bpp denominator=Original GT vertex count",
-                    network_rate_conditioning="one deterministic original test.py output per cloud, reused across codec rate settings",
+                    network_rate_conditioning=('separate deterministic inference per cloud AND RD condition'
+                        if getattr(args, 'conditioned_network', False) else
+                        'one deterministic original test.py output per cloud, reused across codec rate settings'),
+                    expected_mine_inferences=(0 if args.identity_control else len(clouds)*(
+                        len(args.points) if getattr(args, 'conditioned_network', False) else 1)),
                     mine_inferences_completed=0, codec_roundtrips_completed=0, psnr_measurements_completed=0,
                     caveats=["No automatic training/test split inference; explicit held-out selection is the researcher's responsibility",
                              "Custom OA/SP serialized wrapper overhead differs from native paper conventions; see codec_metadata",
@@ -128,7 +136,9 @@ def run(args):
                 raise ValueError("Preflight failed; no model inference, codec or PSNR calculation was started")
             announce("[DONE] Preflight. Plan: {} cloud(s), {} RD settings, {} Actual encode/decode + metric pairs; {}.".format(
                 len(clouds), len(args.points), 2 * len(clouds) * len(args.points),
-                "IDENTITY CONTROL (no trained model)" if args.identity_control else "one MINE model inference per cloud, reused across rates"))
+                "IDENTITY CONTROL (no trained model)" if args.identity_control else
+                'one MINE inference per cloud AND RD condition' if getattr(args,'conditioned_network',False) else
+                "one MINE model inference per cloud, reused across rates"))
             metadata["pc_error_sha256"] = sha256(args.pc_error)
             if checkpoint:
                 metadata["checkpoint_sha256"] = sha256(checkpoint)
@@ -152,31 +162,46 @@ def run(args):
                     if args.identity_control:
                         mine = gt
                         announce("[CONTROL] Identity output: Network inference is intentionally disabled")
-                    else:
+                    elif not getattr(args, 'conditioned_network', False):
                         with timed_stage("MINE Network inference: " + gt.name, cloud_timings, "mine_inference_seconds", announce):
                             mine = _network_output(args, gt, cloud_folder / "network", checkpoint)
                             # Count only a completed inference with a readable PLY.
                             n_mine = len(read_vertices(mine)[0])
                             metadata["mine_inferences_completed"] += 1
-                    n_mine = len(read_vertices(mine)[0])
-                    announce("[GEOMETRY] Original={} points, MINE={} points; saved MINE={}".format(n_original, n_mine, mine))
+                    if mine is not None:
+                        n_mine = len(read_vertices(mine)[0])
+                        announce("[GEOMETRY] Original={} points, MINE={} points; saved MINE={}".format(n_original, n_mine, mine))
                 except Exception as exc:
                     mine_error = "{}: {}".format(type(exc).__name__, exc)
                     announce("[CLOUD ERROR] " + mine_error, error=True)
                     log.write(traceback.format_exc() + "\n")
                 save_json(cloud_folder / "stage_timings.json", cloud_timings)
                 for rate_index, point in enumerate(args.points):
+                    rate_error = mine_error
+                    if getattr(args, 'conditioned_network', False) and not args.identity_control and not mine_error:
+                        mine = None
+                        try:
+                            with timed_stage('Condition-specific MINE inference: '+str(point), cloud_timings,
+                                             'mine_inference_'+str(rate_index), announce):
+                                mine = _network_output(args, gt, cloud_folder/('network_%02d'%rate_index), checkpoint, point=point)
+                                n_mine = len(read_vertices(mine)[0])
+                                metadata['mine_inferences_completed'] += 1
+                        except Exception as exc:
+                            rate_error = '{}: {}'.format(type(exc).__name__, exc)
+                            log.write(traceback.format_exc()+'\n')
                     for series, source in (("Baseline", gt), ("MINE", mine)):
                         point_folder = cloud_folder / ("{:02d}_{}".format(rate_index, series)); point_folder.mkdir()
                         row = dict(cloud=cloud, dataset=args.dataset, codec=args.codec, series=series,
                                    experiment_mode=metadata["mode"], model_date=args.model_date, model_time=args.model_time,
                                    rate_index=rate_index, parameters=point, original_points=n_original, mine_points=n_mine,
                                    status="error", resolution=args.resolution, timings={})
+                        if series == 'MINE' and getattr(args,'conditioned_network',False):
+                            row['timings']['network_seconds'] = cloud_timings.get('mine_inference_'+str(rate_index))
                         try:
                             if n_original is None or (not args.d1_only and not normal):
                                 raise ValueError(mine_error or "GT/normal preflight failed")
-                            if series == "MINE" and mine_error:
-                                raise ValueError(mine_error)
+                            if series == "MINE" and rate_error:
+                                raise ValueError(rate_error)
                             label = "{} rate {}/{} {}".format(series, rate_index + 1, len(args.points), point)
                             with timed_stage("Actual {} encode/decode: {}".format(args.codec, label), row["timings"], "codec_seconds", announce):
                                 measured = encode_decode(args.codec, source, point_folder, point, vars(args))
@@ -188,6 +213,11 @@ def run(args):
                                                     args.resolution, normal, not args.d1_only, args.timeout))
                                 metadata["psnr_measurements_completed"] += 1
                             row["status"] = "ok"
+                            if series == 'MINE':
+                                reference = next((r for r in reversed(rows) if r['cloud']==cloud
+                                    and r['rate_index']==rate_index and r['series']=='Baseline' and r['status']=='ok'), None)
+                                if reference is not None:
+                                    row['actual_rate_change_percent'] = 100.*(row['bits']/reference['bits']-1.)
                             announce("[MEASURED] {}: bits={}, Original denominator={}, bpp={:.12g}, D1={} dB, D2={} dB".format(
                                 label, row["bits"], n_original, row["bpp"], row["d1_psnr"], row.get("d2_psnr", "not measured")))
                         except Exception as exc:

@@ -148,7 +148,9 @@ class GeometryJointPolicyTest(unittest.TestCase):
         set_geometry_reference(torch.zeros(1, 3, 4), args)
         self.assertFalse(hasattr(args, '_geometry_noop_chamfer'))
         parser = argparse.ArgumentParser(); parser.add_argument('--trainORtest', default='train')
-        with patch('sys.argv', ['test', '--compression', 'SparsePCGC']):
+        # den6 is now an explicit compatibility route; the default was
+        # intentionally promoted to the previous autonomous experiment.
+        with patch('sys.argv', ['test', '--compression', 'SparsePCGC', '--legacy_route', 'true']):
             parsed = parse_pugan_args(parser, '20261016', 'test')
         self.assertEqual(parsed.cp_geometry_backward_scale, .036)
         self.assertEqual(parsed.cp_tau_geom, 0.)  # pre-existing SparsePCGC normalization
