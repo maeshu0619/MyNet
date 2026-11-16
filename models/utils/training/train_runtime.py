@@ -5185,17 +5185,22 @@ def capture_joint_policy_gradients(policy_loss, model):
     params = joint_policy_parameters(model)
     if not params:
         return []
-    # The Where path uses torch.utils.checkpoint.  autograd.grad(inputs=...)
-    # is incompatible with the re-entrant checkpoint used by this project,
-    # so perform a normal retained backward, snapshot the decision heads, and
-    # clear all temporary grads before the joint objective backward.
+    # Keep the legacy traversal for main-route checkpoint compatibility.
+    # Conditional heads support restricting the temporary backward below.
     decisions = retained_joint_decision_tensors(model)
     # zero_grad() clears Parameters only, not retained non-leaf decision
     # tensors.  Source probes must not inflate the reported decision gradient.
     for tensor in decisions:
         tensor.grad = None
-    policy_loss.backward(retain_graph=True)
     base_model = model.module if hasattr(model, "module") else model
+    if bool(getattr(getattr(base_model,'args',None),'multi_condition_training',False)):
+        # Conditional Where heads use non-reentrant activation checkpointing.
+        # Upstream feature gradients from this temporary pass are discarded
+        # below; compute only the requested heads and retained decisions.
+        requested=list({id(p):p for p in params+decisions}.values())
+        policy_loss.backward(retain_graph=True,inputs=requested)
+    else:
+        policy_loss.backward(retain_graph=True)
     actuator = getattr(base_model, "actuator", None)
     if actuator is not None:
         actuator._den6_policy_decision_grad_snapshot = [

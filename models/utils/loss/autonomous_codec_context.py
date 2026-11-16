@@ -9,8 +9,17 @@ from pathlib import Path
 import tempfile
 import hashlib
 import time
+import zipfile
 
 import numpy as np
+
+
+def _write_lossless_observation(stream,values):
+    """NPZ at DEFLATE level one; arrays and dtype are unchanged."""
+    with zipfile.ZipFile(stream,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
+        for name,value in values.items():
+            with archive.open(name+'.npy','w',force_zip64=True) as member:
+                np.lib.format.write_array(member,np.asarray(value),allow_pickle=False)
 
 
 def codec_context_enabled(args):
@@ -173,8 +182,12 @@ class NativeOccupancyRecorder:
                 extra = dict(self.extra)
                 if self.extended:
                     extra['sopa_stages'] = json.dumps(self.stages)
-                np.savez_compressed(f, coords=coords, probability=p, occupied=occupied,
-                    metadata=json.dumps(self.metadata, sort_keys=True), **extra)
+                values=dict(coords=coords,probability=p,occupied=occupied,
+                            metadata=json.dumps(self.metadata,sort_keys=True),**extra)
+                if self.extended:
+                    _write_lossless_observation(f,values)
+                else:
+                    np.savez_compressed(f,**values)
             try:
                 # An existing observation is immutable. Two workers may race
                 # to create the same content-keyed GT cache file.

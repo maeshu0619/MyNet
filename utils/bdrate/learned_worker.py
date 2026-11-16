@@ -104,19 +104,51 @@ def octattention(request):
                 qs=qs, octree_depth=int(level), symbols=int(n))
 
 
-def sparsepcgc(request, encoder=None):
+def _same_sparse_coordinates(left, right):
+    """Exact occupied-set comparison without structured 4-column sorting."""
+    import math
+    import numpy as np
+    a,b=left.cpu().numpy(),right.cpu().numpy()
+    if a.dtype.kind=='i' and b.dtype.kind=='i' and a.dtype.itemsize<=4 and b.dtype.itemsize<=4 and len(a) and len(b):
+        a,b=a.astype(np.int64),b.astype(np.int64)
+        low=np.minimum(a.min(0),b.min(0));span=np.maximum(a.max(0),b.max(0))-low+1
+        if math.prod(map(int,span))<2**63:
+            def keys(rows):
+                shifted=rows-low
+                result=np.zeros(len(rows),dtype=np.int64)
+                for axis,size in enumerate(span):result=result*size+shifted[:,axis]
+                return np.unique(result)
+            return np.array_equal(keys(a),keys(b))
+    return np.array_equal(np.unique(a,axis=0),np.unique(b,axis=0))
+
+
+def _checkpoint_hash(encoder,path):
+    # Hash immutable resident codec weights once. A changed file identity,
+    # size, mtime OR ctime invalidates the memo, including restored mtimes.
+    p=Path(path);s=p.stat()
+    key=(str(p.resolve()),s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+    cache=getattr(encoder,'_bd_weight_hashes',None)
+    if cache is None:cache={};encoder._bd_weight_hashes=cache
+    if key not in cache:
+        if len(cache)>=16:cache.clear()
+        cache[key]=sha256(p)
+    return cache[key]
+
+
+def sparsepcgc(request, encoder=None, geometry_observer=None):
     import importlib.util
     import numpy as np
     from types import SimpleNamespace
     s, folder, point = request["settings"], Path(request["folder"]), request["point"]
-    root = REPO.parent / "compress/octree/SparsePCGC"
-    spec = importlib.util.spec_from_file_location("bd_sparse_codec", root / "encoder_multiple.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    args = SimpleNamespace(device=s["codec_device"], mode="dense_lossy",
-        ckptdir=Path(s["sp_checkpoint"]), ckptdir_sr=Path(s["sp_sr_checkpoint"]),
-        ckptdir_ae=Path(s["sp_ae_checkpoint"]))
-    encoder = module.SparsePCGCEncoder(args) if encoder is None else encoder
+    if encoder is None:
+        root = REPO.parent / "compress/octree/SparsePCGC"
+        spec = importlib.util.spec_from_file_location("bd_sparse_codec", root / "encoder_multiple.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        args = SimpleNamespace(device=s["codec_device"], mode="dense_lossy",
+            ckptdir=Path(s["sp_checkpoint"]), ckptdir_sr=Path(s["sp_sr_checkpoint"]),
+            ckptdir_ae=Path(s["sp_ae_checkpoint"]))
+        encoder = module.SparsePCGCEncoder(args)
     torch = encoder.torch
     # All loaded codec components must be deterministic evaluation models.
     for model in (encoder.coder.basic_coder.model, encoder.coder.model_AE, encoder.coder.model_SR):
@@ -157,15 +189,19 @@ def sparsepcgc(request, encoder=None):
         if magic != b"MYSP0001" or len(ae_dec_bytes) != nbytes or ncounts != sr_dec + ae_dec:
             raise RuntimeError("Invalid SparsePCGC wrapper side information")
         decoded_low = basic.decode(basic.unpack_bitstream(str(stream)))
-        if not np.array_equal(np.unique(decoded_low.C.cpu().numpy(), axis=0), np.unique(x_low.C.cpu().numpy(), axis=0)):
+        if not _same_sparse_coordinates(decoded_low.C,x_low.C):
             raise RuntimeError("SparsePCGC lossless low-resolution roundtrip mismatch")
         # Crucial: upscale DECODED low resolution, never encoder x_low.
         reconstructed = encoder.coder.upscale(decoded_low, ae_dec_bytes if ae_dec else None, counts_dec)
         xyz = (reconstructed.C[:, 1:].cpu().numpy() + np.array([rx, ry, rz])) * voxel_dec
     write_geometry(folder / "decoded.ply", xyz)
+    if geometry_observer is not None:
+        # These are precisely the float64 coordinates serialized above and
+        # the already-read input; no additional quantization or downsampling.
+        geometry_observer(original,xyz)
     return dict(streams=[str(stream), str(side)],
-                checkpoint_sha256=sha256(s["sp_checkpoint"]), sr_checkpoint_sha256=sha256(s["sp_sr_checkpoint"]),
-                ae_checkpoint_sha256=sha256(s["sp_ae_checkpoint"]),
+                checkpoint_sha256=_checkpoint_hash(encoder,s["sp_checkpoint"]), sr_checkpoint_sha256=_checkpoint_hash(encoder,s["sp_sr_checkpoint"]),
+                ae_checkpoint_sha256=_checkpoint_hash(encoder,s["sp_ae_checkpoint"]),
                 rate_definition="physical basic stream + serialized stage counts/AE bytes/coordinate side record",
                 quantization_note=quantization_note, scale_ae=ae, scale_sr=sr,
                 sopa_main_bits=stream.stat().st_size*8, slne_side_bits=len(ae_bytes)*8,
