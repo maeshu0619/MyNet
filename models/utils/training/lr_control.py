@@ -42,6 +42,16 @@ def step_scheduler_with_floor(
     scheduler, optimizer, args, *, metric=None, writer=None,
     global_epoch=None, global_step=None
 ):
+    if bool(getattr(args,'multi_condition_training',False)) and any(
+            g.get('name','').startswith('conditional_') for g in optimizer.param_groups):
+        from .conditional_progress import progress
+        before=optimizer_lrs_safe(optimizer)
+        if bool(getattr(args,'lr_scheduler_enabled',False)):
+            progress(args).apply_learning_rates(optimizer,args)
+        after=optimizer_lrs_safe(optimizer)
+        return dict(scheduler_stepped=before!=after,scheduler_mode='condition_local',
+            scheduler_lr_before=before,scheduler_lr_after=after,scheduler_lr_after_floor=after,
+            scheduler_metric=None,lr_floor_applied=False,global_epoch=global_epoch,global_step=global_step)
     enabled = bool(getattr(args, "lr_scheduler_enabled", False))  # StepLRを使う設定か確認する
     before = optimizer_lrs_safe(optimizer)  # scheduler前のLR一覧を記録する
     event = {

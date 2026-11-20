@@ -18,6 +18,10 @@ def phased_search_enabled(args):
 
 
 def search_stage(args, training=True):
+    if bool(getattr(args,'multi_condition_training',False)):
+        from .conditional_progress import progress
+        from models.modules.conditional_plan_value import condition_index
+        return progress(args).stage(condition_index(args),args,training)
     if not training or not phased_search_enabled(args):
         return dict(enabled=False, progress=0., strength=0.)
     warmup = int(getattr(args, 'test_route_broad_search_episodes', 60))
@@ -56,6 +60,9 @@ def policy_memory_key(args, identity):
 
 
 def prepare_neighbourhood(args, exact, memory, training, candidate_ids=None):
+    if bool(getattr(args,'multi_condition_training',False)):
+        from .conditional_progress import neighbourhood
+        return neighbourhood(args,exact,training,candidate_ids)
     stage = search_stage(args, training)
     result = dict(stage=stage, active=False, reason='broad_or_disabled')
     if stage['strength'] <= 0.:

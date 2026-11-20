@@ -38,6 +38,9 @@ def exploration_controls(actor, args):
     if not learned_exploration_enabled(args):
         return None
     value = getattr(actor, PARAMETER)
+    if bool(getattr(args,'multi_condition_training',False)):
+        from models.modules.conditional_plan_value import condition_index
+        value=value+getattr(actor,f'conditional_exploration_offset_{condition_index(args)}')
     native_base = max(float(getattr(args, 'test_route_structured_where_noise', 4.)), 0.)
     fine_base = max(float(getattr(args, 'sparsepcgc_amount_exploration_log_sigma', .3)), 0.)
     # Positive numerical floors bound score-function sensitivity; they do not

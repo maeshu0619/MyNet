@@ -90,6 +90,8 @@ def surrogate_state_payload(args, loss, *, metric_name=None, metric_value=None, 
         "metric_value": None if metric_value is None else float(metric_value), # ベスト判定に使ったmetric値を保存する
         "source": str(source), # pretrain完了/episode checkpointなど保存元を保存する
     }
+    if hasattr(loss,'conditional_value_trainer'):
+        payload['conditional_value_trainer_state']=loss.conditional_value_trainer.state_dict()
     if isinstance(extra, dict):
         payload.update(extra) # 呼び出し側の追加メタデータを保存する
     return payload # torch.saveへ渡すpayloadを返す
@@ -153,6 +155,8 @@ def load_surrogate_registry_state(args, loss, writer=None):
             writer.write(f"Surrogate Model is NOT found!! path={path}, reason=missing_state_dict") # state_dict欠落で読めないことをログへ残す
         return False, path # 読み込めるSurrogate stateがなければ未読込扱いにする
     surrogate.load_state_dict(state, strict=False) # Surrogate本体へ重みを読み込む
+    if hasattr(loss,'conditional_value_trainer') and 'conditional_value_trainer_state' in payload:
+        loss.conditional_value_trainer.load_state_dict(payload['conditional_value_trainer_state'])
     optimizer = getattr(loss, "surrogate_optimizer", None) # Surrogate用Optimizerを取得する
     opt_state = payload.get("surrogate_optimizer_state_dict") # 保存済みOptimizer状態を取得する
     if optimizer is not None and isinstance(opt_state, dict):

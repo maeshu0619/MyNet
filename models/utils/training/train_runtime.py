@@ -5146,6 +5146,9 @@ def joint_policy_parameters(model):
         getattr(actuator, "den6_candidate_proposal", None),
         getattr(actuator, "den6_plan_critic", None),
     )
+    if bool(getattr(getattr(base_model,'args',None),'multi_condition_training',False)):
+        modules=modules+(getattr(actuator,'conditional_patch_policy',None),
+            getattr(actuator,'conditional_where_adapter',None),getattr(actuator,'conditional_amount_adapter',None))
     params = []
     seen = set()
     if getattr(actuator, 'geometry_joint_context', None) is not None:
@@ -6458,6 +6461,23 @@ def fixed_full_cloud_validation_records(args, seq_datasets, max_frames):
     records = getattr(args, "_fixed_full_cloud_validation_records", None)
     if records is not None:
         return tuple(records), False
+    if bool(getattr(args,'multi_condition_training',False)):
+        groups=[];train_paths=set()
+        for seq_dir,dataset in seq_datasets:
+            files=list(getattr(dataset,'all_files',getattr(dataset,'files',())))
+            boundary=int(getattr(args,'train_frames_per_sequence',0))
+            if boundary<=0:raise ValueError('Conditional validation requires an explicit train boundary')
+            train_paths.update(str(Path(p).resolve()) for p in files[:boundary])
+            groups.append([(dataset,str(Path(p).resolve())) for p in files[boundary:]])
+        records=[]
+        for depth in range(max_frames):
+            for group in groups:
+                if depth<len(group) and len(records)<max_frames:records.append(group[depth])
+        if len(records)!=max_frames:raise ValueError('Insufficient disjoint conditional validation frames')
+        if any(p in train_paths for _,p in records):raise ValueError('Conditional validation leakage')
+        args._fixed_full_cloud_validation_records=tuple(records)
+        args._fixed_full_cloud_validation_train_paths=tuple(sorted(train_paths))
+        return tuple(records),True
     records = []
     records_by_dataset = OrderedDict()
     train_paths = set()

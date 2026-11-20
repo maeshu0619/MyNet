@@ -93,6 +93,10 @@ def configure_autonomous_search(args):
 
 
 def autonomous_pool_phase(args):
+    if bool(getattr(args,'multi_condition_training',False)):
+        # The same content-keyed candidate support in train and inference.
+        # Stochastic Where sampling provides exploration without a phase shift.
+        return 0
     if not bool(getattr(args, '_autonomous_policy_training', True)):
         return 0
     # Keep a reservoir for two complete passes, so same-frame counterfactuals
@@ -204,6 +208,7 @@ def validation_measurement(args, loss, frame, actual_percent, geometry):
                   geometry=float(geometry))
     if bool(getattr(args,'multi_condition_training',False)):
         result['decoded_d1_mse'] = float(args._conditional_last_measurement['sparsepcgc_decoded_d1_mse'])
+        result['baseline_decoded_d1_mse'] = float(args._conditional_last_baseline['sparsepcgc_decoded_d1_mse'])
     return result
 
 

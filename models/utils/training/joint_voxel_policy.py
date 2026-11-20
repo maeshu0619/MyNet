@@ -37,7 +37,7 @@ def sample_joint_amounts(selector, means, gate_logits, bins, maximum, phase,
     epsilon = (uniform_fraction.clamp(0., 1.) if torch.is_tensor(uniform_fraction)
                else min(max(float(uniform_fraction), 0.), 1.)) if stochastic else 0.
     for i, name in enumerate(OPERATIONS):
-        logits = selector + means[name] * basis
+        logits = (selector[i] if selector.ndim==2 else selector) + means[name] * basis
         edit_mask = (bins > 0.).to(logits)
         logits = logits + gate_logits[i] * edit_mask
         behaviour_logits, behaviour_mean = logits, means[name]
@@ -151,6 +151,9 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
         bc, bg = ((family_previous['c'], family_previous['g'])
                   if family_previous is not None else (0., 0.))
     policy_backward_scale = max(float(getattr(args, 'heuristic_guidance_online_policy_backward_scale', 1.)), 1.)
+    conditional_state=debug.get('conditional_state_baseline') if bool(getattr(args,'multi_condition_training',False)) else None
+    if conditional_state is not None:
+        bc=float(conditional_state[0]);bg=float(conditional_state[1])/150.
     policy_weight = max(float(getattr(args, 'heuristic_guidance_online_policy_weight', 1.)), 0.)
     # train.py's pre-existing backward-only scale is canceled exactly once.
     L_compression_policy = -policy_weight * (compression_loss_weight * (float(bc) - actual_compression_percent)) * lp / policy_backward_scale
@@ -163,6 +166,7 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
             raise RuntimeError('Conditional policy needs a fresh decoded-quality teacher')
         decoded_cost = float(args.conditional_decoded_quality_weight)*float(penalty)
         baseline_quality = float(previous.get('ema_decoded_cost', 0.)) if previous else 0.
+        if conditional_state is not None:baseline_quality=float(args.conditional_decoded_quality_weight)*float(conditional_state[2])
         L_decoded_quality = policy_weight*(decoded_cost-baseline_quality)*lp/policy_backward_scale
     alpha = float(getattr(args, 'heuristic_guidance_online_reward_ema', .1))
     from .autonomous_conditional_baseline import conditional_where_baseline
@@ -213,7 +217,13 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
     mask = feature.new_zeros(feature.shape)
     mask[[0, 1, 4, 5, 8, 9]] = 1.
     critic_feature = feature.detach() + mask * (feature - feature.detach())
-    predicted_plan_cost = model.actuator.den6_plan_critic(critic_feature.unsqueeze(0))[0, 0]
+    if bool(getattr(args,'multi_condition_training',False)):
+        predicted = debug['conditional_predicted_components']
+        predicted_plan_cost = zero.new_tensor(compression_loss_weight*sum(predicted[:3])
+            + geometry_loss_weight*predicted[3]/150.
+            + float(args.conditional_decoded_quality_weight)*max(predicted[4],0.))
+    else:
+        predicted_plan_cost = model.actuator.den6_plan_critic(critic_feature.unsqueeze(0))[0, 0]
     measured_rd_cost = compression_loss_weight * actual_compression_percent + geometry_loss_weight * geometry_penalty
     if bool(getattr(args, 'multi_condition_training', False)):
         measured_rd_cost = measured_rd_cost + decoded_cost
@@ -231,6 +241,8 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
     L_measured_plan_replay = L_measured_plan_replay/policy_backward_scale*policy_weight
     L_plan_value = F.smooth_l1_loss(predicted_plan_cost, measured_rd_cost, beta=1.) / policy_backward_scale * float(getattr(
         args, 'heuristic_guidance_online_plan_critic_weight', .10))
+    if bool(getattr(args,'multi_condition_training',False)):
+        L_plan_value=zero  # Shared paired predictor has the complete-plan teacher.
     phase = float(debug['exploration_multiplier'])
     L_policy_entropy = -float(getattr(args, 'heuristic_guidance_online_entropy_weight', .001)) * phase * debug['_joint_entropy'] / policy_backward_scale
     L_joint_policy = L_compression_policy + L_geometry_policy + L_edit_efficiency + L_plan_value + L_policy_entropy + L_measured_plan_replay
@@ -290,6 +302,9 @@ def clip_joint_gradients(model, max_norm):
         amount_fine=('add_amount_head', 'drop_amount_head', 'move_amount_head'),
         amount_coarse=('algorithmic_amount_selector_head',), gate=('operation_gate_head',),
         critic=('den6_candidate_critic', 'den6_candidate_proxy_critic', 'den6_plan_critic'))
+    if bool(getattr(base.args,'multi_condition_training',False)):
+        roles.update(patch_policy=('conditional_patch_policy',),
+            condition_where=('conditional_where_adapter',),condition_amount=('conditional_amount_adapter',))
     parameters = [p for p in model.parameters() if p.requires_grad and p.grad is not None]
     total_before = math.sqrt(sum(_host_scalars([
         p.grad.detach().double().square().sum() for p in parameters])))
@@ -308,6 +323,12 @@ def clip_joint_gradients(model, max_norm):
             exploration.grad.clamp_(min=-control_bound, max=control_bound)
         exploration_report = dict(before=control_before.cpu().tolist(),
             after=exploration.grad.detach().cpu().tolist(), bound_per_coordinate=control_bound)
+    if bool(getattr(base.args,'multi_condition_training',False)):
+        # Condition offsets are independent scalar sampling controls too.
+        for c in range(6):
+            offset=getattr(actuator.den6_candidate_actor,f'conditional_exploration_offset_{c}')
+            seen.add(id(offset))
+            if offset.grad is not None and limit>0:offset.grad.clamp_(min=-limit,max=limit)
     for role, names in roles.items():
         params = []
         for name in names:

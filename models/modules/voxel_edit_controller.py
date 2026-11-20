@@ -4431,7 +4431,8 @@ class VoxelEditController(nn.Module):
         # Proxy regression is Critic-only.  Detaching its input prevents the
         # dense all-candidate proxy target from updating the Actor's shared
         # point/voxel feature path indirectly before Actual plans are compared.
-        critic_output = self.candidate_critic(critic_features.detach())
+        critic_output = (critic_features.new_zeros((count,2)) if bool(getattr(self.args,'multi_condition_training',False))
+                         else self.candidate_critic(critic_features.detach()))
         # Rate/geometry proxy values are observations, not action scores.  In
         # particular, do not add their hand-written combination to Q here:
         # doing so made a fresh Critic correlate ~1.0 with the local target and
@@ -5448,6 +5449,13 @@ class VoxelEditController(nn.Module):
             from ..utils.training.joint_voxel_policy import sample_joint_amounts
             if not torch.is_tensor(amount_selector_logits) or not torch.is_tensor(operation_gate_logits):
                 raise RuntimeError('joint autonomous policy requires trainable Amount and Gate logits')
+            if bool(getattr(self.args,'multi_condition_training',False)):
+                from .conditional_plan_value import condition_index
+                adaptation=self.conditional_amount_adapter[condition_index(self.args)]
+                bins_count=network_amount_logits.numel()
+                network_amount_logits=network_amount_logits[None,:]+adaptation[:3*bins_count].reshape(3,bins_count)
+                operation_fine_policy_means={name:value+adaptation[3*bins_count+i]
+                    for i,(name,value) in enumerate(operation_fine_policy_means.items())}
             joint_amount = sample_joint_amounts(
                 network_amount_logits, operation_fine_policy_means,
                 # Independent edit/no-edit logits need their common mode.
@@ -5893,6 +5901,11 @@ class VoxelEditController(nn.Module):
                             # No fixed sign or heuristic ranking: the shared
                             # coefficient starts at zero and learns from Actual.
                             logits = logits + native_preference * native_bits
+                        if bool(getattr(self.args,'multi_condition_training',False)):
+                            from .conditional_plan_value import condition_index
+                            adaptation=self.conditional_where_adapter[condition_index(self.args)]
+                            logits=logits+adaptation[operation_index]*mapping['local_rate_benefit'].detach().to(logits)
+                            logits=logits+adaptation[3+operation_index]*base_network_score
                         joint_replay_logits[operation] = logits
                         from ..utils.loss.autonomous_codec_context import codec_context_enabled
                         if native_sample_lp is not None:
@@ -8395,6 +8408,41 @@ class VoxelEditController(nn.Module):
                         f"ids_match={selected_ids == expected_ids}, counts={selected_counts}/{expected_counts}, "
                         f"order={debug['operation_order']}/{expected_order}"
                     )
+        if bool(getattr(self.args, 'multi_condition_training', False)):
+            from .conditional_plan_value import PairedStateFeatures
+            if not hasattr(self, '_conditional_feature_builder'):
+                self._conditional_feature_builder = PairedStateFeatures()
+            if bool(getattr(self.args,'conditional_patch_enabled',True)):
+                import weakref
+                self.conditional_patch_policy._native_shared_ref=weakref.ref(self._conditional_feature_builder.local_context)
+                primitive=debug['single_plan_shadow_teacher']['candidates']
+                protected={tuple(p) for c in primitive for field in ('remove_coords','add_coords') for p in c[field]}
+                final_coords,counts,patch_lp,patch_entropy,patch_debug=self.conditional_patch_policy.propose(
+                    final_coords,debug['selected_counts'],self.args,point_count,protected)
+                debug['selected_counts']=counts
+                debug['selected_action_mask']=[int(counts[op]>0) for op in ('Add','Prune','Adjust')]
+                debug['selected_amount_ratios']={op:counts[op]/max(point_count,1) for op in counts}
+                debug['_joint_policy_log_prob']=debug['_joint_policy_log_prob']+patch_lp
+                debug['_joint_entropy']=debug['_joint_entropy']+patch_entropy
+                patch_operations=patch_debug.pop('operations')
+                debug['single_plan_shadow_teacher']['candidates'].extend(patch_operations)
+                # Preserve the COMPLETE measured action for training provenance.
+                # Local reference exploration uses only its surviving base IDs;
+                # no patch is silently replaced by its base-only reward label.
+                debug['_joint_action']['patch_edits']=patch_operations
+                add_targets=[p for c in primitive if c['operation']=='Add' for p in c['add_coords']]
+                debug['selected_add_target_coords']=torch.as_tensor(add_targets,device=final_coords.device,
+                    dtype=torch.long).reshape(-1,3).T.contiguous().unsqueeze(0)
+                debug['conditional_patch']=patch_debug
+                debug['_actor_critic_selected_operation_ratio']=patch_lp.new_tensor(sum(counts.values())/max(point_count,1))
+                debug['no_op_selected']=not any(counts.values())
+                debug['plan_hash']=hashlib.sha256(final_coords.detach().cpu().numpy().tobytes()).hexdigest()
+            self._conditional_pair_features = self._conditional_feature_builder(voxel_coords, final_coords, debug, self.args)
+            ref = getattr(self, '_conditional_value_ref', lambda: None)()
+            if ref is not None:
+                with torch.no_grad():
+                    debug['conditional_predicted_components'] = ref.components(self._conditional_pair_features).cpu().tolist()[0]
+                    debug['conditional_state_baseline']=ref.state_value(self._conditional_pair_features).cpu().tolist()[0]
         return final_coords, debug
 
     def _scale_amount_downstream_grad(self, ratio, op_name=""):

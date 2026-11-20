@@ -94,6 +94,9 @@ def build_optimizer_and_scheduler(model, args, writer):
         "actuator.den6_candidate_proxy_critic.",
         "actuator.den6_plan_critic.",
     )
+    if bool(getattr(args,'multi_condition_training',False)):
+        online_decision_tokens+=('actuator.conditional_patch_policy.','actuator.conditional_where_adapter.')
+        online_amount_tokens+=('actuator.conditional_amount_adapter.',)
     from models.utils.pointcloud.geometry_octree import is_geometry_octree
     if is_geometry_octree(args) and getattr(args, 'geometry_octree_joint_policy', True):
         online_decision_tokens += ('actuator.geometry_joint_context.',)
@@ -186,6 +189,16 @@ def build_optimizer_and_scheduler(model, args, writer):
 
     assert args.optim in ["adam", "sgd"]
 
+    conditional_groups=[]
+    if bool(getattr(args,'multi_condition_training',False)):
+        base=model.module if hasattr(model,'module') else model
+        for role,scale in (('where',.1),('amount',.01)):
+            for c,p in enumerate(getattr(base.actuator,'conditional_'+role+'_adapter')):
+                conditional_groups.append(dict(params=[p],name=f'conditional_{role}_c{c}',lr=float(args.lr)*scale))
+        excluded={id(p) for g in conditional_groups for p in g['params']}
+        other_params=[p for p in other_params if id(p) not in excluded]
+        online_decision_params=[p for p in online_decision_params if id(p) not in excluded]
+        online_amount_params=[p for p in online_amount_params if id(p) not in excluded]
     if args.optim == "adam":
         groups = [
             {"params": other_params, "name": "main"},
@@ -299,6 +312,7 @@ def build_optimizer_and_scheduler(model, args, writer):
             lr=args.lr,
         )
 
+    for group in conditional_groups:optimizer.add_param_group(group)
     if str(getattr(args, "lr_scheduler_mode", "step")).strip().lower() == "plateau":
         scheduler_steplr = optim.lr_scheduler.ReduceLROnPlateau(
             optimizer,

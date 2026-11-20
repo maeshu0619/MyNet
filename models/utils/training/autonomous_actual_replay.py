@@ -16,6 +16,9 @@ OPERATIONS = ('Add', 'Prune', 'Adjust')
 
 def measured_plan_replay(debug, previous, compression, geometry, args):
     zero = debug['_joint_policy_log_prob']*0.
+    if bool(getattr(args,'multi_condition_training',False)):
+        return zero,None,dict(used=False,reason='complete_patch_actions_use_regression_replay_not_legacy_prefix_imitation',
+            teacher_compression=None,teacher_geometry=None,measured_rd_advantage=None,stored_new_profitable_plan=False)
     if not bool(getattr(args, 'test_route_actual_plan_replay', False)) or '_joint_action' not in debug:
         return zero, None, dict(used=False, reason='disabled_or_no_joint_action')
     wc, wg = float(getattr(args, 'w_com', 1.)), float(getattr(args, 'cp_lambda_geom', 1.))

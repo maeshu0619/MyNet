@@ -219,6 +219,8 @@ class SurrogateCompressionLossMixin:
         return True
 
     def _reset_compression_surrogate(self, reason):
+        if bool(getattr(self.args, 'multi_condition_training', False)):
+            raise RuntimeError('Conditional shared value model nonfinite: '+str(reason))
         device = next(self.compression_surrogate.parameters()).device
         self.compression_surrogate = _CompressionSurrogateNet(
             in_dim=self.surrogate_feature_dim,
@@ -822,6 +824,10 @@ class SurrogateCompressionLossMixin:
         )
 
     def _train_compression_surrogate(self, args, x_soft, target, train_steps=None):
+        if bool(getattr(args, 'multi_condition_training', False)):
+            # Paired multi-target regression runs once in record_step, after
+            # the complete rate AND decoded-quality teacher is available.
+            return x_soft.new_zeros(())
         self._last_surrogate_grad_norm = 0.0
         self._last_surrogate_regression_loss = 0.0
         self._last_surrogate_sign_loss = 0.0
@@ -1544,6 +1550,10 @@ class SurrogateCompressionLossMixin:
         # x_soft自体はsoft圧縮proxyに使うため壊さない。
         # Surrogate予測に入れる入力だけdetachする。
         x_surrogate_pred = x_soft.detach() if detach_surrogate_from_network else x_soft
+        if bool(getattr(args, 'multi_condition_training', False)):
+            owner = self._conditional_model_ref()
+            paired = owner.actuator._conditional_pair_features
+            x_surrogate_pred = paired.detach()
         x_pred = None
         if inputs_finite:
             # ============================================================

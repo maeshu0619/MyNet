@@ -161,6 +161,9 @@ class Network(nn.Module):
             # Preserve initialization of all existing heads.
             with torch.random.fork_rng(devices=[], enabled=True):
                 self.compression_condition_adapter = CompressionConditionAdapter(structure_dim)
+            from .modules.conditional_plan_value import ConditionalPlanValue
+            with torch.random.fork_rng(devices=[], enabled=True):
+                self.conditional_plan_value = ConditionalPlanValue()
         hidden_dim = int(getattr(self.args, "structure_hidden_dim", 96)) # 構造診断・方策選択モジュール内部の隠れ層次元
         self.point_transformer_node_features = bool(
             getattr(self.args, "point_transformer_node_features", True)
@@ -233,6 +236,21 @@ class Network(nn.Module):
             hidden_dim=int(getattr(self.args, "repair_actuator_hidden_dim", 64)),
             args=self.args,
         )
+        if bool(getattr(args,'multi_condition_training',False)):
+            from .modules.conditional_patch_policy import ConditionalPatchPolicy
+            with torch.random.fork_rng(devices=[],enabled=True):
+                self.actuator.conditional_patch_policy=ConditionalPatchPolicy()
+                self.actuator.conditional_where_adapter=nn.ParameterList([nn.Parameter(torch.zeros(6)) for _ in range(6)])
+                conditional_bins=len(self.actuator._algorithmic_amount_bin_values_from_args(args))+1
+                self.actuator.conditional_amount_adapter=nn.ParameterList([nn.Parameter(torch.zeros(3*conditional_bins+3)) for _ in range(6)])
+                # Actor is Sequential: a ParameterList would be executed as
+                # its next layer. Parameters themselves are forward-neutral.
+                for c in range(6):
+                    self.actuator.den6_candidate_actor.register_parameter(
+                        f'conditional_exploration_offset_{c}',nn.Parameter(torch.zeros(5)))
+            # Actual plan value now lives in the shared paired predictor.
+            self.actuator.den6_candidate_critic.requires_grad_(False)
+            self.actuator.den6_plan_critic.requires_grad_(False)
         self.network_only_codec_policy = NetworkOnlyCodecPolicy(
             in_channels=actuator_feature_dim,
             hidden_dim=int(getattr(self.args, "network_only_policy_hidden_dim", 48)),
@@ -358,11 +376,19 @@ class Network(nn.Module):
             from .utils.loss.autonomous_codec_context import codec_context_enabled
             if codec_context_enabled(self.args):
                 result['autonomous_action_space']['codec_context'] = 'native_cdf_context_shared_actor_v2'
+        if bool(getattr(self.args,'multi_condition_training',False)):
+            from .utils.training.conditional_progress import progress
+            result['conditional_progress_v2']=progress(self.args)
         return result
 
     def load_actor_critic_runtime_state_dict(self, state):
         if not isinstance(state, dict):
             return False
+        if bool(getattr(self.args,'multi_condition_training',False)):
+            if not self.training or str(getattr(self.args,'trainORtest','train')).lower()!='train':
+                return  # Inference never imports training actions/replay.
+            if state.get('conditional_progress_v2') is not None:
+                self.args._conditional_progress=state['conditional_progress_v2']
         from .utils.training.sparsepcgc_autonomous_policy import autonomous_search_enabled
         space = state.get('autonomous_action_space')
         if autonomous_search_enabled(self.args) and space is not None:
@@ -6528,6 +6554,9 @@ class Network(nn.Module):
                 "executable_plan"
             )
 
+        if bool(getattr(self.args, 'multi_condition_training', False)):
+            import weakref
+            object.__setattr__(self.voxel_edit_controller, '_conditional_value_ref', weakref.ref(self.conditional_plan_value))
         from .utils.training.autonomous_local_search import phased_search_enabled
         if phased_search_enabled(self.args):
             # A read-only reference, including restored runtime memory. This

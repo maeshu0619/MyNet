@@ -92,6 +92,20 @@ class Loss(
         self.last_geometry_debug = {} # 直近の幾何損失デバッグ情報を初期化
         self.last_compression_debug = {} # 直近の損失損失デバッグ情報を初期化
         self.last_compression_terms = {} # 直近の圧縮損失の内訳情報を初期化
+        if bool(getattr(args, 'multi_condition_training', False)):
+            from models.modules.conditional_plan_value import ConditionalPlanValue, FEATURE_DIM
+            self.surrogate_feature_dim = FEATURE_DIM
+            with torch.random.fork_rng(devices=[], enabled=True):
+                self.compression_surrogate = ConditionalPlanValue().to(device)
+
+    def bind_conditional_value(self, model):
+        """One registered model, one optimizer, shared by value and Surrogate."""
+        import weakref
+        from models.modules.conditional_plan_value import ConditionalValueTrainer
+        self.compression_surrogate = model.conditional_plan_value
+        self.conditional_value_trainer = ConditionalValueTrainer(self.args, self.compression_surrogate)
+        self.surrogate_optimizer = self.conditional_value_trainer.optimizer
+        object.__setattr__(self, '_conditional_model_ref', weakref.ref(model))
 
     """基本判定"""
     @staticmethod

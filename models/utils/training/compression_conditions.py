@@ -45,7 +45,18 @@ def select_training_condition(args, step):
     length = max(int(getattr(args, '_fixed_episode_steps', 100)), 1)
     episode, position = divmod(int(step), length)
     ae, sr = SPARSE_CONDITIONS[(position+episode) % len(SPARSE_CONDITIONS)]
-    return set_condition(args, dict(voxel_size=1., scale_ae=ae, scale_sr=sr))
+    probability=1./6
+    if bool(getattr(args,'conditional_adaptive_sampling',False)) and int(step)>=600:
+        from .conditional_progress import progress
+        import numpy as np
+        probabilities=progress(args).distribution()
+        seed=(int(getattr(args,'seed',0))+int(step)*104729)&0x7fffffff
+        index=int(np.random.RandomState(seed).choice(6,p=probabilities))
+        ae,sr=SPARSE_CONDITIONS[index];probability=float(probabilities[index])
+    result=set_condition(args, dict(voxel_size=1., scale_ae=ae, scale_sr=sr))
+    args._conditional_selection_probability=probability
+    args._conditional_importance_weight=(1./6)/probability
+    return result
 
 
 def condition_features(args, like):
@@ -68,6 +79,7 @@ def prepare_quality_credit(args, loss, cache_key):
         raise ValueError('Decoded D1 MSE must be finite; zero baseline needs an explicit absolute-distortion protocol')
     penalty = max(100.*(m/b-1.), 0.)
     args._conditional_quality_penalty = penalty
+    args._conditional_last_baseline = baseline
     return baseline, mine, penalty
 
 
@@ -75,6 +87,21 @@ def record_step(args, model, loss, cache_key, geometry, writer):
     baseline, mine, penalty = prepare_quality_credit(args, loss, cache_key)
     debug = (model.last_actuator_voxel_state or {}).get('ana_den6_exact_residual_plan_debug', {})
     counts = debug.get('selected_counts', {})
+    if hasattr(loss, 'conditional_value_trainer'):
+        trainer = loss.conditional_value_trainer
+        features = model.actuator._conditional_pair_features
+        train_loss = trainer.observe(features, baseline, mine, float(geometry.detach()), args)
+        loss._surrogate_step = int(trainer.model.regression_updates)
+        loss.last_compression_debug['surrogate_train_loss'] = train_loss
+        writer.write('ConditionalValueLearning: '+json.dumps(dict(step=int(args._global_train_step),
+            regression_loss=train_loss,gradient_l2=trainer.last_grad,update_l2=trainer.last_update,
+            updated_this_step=trainer.last_did_update,regression_updates=int(trainer.model.regression_updates),
+            gradient_l2_after_clip=trainer.last_post_grad,gradient_rms_after_clip=trainer.last_grad_rms,
+            relative_update=trainer.last_relative_update,
+            metrics=trainer.metrics())))
+        from .conditional_progress import progress
+        progress(args).observe(args,debug,100.*(mine['file_size']/baseline['bit']-1.),
+            float(geometry.detach()),penalty)
     result = dict(step=int(args._global_train_step), frame=str(args._current_input_file),
                   condition=condition(args), baseline_bits=baseline['bit'], mine_bits=mine['file_size'],
                   actual_percent=100.*(mine['file_size']/baseline['bit']-1.),
@@ -92,6 +119,15 @@ def record_step(args, model, loss, cache_key, geometry, writer):
                   ratios={k:float(v)/baseline['point_count'] for k,v in counts.items()},
                   surrogate_step=int(loss._surrogate_step),
                   gradient_quality_source='Actual decoded D1, score-function joint policy')
+    result['condition_probability']=float(getattr(args,'_conditional_selection_probability',1./6))
+    result['objective_importance_weight']=float(getattr(args,'_conditional_importance_weight',1.))
+    if enabled(args):
+        from .conditional_progress import progress
+        from models.modules.conditional_plan_value import condition_index
+        tracker=progress(args);c=condition_index(args)
+        result['condition_observations']=tracker.counts[c]
+        result['condition_updates_before_optimizer']=tracker.optimizer_updates[c]
+        result['profitable_quality_preserving_fraction']=tracker.discoveries[c]/max(tracker.counts[c],1)
     writer.write('CompressionConditionStep: '+json.dumps(result, ensure_ascii=False))
     path = Path(args.out_path)/'compression_conditions.jsonl'
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -103,6 +139,12 @@ def record_step(args, model, loss, cache_key, geometry, writer):
 def validate_all_conditions(validation, **kwargs):
     """Use the same fixed held-out frames and greedy policy for every setting."""
     args, writer = kwargs['args'], kwargs['writer']
+    episode=int(kwargs.get('episode',0))
+    interval=max(int(getattr(args,'conditional_validation_interval',5)),1)
+    if episode>0 and (episode+1)%interval:
+        args._autonomous_validation_measurements=[]
+        return dict(value=None,geometry_value=None,fixed_objective=None,count=0,
+            validation_skipped=True,reason='conditional_validation_interval')
     previous = condition(args)
     results, measurements = [], []
     args._inside_condition_validation = True
@@ -113,6 +155,8 @@ def validate_all_conditions(validation, **kwargs):
             result['condition'] = point
             results.append(result)
             measurements.extend(getattr(args,'_autonomous_validation_measurements',[]))
+            from .conditional_progress import progress
+            progress(args).validation_update(SPARSE_CONDITIONS.index((ae,sr)),result,args)
             writer.write('CompressionConditionValidation: '+json.dumps(result))
         fields = ('value','geometry_value','fixed_objective')
         aggregate = {k:(sum(float(r[k]) for r in results)/len(results)
@@ -120,6 +164,9 @@ def validate_all_conditions(validation, **kwargs):
         aggregate.update(count=sum(r['count'] for r in results), conditions=results,
                          sample_names=[n for r in results for n in r['sample_names']],
                          sample_signature=results[0].get('sample_signature',''),diagnostic_policy='conditional_network')
+        aggregate['decoded_quality_ok']=bool(measurements) and all(
+            r.get('decoded_d1_mse',float('inf'))<=r.get('baseline_decoded_d1_mse',float('-inf'))
+            for r in measurements)
         return aggregate
     finally:
         set_condition(args,previous)

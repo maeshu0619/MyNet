@@ -459,6 +459,8 @@ def train(model, args, loss, writer, plot, notifier=None):
         os.makedirs(ckpt_dir)
 
     """学習セットアップ"""
+    if bool(getattr(args, 'multi_condition_training', False)):
+        loss.bind_conditional_value(model.module if hasattr(model, 'module') else model)
     optimizer, scheduler_steplr = build_optimizer_and_scheduler( model, args, writer) # モデルの重み更新に使うOptimizerと学習率を変えるStepLR schedduler
     emulator_optimizer, emulator_scheduler = build_emulator_optimizer_and_scheduler(
         model, args, writer
@@ -2697,7 +2699,8 @@ def train(model, args, loss, writer, plot, notifier=None):
                         # decision head用に保存し、joint backward後に復元する。
                         den6_policy_only_grad_snapshot = (
                             capture_joint_policy_gradients(
-                                online_policy_loss, model
+                                (online_policy_loss*float(getattr(args,'_conditional_importance_weight',1.))
+                                 if bool(getattr(args,'multi_condition_training',False)) else online_policy_loss), model
                             )
                         )
                         captured_policy_norm_sq = sum(
@@ -4275,6 +4278,9 @@ def train(model, args, loss, writer, plot, notifier=None):
                     """AMP更新/勾配"""
                     scale_before = float(scaler.get_scale()) # BackWard前のAMP loss caleを取得
                     amp_info["scale_before"] = scale_before # AMP Debug情報に更新前ぉssSacleを保存
+                    if bool(getattr(args,'multi_condition_training',False)):
+                        importance=float(getattr(args,'_conditional_importance_weight',1.))
+                        L_total=L_total.detach()+importance*(L_total-L_total.detach())
                     scaler.scale(L_total).backward() # LをAMP用にスケーリングしてから逆伝播
                     scaler.unscale_(optimizer) # Optimizer内の勾配を元のスケールへ戻す
                     if den6_online_full_cloud:
@@ -4422,6 +4428,9 @@ def train(model, args, loss, writer, plot, notifier=None):
                                     scaler = torch.cuda.amp.GradScaler(enabled=False)
                                     writer.write( "float16 AMP overflow persisted; disabled AMP and continue in float32.")
                 else:
+                    if bool(getattr(args,'multi_condition_training',False)):
+                        importance=float(getattr(args,'_conditional_importance_weight',1.))
+                        L_total=L_total.detach()+importance*(L_total-L_total.detach())
                     L_total.backward() # 通常の勾配を流す
                     if den6_online_full_cloud:
                         comp_debug.update(restore_joint_policy_gradients(
@@ -4514,6 +4523,10 @@ def train(model, args, loss, writer, plot, notifier=None):
                 episode_optimizer_total_count += 1
                 if step_completed:
                     episode_optimizer_step_count += 1
+                    if bool(getattr(args,'multi_condition_training',False)):
+                        from models.utils.training.conditional_progress import progress
+                        from models.modules.conditional_plan_value import condition_index
+                        progress(args).optimizer_updates[condition_index(args)]+=1
                     consecutive_nonfinite_grad_skips = 0
                 elif skip_optimizer_reason == "non_finite_grad":
                     episode_nonfinite_grad_skip_count += 1
@@ -5868,6 +5881,7 @@ def train(model, args, loss, writer, plot, notifier=None):
             """lr scheduler"""
             if (
                 epoch_has_optimizer_step
+                and not bool(getattr(args,'multi_condition_training',False))
                 and str(getattr(args, "lr_scheduler_mode", "step")).strip().lower()
                 != "plateau"
             ):
@@ -6035,12 +6049,17 @@ def train(model, args, loss, writer, plot, notifier=None):
         # 次Episode以降の更新幅を縮める。
         if (
             episode_optimizer_step_count > 0
-            and str(getattr(args, "lr_scheduler_mode", "step")).strip().lower()
-            == "plateau"
+            and (bool(getattr(args,'multi_condition_training',False))
+                 or str(getattr(args, "lr_scheduler_mode", "step")).strip().lower()=="plateau")
         ):
             plateau_metric = finite_float_or_none(
                 full_cloud_val.get("fixed_objective")
             )
+            if bool(getattr(args,'multi_condition_training',False)):
+                # Conditional adapters have their own measured plateau state.
+                # Shared weights shrink only after every condition has had
+                # enough exposure AND all six current validation objectives stalled.
+                plateau_metric=None
             scheduler_event = step_scheduler_with_floor(
                 scheduler_steplr,
                 optimizer,
@@ -6098,6 +6117,14 @@ def train(model, args, loss, writer, plot, notifier=None):
                 (relative_limit <= 0.0 or fixed_validation_geometry <= abs(fixed_geom_reference) * relative_limit)
                 and (absolute_limit <= 0.0 or fixed_validation_geometry <= absolute_limit)
             )
+            if bool(getattr(args,'multi_condition_training',False)):
+                # Zero edit/no-op reference makes a relative ratio undefined.
+                # Use the SAME-condition decoded Baseline constraint instead;
+                # do not loosen quality tolerance to make checkpoints pass.
+                relative_ok=(relative_limit<=0. or abs(fixed_geom_reference)<1e-12
+                    or fixed_validation_geometry<=abs(fixed_geom_reference)*relative_limit)
+                fixed_geometry_ok=bool(relative_ok and (absolute_limit<=0. or fixed_validation_geometry<=absolute_limit)
+                    and full_cloud_val.get('decoded_quality_ok',False))
             checkpoint_metrics["fixed_validation_geom_reference"] = float(
                 fixed_geom_reference
             )
@@ -6130,6 +6157,9 @@ def train(model, args, loss, writer, plot, notifier=None):
         optimizer_success_ratio = (
             episode_optimizer_step_count + episode_intentional_calibration_skip_count
         ) / float(max(episode_optimizer_total_count, 1))
+        if bool(getattr(args,'multi_condition_training',False)) and not int(full_cloud_val.get('count') or 0):
+            checkpoint_metrics['checkpoint_eligible']=False
+            checkpoint_metrics['checkpoint_ineligible_reason']='conditional_validation_not_measured'
         min_optimizer_success_ratio = float(getattr(args, "checkpoint_min_optimizer_step_ratio", 0.20))
         optimizer_success_ok = optimizer_success_ratio >= min_optimizer_success_ratio
         nonfinite_consecutive_ok = episode_max_consecutive_nonfinite_grad_skips < 2

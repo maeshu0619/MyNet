@@ -3613,6 +3613,17 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--test_route', default=test_route, type=str2bool, help='SparsePCGCの複数圧縮条件を学ぶ実験ルート。Falseの通常訓練も従来の自律Amount/Where方策を使用する')
     parser.add_argument('--legacy_route', default=False, type=str2bool, help='移行前のden6固定priorルートを明示的に再現する。test_routeとは併用しない')
     parser.add_argument('--conditional_decoded_quality_weight', default=1., type=float, help='実験ルート：Baseline比の復号後D1 MSE増加率[%%]に対するActual方策の重み')
+    parser.add_argument('--conditional_value_lr', default=3e-4, type=float)
+    parser.add_argument('--conditional_value_batch_size', default=48, type=int)
+    parser.add_argument('--conditional_value_update_interval', default=1, type=int,
+        help='実験ルート: Actual教師の何Stepごとに条件均等Replay回帰を1回行うか。1で毎Step')
+    parser.add_argument('--conditional_replay_per_condition', default=1024, type=int)
+    parser.add_argument('--conditional_adaptive_sampling', default=True, type=str2bool)
+    parser.add_argument('--conditional_broad_observations', default=1200, type=int)
+    parser.add_argument('--conditional_refine_observations', default=3600, type=int)
+    parser.add_argument('--conditional_patch_enabled', default=True, type=str2bool)
+    parser.add_argument('--conditional_patch_max_regions', default=64, type=int)
+    parser.add_argument('--conditional_validation_interval', default=5, type=int)
     parser.add_argument('--test_route_max_operation_ratio', default=0.03, type=float, help='True専用：各Add/Prune/Adjustの探索上限。0.03は各操作3%%。合計への固定配分は行わない')
     parser.add_argument('--test_route_frozen_cache_memory_mb', default=128, type=int, help='True専用：固定Encoder特徴の損失なし圧縮RAM cache上限MB。0で無効。学習対象特徴は保存しない')
     parser.add_argument('--test_route_frozen_cache_max_entries', default=128, type=int, help='True専用：損失なし固定特徴RAM cacheの最大frame数')
@@ -8131,6 +8142,15 @@ def parse_pugan_args(parser, file_day, file_time):
         args = configure_autonomous_search(args)
     args.multi_condition_training = bool(args.test_route)
     if args.multi_condition_training:
+        if (args.conditional_value_lr<=0 or not math.isfinite(args.conditional_value_lr)
+                or args.conditional_value_batch_size<6 or args.conditional_value_batch_size%6
+                or args.conditional_value_update_interval<1 or args.conditional_replay_per_condition<2
+                or args.conditional_broad_observations<1 or args.conditional_refine_observations<1
+                or not 0<=args.conditional_patch_max_regions<=1024
+                or args.conditional_validation_interval<1):
+            raise ValueError('Invalid conditional learning settings; batch size must be a positive multiple of six')
+        if not _cli_option_was_provided('--train_full_cloud_val_frames'):
+            args.train_full_cloud_val_frames=8
         if not args.autonomous_route:
             raise ValueError('The multi-condition experiment requires the SparsePCGC autonomous policy')
         if args.conditional_decoded_quality_weight < 0:
@@ -8141,6 +8161,7 @@ def parse_pugan_args(parser, file_day, file_time):
         # Separate feature schema and saved optimizer from the original 47ch
         # pretrained Surrogate. Never overwrite or misload a single-rate model.
         args.surrogate_pretrained_root = str(Path(args.surrogate_pretrained_root)/'conditional_v1')
+        args.surrogate_pretrained_root = str(Path(args.surrogate_pretrained_root)/'paired_context_v3')
         args.surrogate_pretrain_cache_dir = str(Path(args.surrogate_pretrain_cache_dir)/'conditional_v1')
         args.sparsepcgc_cpu_actual_overlap = False
     return args

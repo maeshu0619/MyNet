@@ -1,0 +1,427 @@
+"""Isolated production training, source gradients and fixed codec validation.
+
+Outputs and caches must be new. Snapshot import permits a genuine pre-edit
+control without restoring or editing live source files. Gradient probes do
+not update parameters; the normal production optimizer performs every update.
+"""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+
+def main():
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--steps", type=int, default=24)
+    parser.add_argument("--validate", type=int, default=4)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--source-root", type=Path)
+    parser.add_argument("--seed-cache", type=Path)
+    parser.add_argument("--main-route", action="store_true")
+    parser.add_argument(
+        "--warm-start", type=Path, help="Read-only model-only warm start; optimizer is fresh"
+    )
+    parser.add_argument(
+        "--episode-steps",
+        type=int,
+        default=0,
+        help="Explicit short-episode lifecycle test; default keeps real 100-frame episodes",
+    )
+    parser.add_argument('--validation-only',action='store_true')
+    parser.add_argument('--disable-patch',action='store_true')
+    parser.add_argument('--fixed-frame-audit',action='store_true',
+                        help='Same GT and reset model weights/RNG each step; gradient audit, not training')
+    options = parser.parse_args()
+    options.out.mkdir(parents=True, exist_ok=False)
+    if options.source_root:
+        from experiments.profile_conditional_speed import install_sources
+
+        install_sources(options.source_root)
+    if options.seed_cache:
+        import shutil
+
+        shutil.copytree(options.seed_cache, options.out / "cache")
+    import torch
+    import train as training
+    from models.utils.training import optim_amp
+
+    original_parse = training.parse_pugan_args
+
+    def parse_with_integer_seed(*a, **kw):
+        config = original_parse(*a, **kw)
+        # The legacy CLI declares --seed as float. Keep the requested integer
+        # seed in this experiment without changing the ordinary training route.
+        config.seed = int(options.seed)
+        return config
+
+    training.parse_pugan_args = parse_with_integer_seed
+    original_train = training.train
+    original_adam = torch.optim.Adam.step
+    roles = dict(
+        condition=("compression_condition_adapter.",),
+        add_where=("actuator.add_head.", "actuator.add_voxel_head."),
+        prune_where=("actuator.drop_head.",),
+        adjust_where=("actuator.move_voxel_head.",),
+        add_amount=("actuator.add_amount_head.",),
+        prune_amount=("actuator.drop_amount_head.",),
+        adjust_amount=("actuator.move_amount_head.",),
+        coarse_amount=("actuator.algorithmic_amount_selector_head.",),
+        actor=("actuator.den6_candidate_actor.",),
+        proposal=("actuator.den6_candidate_proposal.",),
+        candidate_critic=("actuator.den6_candidate_critic.",),
+        plan_critic=("actuator.den6_plan_critic.",),
+        patch_encoder=("actuator.conditional_patch_policy.encoder.",),
+        patch_where=("actuator.conditional_patch_policy.where.",),
+        patch_amount=(
+            "actuator.conditional_patch_policy.amount.",
+            "actuator.conditional_patch_policy.region_amount.",
+        ),
+        patch_occupancy=("actuator.conditional_patch_policy.occupancy.",),
+        condition_where=("actuator.conditional_where_adapter.",),
+        condition_amount=("actuator.conditional_amount_adapter.",),
+        feature_adapter=("point_transformer_feature_adapter.",),
+    )
+
+    def norm(parameters):
+        squared = sum(
+            float(p.grad.detach().double().square().sum()) for p in parameters if p.grad is not None
+        )
+        count = sum(p.numel() for p in parameters)
+        return dict(l2=math.sqrt(squared), rms=math.sqrt(squared / max(count, 1)), parameters=count)
+
+    def run(model, args, loss, writer, plot, notifier=None):
+        if options.warm_start:
+            import hashlib
+
+            payload = torch.load(options.warm_start, map_location="cpu")
+            saved = payload.get("model_state_dict", payload)
+            current = model.state_dict()
+            incompatible = [
+                key
+                for key, value in saved.items()
+                if key not in current or current[key].shape != value.shape
+            ]
+            allowed = (
+                "conditional_plan_value.",
+                "actuator.conditional_",
+                "actuator.den6_candidate_actor.conditional_exploration_offset_",
+            )
+            missing = [key for key in current if key not in saved and not key.startswith(allowed)]
+            if incompatible or missing:
+                raise ValueError("Warm start incompatible: " + repr((incompatible, missing)))
+            model.load_state_dict(saved, strict=False)
+            (options.out / "warm_start_audit.json").write_text(
+                json.dumps(
+                    dict(
+                        path=str(options.warm_start),
+                        sha256=hashlib.sha256(options.warm_start.read_bytes()).hexdigest(),
+                        unchanged_original=True,
+                        loaded_keys=len(saved),
+                        new_keys=[k for k in current if k not in saved],
+                        optimizer_resume=False,
+                    ),
+                    indent=2,
+                )
+            )
+        frozen_weights = {k:v.detach().cpu().clone() for k,v in model.state_dict().items()} if options.fixed_frame_audit else None
+        if options.fixed_frame_audit:
+            window=training.apply_epoch_file_window
+            def repeat_frame(*a,**kw):
+                dataset=window(*a,**kw)
+                dataset.files=[dataset.files[0]]*len(dataset.files)
+                return dataset
+            training.apply_epoch_file_window=repeat_frame
+            forward=model.forward
+            def fixed_forward(*a,**kw):
+                torch.manual_seed(options.seed)
+                current=int(args._global_train_step);args._global_train_step=0
+                try:return forward(*a,**kw)
+                finally:args._global_train_step=current
+            model.forward=fixed_forward
+        selected = {
+            role: [
+                p for n, p in model.named_parameters() if n.startswith(prefixes) and p.requires_grad
+            ]
+            for role, prefixes in roles.items()
+        }
+        if options.fixed_frame_audit:
+            selected['actor_shared']=[p for n,p in model.named_parameters()
+                if n.startswith('actuator.den6_candidate_actor.')
+                and 'conditional_exploration_offset_' not in n and p.requires_grad]
+        sources, stages, vectors = {}, {}, {}
+        policy = model.discrete_policy_loss
+
+        def observe_policy(*a, **kw):
+            result = policy(*a, **kw)
+            for source, objective in getattr(model, "_den6_policy_source_losses", {}).items():
+                if not torch.is_tensor(objective) or not objective.requires_grad:
+                    continue
+                model.zero_grad(set_to_none=True)
+                objective.backward(retain_graph=True)
+                sources[source] = {role: norm(params) for role, params in selected.items()}
+                vectors[source] = {
+                    role: torch.cat(
+                        [
+                            (p.grad.detach() if p.grad is not None else torch.zeros_like(p))
+                            .flatten()
+                            .cpu()
+                            for p in params
+                        ]
+                    )
+                    if params
+                    else torch.empty(0)
+                    for role, params in selected.items()
+                }
+                model.zero_grad(set_to_none=True)
+            if options.fixed_frame_audit:
+                torch.save(vectors,options.out/('source_vectors_%02d.pth'%int(args._global_train_step)))
+            return result
+
+        model.discrete_policy_loss = observe_policy
+        original_capture = training.capture_joint_policy_gradients
+        original_restore = training.restore_joint_policy_gradients
+        original_clip = training.clip_model_gradients
+
+        def capture(*a, **kw):
+            result = original_capture(*a, **kw)
+            # Production clears .grad before returning its saved snapshot.
+            # Measure that snapshot, never the cleared Parameter.grad fields.
+            saved = {id(p): g for p, g in result}
+            stages["captured_actual"] = {}
+            for role, params in selected.items():
+                square = sum(
+                    float(saved[id(p)].double().square().sum())
+                    for p in params
+                    if saved.get(id(p)) is not None
+                )
+                count = sum(p.numel() for p in params)
+                stages["captured_actual"][role] = dict(
+                    l2=math.sqrt(square), rms=math.sqrt(square / max(count, 1)), parameters=count
+                )
+            return result
+
+        def restore(*a, **kw):
+            stages["backward_before_replacement"] = {
+                role: norm(params) for role, params in selected.items()
+            }
+            result = original_restore(*a, **kw)
+            stages["after_replacement"] = {role: norm(params) for role, params in selected.items()}
+            return result
+
+        def clip(*a, **kw):
+            stages["before_clip"] = {role: norm(params) for role, params in selected.items()}
+            result = original_clip(*a, **kw)
+            stages["clip_report"] = result
+            return result
+
+        training.capture_joint_policy_gradients = capture
+        training.restore_joint_policy_gradients = restore
+        training.clip_model_gradients = clip
+        ids = {id(p) for values in selected.values() for p in values}
+
+        def step(optimizer, *a, **kw):
+            if not any(id(p) in ids for group in optimizer.param_groups for p in group["params"]):
+                return original_adam(optimizer, *a, **kw)
+            before = {
+                role: [p.detach().clone() for p in params] for role, params in selected.items()
+            }
+            record = dict(
+                step=int(args._global_train_step),
+                actual_sources=dict(sources),
+                stages=dict(stages),
+                modules={},
+            )
+            record["source_cosines"] = {}
+            compression = vectors.get("actual_compression_policy", {})
+            for source, values in vectors.items():
+                if source == "actual_compression_policy":
+                    continue
+                cosines = {}
+                for role, vector in values.items():
+                    reference = compression.get(role, torch.empty(0))
+                    denominator = vector.norm() * reference.norm()
+                    cosines[role] = (
+                        float(torch.dot(vector, reference) / denominator)
+                        if denominator > 0
+                        else None
+                    )
+                record["source_cosines"][source] = cosines
+            for role, params in selected.items():
+                record["modules"][role] = dict(clipped=norm(params))
+            result = original_adam(optimizer, *a, **kw)
+            for role, params in selected.items():
+                change = math.sqrt(
+                    sum(
+                        float((p.detach() - q).double().square().sum())
+                        for p, q in zip(params, before[role])
+                    )
+                )
+                size = math.sqrt(sum(float(q.double().square().sum()) for q in before[role]))
+                record["modules"][role].update(
+                    update_l2=change, relative_update=change / size if size else None
+                )
+            state = model.last_actuator_voxel_state or {}
+            debug = state.get("ana_den6_exact_residual_plan_debug", {})
+            record["patch"] = debug.get("conditional_patch", debug.get("conditional_patch_policy"))
+            record["selected_counts"] = debug.get("selected_counts")
+            record["cuda_peak_allocated_mib"] = torch.cuda.max_memory_allocated() / 2 ** 20
+            with (options.out / "gradients.jsonl").open("a") as stream:
+                stream.write(json.dumps(record) + "\n")
+            if frozen_weights is not None:
+                model.load_state_dict(frozen_weights,strict=True)
+            return result
+
+        torch.optim.Adam.step = step
+        started = time.perf_counter()
+        try:
+            if options.validation_only:
+                if hasattr(loss,'bind_conditional_value') and args.multi_condition_training:
+                    loss.bind_conditional_value(model)
+                args._fixed_episode_steps=int(args.train_fixed_episode_frames)
+                result=None
+            else:
+                result = original_train(model, args, loss, writer, plot, notifier=notifier)
+            # Use the established evaluation checkpoint format, with isolated
+            # runtime and regression sidecars; no original checkpoint is touched.
+            checkpoint = options.out / "experimental_model.pth"
+            torch.save(dict(model_state_dict=model.state_dict(), args=vars(args)), checkpoint)
+            torch.save(
+                model.actor_critic_runtime_state_dict(),
+                str(checkpoint) + ".actor_critic_runtime.pth",
+            )
+            if hasattr(loss, "conditional_value_trainer"):
+                trainer = loss.conditional_value_trainer
+                torch.save(
+                    dict(
+                        model=trainer.model.state_dict(),
+                        optimizer=trainer.optimizer.state_dict(),
+                        trainer=trainer.state_dict(),
+                    ),
+                    options.out / "value_regression.pth",
+                )
+                (options.out / "value_metrics.json").write_text(
+                    json.dumps(trainer.metrics(), indent=2)
+                )
+            restored = torch.load(checkpoint, map_location="cpu")
+            model.load_state_dict(restored["model_state_dict"], strict=True)
+            if options.validate:
+                from models.utils.training import train_runtime as runtime
+
+                args.train_full_cloud_val_frames = options.validate
+                directories = runtime._limit_training_seq_dirs(
+                    runtime.collect_seq_dirs2(args.input_dir, dataset_name=args.dataname), args
+                )
+                datasets = [(d, runtime.PlyDirDataset(args, d)) for d in directories]
+                # Exactly the same sequence-balanced files for both versions.
+                boundary = int(args.train_frames_per_sequence)
+                groups = [
+                    [(dataset, str(Path(p).resolve())) for p in dataset.all_files[boundary:]]
+                    for _, dataset in datasets
+                ]
+                records = [
+                    group[depth]
+                    for depth in range(options.validate)
+                    for group in groups
+                    if depth < len(group)
+                ][: options.validate]
+                args._fixed_full_cloud_validation_records = tuple(records)
+                args._fixed_full_cloud_validation_train_paths = tuple(
+                    str(Path(p).resolve())
+                    for _, dataset in datasets
+                    for p in dataset.all_files[:boundary]
+                )
+                validation = runtime.run_episode_full_cloud_validation(
+                    model=model,
+                    args=args,
+                    loss=loss,
+                    writer=writer,
+                    seq_datasets=datasets,
+                    episode=0,
+                    global_step=options.steps,
+                    use_cuda=not args.cpu,
+                    use_amp=False,
+                    amp_dtype=torch.float16,
+                )
+                (options.out / "fixed_validation.json").write_text(json.dumps(validation, indent=2))
+                (options.out / "validation_measurements.json").write_text(
+                    json.dumps(getattr(args, "_autonomous_validation_measurements", []), indent=2)
+                )
+            (options.out / "completed.json").write_text(
+                json.dumps(
+                    dict(
+                        steps=(len((options.out / "gradients.jsonl").read_text().splitlines())
+                               if (options.out/'gradients.jsonl').exists() else 0),
+                        requested_step_limit=options.steps,
+                        elapsed_seconds=time.perf_counter() - started,
+                        seed=options.seed,
+                        frozen_frame_and_weights=bool(options.fixed_frame_audit),
+                        source_root=str(options.source_root),
+                        cuda_peak_allocated_mib=torch.cuda.max_memory_allocated() / 2 ** 20,
+                    )
+                )
+            )
+            return result
+        finally:
+            torch.optim.Adam.step = original_adam
+            training.capture_joint_policy_gradients = original_capture
+            training.restore_joint_policy_gradients = original_restore
+            training.clip_model_gradients = original_clip
+
+    training.train = run
+    argv = [
+        "train.py",
+        "--test_route",
+        str(not options.main_route),
+        "--dataname",
+        "8i",
+        "--seed",
+        str(options.seed),
+        "--max_train_steps",
+        str(options.steps),
+        "--log_root",
+        str(options.out / "log"),
+        "--out_path",
+        str(options.out / "checkpoints"),
+        "--surrogate_pretrained_root",
+        str(options.out / "surrogate_registry"),
+        "--mail_notify",
+        "false",
+    ]
+    if options.disable_patch:argv += ['--conditional_patch_enabled','false']
+    if options.episode_steps:
+        argv += [
+            "--train_fixed_episode_frames",
+            str(options.episode_steps),
+            "--episodes",
+            "1",
+            "--train_until_converged",
+            "false",
+            "--train_full_cloud_val_frames",
+            "4",
+        ]
+    for flag, folder in [
+        ("point_transformer_feature_disk_cache_dir", "features"),
+        ("sparsepcgc_actual_gt_disk_cache_dir", "actual_gt"),
+        ("exact_teacher_cache_root", "exact"),
+        ("heuristic_guidance_online_cache_dir", "online"),
+        ("heuristic_guidance_tensor_disk_cache_dir", "tensors"),
+        ("structure_fixed_disk_cache_dir", "structure"),
+        ("surrogate_pretrain_cache_dir", "surrogate"),
+        ("sparsepcgc_tmp_dir", "tmp"),
+    ]:
+        argv += ["--" + flag, str(options.out / "cache" / folder)]
+    (options.out / "command.json").write_text(json.dumps(argv, indent=2))
+    sys.argv = argv
+    os.chdir(ROOT)
+    training.main()
+
+
+if __name__ == "__main__":
+    main()
