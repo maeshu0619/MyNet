@@ -25,12 +25,13 @@ class ConditionalProgress:
         self.shared_lr_factor = 1.0
 
     def distribution(self):
+        scale=float(getattr(self,'priority_cost_scale',1.))
         priority = np.asarray(
             [
                 1.0
                 + max(
-                    float(np.mean(v)) if v else 3.0,
-                    float((self.validation[c] or {}).get("fixed_objective") or 0.0),
+                    (float(np.mean(v))*scale) if v else 3.0,
+                    float((self.validation[c] or {}).get("fixed_objective") or 0.0)*scale,
                     0.0,
                 )
                 for c, v in enumerate(self.costs)
@@ -81,11 +82,20 @@ class ConditionalProgress:
             * max(geometry - float(getattr(args, "cp_tau_geom", 0.0)), 0.0)
             + float(getattr(args, "conditional_decoded_quality_weight", 1.0)) * penalty
         )
+        rd=getattr(args,'_conditional_rd_result',None) if getattr(args,'conditional_rd_mode','legacy')!='legacy' else None
+        if rd is not None:
+            from .conditional_rd_objective import training_scale
+            self.priority_cost_scale=training_scale(args)
+            cost=float(rd['cost'])
+            penalty=0. if rd['quality_ok'] else max(max(rd['quality_violation']),1e-30)
         self.costs[c].append(cost)
         if actual < 0.0 and cost < 0.0 and penalty == 0.0:
             self.discoveries[c] += 1
         key = self.key(args, c)
         old = self.references.get(key)
+        if old is not None and rd is not None and old.get('rd_components'):
+            comp=old['rd_components']
+            old['cost']=comp['rd_loss']+comp['geometry_cost']+float(np.dot(rd['dual'],np.maximum(comp['quality_violation'],0.)))
         # A complete measured action is an exploratory state, even when
         # its current total RD remains positive. This is NOT self-imitation.
         if old is None or cost < old["cost"]:
@@ -93,6 +103,7 @@ class ConditionalProgress:
                 cost=cost,
                 compression=actual,
                 geometry=geometry,
+                rd_components=({k:rd[k] for k in ('rd_loss','geometry_cost','quality_violation')} if rd is not None else None),
                 packed_action=zlib.compress(
                     json.dumps(debug["_joint_action"], separators=(",", ":")).encode(), 1
                 ),
@@ -110,7 +121,11 @@ class ConditionalProgress:
         value = result.get("fixed_objective")
         if value is None:
             return
-        if value < self.validation_best[c] - 0.02:
+        tolerance=0.02
+        if getattr(args,'conditional_rd_mode','legacy')!='legacy':
+            from .conditional_rd_objective import training_scale
+            tolerance/=training_scale(args)
+        if value < self.validation_best[c] - tolerance:
             self.validation_best[c] = value
             self.bad_checks[c] = 0
         elif self.optimizer_updates[c] >= int(args.conditional_broad_observations):
@@ -155,6 +170,11 @@ def neighbourhood(args, exact, training, candidate_ids):
     tracker = progress(args)
     stage = tracker.stage(c, args, training)
     result = dict(stage=stage, active=False, reason="condition_broad_or_missing_reference")
+    if bool(getattr(args,'conditional_joint_actor',False)):
+        # Base-prefix IDs do not describe an interleaved occupancy Plan.
+        # Never steer the new actor with a legacy, unexecuted incumbent.
+        result['reason']='joint_actor_uses_learned_state_not_legacy_prefix_reference'
+        return result
     if not training or stage["strength"] <= 0:
         return result
     old = tracker.references.get(tracker.key(args, c))

@@ -112,7 +112,7 @@ def where_prefix_log_prob(logits, order, attempted, phase, training, temperature
     return (weights[:attempted] - denominators[:attempted]).sum()
 
 
-def compute_joint_voxel_policy_loss(model, compression, geometry):
+def _legacy_joint_voxel_policy_loss(model, compression, geometry):
     """REINFORCE with separate real rate/geometry credit and a frame EMA.
 
     A zero control variate on first sight is NOT an encoded comparison. Its
@@ -274,6 +274,16 @@ def compute_joint_voxel_policy_loss(model, compression, geometry):
     return L_joint_policy.to(compression.dtype)
 
 
+
+def compute_joint_voxel_policy_loss(model, compression, geometry):
+    # Keep the original computation verbatim for main/False and legacy True.
+    if not (bool(getattr(model.args, 'multi_condition_training', False))
+            and getattr(model.args, 'conditional_rd_mode', 'legacy') != 'legacy'):
+        return _legacy_joint_voxel_policy_loss(model, compression, geometry)
+    from .conditional_rd_objective import policy_loss
+    return policy_loss(model, compression, geometry)
+
+
 def _host_scalars(values):
     """Transfer diagnostics once per device, preserving scalar/order arithmetic."""
     result, devices = [None] * len(values), {}
@@ -304,6 +314,7 @@ def clip_joint_gradients(model, max_norm):
         critic=('den6_candidate_critic', 'den6_candidate_proxy_critic', 'den6_plan_critic'))
     if bool(getattr(base.args,'multi_condition_training',False)):
         roles.update(patch_policy=('conditional_patch_policy',),
+            joint_actor=('conditional_joint_actor',),
             condition_where=('conditional_where_adapter',),condition_amount=('conditional_amount_adapter',))
     parameters = [p for p in model.parameters() if p.requires_grad and p.grad is not None]
     total_before = math.sqrt(sum(_host_scalars([

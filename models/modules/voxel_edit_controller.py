@@ -8412,7 +8412,35 @@ class VoxelEditController(nn.Module):
             from .conditional_plan_value import PairedStateFeatures
             if not hasattr(self, '_conditional_feature_builder'):
                 self._conditional_feature_builder = PairedStateFeatures()
-            if bool(getattr(self.args,'conditional_patch_enabled',True)):
+            if bool(getattr(self.args,'conditional_joint_actor',False)):
+                limits={op:min(int(point_count*self.args.test_route_max_operation_ratio),int(requested_counts[op])) for op in operations}
+                final_coords,counts,joint_lp,joint_entropy,primitives,audit=self.conditional_joint_actor.propose(
+                    voxel_coords,pools,debug['_joint_replay_logits'],limits,self.args,self.conditional_patch_policy.local_native,
+                    native_global=self._conditional_feature_builder.observation(self.args)[0])
+                # The old builder supplied learned proposal logits and Amount;
+                # its incumbent coordinates are not the joint actor's input.
+                debug['_joint_policy_log_prob']=joint_amount_lp+joint_native_lp+joint_lp
+                debug['_joint_entropy']=joint_amount['entropy']+joint_entropy
+                debug['_joint_where_position_log_prob']=joint_lp
+                debug['joint_credit_family']='joint_hierarchical'
+                debug['single_plan_shadow_teacher']['candidates']=primitives
+                debug['_joint_action']['patch_edits']=primitives
+                debug['_joint_action']['where_prefix_ids']={op:[] for op in operations}
+                debug['_joint_action']['joint_decisions']=audit['decisions']
+                debug['selected_counts']=counts
+                debug['selected_candidate_ids']=[c['candidate_id'] for c in primitives]
+                debug['selected_action_mask']=[int(counts[op]>0) for op in operations]
+                debug['selected_amount_ratios']={op:counts[op]/max(point_count,1) for op in operations}
+                debug['conditional_joint']=audit
+                debug['action_policy_role']='joint_hierarchical_individual_and_patch'
+                debug['legacy_selection_diagnostics_are_proposal_only']=True
+                debug['conditional_patch']=dict(regions=audit['regions'],accepted=len(audit['decisions']),conflicts=audit['rejected'])
+                debug['_actor_critic_selected_operation_ratio']=joint_lp.new_tensor(sum(counts.values())/max(point_count,1))
+                debug['no_op_selected']=not any(counts.values())
+                targets=[p for c in primitives if c['operation']=='Add' for p in c['add_coords']]
+                debug['selected_add_target_coords']=torch.as_tensor(targets,device=final_coords.device,dtype=torch.long).reshape(-1,3).T.contiguous().unsqueeze(0)
+                debug['plan_hash']=hashlib.sha256(final_coords.detach().cpu().numpy().tobytes()).hexdigest()
+            elif bool(getattr(self.args,'conditional_patch_enabled',True)):
                 import weakref
                 self.conditional_patch_policy._native_shared_ref=weakref.ref(self._conditional_feature_builder.local_context)
                 primitive=debug['single_plan_shadow_teacher']['candidates']
@@ -8443,6 +8471,30 @@ class VoxelEditController(nn.Module):
                 with torch.no_grad():
                     debug['conditional_predicted_components'] = ref.components(self._conditional_pair_features).cpu().tolist()[0]
                     debug['conditional_state_baseline']=ref.state_value(self._conditional_pair_features).cpu().tolist()[0]
+                    if getattr(ref,'include_d2',False):
+                        debug['conditional_rd_state_baseline']=float(ref.rd_state_value(self._conditional_pair_features).item())
+                alpha=float(getattr(self.args,'conditional_cv_alpha',0.))
+                if alpha>0 and bool(getattr(self.args,'conditional_joint_actor',False)) and self.training:
+                    from ..utils.training.conditional_rd_objective import predicted_cost
+                    actual_q=predicted_cost(self.args,debug['conditional_predicted_components'])
+                    aux_values=[];aux_log_probs=[]
+                    for stream in (1,2):
+                        aux,aux_counts,aux_lp,_,aux_primitives,_=self.conditional_joint_actor.propose(
+                            voxel_coords,pools,debug['_joint_replay_logits'],limits,self.args,self.conditional_patch_policy.local_native,stream=stream,
+                            native_global=self._conditional_feature_builder.observation(self.args)[0])
+                        aux_debug=dict(selected_counts=aux_counts,single_plan_shadow_teacher=dict(candidates=aux_primitives))
+                        with torch.no_grad():
+                            x=self._conditional_feature_builder(voxel_coords,aux,aux_debug,self.args)
+                            q=predicted_cost(self.args,ref.components(x).cpu().tolist()[0])
+                        aux_values.append(q);aux_log_probs.append(aux_lp)
+                    if actual_q is not None and all(v is not None for v in aux_values):
+                        # Independent conditional samples: Amount/Native were
+                        # already sampled. Correction acts on joint_lp only.
+                        debug['_conditional_cv_loss']=alpha*(-actual_q*joint_lp+
+                            (joint_lp.new_tensor(aux_values)*torch.stack(aux_log_probs)).mean())
+                        debug['conditional_cv']=dict(alpha=alpha,model_only_samples=2,actual_q=actual_q,aux_q=aux_values)
+                    else:
+                        debug['conditional_cv']=dict(alpha=0.,reason='invalid_uncalibrated_Q')
         return final_coords, debug
 
     def _scale_amount_downstream_grad(self, ratio, op_name=""):

@@ -28,7 +28,7 @@ def condition_index(args):
 class ConditionalPlanValue(nn.Module):
     """152 -> 128 -> 128 -> 5; total rate is an exact sum of part heads."""
 
-    def __init__(self, hidden=128):
+    def __init__(self, hidden=128, include_d2=False):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(FEATURE_DIM, hidden),
@@ -42,11 +42,17 @@ class ConditionalPlanValue(nn.Module):
         self.baseline = nn.Sequential(nn.Linear(63, 64), nn.SiLU(), nn.Linear(64, 3))
         nn.init.zeros_(self.baseline[-1].weight)
         nn.init.zeros_(self.baseline[-1].bias)
+        self.include_d2=bool(include_d2)
+        if self.include_d2:
+            self.d2_head=nn.Sequential(nn.Linear(FEATURE_DIM,64),nn.SiLU(),nn.Linear(64,1))
+            self.rd_baseline=nn.Sequential(nn.Linear(63,64),nn.SiLU(),nn.Linear(64,1))
+            nn.init.zeros_(self.rd_baseline[-1].weight);nn.init.zeros_(self.rd_baseline[-1].bias)
         self.register_buffer("regression_updates", torch.zeros((), dtype=torch.long))
         self.requires_grad_(False)
 
     def components(self, x):
         raw = self.net(x)
+        if self.include_d2:raw=torch.cat((raw,self.d2_head(x)),dim=-1)
         # AE=0 has no SLNE stream. This is a physical codec identity.
         mask = torch.ones_like(raw)
         mask[..., 1] = x[..., -2]
@@ -61,6 +67,9 @@ class ConditionalPlanValue(nn.Module):
     def state_value(self, x):
         # GT16 + immutable Native40 + baseline/condition7. No action inputs.
         return self.baseline(torch.cat((x[..., :16], x[..., 48:88], x[..., -7:]), -1))
+
+    def rd_state_value(self,x):
+        return self.rd_baseline(torch.cat((x[...,:16],x[...,48:88],x[...,-7:]),-1))
 
 
 class PairedStateFeatures:
@@ -347,10 +356,15 @@ class ConditionalValueTrainer:
                 ]
             ]
         )
+        if self.model.include_d2:
+            d2=100.*(float(mine['sparsepcgc_decoded_d2_mse'])/float(baseline['sparsepcgc_decoded_d2_mse'])-1.)
+            y=torch.cat((y,y.new_tensor([[d2]])),dim=1)
         # PRE-update predictions give an honest online/prequential metric.
         with torch.no_grad():
             pred = self.model.components(features.detach())
         self.records[c].append((pred.cpu().numpy()[0], y.cpu().numpy()[0]))
+        if self.model.include_d2:
+            y=torch.cat((y,y.new_tensor([[float(args._conditional_rd_result['cost'])]])),dim=1)
         identity = dict(
             frame=str(args._current_input_file),
             condition=c,
@@ -372,9 +386,10 @@ class ConditionalValueTrainer:
             state_target = torch.stack(
                 (target[:, :3].sum(1), target[:, 3], target[:, 4].clamp_min(0)), 1
             )
-            loss = F.smooth_l1_loss(prediction, target, beta=1.0) + F.smooth_l1_loss(
+            loss = F.smooth_l1_loss(prediction, target[:,:prediction.shape[1]], beta=1.0) + F.smooth_l1_loss(
                 self.model.state_value(x), state_target, beta=1.0
             )
+            if self.model.include_d2:loss=loss+F.smooth_l1_loss(self.model.rd_state_value(x).flatten(),target[:,-1],beta=1.)
             before = [p.detach().clone() for p in self.model.parameters()]
             loss.backward()
             self.last_grad = float(torch.nn.utils.clip_grad_norm_(self.model.parameters(), 10.0))
@@ -438,4 +453,24 @@ class ConditionalValueTrainer:
                 ranking_accuracy=None,
                 ranking_reason="requires matched same-frame action pairs",
             )
+            component_correlations=[]
+            for j in range(target.shape[1]):
+                component_correlations.append(float(np.corrcoef(pred[:,j],target[:,j])[0,1])
+                    if len(rows)>2 and pred[:,j].std()>1e-8 and target[:,j].std()>1e-8 else None)
+            result[str(CONDITIONS[c])]['component_correlations']=component_correlations
+            # Same MODEL VERSION, exact input/condition/native observation.
+            # This is an in-buffer fit diagnostic, NOT held-out rank accuracy.
+            recent=list(self.replay.recent[c])[-64:]
+            if len(recent)>1:
+                device=next(self.model.parameters()).device
+                with torch.no_grad():scores=self.model.components(torch.cat([r[0] for r in recent]).to(device))[:,:3].sum(1).cpu().numpy()
+                truth=np.asarray([r[1][0,:3].sum().item() for r in recent])
+                pairs=[]
+                for i in range(len(recent)):
+                    for j in range(i):
+                        x,y=recent[i][2],recent[j][2]
+                        if (x['frame'],x['native_observation'])==(y['frame'],y['native_observation']) and abs(truth[i]-truth[j])>1e-9:
+                            pairs.append((scores[i]-scores[j])*(truth[i]-truth[j])>0)
+                result[str(CONDITIONS[c])]['in_buffer_matched_pairs']=len(pairs)
+                result[str(CONDITIONS[c])]['in_buffer_matched_ranking']=float(np.mean(pairs)) if pairs else None
         return result

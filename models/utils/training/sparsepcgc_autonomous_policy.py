@@ -209,6 +209,9 @@ def validation_measurement(args, loss, frame, actual_percent, geometry):
     if bool(getattr(args,'multi_condition_training',False)):
         result['decoded_d1_mse'] = float(args._conditional_last_measurement['sparsepcgc_decoded_d1_mse'])
         result['baseline_decoded_d1_mse'] = float(args._conditional_last_baseline['sparsepcgc_decoded_d1_mse'])
+        if getattr(args,'conditional_rd_mode','legacy')!='legacy':
+            result['decoded_d2_mse']=float(args._conditional_last_measurement['sparsepcgc_decoded_d2_mse'])
+            result['baseline_decoded_d2_mse']=float(args._conditional_last_baseline['sparsepcgc_decoded_d2_mse'])
     return result
 
 

@@ -96,6 +96,7 @@ def build_optimizer_and_scheduler(model, args, writer):
     )
     if bool(getattr(args,'multi_condition_training',False)):
         online_decision_tokens+=('actuator.conditional_patch_policy.','actuator.conditional_where_adapter.')
+        online_decision_tokens+=('actuator.conditional_joint_actor.',)
         online_amount_tokens+=('actuator.conditional_amount_adapter.',)
     from models.utils.pointcloud.geometry_octree import is_geometry_octree
     if is_geometry_octree(args) and getattr(args, 'geometry_octree_joint_policy', True):

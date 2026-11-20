@@ -44,7 +44,7 @@ def encode_condition(encoder, request):
     # MPEG point-to-point symmetric worst-direction MSE, peak=3*resolution².
     # D2 is deliberately not invented; full evaluation uses pc_error + normals.
     psnr = 10.*math.log10(3.*peak**2/d1) if d1 > 0 else float('inf')
-    return dict(file_size=total, point_count=len(geometry['source']),
+    result = dict(file_size=total, point_count=len(geometry['source']),
                 sparsepcgc_sopa_main_bits=paths[0].stat().st_size*8,
                 sparsepcgc_slne_bits=int(ae_bytes)*8,
                 sparsepcgc_wrapper_bits=(len(side)-int(ae_bytes))*8,
@@ -54,3 +54,11 @@ def encode_condition(encoder, request):
                 sparsepcgc_condition=point, decoded_path=str(folder/'decoded.ply'),
                 sparsepcgc_rate_definition=native['rate_definition'],
                 encode_time=time.perf_counter()-started)
+    if settings.get('rd_measure_d2',False):
+        try:
+            from .conditional_rd_metrics import measure
+        except ImportError:
+            from conditional_rd_metrics import measure
+        result.update(measure(encoder,request,reference,folder/'decoded.ply'))
+        result['encode_time']=time.perf_counter()-started
+    return result

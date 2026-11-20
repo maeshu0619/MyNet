@@ -38,6 +38,13 @@ def main():
     parser.add_argument('--disable-patch',action='store_true')
     parser.add_argument('--fixed-frame-audit',action='store_true',
                         help='Same GT and reset model weights/RNG each step; gradient audit, not training')
+    parser.add_argument('--rd-mode',choices=['legacy','constrained','rd'])
+    parser.add_argument('--joint-actor',action='store_true')
+    parser.add_argument('--cv-alpha',type=float,default=0.)
+    parser.add_argument('--save-step-state',action='store_true')
+    parser.add_argument('--audit-frame-count',type=int,default=1)
+    parser.add_argument('--trace-codec-inputs',action='store_true')
+    parser.add_argument('--deterministic',action='store_true')
     options = parser.parse_args()
     options.out.mkdir(parents=True, exist_ok=False)
     if options.source_root:
@@ -51,6 +58,21 @@ def main():
     import torch
     import train as training
     from models.utils.training import optim_amp
+    if options.trace_codec_inputs:
+        import hashlib
+        import numpy as np
+        from models.utils.loss.actual_encoder import _SparsePCGCActualEncoder
+        original_encode=_SparsePCGCActualEncoder.encode_bits
+        def traced_encode(encoder,points):
+            array=points.detach().float().cpu().numpy().reshape(3,-1).T.copy()
+            canonical=np.unique(array,axis=0)
+            record=dict(step=int(getattr(encoder.args,'_global_train_step',-1)),points=len(array),
+                raw_sha=hashlib.sha256(array.tobytes()).hexdigest(),canonical_sha=hashlib.sha256(canonical.tobytes()).hexdigest(),
+                codec=encoder._codec_cache_fingerprint())
+            result=original_encode(encoder,points);record['bit']=result['bit']
+            with (options.out/'codec_inputs.jsonl').open('a') as stream:stream.write(json.dumps(record)+'\n')
+            return result
+        _SparsePCGCActualEncoder.encode_bits=traced_encode
 
     original_parse = training.parse_pugan_args
 
@@ -59,6 +81,9 @@ def main():
         # The legacy CLI declares --seed as float. Keep the requested integer
         # seed in this experiment without changing the ordinary training route.
         config.seed = int(options.seed)
+        if options.rd_mode is not None:config.conditional_rd_mode=options.rd_mode
+        if options.joint_actor:config.conditional_joint_actor=True
+        config.conditional_cv_alpha=options.cv_alpha
         return config
 
     training.parse_pugan_args = parse_with_integer_seed
@@ -84,6 +109,11 @@ def main():
             "actuator.conditional_patch_policy.region_amount.",
         ),
         patch_occupancy=("actuator.conditional_patch_policy.occupancy.",),
+        joint_actor=("actuator.conditional_joint_actor.",),
+        joint_region_encoder=("actuator.conditional_joint_actor.region_encoder.",),
+        joint_where=("actuator.conditional_joint_actor.region_where.","actuator.conditional_joint_actor.region_state.","actuator.conditional_joint_actor.site_where."),
+        joint_amount=("actuator.conditional_joint_actor.amount.","actuator.conditional_joint_actor.single_amount."),
+        joint_type=("actuator.conditional_joint_actor.arbitration.","actuator.conditional_joint_actor.direction."),
         condition_where=("actuator.conditional_where_adapter.",),
         condition_amount=("actuator.conditional_amount_adapter.",),
         feature_adapter=("point_transformer_feature_adapter.",),
@@ -135,7 +165,8 @@ def main():
             window=training.apply_epoch_file_window
             def repeat_frame(*a,**kw):
                 dataset=window(*a,**kw)
-                dataset.files=[dataset.files[0]]*len(dataset.files)
+                original=list(dataset.files)
+                dataset.files=[original[min((i//6)%max(options.audit_frame_count,1),len(original)-1)] for i in range(len(original))]
                 return dataset
             training.apply_epoch_file_window=repeat_frame
             forward=model.forward
@@ -256,6 +287,10 @@ def main():
             for role, params in selected.items():
                 record["modules"][role] = dict(clipped=norm(params))
             result = original_adam(optimizer, *a, **kw)
+            if options.save_step_state:
+                torch.save(dict(model={k:v.detach().cpu() for k,v in model.state_dict().items()},
+                    gradients={k:p.grad.detach().cpu() for k,p in model.named_parameters() if p.grad is not None},
+                    optimizer=optimizer.state_dict()),options.out/('step_%04d.pth'%int(args._global_train_step)))
             for role, params in selected.items():
                 change = math.sqrt(
                     sum(
@@ -395,6 +430,11 @@ def main():
         "false",
     ]
     if options.disable_patch:argv += ['--conditional_patch_enabled','false']
+    if options.deterministic:argv+=['--deterministic','true','--use_tf32','false']
+    if not options.source_root:
+        if options.rd_mode is not None:argv+=['--conditional_rd_mode',options.rd_mode]
+        if options.joint_actor:argv+=['--conditional_joint_actor','true']
+        if options.cv_alpha:argv+=['--conditional_cv_alpha',str(options.cv_alpha)]
     if options.episode_steps:
         argv += [
             "--train_fixed_episode_frames",

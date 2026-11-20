@@ -2625,6 +2625,12 @@ def train(model, args, loss, writer, plot, notifier=None):
                         # is supplied by the joint score-function loss below.
                         L_total = L_total + L_total.new_tensor(
                             args.conditional_decoded_quality_weight*args._conditional_quality_penalty)
+                        from models.utils.training.conditional_rd_objective import enabled as rd_enabled,training_scale
+                        if rd_enabled(args):
+                            # Forward is the measured RD objective. Backbone
+                            # Geometry derivatives use the matching rate units.
+                            legacy_differential=(L_total-L_total.detach())/training_scale(args)
+                            L_total=L_total.new_tensor(args._conditional_rd_result['cost'])+legacy_differential
                     online_policy_loss = policy_loss_fn(
                         online_policy_objective,
                         geometry=L_geom.detach(),

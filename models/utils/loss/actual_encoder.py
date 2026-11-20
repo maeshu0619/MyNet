@@ -1080,6 +1080,9 @@ class _SparsePCGCActualEncoder:
             payload['rate_semantics'] = schema
         if bool(getattr(self.args, 'multi_condition_training', False)):
             payload['rate_semantics'] = 'conditional_physical_MYSP0001_decoded_v1'
+            if getattr(self.args,'conditional_rd_mode','legacy')!='legacy':
+                payload['quality_semantics']='MPEG_D1_D2_GT_KNN16_v1'
+                payload['pc_error']=str(self.args.conditional_rd_pc_error)
         self._codec_fingerprint = hashlib.sha256(
             json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
@@ -1263,6 +1266,12 @@ class _SparsePCGCActualEncoder:
                     sp_checkpoint=str(self.args.sparsepcgc_ckptdir),
                     sp_sr_checkpoint=str(self.args.sparsepcgc_ckptdir_sr),
                     sp_ae_checkpoint=str(self.args.sparsepcgc_ckptdir_ae))
+                if (getattr(self.args,'conditional_rd_mode','legacy')!='legacy'
+                        and str(getattr(self.args,'trainORtest','train')).lower()=='train'):
+                    request['conditional_settings'].update(
+                        rd_measure_d2=True,
+                        rd_pc_error=str(self.args.conditional_rd_pc_error),
+                        rd_cache=os.path.join(self.args.sparsepcgc_tmp_dir,'rd_gt_metrics'))
             if codec_context_enabled(self.args) and getattr(self.args, '_native_codec_context_output', ''):
                 request['native_context_output'] = str(self.args._native_codec_context_output)
                 request['native_context_metadata'] = dict(self.args._native_codec_context_metadata)

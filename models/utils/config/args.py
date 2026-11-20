@@ -3614,6 +3614,16 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--legacy_route', default=False, type=str2bool, help='移行前のden6固定priorルートを明示的に再現する。test_routeとは併用しない')
     parser.add_argument('--conditional_decoded_quality_weight', default=1., type=float, help='実験ルート：Baseline比の復号後D1 MSE増加率[%%]に対するActual方策の重み')
     parser.add_argument('--conditional_value_lr', default=3e-4, type=float)
+    parser.add_argument('--conditional_rd_mode',default='legacy',choices=['legacy','constrained','rd'],
+        help='True only: opt-in measured D1/D2 constrained rate or training-baseline RD slopes. Legacy remains default until Actual quality and runtime improve')
+    parser.add_argument('--conditional_rd_quality_tolerance',default=0.,type=float)
+    parser.add_argument('--conditional_rd_dual_lr',default=.01,type=float)
+    parser.add_argument('--conditional_rd_pc_error',default=str(Path(__file__).resolve().parents[4]/'compress/octree/SparsePCGC/extension/pc_error_d'),type=str)
+    parser.add_argument('--conditional_joint_actor',default=False,type=str2bool,
+        help='True only: opt-in joint sparse hierarchical actor; enable after Actual ablation')
+    parser.add_argument('--conditional_joint_decisions',default=8,type=int)
+    parser.add_argument('--conditional_cv_alpha',default=0.,type=float,
+        help='Corrected action-dependent control variate; zero until variance benefit is measured')
     parser.add_argument('--conditional_value_batch_size', default=48, type=int)
     parser.add_argument('--conditional_value_update_interval', default=1, type=int,
         help='実験ルート: Actual教師の何Stepごとに条件均等Replay回帰を1回行うか。1で毎Step')
@@ -8142,6 +8152,13 @@ def parse_pugan_args(parser, file_day, file_time):
         args = configure_autonomous_search(args)
     args.multi_condition_training = bool(args.test_route)
     if args.multi_condition_training:
+        if (args.conditional_rd_quality_tolerance<0 or args.conditional_rd_dual_lr<0
+                or not 0<=args.conditional_cv_alpha<=1 or not 1<=args.conditional_joint_decisions<=128):
+            raise ValueError('Invalid conditional RD/control-variate configuration')
+        if args.conditional_rd_mode!='legacy' and not Path(args.conditional_rd_pc_error).is_file():
+            raise FileNotFoundError('D2 training requires --conditional_rd_pc_error')
+        if args.conditional_cv_alpha>0 and (not args.conditional_joint_actor or args.conditional_rd_mode=='legacy'):
+            raise ValueError('Q correction requires the joint actor and a measured D1/D2 RD objective')
         if (args.conditional_value_lr<=0 or not math.isfinite(args.conditional_value_lr)
                 or args.conditional_value_batch_size<6 or args.conditional_value_batch_size%6
                 or args.conditional_value_update_interval<1 or args.conditional_replay_per_condition<2
@@ -8162,6 +8179,8 @@ def parse_pugan_args(parser, file_day, file_time):
         # pretrained Surrogate. Never overwrite or misload a single-rate model.
         args.surrogate_pretrained_root = str(Path(args.surrogate_pretrained_root)/'conditional_v1')
         args.surrogate_pretrained_root = str(Path(args.surrogate_pretrained_root)/'paired_context_v3')
+        if args.conditional_rd_mode!='legacy':
+            args.surrogate_pretrained_root=str(Path(args.surrogate_pretrained_root)/'decoded_d2_rd_v2')
         args.surrogate_pretrain_cache_dir = str(Path(args.surrogate_pretrain_cache_dir)/'conditional_v1')
         args.sparsepcgc_cpu_actual_overlap = False
     return args

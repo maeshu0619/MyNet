@@ -85,6 +85,10 @@ def prepare_quality_credit(args, loss, cache_key):
 
 def record_step(args, model, loss, cache_key, geometry, writer):
     baseline, mine, penalty = prepare_quality_credit(args, loss, cache_key)
+    from .conditional_rd_objective import enabled as rd_enabled, objective
+    if rd_enabled(args):
+        args._conditional_rd_result=objective(args,baseline,mine,float(geometry.detach()),training=True)
+        writer.write('ConditionalRDObjective: '+json.dumps(args._conditional_rd_result))
     debug = (model.last_actuator_voxel_state or {}).get('ana_den6_exact_residual_plan_debug', {})
     counts = debug.get('selected_counts', {})
     if hasattr(loss, 'conditional_value_trainer'):
@@ -120,6 +124,10 @@ def record_step(args, model, loss, cache_key, geometry, writer):
                   surrogate_step=int(loss._surrogate_step),
                   gradient_quality_source='Actual decoded D1, score-function joint policy')
     result['condition_probability']=float(getattr(args,'_conditional_selection_probability',1./6))
+    if rd_enabled(args):
+        result['rd_objective']=dict(args._conditional_rd_result)
+        result['baseline_d2_mse']=baseline['sparsepcgc_decoded_d2_mse']
+        result['mine_d2_mse']=mine['sparsepcgc_decoded_d2_mse']
     result['objective_importance_weight']=float(getattr(args,'_conditional_importance_weight',1.))
     if enabled(args):
         from .conditional_progress import progress
@@ -167,8 +175,15 @@ def validate_all_conditions(validation, **kwargs):
         aggregate['decoded_quality_ok']=bool(measurements) and all(
             r.get('decoded_d1_mse',float('inf'))<=r.get('baseline_decoded_d1_mse',float('-inf'))
             for r in measurements)
+        if getattr(args,'conditional_rd_mode','legacy')!='legacy':
+            aggregate['decoded_quality_ok']=aggregate['decoded_quality_ok'] and all(
+                r.get('decoded_d2_mse',float('inf'))<=r.get('baseline_decoded_d2_mse',float('-inf'))
+                for r in measurements)
         return aggregate
     finally:
         set_condition(args,previous)
         args._autonomous_validation_measurements = measurements
         args._inside_condition_validation = False
+        if getattr(args,'conditional_rd_mode','legacy')!='legacy':
+            from .conditional_rd_objective import plot_trace
+            plot_trace(args,episode)

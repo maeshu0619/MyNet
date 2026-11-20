@@ -5148,6 +5148,7 @@ def joint_policy_parameters(model):
     )
     if bool(getattr(getattr(base_model,'args',None),'multi_condition_training',False)):
         modules=modules+(getattr(actuator,'conditional_patch_policy',None),
+            getattr(actuator,'conditional_joint_actor',None),
             getattr(actuator,'conditional_where_adapter',None),getattr(actuator,'conditional_amount_adapter',None))
     params = []
     seen = set()
@@ -6620,6 +6621,7 @@ def run_episode_full_cloud_validation(
     values = []
     geometry_values = []
     decoded_quality_penalties = []
+    conditional_rd_costs = []
     geometry_edit_penalties = []
     sample_names = []
     was_training = bool(model.training)
@@ -6830,8 +6832,11 @@ def run_episode_full_cloud_validation(
                         values.append(float(value))
                         if bool(getattr(args, 'multi_condition_training', False)):
                             from .compression_conditions import prepare_quality_credit
-                            _, _, decoded_penalty = prepare_quality_credit(args, loss, cache_key)
+                            baseline_rd, mine_rd, decoded_penalty = prepare_quality_credit(args, loss, cache_key)
                             decoded_quality_penalties.append(decoded_penalty)
+                            from .conditional_rd_objective import enabled as rd_enabled,objective
+                            if rd_enabled(args):
+                                conditional_rd_costs.append(objective(args,baseline_rd,mine_rd,float(validation_geometry_value),training=False)['cost'])
                         sample_names.append(os.path.basename(str(file_path)))
                         if validation_geometry_value is not None:
                             if autonomous_validation:
@@ -6885,6 +6890,9 @@ def run_episode_full_cloud_validation(
         if len(decoded_quality_penalties) != len(values):
             raise RuntimeError('Incomplete decoded-quality fixed validation')
         fixed_objective += args.conditional_decoded_quality_weight*sum(decoded_quality_penalties)/len(decoded_quality_penalties)
+        if getattr(args,'conditional_rd_mode','legacy')!='legacy':
+            if len(conditional_rd_costs)!=len(values):raise RuntimeError('Incomplete RD validation')
+            fixed_objective=sum(conditional_rd_costs)/len(conditional_rd_costs)
     writer.write(
         "FullCloudValidationSummary: "
         f"policy={str(diagnostic_policy_override or 'network')}, "
