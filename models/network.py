@@ -245,6 +245,9 @@ class Network(nn.Module):
                     if getattr(args,'conditional_joint_policy','legacy')=='budgeted':
                         from .modules.budgeted_joint_actor import BudgetedJointActor
                         self.actuator.conditional_joint_actor=BudgetedJointActor()
+                        if bool(getattr(args,'conditional_operation_conditioning',False)):
+                            from .modules.conditional_patch_policy import OperationConditionedPatchHeads
+                            self.actuator.conditional_joint_actor.operation_context=OperationConditionedPatchHeads()
                     else:
                         from .modules.conditional_joint_actor import ConditionalJointActor
                         self.actuator.conditional_joint_actor=ConditionalJointActor()

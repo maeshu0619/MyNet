@@ -534,6 +534,10 @@ class _SparsePCGCActualEncoder:
         self._stderr_file.write("CMD: " + " ".join(cmd) + "\n")
 
         env = os.environ.copy()
+        if bool(getattr(self.args,'multi_condition_training',False)):
+            cache=os.path.abspath(self.args.sparsepcgc_actual_gt_disk_cache_dir or self.args.log_root)
+            env.setdefault('TORCH_EXTENSIONS_DIR',os.path.join(cache,'torch_extensions',hashlib.sha256(cmd[0].encode()).hexdigest()[:12]))
+            os.makedirs(env['TORCH_EXTENSIONS_DIR'],exist_ok=True)
         env.setdefault("OMP_NUM_THREADS", str(max(int(getattr(self.args, "sparsepcgc_omp_threads", 12)), 1)))
         env_prefix = self._direct_env_prefix(cmd)
         if env_prefix is not None:
@@ -1275,7 +1279,7 @@ class _SparsePCGCActualEncoder:
                     request['conditional_settings'].update(
                         rd_measure_d2=True,
                         rd_pc_error=str(self.args.conditional_rd_pc_error),
-                        rd_cache=os.path.join(self.args.sparsepcgc_tmp_dir,'rd_gt_metrics'))
+                        rd_cache=os.path.abspath(os.path.join(self.tmp_root or self.args.sparsepcgc_actual_gt_disk_cache_dir or self.args.log_root,'rd_gt_metrics')))
             if codec_context_enabled(self.args) and getattr(self.args, '_native_codec_context_output', ''):
                 request['native_context_output'] = str(self.args._native_codec_context_output)
                 request['native_context_metadata'] = dict(self.args._native_codec_context_metadata)

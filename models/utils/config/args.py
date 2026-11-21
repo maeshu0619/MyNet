@@ -3632,6 +3632,8 @@ def parse_pugan_args(parser, file_day, file_time):
         help='True only: opt-in measured D1/D2 constrained rate or training-baseline RD slopes. Legacy remains default until Actual quality and runtime improve')
     parser.add_argument('--conditional_rd_quality_tolerance',default=0.,type=float)
     parser.add_argument('--conditional_rd_dual_lr',default=.01,type=float)
+    parser.add_argument('--conditional_operation_conditioning', default=False, type=str2bool, help='True-only zero-initialized operation identity for shared Patch heads; False keeps legacy architecture')
+    parser.add_argument('--conditional_marginalize_unused_regions', default=True, type=str2bool, help='True: credit only the visited Patch ranking prefix; False reproduces previous credit')
     parser.add_argument('--conditional_rd_pc_error',default=str(Path(__file__).resolve().parents[4]/'compress/octree/SparsePCGC/extension/pc_error_d'),type=str)
     parser.add_argument('--conditional_joint_actor',default=False,type=str2bool,
         help='True only: opt-in joint sparse hierarchical actor; enable after Actual ablation')
@@ -8167,6 +8169,24 @@ def parse_pugan_args(parser, file_day, file_time):
         args = configure_autonomous_search(args)
     args.multi_condition_training = bool(args.test_route)
     if args.multi_condition_training:
+        # Use only an installed, checksum-verified Release build of the same
+        # official metric. Explicit metric overrides and the False route stay intact.
+        if not _cli_option_was_provided('--conditional_rd_pc_error'):
+            import hashlib
+            import json
+            metric = _LOG_ROOT / 'mynet_tools/pc_error_v0.13.4_release'
+            manifest = Path(str(metric)+'.json')
+            if metric.is_file() and manifest.is_file():
+                try:
+                    verified = json.loads(manifest.read_text())
+                    bank = next(Path(args.conditional_rd_curve_root).glob('*.json'),None) if args.conditional_rd_curve_root else None
+                    compatible = bank is None or str(metric.resolve()) in json.loads(bank.read_text()).get('codec_sha256',{})
+                    if (compatible and verified['source_commit'] == 'f54b6ca30507c8fa594fe79ed9bf1cf0fed4985c'
+                            and hashlib.sha256(metric.read_bytes()).hexdigest() == verified['release_sha256']
+                            and hashlib.sha256(Path(args.conditional_rd_pc_error).read_bytes()).hexdigest() == verified['reference_sha256']):
+                        args.conditional_rd_pc_error = str(metric)
+                except (OSError, ValueError, KeyError):
+                    pass
         # A transient memory dip must not permanently move a long-running
         # experimental teacher onto CPU. Explicit user fallback stays available.
         if not _cli_option_was_provided('--sparsepcgc_auto_cpu_fallback'):

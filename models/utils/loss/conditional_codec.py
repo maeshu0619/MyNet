@@ -38,7 +38,21 @@ def encode_condition(encoder, request):
     gt_path=Path(request['conditional_gt']).resolve();stat=gt_path.stat()
     identity=(str(gt_path),stat.st_dev,stat.st_ino,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns)
     reference=cache.get(identity,lambda:np.asarray(o3d.io.read_point_cloud(str(gt_path)).points))
-    quality=reference.measure(geometry['decoded'],workers=2)
+    metrics = {}
+    if settings.get('rd_measure_d2',False):
+        try:
+            from .conditional_rd_metrics import measure
+        except ImportError:
+            from conditional_rd_metrics import measure
+        # Both consumers read immutable arrays/files. Keep their definitions,
+        # but overlap independent exact NN geometry and native MPEG D1/D2.
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            future=pool.submit(reference.measure,geometry['decoded'],workers=2)
+            metrics=measure(encoder,request,reference,folder/'decoded.ply')
+            quality=future.result()
+    else:
+        quality=reference.measure(geometry['decoded'],workers=2)
     d1=quality['d1']
     peak = float(settings['resolution'])
     # MPEG point-to-point symmetric worst-direction MSE, peak=3*resolution².
@@ -54,11 +68,6 @@ def encode_condition(encoder, request):
                 sparsepcgc_condition=point, decoded_path=str(folder/'decoded.ply'),
                 sparsepcgc_rate_definition=native['rate_definition'],
                 encode_time=time.perf_counter()-started)
-    if settings.get('rd_measure_d2',False):
-        try:
-            from .conditional_rd_metrics import measure
-        except ImportError:
-            from conditional_rd_metrics import measure
-        result.update(measure(encoder,request,reference,folder/'decoded.ply'))
-        result['encode_time']=time.perf_counter()-started
+    result.update(metrics)
+    result['encode_time']=time.perf_counter()-started
     return result

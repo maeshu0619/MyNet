@@ -5671,7 +5671,13 @@ def train(model, args, loss, writer, plot, notifier=None):
                 else:
                     en_step = time.time()
                 if log_this_step:
-                    print( f"Epi{episode + 1}/Epo{epoch + 1}/Step{step + 1}:" f"{en_step-st_step:.4f}s   |   " f"{datetime.datetime.now().strftime('%Y/%m/%d %H:%M:%S')}")
+                    console_timing = ''
+                    if bool(getattr(args, 'multi_condition_training', False)):
+                        from models.utils.training.conditional_step_timing import conditional_step_timing_suffix
+                        console_timing = conditional_step_timing_suffix(
+                            args, getattr(loss, 'last_compression_debug', {}),
+                            en_step-st_step, (episode, epoch), step)
+                    print( f"Epi{episode + 1}/Epo{epoch + 1}/Step{step + 1}:" f"{en_step-st_step:.4f}s   |   " f"{datetime.datetime.now().strftime('%Y/%m/%d %H:%M:%S')}" + console_timing)
                 amp_info["consecutive_amp_skips"] = int(consecutive_amp_skips)
                 full_cloud_meta_for_better = {
                     "enabled": True,

@@ -283,3 +283,36 @@ class ConditionalPatchPolicy(nn.Module):
                 network_only=True,
             ),
         )
+
+
+class OperationConditionedPatchHeads(nn.Module):
+    """Learn Add/Prune/Adjust residuals on the shared patch representation.
+
+    Zero initialization preserves every original logit. No stream costs,
+    hand-picked directions or desired edit ratios initialize these heads.
+    """
+    def __init__(self):
+        super().__init__()
+        with torch.random.fork_rng(devices=[]):
+            self.region=nn.Linear(48,3)
+            self.site=nn.Linear(5,3)
+            self.direction=nn.Linear(48,18)
+            for p in self.parameters():nn.init.zeros_(p)
+
+
+def conditioned_region_logits(actor,encoded,dynamic,operation):
+    value=actor.region_where(encoded).flatten()+actor.region_state(dynamic).flatten()
+    context=getattr(actor,'operation_context',None)
+    return value if context is None else value+context.region(encoded)[:,operation]
+
+
+def conditioned_site_logits(actor,inputs,operation):
+    value=actor.site_where(inputs).flatten()
+    context=getattr(actor,'operation_context',None)
+    return value if context is None else value+context.site(inputs)[:,operation]
+
+
+def conditioned_direction_logits(actor,encoded,operation):
+    value=actor.direction(encoded)[1:7]
+    context=getattr(actor,'operation_context',None)
+    return value if context is None else value+context.direction(encoded).reshape(3,6)[operation]

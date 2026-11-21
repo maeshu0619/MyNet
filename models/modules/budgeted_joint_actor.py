@@ -1,9 +1,7 @@
-"""True-only joint allocation with one owner of total Amount.
+"""True-only learned split of Amount-owned budgets into individual/patch edits.
 
-The existing Amount heads request operation budgets. This actor learns where
-to spend them (individual or 2/4/8 patches), never samples a second total count.
-Rejected patch transactions leave budget available to the learned individual
-Where distribution. Neither codec gains nor stored best actions order edits.
+Only visited permutation prefixes receive Actual credit. Rejected edits leave
+their budget available; no codec gain or stored plan orders the actions.
 """
 import hashlib
 import time
@@ -34,11 +32,15 @@ class BudgetedJointActor(ConditionalJointActor):
 
     def _propose(self, source, pools, logits, limits, args, native_lookup, native_global,operation_logits=None):
         from models.utils.training.joint_voxel_policy import where_prefix_log_prob
+        from .conditional_patch_policy import packed,conditioned_region_logits,conditioned_site_logits,conditioned_direction_logits
         from models.utils.training.conditional_progress import progress
         from .conditional_plan_value import condition_index
         started = time.perf_counter()
         rows = source[0].detach().cpu().T.numpy().astype(np.int64)
-        occupied = set(map(tuple, rows)); touched = set(); used = dict.fromkeys(OPS, 0)
+        # Compact exact occupancy avoids allocating three NumPy scalars and a
+        # tracked Python tuple for every input voxel on every Step.
+        from models.utils.pointcloud.packed_voxel_set import PackedVoxelSet
+        occupied = PackedVoxelSet(rows); touched = set(); used = dict.fromkeys(OPS, 0)
         lo, hi = rows.min(0), rows.max(0); span = np.maximum(hi-lo, 1)
         anchors = {tuple(rows[i]) for i in np.r_[rows.argmin(0), rows.argmax(0)]}
         native_global = np.zeros(40) if native_global is None else np.asarray(native_global)
@@ -57,12 +59,12 @@ class BudgetedJointActor(ConditionalJointActor):
             if self.training: lp=lp+d.log_prob(i); entropy=entropy+d.entropy()
             return int(i.detach().cpu())
 
-        def order(scores, count):
+        def order(scores, count, credit=True):
             nonlocal lp
             noise = -torch.log(-torch.log(torch.rand_like(scores).clamp(1e-7,1.-1e-7))) if self.training else 0.
             ids = torch.argsort(scores+temperature*noise, descending=True)
             ids = ids[torch.isfinite(scores[ids])]
-            if self.training: lp=lp+where_prefix_log_prob(scores,ids,count,1.,True,temperature)
+            if self.training and credit: lp=lp+where_prefix_log_prob(scores,ids,count,1.,True,temperature)
             return ids
 
         def accept(old, new, kind, width=None):
@@ -86,36 +88,37 @@ class BudgetedJointActor(ConditionalJointActor):
                         add_coords=[list(map(int,p)) for p in add],candidate_id='budgeted:'+hashlib.sha256(repr((op,item)).encode()).hexdigest()))
             return True
 
-        # Jointly sampled quotas precede all execution. Actual occupancy and
-        # shared budgets are updated after each accepted transaction.
         for op_index,op in enumerate(OPS):
             allocation_logits=self.allocation(inputs).reshape(3,5)
             level_logits=self.reference_level(inputs).reshape(3,3)
             fraction=(0.,.125,.25,.5,1.)[choose(allocation_logits[op_index])]
             width=(2,4,8)[choose(level_logits[op_index])]
             allocations[op]=dict(patch_fraction=fraction,reference_width=width,patch_budget=int(limits[op]*fraction))
-            # Discrete prior allocations are state, not a fictitious pathwise
-            # gradient. Later operations condition on the sampled joint split.
             inputs=inputs.clone();inputs[0,6+op_index]=fraction
         order_scores=self.arbitration(inputs)[0,:3]
         if operation_logits is not None:order_scores=order_scores+operation_logits.reshape(3).to(order_scores)
         op_order=order(order_scores,3).detach().cpu().tolist()
+        marginal=bool(getattr(args,'conditional_marginalize_unused_regions',True))
+        spatial_indexes={}
         for op_index in op_order:
             op=OPS[op_index];quota=allocations[op]['patch_budget'];width=allocations[op]['reference_width']
             if quota<=0: continue
             origins=np.unique(rows[np.linspace(0,len(rows)-1,min(len(rows),128),dtype=int)]//width*width,axis=0)
             # Sort once, then indexed local extraction (no dense 512-cell net).
-            from .conditional_patch_policy import packed
-            keys=packed(rows//width);sort=np.argsort(keys);keys=keys[sort]
+            if width not in spatial_indexes:
+                keys=packed(rows//width);sort=np.argsort(keys)
+                spatial_indexes[width]=(keys[sort],sort)
+            keys,sort=spatial_indexes[width]
             regions=[];features=[];occupancy_delta=[]
             for origin in origins:
                 a,b=np.searchsorted(keys,packed([origin//width])[0],side='left'),np.searchsorted(keys,packed([origin//width])[0],side='right')
-                local=rows[sort[a:b]];native=native_lookup(args,local)
+                local=rows[sort[a:b]]
                 if touched:
+                    changed_rows=np.asarray([p for p in touched if p in occupied],dtype=np.int64).reshape(-1,3)
                     current={tuple(p) for p in local if tuple(p) in occupied}
-                    current.update(p for p in touched if p in occupied and ((np.asarray(p)>=origin)&(np.asarray(p)<origin+width)).all())
+                    current.update(map(tuple,changed_rows[((changed_rows>=origin)&(changed_rows<origin+width)).all(1)]))
                     local=np.asarray(sorted(current),dtype=np.int64).reshape(-1,3)
-                    native=native_lookup(args,local) if len(local) else np.zeros(1)
+                native=native_lookup(args,local) if len(local) else np.zeros(1)
                 features.append(np.r_[(origin-lo)/span,np.log2(width)/3.,len(local)/width**3,
                     np.mean(native),np.std(native),np.min(native),np.max(native),
                     [len(np.unique(local//s,axis=0))/max(len(local),1) for s in (2,4,8)],condition,np.log1p(len(rows))/16.,native_global])
@@ -124,19 +127,20 @@ class BudgetedJointActor(ConditionalJointActor):
             encoded=self.region_encoder(source.new_tensor(np.asarray(features),dtype=torch.float32))
             remaining=encoded.new_tensor([max(limits[o]-used[o],0)/max(len(rows),1) for o in OPS])
             dynamic=torch.cat((encoded[:,:3]*remaining,encoded.new_tensor(occupancy_delta).reshape(-1,1)),dim=1)
-            region_scores=self.region_where(encoded).flatten()+self.region_state(dynamic).flatten()
-            ranks=order(region_scores,min(len(regions),int(getattr(args,'conditional_patch_max_regions',64))))
-            consumed=0
+            region_scores=conditioned_region_logits(self,encoded,dynamic,op_index)
+            ranks=order(region_scores,min(len(regions),int(getattr(args,'conditional_patch_max_regions',64))),not marginal)
+            consumed=0;visited=0
             for region_id in ranks[:int(getattr(args,'conditional_patch_max_regions',64))].detach().cpu().tolist():
                 if consumed>=quota:break
+                visited+=1
                 local=np.asarray([p for p in regions[region_id] if tuple(p) in occupied and tuple(p) not in touched and tuple(p) not in anchors],dtype=np.int64).reshape(-1,3)
                 if not len(local):continue
                 width_origin=local.min(0)//width*width
                 site=np.c_[(local-width_origin)/width,native_lookup(args,local),np.full(len(local),width/8.)]
-                scores=self.site_where(source.new_tensor(site,dtype=torch.float32)).flatten()
+                scores=conditioned_site_logits(self,source.new_tensor(site,dtype=torch.float32),op_index)
                 count=min(len(local),quota-consumed,max(limits[op]-used[op],0))
                 ids=order(scores,count)[:count].detach().cpu().tolist()
-                direction=choose(self.direction(encoded[region_id])[1:7])+1 if op!='Prune' else 0
+                direction=choose(conditioned_direction_logits(self,encoded[region_id],op_index))+1 if op!='Prune' else 0
                 shift=np.zeros(3,dtype=int)
                 if direction:shift[(direction-1)//2]=1 if direction%2 else -1
                 before=used[op]
@@ -145,6 +149,7 @@ class BudgetedJointActor(ConditionalJointActor):
                     attempts[op]+=1
                     accept([] if op=='Add' else [p],[] if op=='Prune' else [q],'patch',width)
                 consumed+=used[op]-before
+            if self.training and marginal: lp=lp+where_prefix_log_prob(region_scores,ranks,visited,1.,True,temperature)
         # The same learned individual distribution spends the remainder.
         # Failures never consume Amount; no greedy codec scoring or best Plan.
         for op_index in op_order:
@@ -155,7 +160,18 @@ class BudgetedJointActor(ConditionalJointActor):
                 candidate=pools[op][candidate_id];attempted+=1;attempts[op]+=1
                 accept(candidate.get('remove_coords',[]),candidate.get('add_coords',[]),'individual')
             if self.training: lp=lp+where_prefix_log_prob(scores,ranks,attempted,1.,True,temperature)
-        final=source.new_tensor(np.asarray(sorted(occupied)).T.copy()).unsqueeze(0)
+        # Re-sort just the changed occupancy with integer array keys, retaining
+        # exactly the canonical order of sorted(occupied), including no-op.
+        from models.utils.loss.autonomous_native_loader import lexicographic_unique_rows
+        changed=np.asarray(list(touched),dtype=np.int64).reshape(-1,3)
+        try:
+            stable=rows[~np.isin(packed(rows),packed(changed))] if len(changed) else rows
+            edited=np.asarray([p for p in touched if p in occupied],dtype=np.int64).reshape(-1,3)
+            result=np.concatenate((stable,edited))
+            canonical=lexicographic_unique_rows(result)
+            if canonical is None:canonical=np.unique(result,axis=0)
+        except ValueError:canonical=np.asarray(sorted(occupied))
+        final=source.new_tensor(canonical.T.copy()).unsqueeze(0)
         return final,used,lp,entropy,primitives,dict(regions=sum(d['kind']=='patch' for d in decisions),
             individual_choices=sum(d['kind']=='individual' for d in decisions),rejected=sum(rejected.values()),
             rejection_reasons=rejected,attempted=attempts,decisions=decisions,shared_budget=True,network_only=True,

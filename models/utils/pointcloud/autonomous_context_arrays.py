@@ -53,6 +53,7 @@ class RowIndex:
             self.lower=self.spans=None
             return
         self.keys,self.lower,self.spans=_keys(self.rows)
+        self.upper=self.rows.max(0)
         self.order=np.argsort(self.keys)
         self.sorted=self.keys[self.order]
 
@@ -64,7 +65,7 @@ class RowIndex:
             keys=queries.view(np.dtype((np.void,queries.shape[1]*8))).reshape(-1)
             in_range=np.ones(len(queries),dtype=bool)
         else:
-            in_range=((queries>=self.lower)&(queries<=self.rows.max(0))).all(1)
+            in_range=((queries>=self.lower)&(queries<=self.upper)).all(1)
             bounded=np.where(in_range[:,None],queries,self.lower)
             keys,_,_=_keys(bounded,self.lower,self.spans)
         position=np.searchsorted(self.sorted,keys)
@@ -163,7 +164,14 @@ def context_proposals_arrays(source,context_path,budget,seed=0,random_pools=None
                     add_coords=[row[3:].tolist()] if op!='Prune' else []))
             if typed and origin>=0:c['geometry_cost']=float(existing.geometry[int(origin)])
             remove,add=c.get('remove_coords',[]),c.get('add_coords',[])
-            payload=json.dumps([op,remove,add],separators=(',',':'))
+            if (typed or origin<0) and len(remove)<=1 and len(add)<=1:
+                # These are integer triples. Match compact json.dumps byte for
+                # byte without constructing 100k JSON encoder objects per GT.
+                r=('[[%d,%d,%d]]'%tuple(remove[0])) if remove else '[]'
+                a=('[[%d,%d,%d]]'%tuple(add[0])) if add else '[]'
+                payload='["'+op+'",'+r+','+a+']'
+            else:
+                payload=json.dumps([op,remove,add],separators=(',',':'))
             built.append(dict(c,candidate_id='ctx:'+hashlib.sha256(payload.encode()).hexdigest()[:24],
                 operation=op,pool_rank=index,rank_score=0.,heuristic_score=0.,
                 optimistic_gain_bits=float(gain),neighbor_bit_risk=0.,

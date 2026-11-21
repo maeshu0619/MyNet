@@ -8,6 +8,8 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import os
+import tempfile
 import numpy as np
 
 
@@ -23,17 +25,25 @@ def measure(encoder, request, reference, decoded):
     key=hashlib.sha256(repr(identity).encode()).hexdigest()
     root=Path(settings['rd_cache'])/key
     normals=root/'normals.ply';gt=root/'gt.ply'
-    if not normals.exists():
+    if not (normals.is_file() and gt.is_file() and (root/'provenance.json').is_file()):
         root.mkdir(parents=True,exist_ok=True)
         cloud=o3d.geometry.PointCloud();cloud.points=o3d.utility.Vector3dVector(reference.points.copy())
         cloud.estimate_normals(o3d.geometry.KDTreeSearchParamKNN(knn=16))
         n=np.asarray(cloud.normals).astype(np.float32)
         if not np.isfinite(n).all() or not np.allclose(np.linalg.norm(n,axis=1),1.,atol=1e-3):
             raise ValueError('GT normal estimation failed; no substitute D2 is produced')
-        if not gt.exists():write_geometry(gt,reference.points)
-        if not _ply_module().write_ply(str(normals),[reference.points,n],['x','y','z','nx','ny','nz']):
-            raise RuntimeError('Cannot persist canonical GT normals')
-        (root/'provenance.json').write_text(json.dumps(dict(identity=identity,estimated=True,knn=16,geometry_sha256=hashlib.sha256(reference.points.tobytes()).hexdigest())))
+        try:
+            with tempfile.TemporaryDirectory(dir=root,prefix='.preparing_') as staging:
+                pending_gt=Path(staging)/'gt.ply';pending_normals=Path(staging)/'normals.ply'
+                pending_metadata=Path(staging)/'provenance.json'
+                write_geometry(pending_gt,reference.points)
+                if not _ply_module().write_ply(str(pending_normals),[reference.points,n],['x','y','z','nx','ny','nz']):
+                    raise RuntimeError('Cannot persist canonical GT normals')
+                pending_metadata.write_text(json.dumps(dict(identity=identity,estimated=True,knn=16,geometry_sha256=hashlib.sha256(reference.points.tobytes()).hexdigest())))
+                os.replace(pending_gt,gt);os.replace(pending_normals,normals)
+                os.replace(pending_metadata,root/'provenance.json')
+        except OSError as error:
+            raise RuntimeError(f'RD GT cache write failed at {root}: {error}') from error
     folder=Path(request['output_dir'])
     cmd=[str(binary),'--fileA='+str(gt),'--fileB='+str(decoded),'--inputNorm='+str(normals),
          '--resolution='+str(settings['resolution']),'--singlePass=0','--hausdorff=1',

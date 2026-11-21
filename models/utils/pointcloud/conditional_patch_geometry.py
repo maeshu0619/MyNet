@@ -12,6 +12,12 @@ def compile_patch(before, after):
     """
     old, new = set(map(tuple, before)), set(map(tuple, after))
     removed, added = sorted(old - new), sorted(new - old)
+    # The joint actor executes single transactions even within a large
+    # reference patch. Avoid enumerating 27 neighbours for their exact match.
+    if len(removed) <= 1 and len(added) <= 1:
+        if removed and added and max(abs(a-b) for a,b in zip(removed[0],added[0])) <= 1:
+            return dict(Add=[], Prune=[], Adjust=[(removed[0],added[0])])
+        return dict(Add=added, Prune=removed, Adjust=[])
     moves = []
     remaining = set(added)
     pruned = []
