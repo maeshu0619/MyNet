@@ -14,6 +14,7 @@ def enabled(args):
 
 
 def training_scale(args):
+    if getattr(args,'conditional_rd_mode','legacy')=='rate_aux':return 1.
     return max(100. * float(args.w_com) * math.log(10.), 1.)
 
 
@@ -42,6 +43,8 @@ class ConditionalRDObjective:
         return result
 
     def evaluate(self, args, baseline, mine, geometry, training=False):
+        if getattr(args,'conditional_rd_mode','legacy')=='rate_aux':
+            return self.evaluate_rate_aux(args,baseline,mine,geometry,training)
         from models.modules.conditional_plan_value import condition_index
         c=condition_index(args)
         fields=('sparsepcgc_decoded_d1_mse','sparsepcgc_decoded_d2_mse')
@@ -88,6 +91,35 @@ class ConditionalRDObjective:
             self.updates[c]+=1
         return result
 
+    def evaluate_rate_aux(self,args,baseline,mine,geometry,training=False):
+        from .training_rd_curves import TrainingRDCurves
+        from models.modules.conditional_plan_value import condition_index
+        if not hasattr(self,'curve_bank'):self.curve_bank=TrainingRDCurves(getattr(args,'conditional_rd_curve_root',''))
+        if training:self.curve_bank.observe_training(args,baseline)
+        c=condition_index(args)
+        ratio=float(mine.get('file_size',mine.get('bit')))/float(baseline['bit'])
+        if not np.isfinite(ratio) or ratio<=0:raise ValueError('Invalid measured bit ratio')
+        raw=100.*(ratio-1.)
+        decoded=self.curve_bank.evaluate(args,mine)
+        rd=float(np.mean(list(decoded['values'].values()))) if decoded['available'] else 0.
+        violation=[float(mine['sparsepcgc_decoded_'+k+'_mse'])/float(baseline['sparsepcgc_decoded_'+k+'_mse'])-1. for k in ('d1','d2')]
+        g=float(args.cp_lambda_geom)*max(float(geometry)-float(getattr(args,'cp_tau_geom',0.)),0.)
+        cost=float(args.w_com)*raw+g+float(args.conditional_rd_aux_weight)*rd
+        known=dict(getattr(args,'_conditional_known_reference',dict(cost=0.,geometry=0.,rd_loss=0.)))
+        # No same-setting PSNR hinge and no minimum edit reward.
+        result=dict(mode='rate_aux',cost=cost,rd_loss=rd,raw_rd_loss=rd,actual_compression_percent=raw,
+            log_rate_ratio=math.log10(ratio),geometry_cost=g,quality_violation=violation,
+            quality_ok=bool((np.asarray(violation)<=0).all()),delta_psnr=(-10*np.log10(np.maximum(1+np.asarray(violation),1e-30))).tolist(),
+            slopes=[0.,0.],slope_sources=['explicit_training_GT_RD_curve']*2,dual=[0.,0.],
+            rd_reference=decoded,rd_aux_weight=float(args.conditional_rd_aux_weight),
+            known_no_edit_reference=known,reference_relative_cost=cost-float(known['cost']),
+            reference_relative_rd=rd-float(known['rd_loss']),
+            baseline_cost=0. if self.cost_ema[c] is None else self.cost_ema[c])
+        if training:
+            self.cost_ema[c]=cost if self.cost_ema[c] is None else .95*self.cost_ema[c]+.05*cost
+            self.updates[c]+=1
+        return result
+
 
 def objective(args, baseline, mine, geometry, training=False):
     from .conditional_progress import progress
@@ -102,6 +134,18 @@ def predicted_cost(args,prediction):
     from models.modules.conditional_plan_value import condition_index
     value=np.asarray(prediction,dtype=float);ratio=1.+value[:3].sum()/100.
     if len(value)<6 or not np.isfinite(value).all() or ratio<=0:return None
+    if args.conditional_rd_mode=='rate_aux':
+        from .training_rd_curves import TrainingRDCurves
+        baseline=getattr(args,'_conditional_q_gt_baseline',None)
+        if baseline is None or (value[[4,5]]<=-100.).any():return None
+        mine=dict(file_size=float(baseline['bit'])*ratio)
+        for i,k in ((4,'d1'),(5,'d2')):
+            mine['sparsepcgc_decoded_'+k+'_mse']=baseline['sparsepcgc_decoded_'+k+'_mse']*(1+value[i]/100.)
+        state=getattr(progress(args),'rd_objective',None)
+        bank=getattr(state,'curve_bank',None) or TrainingRDCurves(getattr(args,'conditional_rd_curve_root',''))
+        decoded=bank.evaluate(args,mine)
+        rd=float(np.mean(list(decoded['values'].values()))) if decoded['available'] else 0.
+        return float(args.w_com)*float(value[:3].sum())+float(args.cp_lambda_geom)*max(value[3]/150.-float(getattr(args,'cp_tau_geom',0.)),0.)+float(args.conditional_rd_aux_weight)*rd
     state=getattr(progress(args),'rd_objective',None)
     c=condition_index(args);dual=np.ones(2) if state is None else state.dual[c]
     slopes=[]
@@ -123,14 +167,16 @@ def policy_loss(model, compression, geometry):
     args=model.args;debug=model.last_actuator_voxel_state['ana_den6_exact_residual_plan_debug']
     rd=dict(args._conditional_rd_result)
     lp=debug['_joint_policy_log_prob'];zero=lp*0.
-    rd['baseline_cost']=float(debug.get('conditional_rd_state_baseline',rd['baseline_cost']))
+    if 'conditional_rd_state_baseline' in debug:
+        rd['baseline_cost']=float(debug['conditional_rd_state_baseline'])+float(rd.get('known_no_edit_reference',{}).get('cost',0.))
     scale=max(float(getattr(args,'heuristic_guidance_online_policy_backward_scale',1.)),1.)
     weight=max(float(getattr(args,'heuristic_guidance_online_policy_weight',1.)),0.)
     measured=float(compression.detach().float().mean())
     if not math.isclose(measured,100.*(10.**rd['log_rate_ratio']-1.),abs_tol=1e-4,rel_tol=1e-5):
         raise ValueError('RD teacher does not match this Actual policy Plan')
-    rate=weight*rd['log_rate_ratio']*lp/scale
-    other=weight*(rd['cost']-rd['log_rate_ratio']-rd['baseline_cost'])*lp/scale
+    rate_cost=float(args.w_com)*measured if rd.get('mode')=='rate_aux' else rd['log_rate_ratio']
+    rate=weight*rate_cost*lp/scale
+    other=weight*(rd['cost']-rate_cost-rd['baseline_cost'])*lp/scale
     decoded=weight*sum(max(v,0.)*w for v,w in zip(rd['quality_violation'],rd['dual']))*lp/scale
     entropy=-float(getattr(args,'heuristic_guidance_online_entropy_weight',.001))*float(debug['exploration_multiplier'])*debug['_joint_entropy']/scale/training_scale(args)
     correction=weight*debug.get('_conditional_cv_loss',zero)/scale
@@ -178,15 +224,16 @@ def plot_trace(args,episode):
     matplotlib.use('Agg')
     from matplotlib import pyplot as plt
     fig,axes=plt.subplots(3,1,figsize=(9,9),sharex=True)
-    for condition in sorted(set((r['condition']['scale_ae'],r['condition']['scale_sr']) for r in rows)):
+    for condition in sorted(set((r['condition']['scale_ae'],r['condition']['scale_sr'],r['condition']['voxel_size']) for r in rows)):
         groups={}
         for row in rows:
             c=row['condition']
-            if (c['scale_ae'],c['scale_sr'])!=condition or 'rd_objective' not in row:continue
+            if (c['scale_ae'],c['scale_sr'],c['voxel_size'])!=condition or 'rd_objective' not in row:continue
             ep=row['step']//max(int(args._fixed_episode_steps),1)+1
             groups.setdefault(ep,[]).append((row['actual_percent'],row['rd_objective']['rd_loss'],row['rd_objective']['cost']))
         x=sorted(groups)
         for j,ax in enumerate(axes):ax.plot(x,[np.mean(groups[k],axis=0)[j] for k in x],label=str(condition))
-    for ax,label in zip(axes,('Measured Actual C [%]','RD loss [log10 rate]','Constrained objective')):
+    rd_label='RD auxiliary [% equivalent GT rate]' if getattr(args,'conditional_rd_mode','legacy')=='rate_aux' else 'RD loss [log10 rate]'
+    for ax,label in zip(axes,('Measured Actual C [%]',rd_label,'Training objective')):
         ax.set_ylabel(label);ax.grid();ax.legend(fontsize=7)
     axes[-1].set_xlabel('Episode');fig.tight_layout();fig.savefig(output);plt.close(fig)

@@ -568,6 +568,12 @@ def log_compact_step_summary(
         ),
         _to_float(L_com, 0.0),
     )
+    if bool(getattr(args,'multi_condition_training',False)):
+        # compression_primary returns an already weighted objective; do not
+        # multiply it again or label 3*C as the raw Actual measurement.
+        raw_lcom=_first_value(comp_debug,('actual_total_bit_percent','actual_bit_percent_raw','actual_bit_percent'),raw_lcom)
+        weighted_com=float(getattr(args,'w_com',1.))*_to_float(raw_lcom,0.)
+        weighted_geom=float(getattr(args,'cp_lambda_geom',150.))*max(_to_float(L_geom,0.)-float(getattr(args,'cp_tau_geom',0.)),0.)
     raw_geom = _first_value(geom_debug, ("value", "hard", "weighted"), _to_float(L_geom, 0.0))
     sparse_raw = _first_value(
         comp_debug,

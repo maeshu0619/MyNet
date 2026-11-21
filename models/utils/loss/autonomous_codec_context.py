@@ -61,6 +61,7 @@ def prepare_codec_context(args, loss, gt_xyz, cache_key):
     fingerprint = encoder._codec_cache_fingerprint()
     from ..pointcloud.autonomous_context_proposals import canonical_voxel_sha
     rows = gt_xyz[0].T.detach().to(device='cpu', dtype=torch.float64 if conditional else torch.int64).numpy()
+    original_rows=rows
     if conditional:
         # The pool operates on codec-grid voxel coordinates. Keep its input
         # identity in that frame; actual encode still receives raw coordinates.
@@ -92,6 +93,14 @@ def prepare_codec_context(args, loss, gt_xyz, cache_key):
         loss._store_cached_actual_gt(cache_key, stats)
         encoded = True
     args._autonomous_native_context_path = str(path)
+    if conditional and getattr(args,'conditional_rd_mode','legacy')=='rate_aux':
+        # Immutable GT-only statistics for a same-unit Q control variate.
+        # They precede this action and cannot contain its Actual outcome.
+        args._conditional_q_gt_baseline=dict(loss._get_cached_actual_gt(cache_key))
+        if str(getattr(args,'trainORtest','train')).lower()=='train':
+            from ..training.quantization_reference import prepare_reference
+            prepare_reference(args,loss,original_rows,rows,args._conditional_q_gt_baseline,
+                training=not bool(getattr(args,'_inside_condition_validation',False)))
     args._autonomous_native_context_debug = dict(gt_encoded=encoded, context_file=str(path),
         prepare_seconds=time.perf_counter()-started, scale=2**sr)
     return str(path)

@@ -163,7 +163,8 @@ class Network(nn.Module):
                 self.compression_condition_adapter = CompressionConditionAdapter(structure_dim)
             from .modules.conditional_plan_value import ConditionalPlanValue
             with torch.random.fork_rng(devices=[], enabled=True):
-                self.conditional_plan_value = ConditionalPlanValue(include_d2=getattr(args,'conditional_rd_mode','legacy')!='legacy')
+                self.conditional_plan_value = ConditionalPlanValue(include_d2=getattr(args,'conditional_rd_mode','legacy')!='legacy',
+                    fixed_wrapper=getattr(args,'conditional_value_rate_fit','components')=='head_total')
         hidden_dim = int(getattr(self.args, "structure_hidden_dim", 96)) # 構造診断・方策選択モジュール内部の隠れ層次元
         self.point_transformer_node_features = bool(
             getattr(self.args, "point_transformer_node_features", True)
@@ -241,8 +242,12 @@ class Network(nn.Module):
             with torch.random.fork_rng(devices=[],enabled=True):
                 self.actuator.conditional_patch_policy=ConditionalPatchPolicy()
                 if bool(getattr(args,'conditional_joint_actor',False)):
-                    from .modules.conditional_joint_actor import ConditionalJointActor
-                    self.actuator.conditional_joint_actor=ConditionalJointActor()
+                    if getattr(args,'conditional_joint_policy','legacy')=='budgeted':
+                        from .modules.budgeted_joint_actor import BudgetedJointActor
+                        self.actuator.conditional_joint_actor=BudgetedJointActor()
+                    else:
+                        from .modules.conditional_joint_actor import ConditionalJointActor
+                        self.actuator.conditional_joint_actor=ConditionalJointActor()
                 self.actuator.conditional_where_adapter=nn.ParameterList([nn.Parameter(torch.zeros(6)) for _ in range(6)])
                 conditional_bins=len(self.actuator._algorithmic_amount_bin_values_from_args(args))+1
                 self.actuator.conditional_amount_adapter=nn.ParameterList([nn.Parameter(torch.zeros(3*conditional_bins+3)) for _ in range(6)])

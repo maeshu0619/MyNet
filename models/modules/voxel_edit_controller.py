@@ -4007,7 +4007,14 @@ class VoxelEditController(nn.Module):
                         # std reached 96.8 within 200 steps and worsened fixed
                         # RD.  Detached pool scaling keeps its ordering while a
                         # bounded transform prevents that magnitude feedback.
+                        sparse_direction=bool(getattr(self.args,'multi_condition_training',False))
                         direction_logit = move_logits.float()
+                        if sparse_direction:
+                            # Center/scale over DIRECTIONS independently at
+                            # each point. Unreferenced points cannot influence
+                            # any candidate; gather first rather than retaining
+                            # several full [B,26,N] intermediate tensors.
+                            direction_logit=direction_logit.index_select(2,source[valid])
                         direction_logit = (
                             direction_logit
                             - direction_logit.mean(dim=1, keepdim=True)
@@ -4023,7 +4030,8 @@ class VoxelEditController(nn.Module):
                         )
                         network_score[valid] = (
                             move_score[0, 0].index_select(0, source[valid]).float()
-                            + direction_residual[0, direction[valid], source[valid]]
+                            + direction_residual[0, direction[valid],
+                                torch.arange(int(valid.sum()),device=source.device) if sparse_direction else source[valid]]
                         )
                         scored_mask[valid] = True
             else:
@@ -6948,7 +6956,10 @@ class VoxelEditController(nn.Module):
                 context_head=self.geometry_joint_context, random_only=diagnostic_policy == 'random_safe')
             (selected, removes, adds, true_add_targets, selected_counts,
              joint_where_log_prob, joint_where_entropy, joint_geometry_audit) = joint_geometry_result
-        for operation in (() if geometry_joint else operation_order):
+        budgeted_joint = (bool(getattr(self.args,'multi_condition_training',False))
+            and bool(getattr(self.args,'conditional_joint_actor',False))
+            and getattr(self.args,'conditional_joint_policy','legacy')=='budgeted')
+        for operation in (() if geometry_joint or budgeted_joint else operation_order):
             for candidate_index in ordered_indices[operation]:
                 if selected_counts[operation] >= requested_counts[operation]:
                     break
@@ -6976,7 +6987,7 @@ class VoxelEditController(nn.Module):
                 selected_counts[operation] += 1
 
         # 衝突で要求数に届かなくても別pattern探索は行わず、同じsample内の到達planを使う。
-        if sum(selected_counts.values()) <= 0 and not no_op_selected:
+        if sum(selected_counts.values()) <= 0 and not no_op_selected and not budgeted_joint:
             raise RuntimeError(
                 "ana_den6 onlineの1sample planで有効候補を1件も選べない: "
                 f"requested={requested_counts}, selected={selected_counts}"
@@ -8414,11 +8425,19 @@ class VoxelEditController(nn.Module):
                 self._conditional_feature_builder = PairedStateFeatures()
             if bool(getattr(self.args,'conditional_joint_actor',False)):
                 limits={op:min(int(point_count*self.args.test_route_max_operation_ratio),int(requested_counts[op])) for op in operations}
+                # Mean-policy replay logits omit the sampled Native coefficient.
+                # The budgeted executor and its on-policy auxiliary samples
+                # must use the actual conditional behaviour distribution.
+                execution_logits=combined_logits if budgeted_joint else debug['_joint_replay_logits']
+                joint_options={'operation_logits':gate_probs.clamp_min(1e-8).log()} if budgeted_joint else {}
                 final_coords,counts,joint_lp,joint_entropy,primitives,audit=self.conditional_joint_actor.propose(
-                    voxel_coords,pools,debug['_joint_replay_logits'],limits,self.args,self.conditional_patch_policy.local_native,
-                    native_global=self._conditional_feature_builder.observation(self.args)[0])
+                    voxel_coords,pools,execution_logits,limits,self.args,self.conditional_patch_policy.local_native,
+                    native_global=self._conditional_feature_builder.observation(self.args)[0],**joint_options)
                 # The old builder supplied learned proposal logits and Amount;
                 # its incumbent coordinates are not the joint actor's input.
+                if budgeted_joint and native_sample_lp is not None:
+                    joint_native_lp=native_sample_lp
+                    debug['_joint_native_sample_log_prob']=joint_native_lp
                 debug['_joint_policy_log_prob']=joint_amount_lp+joint_native_lp+joint_lp
                 debug['_joint_entropy']=joint_amount['entropy']+joint_entropy
                 debug['_joint_where_position_log_prob']=joint_lp
@@ -8465,7 +8484,11 @@ class VoxelEditController(nn.Module):
                 debug['_actor_critic_selected_operation_ratio']=patch_lp.new_tensor(sum(counts.values())/max(point_count,1))
                 debug['no_op_selected']=not any(counts.values())
                 debug['plan_hash']=hashlib.sha256(final_coords.detach().cpu().numpy().tobytes()).hexdigest()
-            self._conditional_pair_features = self._conditional_feature_builder(voxel_coords, final_coords, debug, self.args)
+            # Q/Surrogate consume detached regression features; Actual policy
+            # learning uses the sampled log-probability above. Keeping a full
+            # double-precision point-summary graph cannot supply a pathwise
+            # gradient through these hard edits and retains unnecessary GPU data.
+            self._conditional_pair_features = self._conditional_feature_builder(voxel_coords.detach(), final_coords.detach(), debug, self.args)
             ref = getattr(self, '_conditional_value_ref', lambda: None)()
             if ref is not None:
                 with torch.no_grad():
@@ -8480,8 +8503,8 @@ class VoxelEditController(nn.Module):
                     aux_values=[];aux_log_probs=[]
                     for stream in (1,2):
                         aux,aux_counts,aux_lp,_,aux_primitives,_=self.conditional_joint_actor.propose(
-                            voxel_coords,pools,debug['_joint_replay_logits'],limits,self.args,self.conditional_patch_policy.local_native,stream=stream,
-                            native_global=self._conditional_feature_builder.observation(self.args)[0])
+                            voxel_coords,pools,execution_logits,limits,self.args,self.conditional_patch_policy.local_native,stream=stream,
+                            native_global=self._conditional_feature_builder.observation(self.args)[0],**joint_options)
                         aux_debug=dict(selected_counts=aux_counts,single_plan_shadow_teacher=dict(candidates=aux_primitives))
                         with torch.no_grad():
                             x=self._conditional_feature_builder(voxel_coords,aux,aux_debug,self.args)

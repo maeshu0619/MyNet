@@ -91,6 +91,13 @@ def main():
     parser.add_argument('--main-route',action='store_true')
     parser.add_argument('--source-root',type=Path)
     parser.add_argument('--deterministic',action='store_true')
+    parser.add_argument('--disable-validation',action='store_true',help='Isolated timing only; no change to production validation defaults')
+    parser.add_argument('--detailed-timing',action='store_true')
+    parser.add_argument('--head-chunk',type=int)
+    parser.add_argument('--value-fit',choices=['components','head_total'])
+    parser.add_argument('--metric-threads',type=int)
+    parser.add_argument('--teacher-device',choices=['cuda','cpu','auto'])
+    parser.add_argument('--memory-children',action='store_true')
     parser.add_argument('--pruned-capture',action='store_true',help='Experiment: omit discarded upstream gradients during policy capture')
     args=parser.parse_args();args.out.mkdir(parents=True,exist_ok=False)
     if args.source_root:install_sources(args.source_root)
@@ -125,6 +132,23 @@ def main():
     original=training.train
     def run(model,config,loss,writer,plot,notifier=None):
         timings={}
+        memory=[]
+        if args.memory_children:
+            def probe(name):
+                def hook(*unused):
+                    memory.append(dict(step=int(getattr(config,'_global_train_step',-1)),component=name,
+                        allocated=torch.cuda.memory_allocated()/2**20,peak=torch.cuda.max_memory_allocated()/2**20))
+                return hook
+            for name,module in model.named_children():
+                module.register_forward_pre_hook(probe(name+':before'))
+                module.register_forward_hook(probe(name+':after'))
+            for name in ('_build_node_voxel_input','_point_transformer_features_for_nodes'):
+                original_method=getattr(model,name)
+                def measured_method(*a,_method=original_method,_name=name,**kw):
+                    probe(_name+':before')()
+                    try:return _method(*a,**kw)
+                    finally:probe(_name+':after')()
+                setattr(model,name,measured_method)
         def wrap(owner,name,synchronize=False):
             method=getattr(owner,name)
             def measured(*a,**kw):
@@ -136,6 +160,8 @@ def main():
                     step=int(getattr(config,'_global_train_step',-1))
                     record=timings.setdefault(step,{})
                     record[name]=record.get(name,0.)+time.perf_counter()-start
+                    record[name+'_cuda_allocated_mib']=torch.cuda.memory_allocated()/2**20
+                    record[name+'_cuda_peak_mib']=torch.cuda.max_memory_allocated()/2**20
             setattr(owner,name,measured)
         wrap(model,'forward',True)
         if model.compression_condition_adapter is not None:
@@ -155,6 +181,9 @@ def main():
             model.compression_condition_adapter.forward=adapted
         for name in ('_encode_actual_batch','get_geometry_loss','get_compression_loss'):
             wrap(loss,name)
+        if args.detailed_timing:
+            for name in ('_build_soft_compression_features','_sparsepcgc_aux_feature_terms'):
+                wrap(loss,name,True)
         adam=torch.optim.Adam.step
         ids={id(p) for p in model.parameters()}
         def step(optimizer,*a,**kw):
@@ -172,11 +201,18 @@ def main():
         finally:
             torch.optim.Adam.step=adam
             (args.out/'timings.json').write_text(json.dumps(timings,indent=2))
+            if args.memory_children:(args.out/'memory_children.json').write_text(json.dumps(memory,indent=2))
     training.train=run
     argv=['train.py','--test_route',str(not args.main_route),'--dataname','8i','--max_train_steps',str(args.steps),
           '--log_root',str(args.out/'log'),'--out_path',str(args.out/'checkpoints'),
           '--surrogate_pretrained_root',str(args.out/'surrogate_registry'),'--mail_notify','false']
     if args.deterministic:argv+=['--deterministic','true','--use_tf32','false']
+    if args.disable_validation:argv+=['--train_full_cloud_val_frames','0']
+    if args.detailed_timing:argv+=['--debug_timing','true','--profile_interval','1']
+    if args.head_chunk is not None:argv+=['--full_cloud_head_chunk_size',str(args.head_chunk)]
+    if args.value_fit is not None:argv+=['--conditional_value_rate_fit',args.value_fit]
+    if args.metric_threads is not None:argv+=['--conditional_rd_metric_threads',str(args.metric_threads)]
+    if args.teacher_device is not None:argv+=['--sparsepcgc_device',args.teacher_device]
     for flag,folder in [('point_transformer_feature_disk_cache_dir','features'),
         ('sparsepcgc_actual_gt_disk_cache_dir','actual_gt'),('exact_teacher_cache_root','exact'),
         ('heuristic_guidance_online_cache_dir','online'),('heuristic_guidance_tensor_disk_cache_dir','tensors'),

@@ -72,7 +72,7 @@ def parse_args(argv=None):
     p.add_argument("--codec", choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"), default=compression)
     p.add_argument("--network-codec", default=network_compression, choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"))
     p.add_argument('--conditioned-network', action='store_true', default=conditioned_network,
-                   help='New conditional checkpoint: infer a separate MINE for each of six AE/SR settings')
+                   help='Conditional checkpoint: separate MINE per (voxel_size, AE, SR); use --points-json for a mixed or dense sweep')
     p.add_argument("--network-dataset", default=network_dataset, choices=("8i", "MVUB", "UVG"), help="Dataset family used for MINE inference configuration, not an input-directory selector")
     p.add_argument("--model-date", default=model_date)
     p.add_argument("--model-time", default=model_time)
@@ -142,6 +142,19 @@ def parse_args(argv=None):
             # Explicit checkpoint paths take precedence over the example dates;
             # never accidentally label an October checkpoint as the August one.
             args.model_date, args.model_time, args.model_name = match.groups()
+    args.checkpoint_condition_config = None
+    if args.codec=='SparsePCGC' and not args.identity_control:
+        from models.utils.config.args import _pretrained_checkpoint_path
+        candidate=Path(args.checkpoint or _pretrained_checkpoint_path(args.model_date,args.model_time,args.network_codec,model_stem=args.model_name)).expanduser()
+        if candidate.is_file():
+            import torch
+            payload=torch.load(candidate,map_location='cpu')
+            saved=payload.get('args',{}) if isinstance(payload,dict) else {}
+            if not isinstance(saved,dict):saved=vars(saved)
+            if saved.get('multi_condition_training') and saved.get('conditional_design')=='recovered':
+                args.conditioned_network=True
+                args.checkpoint_condition_config=dict(voxel_panel=saved.get('conditional_validation_voxel_panel',[1.,1.25,1.5,2.,3.,4.]))
+            del payload
     args.network_extra_args = list(network_extra_args) + extra
     if args.conditioned_network:
         if args.codec != 'SparsePCGC' or args.network_codec != 'SparsePCGC':
@@ -187,6 +200,9 @@ def parse_args(argv=None):
         if args.conditioned_network:
             args.points = [dict(p, voxel_size=1.) for p in default_points('SparsePCGC')]
             args.rd_point_source = 'conditional_six_native_ae_sr_settings'
+            if args.checkpoint_condition_config:
+                args.points=[dict(p,voxel_size=v) for p,v in zip(args.points,args.checkpoint_condition_config['voxel_panel'])]
+                args.rd_point_source='checkpoint_fixed_representative_voxel_AE_SR_panel'
         else:
             from utils.bdrate.rd_settings import fixed_sparsepcgc_points
             args.points = fixed_sparsepcgc_points(args.sp_scale_ae, args.sp_scale_sr, args.sp_voxel_sizes)

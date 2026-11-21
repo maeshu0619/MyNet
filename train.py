@@ -4533,6 +4533,11 @@ def train(model, args, loss, writer, plot, notifier=None):
                         from models.utils.training.conditional_progress import progress
                         from models.modules.conditional_plan_value import condition_index
                         progress(args).optimizer_updates[condition_index(args)]+=1
+                        if getattr(args,'conditional_design','previous')=='recovered':
+                            tracker=progress(args)
+                            if not hasattr(tracker,'triple_updates'):tracker.triple_updates={}
+                            key=(int(args.sparsepcgc_scale_ae),int(args.sparsepcgc_scale_sr),float(args.sparsepcgc_voxel_size))
+                            tracker.triple_updates[key]=tracker.triple_updates.get(key,0)+1
                     consecutive_nonfinite_grad_skips = 0
                 elif skip_optimizer_reason == "non_finite_grad":
                     episode_nonfinite_grad_skip_count += 1
@@ -5653,6 +5658,16 @@ def train(model, args, loss, writer, plot, notifier=None):
 
                     if not compact_step_text_log:
                         log_step_timing( writer=writer, args=args, step=step, num_steps=num_steps, epoch=epoch, global_train_step=global_train_step, use_cuda=use_cuda, st_step=st_step, timing_data_start=timing_data_start, timing_data_end=timing_data_end, timing_model_start=timing_model_start, timing_model_end=timing_model_end, timing_noise_start=timing_noise_start, timing_noise_end=timing_noise_end, timing_loss_start=timing_loss_start, timing_loss_end=timing_loss_end, timing_step_end=timing_step_end, en_step=en_step, loss=loss, model=model, KNN_BACKEND=KNN_BACKEND)
+                    elif bool(getattr(args,'multi_condition_training',False)):
+                        # Compact logs previously hid all existing stage
+                        # timings, making a slow Actual/metric indistinguishable
+                        # from a slow Actor. Reuse the already measured values.
+                        writer.write('ConditionalStepTiming: '+json.dumps(dict(step=global_train_step,
+                            data=timing_data_end-timing_data_start,model=timing_model_end-timing_model_start,
+                            loss=timing_loss_end-timing_loss_start,backward_opt=timing_step_end-timing_loss_end,
+                            total=en_step-st_step,compression=getattr(loss,'last_compression_debug',{}).get('timing',{}),
+                            cuda_allocated_mb=torch.cuda.memory_allocated()/2**20 if use_cuda else 0.,
+                            cuda_reserved_mb=torch.cuda.memory_reserved()/2**20 if use_cuda else 0.)))
                 else:
                     en_step = time.time()
                 if log_this_step:
@@ -6130,6 +6145,9 @@ def train(model, args, loss, writer, plot, notifier=None):
                 relative_ok=(relative_limit<=0. or abs(fixed_geom_reference)<1e-12
                     or fixed_validation_geometry<=abs(fixed_geom_reference)*relative_limit)
                 fixed_geometry_ok=bool(relative_ok and (absolute_limit<=0. or fixed_validation_geometry<=absolute_limit)
+                    and full_cloud_val.get('checkpoint_objective_eligible',False)
+                    if getattr(args,'conditional_rd_mode','legacy')=='rate_aux' else
+                    relative_ok and (absolute_limit<=0. or fixed_validation_geometry<=absolute_limit)
                     and full_cloud_val.get('decoded_quality_ok',False))
             checkpoint_metrics["fixed_validation_geom_reference"] = float(
                 fixed_geom_reference

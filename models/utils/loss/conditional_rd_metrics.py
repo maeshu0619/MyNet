@@ -37,7 +37,8 @@ def measure(encoder, request, reference, decoded):
     folder=Path(request['output_dir'])
     cmd=[str(binary),'--fileA='+str(gt),'--fileB='+str(decoded),'--inputNorm='+str(normals),
          '--resolution='+str(settings['resolution']),'--singlePass=0','--hausdorff=1',
-         '--color=0','--dropdups=2','--neighborsProc=1','--averageNormals=1','--nbThreads=1']
+         '--color=0','--dropdups=2','--neighborsProc=1','--averageNormals=1',
+         '--nbThreads='+str(int(settings.get('rd_metric_threads',1)))]
     completed=subprocess.run(cmd,capture_output=True,text=True,timeout=300,check=True)
     (folder/'rd_pc_error.stdout.txt').write_text(completed.stdout)
     values=parse_pc_error(completed.stdout,require_d2=True)

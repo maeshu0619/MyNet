@@ -96,7 +96,8 @@ class Loss(
             from models.modules.conditional_plan_value import ConditionalPlanValue, FEATURE_DIM
             self.surrogate_feature_dim = FEATURE_DIM
             with torch.random.fork_rng(devices=[], enabled=True):
-                self.compression_surrogate = ConditionalPlanValue(include_d2=getattr(args,'conditional_rd_mode','legacy')!='legacy').to(device)
+                self.compression_surrogate = ConditionalPlanValue(include_d2=getattr(args,'conditional_rd_mode','legacy')!='legacy',
+                    fixed_wrapper=getattr(args,'conditional_value_rate_fit','components')=='head_total').to(device)
 
     def bind_conditional_value(self, model):
         """One registered model, one optimizer, shared by value and Surrogate."""

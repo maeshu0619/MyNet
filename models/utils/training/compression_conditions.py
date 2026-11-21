@@ -27,6 +27,10 @@ def set_condition(args, point):
     if not math.isfinite(v) or v <= 0 or ae not in (0, 1) or sr < 0 or ae+sr >= depth:
         raise ValueError('Invalid compression condition')
     args.sparsepcgc_voxel_size = v
+    # Geometry/context builders consult this derived value before quantizing.
+    # Leaving the parse-time value here silently retained the v=1 coordinate
+    # frame after a later condition switch.
+    args.sparsepcgc_effective_qs=v*int(getattr(args,'sparsepcgc_pos_quantscale',1))
     args.sparsepcgc_scale_ae, args.sparsepcgc_scale_sr = ae, sr
     args.sparsepcgc_scale_m = depth-ae-sr
     args.sparsepcgc_dense_scale_ae_list = [ae]
@@ -53,7 +57,18 @@ def select_training_condition(args, step):
         seed=(int(getattr(args,'seed',0))+int(step)*104729)&0x7fffffff
         index=int(np.random.RandomState(seed).choice(6,p=probabilities))
         ae,sr=SPARSE_CONDITIONS[index];probability=float(probabilities[index])
-    result=set_condition(args, dict(voxel_size=1., scale_ae=ae, scale_sr=sr))
+    voxel=1.
+    if getattr(args,'conditional_design','previous')=='recovered':
+        from .conditional_progress import progress
+        tracker=progress(args)
+        warm=max(int(args.conditional_voxel_expand_updates),1)
+        sizes=list(args.conditional_voxel_sizes)
+        # Each AE/SR first receives warm updates at the representative grid.
+        # Expansion follows the least-exposed AE/SR, not the wall-clock episode.
+        available=min(1+min(tracker.optimizer_updates)//warm,len(sizes))
+        index=SPARSE_CONDITIONS.index((ae,sr))
+        voxel=sizes[tracker.counts[index]%available]
+    result=set_condition(args, dict(voxel_size=voxel, scale_ae=ae, scale_sr=sr))
     args._conditional_selection_probability=probability
     args._conditional_importance_weight=(1./6)/probability
     return result
@@ -81,6 +96,23 @@ def prepare_quality_credit(args, loss, cache_key):
     args._conditional_quality_penalty = penalty
     args._conditional_last_baseline = baseline
     return baseline, mine, penalty
+
+
+def compact_joint_audit(audit):
+    """Log exact transaction totals without repeating every point edit.
+
+    Full action primitives remain in the policy state and paired Q features.
+    This is a detached logging projection, never an action/gradient change.
+    """
+    result=dict(audit);decisions=result.pop('decisions',[]);groups={}
+    for d in decisions:
+        key=(d['kind'],d.get('level'))
+        group=groups.setdefault(key,dict(kind=key[0],level=key[1],transactions=0,counts=dict(Add=0,Prune=0,Adjust=0)))
+        group['transactions']+=1
+        for op,value in d['counts'].items():group['counts'][op]+=int(value)
+    result['accepted_transactions']=len(decisions)
+    result['decision_summaries']=list(groups.values())
+    return result
 
 
 def record_step(args, model, loss, cache_key, geometry, writer):
@@ -123,11 +155,18 @@ def record_step(args, model, loss, cache_key, geometry, writer):
                   ratios={k:float(v)/baseline['point_count'] for k,v in counts.items()},
                   surrogate_step=int(loss._surrogate_step),
                   gradient_quality_source='Actual decoded D1, score-function joint policy')
+    prediction=loss.last_compression_debug.get('surrogate_pred_raw_percent')
+    result['surrogate_pred_percent']=prediction
+    result['surrogate_prediction_timing']='before_current_Actual_regression_update'
+    result['surrogate_signed_error_percent']=None if prediction is None else float(prediction)-result['actual_percent']
     result['condition_probability']=float(getattr(args,'_conditional_selection_probability',1./6))
     if rd_enabled(args):
         result['rd_objective']=dict(args._conditional_rd_result)
         result['baseline_d2_mse']=baseline['sparsepcgc_decoded_d2_mse']
         result['mine_d2_mse']=mine['sparsepcgc_decoded_d2_mse']
+    if 'conditional_joint' in debug:
+        result['joint_actor']=(compact_joint_audit(debug['conditional_joint'])
+            if getattr(args,'conditional_design','previous')=='recovered' else debug['conditional_joint'])
     result['objective_importance_weight']=float(getattr(args,'_conditional_importance_weight',1.))
     if enabled(args):
         from .conditional_progress import progress
@@ -157,8 +196,10 @@ def validate_all_conditions(validation, **kwargs):
     results, measurements = [], []
     args._inside_condition_validation = True
     try:
-        for ae,sr in SPARSE_CONDITIONS:
-            point = set_condition(args, dict(scale_ae=ae,scale_sr=sr,voxel_size=1.))
+        panel=(getattr(args,'conditional_validation_voxel_panel',[1.,1.25,1.5,2.,3.,4.])
+               if getattr(args,'conditional_design','previous')=='recovered' else [1.]*6)
+        for index,(ae,sr) in enumerate(SPARSE_CONDITIONS):
+            point = set_condition(args, dict(scale_ae=ae,scale_sr=sr,voxel_size=panel[index]))
             result = validation(**kwargs)
             result['condition'] = point
             results.append(result)
@@ -167,11 +208,13 @@ def validate_all_conditions(validation, **kwargs):
             progress(args).validation_update(SPARSE_CONDITIONS.index((ae,sr)),result,args)
             writer.write('CompressionConditionValidation: '+json.dumps(result))
         fields = ('value','geometry_value','fixed_objective')
+        if getattr(args,'conditional_rd_mode','legacy')=='rate_aux':fields+=('relative_fixed_objective',)
         aggregate = {k:(sum(float(r[k]) for r in results)/len(results)
                         if all(r.get(k) is not None for r in results) else None) for k in fields}
         aggregate.update(count=sum(r['count'] for r in results), conditions=results,
                          sample_names=[n for r in results for n in r['sample_names']],
                          sample_signature=results[0].get('sample_signature',''),diagnostic_policy='conditional_network')
+        aggregate['fixed_condition_panel']=[r['condition'] for r in results]
         aggregate['decoded_quality_ok']=bool(measurements) and all(
             r.get('decoded_d1_mse',float('inf'))<=r.get('baseline_decoded_d1_mse',float('-inf'))
             for r in measurements)
@@ -179,6 +222,10 @@ def validate_all_conditions(validation, **kwargs):
             aggregate['decoded_quality_ok']=aggregate['decoded_quality_ok'] and all(
                 r.get('decoded_d2_mse',float('inf'))<=r.get('baseline_decoded_d2_mse',float('-inf'))
                 for r in measurements)
+        if getattr(args,'conditional_rd_mode','legacy')=='rate_aux':
+            # Rate+edit Geometry objective, not a same-setting hard PSNR gate.
+            # Keep the independent quality diagnostic visible to the caller.
+            aggregate['checkpoint_objective_eligible']=all(r.get('fixed_objective') is not None for r in results)
         return aggregate
     finally:
         set_condition(args,previous)

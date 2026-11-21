@@ -3614,7 +3614,21 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--legacy_route', default=False, type=str2bool, help='移行前のden6固定priorルートを明示的に再現する。test_routeとは併用しない')
     parser.add_argument('--conditional_decoded_quality_weight', default=1., type=float, help='実験ルート：Baseline比の復号後D1 MSE増加率[%%]に対するActual方策の重み')
     parser.add_argument('--conditional_value_lr', default=3e-4, type=float)
-    parser.add_argument('--conditional_rd_mode',default='legacy',choices=['legacy','constrained','rd'],
+    parser.add_argument('--conditional_value_rate_fit',default='components',choices=['components','head_total'])
+    parser.add_argument('--conditional_value_total_mse_weight',default=.02,type=float)
+    parser.add_argument('--conditional_rd_metric_threads',default=4,type=int,
+        help='True-only native D1/D2 metric parallelism; codec models remain unchanged')
+    parser.add_argument('--conditional_design',default='recovered',choices=['previous','recovered'],
+        help='True only: recovered Amount-owned joint actor; previous keeps the pre-extension True route')
+    parser.add_argument('--conditional_voxel_sizes',type=float,nargs='+',default=[1.,1.25,1.5,2.,3.,4.])
+    parser.add_argument('--conditional_voxel_expand_updates',type=int,default=300)
+    parser.add_argument('--conditional_validation_voxel_panel',type=float,nargs=6,default=[1.,1.25,1.5,2.,3.,4.],
+        help='Recovered True fixed six-point validation: one voxel size for each AE/SR, constant across checkpoints')
+    parser.add_argument('--conditional_rd_curve_root',default='',type=str,
+        help='Explicit training-only precomputed GT RD bank; missing curves are logged, never extrapolated')
+    parser.add_argument('--conditional_rd_aux_weight',default=.25,type=float)
+    parser.add_argument('--conditional_joint_policy',default='legacy',choices=['legacy','budgeted'])
+    parser.add_argument('--conditional_rd_mode',default='legacy',choices=['legacy','constrained','rd','rate_aux'],
         help='True only: opt-in measured D1/D2 constrained rate or training-baseline RD slopes. Legacy remains default until Actual quality and runtime improve')
     parser.add_argument('--conditional_rd_quality_tolerance',default=0.,type=float)
     parser.add_argument('--conditional_rd_dual_lr',default=.01,type=float)
@@ -5340,6 +5354,7 @@ def parse_pugan_args(parser, file_day, file_time):
     if (
         args.heuristic_guidance_enabled
         and compress_key == "sparsepcgc"
+        and not args.test_route
         and args.heuristic_guidance_den6_codec_strict
         and args.heuristic_guidance_mode in {
             "ana_den6_online", "ana_den6_residual", "ana_den6_reproduce", "ana_den6_reference_ply"
@@ -8152,6 +8167,34 @@ def parse_pugan_args(parser, file_day, file_time):
         args = configure_autonomous_search(args)
     args.multi_condition_training = bool(args.test_route)
     if args.multi_condition_training:
+        # A transient memory dip must not permanently move a long-running
+        # experimental teacher onto CPU. Explicit user fallback stays available.
+        if not _cli_option_was_provided('--sparsepcgc_auto_cpu_fallback'):
+            args.sparsepcgc_auto_cpu_fallback=False
+        if args.conditional_design=='recovered':
+            if not _cli_option_was_provided('--conditional_value_rate_fit'):args.conditional_value_rate_fit='head_total'
+            # The conditional Actor never executes the auxiliary Student plan.
+            # Its separate distillation graph and dense direction fields are
+            # unnecessary here. Preserve explicit auxiliary/upstream training.
+            if (not _cli_option_was_provided('--single_plan_shadow_distillation')
+                    and not args.single_plan_student_unfreeze_upstream):
+                args.single_plan_shadow_distillation=False
+            if args.sparsepcgc_voxel_size<1. or any(v<1. for v in args.conditional_voxel_sizes):
+                raise ValueError('Recovered True currently requires voxel_size>=1 for exact native integer preimages')
+            if not _cli_option_was_provided('--conditional_rd_mode'):args.conditional_rd_mode='rate_aux'
+            if not _cli_option_was_provided('--conditional_joint_actor'):args.conditional_joint_actor=True
+            if not _cli_option_was_provided('--conditional_joint_policy'):args.conditional_joint_policy='budgeted'
+            if not args.conditional_rd_curve_root:
+                args.conditional_rd_curve_root=str(Path(args.out_path)/'training_gt_rd_v1')
+                args._conditional_collect_training_curves=True
+        if (not math.isfinite(args.conditional_value_total_mse_weight) or args.conditional_value_total_mse_weight<0
+                or not 1<=args.conditional_rd_metric_threads<=16):
+            raise ValueError('Invalid conditional regression / metric parallelism configuration')
+        if (not args.conditional_voxel_sizes or any(not math.isfinite(v) or v<=0 for v in args.conditional_voxel_sizes)
+                or len(set(args.conditional_voxel_sizes))!=len(args.conditional_voxel_sizes)
+                or args.conditional_voxel_expand_updates<1 or not math.isfinite(args.conditional_rd_aux_weight)
+                or args.conditional_rd_aux_weight<0 or any(not math.isfinite(v) or v<=0 for v in args.conditional_validation_voxel_panel)):
+            raise ValueError('Invalid True-only voxel curriculum / RD auxiliary configuration')
         if (args.conditional_rd_quality_tolerance<0 or args.conditional_rd_dual_lr<0
                 or not 0<=args.conditional_cv_alpha<=1 or not 1<=args.conditional_joint_decisions<=128):
             raise ValueError('Invalid conditional RD/control-variate configuration')
@@ -8181,6 +8224,8 @@ def parse_pugan_args(parser, file_day, file_time):
         args.surrogate_pretrained_root = str(Path(args.surrogate_pretrained_root)/'paired_context_v3')
         if args.conditional_rd_mode!='legacy':
             args.surrogate_pretrained_root=str(Path(args.surrogate_pretrained_root)/'decoded_d2_rd_v2')
+        if args.conditional_rd_mode=='rate_aux':
+            args.surrogate_pretrained_root=str(Path(args.surrogate_pretrained_root)/'rate_aux_budgeted_v3_gt_reference')
         args.surrogate_pretrain_cache_dir = str(Path(args.surrogate_pretrain_cache_dir)/'conditional_v1')
         args.sparsepcgc_cpu_actual_overlap = False
     return args

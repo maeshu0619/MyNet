@@ -6622,6 +6622,7 @@ def run_episode_full_cloud_validation(
     geometry_values = []
     decoded_quality_penalties = []
     conditional_rd_costs = []
+    conditional_rd_relative_costs = []
     geometry_edit_penalties = []
     sample_names = []
     was_training = bool(model.training)
@@ -6836,7 +6837,9 @@ def run_episode_full_cloud_validation(
                             decoded_quality_penalties.append(decoded_penalty)
                             from .conditional_rd_objective import enabled as rd_enabled,objective
                             if rd_enabled(args):
-                                conditional_rd_costs.append(objective(args,baseline_rd,mine_rd,float(validation_geometry_value),training=False)['cost'])
+                                rd_result=objective(args,baseline_rd,mine_rd,float(validation_geometry_value),training=False)
+                                conditional_rd_costs.append(rd_result['cost'])
+                                conditional_rd_relative_costs.append(rd_result.get('reference_relative_cost',rd_result['cost']))
                         sample_names.append(os.path.basename(str(file_path)))
                         if validation_geometry_value is not None:
                             if autonomous_validation:
@@ -6911,6 +6914,9 @@ def run_episode_full_cloud_validation(
         "sample_names": sample_names,
         "sample_signature": validation_signature,
         "diagnostic_policy": str(diagnostic_policy_override or "network"),
+        **({'relative_fixed_objective':(sum(conditional_rd_relative_costs)/len(conditional_rd_relative_costs)
+              if conditional_rd_relative_costs else None)}
+           if bool(getattr(args,'multi_condition_training',False)) and getattr(args,'conditional_rd_mode','legacy')=='rate_aux' else {}),
     }
 
 def load_more_training_checkpoint(model, args, writer):

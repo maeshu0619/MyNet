@@ -28,7 +28,7 @@ def condition_index(args):
 class ConditionalPlanValue(nn.Module):
     """152 -> 128 -> 128 -> 5; total rate is an exact sum of part heads."""
 
-    def __init__(self, hidden=128, include_d2=False):
+    def __init__(self, hidden=128, include_d2=False, fixed_wrapper=False):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(FEATURE_DIM, hidden),
@@ -43,6 +43,7 @@ class ConditionalPlanValue(nn.Module):
         nn.init.zeros_(self.baseline[-1].weight)
         nn.init.zeros_(self.baseline[-1].bias)
         self.include_d2=bool(include_d2)
+        self.fixed_wrapper=bool(fixed_wrapper)
         if self.include_d2:
             self.d2_head=nn.Sequential(nn.Linear(FEATURE_DIM,64),nn.SiLU(),nn.Linear(64,1))
             self.rd_baseline=nn.Sequential(nn.Linear(63,64),nn.SiLU(),nn.Linear(64,1))
@@ -50,13 +51,21 @@ class ConditionalPlanValue(nn.Module):
         self.register_buffer("regression_updates", torch.zeros((), dtype=torch.long))
         self.requires_grad_(False)
 
-    def components(self, x):
-        raw = self.net(x)
+    def components(self, x, rate_fit=False):
+        hidden=self.net[:-1](x)
+        raw = self.net[-1](hidden)
         if self.include_d2:raw=torch.cat((raw,self.d2_head(x)),dim=-1)
         # AE=0 has no SLNE stream. This is a physical codec identity.
         mask = torch.ones_like(raw)
         mask[..., 1] = x[..., -2]
-        return raw * mask
+        if self.fixed_wrapper:mask[...,2]=0.
+        prediction=raw*mask
+        if rate_fit:
+            # An extra rate teacher updates only the physical stream head;
+            # geometry and quality keep their original shared representation.
+            rate=self.net[-1](hidden.detach())
+            return prediction,rate*mask[...,:5]
+        return prediction
 
     def forward_raw(self, x):
         return self.components(x)[..., :3].sum(-1, keepdim=True)
@@ -284,6 +293,17 @@ class ConditionalReplay:
         if not available:
             return None
         rows = []
+        if getattr(self,'balance_voxel',False):
+            groups={}
+            for c in available:
+                for item in self.recent[c]:groups.setdefault((c,item[2].get('voxel_size',1.)),[]).append(item)
+            keys=sorted(groups)
+            for i in range(size):
+                key=keys[i%len(keys)]
+                historical=[r for r in self.history[key[0]] if r[2].get('voxel_size',1.)==key[1]]
+                pool=groups[key] if i//len(keys)%2==0 or not historical else historical
+                rows.append(pool[int(self.rng.randint(len(pool)))])
+            return torch.cat([r[0] for r in rows]),torch.cat([r[1] for r in rows])
         for i in range(size):
             c = available[i % len(available)]
             pool = list(self.recent[c]) if i // len(available) % 2 == 0 else self.history[c]
@@ -298,6 +318,7 @@ class ConditionalValueTrainer:
         self.replay = ConditionalReplay(
             int(getattr(args, "conditional_replay_per_condition", 1024))
         )
+        self.replay.balance_voxel=getattr(args,'conditional_design','previous')=='recovered'
         self.optimizer = torch.optim.Adam(
             model.parameters(), lr=float(getattr(args, "conditional_value_lr", 3e-4))
         )
@@ -341,6 +362,8 @@ class ConditionalValueTrainer:
         bmain = float(baseline["sparsepcgc_sopa_main_bits"])
         bside = float(baseline["sparsepcgc_slne_bits"])
         bw = float(baseline["sparsepcgc_wrapper_bits"])
+        if self.model.fixed_wrapper and float(mine['sparsepcgc_wrapper_bits'])!=bw:
+            raise ValueError('Fixed conditional wrapper identity violated by Actual teacher')
         y = features.new_tensor(
             [
                 [
@@ -364,10 +387,12 @@ class ConditionalValueTrainer:
             pred = self.model.components(features.detach())
         self.records[c].append((pred.cpu().numpy()[0], y.cpu().numpy()[0]))
         if self.model.include_d2:
-            y=torch.cat((y,y.new_tensor([[float(args._conditional_rd_result['cost'])]])),dim=1)
+            target=args._conditional_rd_result
+            y=torch.cat((y,y.new_tensor([[float(target.get('reference_relative_cost',target['cost']))]])),dim=1)
         identity = dict(
             frame=str(args._current_input_file),
             condition=c,
+            voxel_size=float(args.sparsepcgc_voxel_size),
             step=int(args._global_train_step),
             baseline_bits=den,
             mine_bits=mine["file_size"],
@@ -382,13 +407,18 @@ class ConditionalValueTrainer:
             x, target = (v.to(features.device) for v in batch)
             self.model.requires_grad_(True)
             self.optimizer.zero_grad(set_to_none=True)
-            prediction = self.model.components(x)
+            fit_total=getattr(args,'conditional_value_rate_fit','components')=='head_total'
+            if fit_total:prediction,rate_prediction=self.model.components(x,rate_fit=True)
+            else:prediction = self.model.components(x)
             state_target = torch.stack(
                 (target[:, :3].sum(1), target[:, 3], target[:, 4].clamp_min(0)), 1
             )
             loss = F.smooth_l1_loss(prediction, target[:,:prediction.shape[1]], beta=1.0) + F.smooth_l1_loss(
                 self.model.state_value(x), state_target, beta=1.0
             )
+            if fit_total:
+                loss=loss+float(getattr(args,'conditional_value_total_mse_weight',.02))*F.mse_loss(
+                    rate_prediction[:,:3].sum(1),target[:,:3].sum(1))
             if self.model.include_d2:loss=loss+F.smooth_l1_loss(self.model.rd_state_value(x).flatten(),target[:,-1],beta=1.)
             before = [p.detach().clone() for p in self.model.parameters()]
             loss.backward()

@@ -93,6 +93,8 @@ def encode_decode(codec, source, folder, point, settings):
         metadata.update(binary_sha256=sha256(encoder.encoder_path), decoder_sha256=sha256(encoder.decoder_path),
                         rate_definition="complete geometry-only Draco point-cloud stream including headers", compression_level=7)
     else:
+        if codec=='SparsePCGC' and settings.get('conditioned_network',False) and settings.get('checkpoint_condition_config') is not None:
+            settings=dict(settings,mynet_conditional_grid_bridge=True)
         request = dict(codec=codec, source=str(geometry), folder=str(folder), point=point, settings=settings)
         save_json(folder / "codec_request.json", request)
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=str(settings["threads"]),

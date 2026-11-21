@@ -44,6 +44,9 @@ def _network_output(args, gt, folder, checkpoint, point=None):
         from .rd_settings import sparsepcgc_network_switches
         switches += sparsepcgc_network_switches(int(point['scale_ae']), int(point['scale_sr']), args.sp_native_bit_depth)
         switches += ['--sparsepcgc_voxel_size', str(point.get('voxel_size', 1.))]
+        from .checkpoint_policy import policy_switches
+        import torch
+        switches+=policy_switches(torch.load(checkpoint,map_location='cpu'))
     save_json(folder / "request.json", dict(folder=str(folder), original_gt=str(gt), network_args=switches, threads=args.threads))
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=str(args.threads), MKL_NUM_THREADS=str(args.threads),
                PYTHONHASHSEED="0", CUBLAS_WORKSPACE_CONFIG=":4096:8")

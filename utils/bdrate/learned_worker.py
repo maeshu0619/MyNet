@@ -155,6 +155,14 @@ def sparsepcgc(request, encoder=None, geometry_observer=None):
         model.eval()
     ae, sr, voxel = int(point["scale_ae"]), int(point["scale_sr"]), float(point.get("voxel_size", 1))
     original, _ = read_vertices(request["source"])
+    codec_input=request['source'];grid_bridge=False
+    if s.get('mynet_conditional_grid_bridge',False):
+        from utils.bdrate.codec_grid_bridge import integer_grid_preimage
+        representatives=integer_grid_preimage(original,voxel)
+        if representatives is not None:
+            codec_input=str(folder/'native_integer_grid_input.ply')
+            write_geometry(codec_input,representatives)
+            grid_bridge=True
     if not np.array_equal(original / voxel, np.rint(original / voxel)):
         # Existing load_sparse_tensor uses its own rounding: retain it explicitly.
         quantization_note = "existing load_sparse_tensor voxelization"
@@ -162,7 +170,7 @@ def sparsepcgc(request, encoder=None, geometry_observer=None):
         quantization_note = "integer input on requested voxel grid"
     with torch.inference_mode():
         basic = encoder.coder.basic_coder
-        x = basic.load_data(request["source"], voxel_size=voxel, posQuantscale=1)
+        x = basic.load_data(codec_input, voxel_size=voxel, posQuantscale=1)
         ref = getattr(basic, "ref_point", None)
         ref_xyz = np.zeros(3) if ref is None else ref[1:].cpu().numpy().astype(float)
         x_low, ae_bytes, counts = encoder.coder.downscale(x, scale_AE=ae, scale_SR=sr)
@@ -203,7 +211,7 @@ def sparsepcgc(request, encoder=None, geometry_observer=None):
                 checkpoint_sha256=_checkpoint_hash(encoder,s["sp_checkpoint"]), sr_checkpoint_sha256=_checkpoint_hash(encoder,s["sp_sr_checkpoint"]),
                 ae_checkpoint_sha256=_checkpoint_hash(encoder,s["sp_ae_checkpoint"]),
                 rate_definition="physical basic stream + serialized stage counts/AE bytes/coordinate side record",
-                quantization_note=quantization_note, scale_ae=ae, scale_sr=sr,
+                quantization_note=quantization_note, native_integer_grid_bridge=grid_bridge, scale_ae=ae, scale_sr=sr,
                 sopa_main_bits=stream.stat().st_size*8, slne_side_bits=len(ae_bytes)*8,
                 wrapper_bits=(side.stat().st_size-len(ae_bytes))*8,
                 compatibility_note="MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention")

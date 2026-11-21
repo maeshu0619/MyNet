@@ -1080,6 +1080,8 @@ class _SparsePCGCActualEncoder:
             payload['rate_semantics'] = schema
         if bool(getattr(self.args, 'multi_condition_training', False)):
             payload['rate_semantics'] = 'conditional_physical_MYSP0001_decoded_v1'
+            if getattr(self.args,'conditional_design','previous')=='recovered':
+                payload['grid_input_semantics']='native_integer_preimage_v1'
             if getattr(self.args,'conditional_rd_mode','legacy')!='legacy':
                 payload['quality_semantics']='MPEG_D1_D2_GT_KNN16_v1'
                 payload['pc_error']=str(self.args.conditional_rd_pc_error)
@@ -1266,6 +1268,8 @@ class _SparsePCGCActualEncoder:
                     sp_checkpoint=str(self.args.sparsepcgc_ckptdir),
                     sp_sr_checkpoint=str(self.args.sparsepcgc_ckptdir_sr),
                     sp_ae_checkpoint=str(self.args.sparsepcgc_ckptdir_ae))
+                request['conditional_settings']['mynet_conditional_grid_bridge']=getattr(self.args,'conditional_design','previous')=='recovered'
+                request['conditional_settings']['rd_metric_threads']=int(getattr(self.args,'conditional_rd_metric_threads',1))
                 if (getattr(self.args,'conditional_rd_mode','legacy')!='legacy'
                         and str(getattr(self.args,'trainORtest','train')).lower()=='train'):
                     request['conditional_settings'].update(

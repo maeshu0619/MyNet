@@ -31,7 +31,9 @@ class ConditionalProgress:
                 1.0
                 + max(
                     (float(np.mean(v))*scale) if v else 3.0,
-                    float((self.validation[c] or {}).get("fixed_objective") or 0.0)*scale,
+                    float((self.validation[c] or {}).get("relative_fixed_objective")
+                          if (self.validation[c] or {}).get("relative_fixed_objective") is not None
+                          else ((self.validation[c] or {}).get("fixed_objective") or 0.0))*scale,
                     0.0,
                 )
                 for c, v in enumerate(self.costs)
@@ -48,13 +50,24 @@ class ConditionalProgress:
             return dict(enabled=False, progress=0.0, strength=0.0)
         broad = max(int(getattr(args, "conditional_broad_observations", 1200)), 1)
         refine = max(int(getattr(args, "conditional_refine_observations", 3600)), 1)
-        u = float(np.clip((self.optimizer_updates[c] - broad) / refine, 0.0, 1.0))
+        updates=self.optimizer_updates[c]
+        if getattr(args,'conditional_design','previous')=='recovered':
+            key=(int(args.sparsepcgc_scale_ae),int(args.sparsepcgc_scale_sr),float(args.sparsepcgc_voxel_size))
+            updates=getattr(self,'triple_updates',{}).get(key,0)
+            # The original exposure budget was per AE/SR family. Divide that
+            # budget among the configured voxel settings, then count REAL
+            # local updates; a newly introduced setting never inherits a
+            # mature/global clock and never needs 6x the family's old budget.
+            settings=max(len(getattr(args,'conditional_voxel_sizes',[1.])),1)
+            broad=max(int(np.ceil(broad/settings)),1)
+            refine=max(int(np.ceil(refine/settings)),1)
+        u = float(np.clip((updates - broad) / refine, 0.0, 1.0))
         return dict(
             enabled=True,
             progress=u,
             strength=0.95 * u * u * (3 - 2 * u),
             condition_observations=self.counts[c],
-            condition_optimizer_updates=self.optimizer_updates[c],
+            condition_optimizer_updates=updates,
             episode_position=getattr(args, "_global_train_step", 0)
             / max(getattr(args, "_fixed_episode_steps", 100), 1)
             + 1,
@@ -87,13 +100,21 @@ class ConditionalProgress:
             from .conditional_rd_objective import training_scale
             self.priority_cost_scale=training_scale(args)
             cost=float(rd['cost'])
-            penalty=0. if rd['quality_ok'] else max(max(rd['quality_violation']),1e-30)
+            if rd['mode']=='rate_aux':
+                cost=float(rd.get('reference_relative_cost',cost))
+                penalty=0. if rd['rd_reference']['available'] and rd.get('reference_relative_rd',rd['rd_loss'])<=0 else 1.
+            else:penalty=0. if rd['quality_ok'] else max(max(rd['quality_violation']),1e-30)
         self.costs[c].append(cost)
+        if getattr(args,'conditional_design','previous')=='recovered':
+            if not hasattr(self,'triple_observations'):self.triple_observations={};self.triple_costs={}
+            triple=(int(args.sparsepcgc_scale_ae),int(args.sparsepcgc_scale_sr),float(args.sparsepcgc_voxel_size))
+            self.triple_observations[triple]=self.triple_observations.get(triple,0)+1
+            self.triple_costs.setdefault(triple,deque(maxlen=256)).append(cost)
         if actual < 0.0 and cost < 0.0 and penalty == 0.0:
             self.discoveries[c] += 1
         key = self.key(args, c)
         old = self.references.get(key)
-        if old is not None and rd is not None and old.get('rd_components'):
+        if old is not None and rd is not None and rd['mode']!='rate_aux' and old.get('rd_components'):
             comp=old['rd_components']
             old['cost']=comp['rd_loss']+comp['geometry_cost']+float(np.dot(rd['dual'],np.maximum(comp['quality_violation'],0.)))
         # A complete measured action is an exploratory state, even when
@@ -103,7 +124,7 @@ class ConditionalProgress:
                 cost=cost,
                 compression=actual,
                 geometry=geometry,
-                rd_components=({k:rd[k] for k in ('rd_loss','geometry_cost','quality_violation')} if rd is not None else None),
+                rd_components=({k:rd[k] for k in ('rd_loss','geometry_cost','quality_violation')} if rd is not None and rd['mode']!='rate_aux' else None),
                 packed_action=zlib.compress(
                     json.dumps(debug["_joint_action"], separators=(",", ":")).encode(), 1
                 ),
@@ -118,7 +139,8 @@ class ConditionalProgress:
 
     def validation_update(self, c, result, args):
         self.validation[c] = dict(result)
-        value = result.get("fixed_objective")
+        value = result.get('relative_fixed_objective')
+        if value is None:value=result.get("fixed_objective")
         if value is None:
             return
         tolerance=0.02

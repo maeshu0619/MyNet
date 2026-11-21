@@ -1567,14 +1567,14 @@ class SurrogateCompressionLossMixin:
                         if hasattr(self.compression_surrogate, "forward_raw")
                         else self.compression_surrogate(x_pred)
                     )
-                    pred = self.compression_surrogate(x_pred)
+                    pred = pred_raw if bool(getattr(args,'multi_condition_training',False)) else self.compression_surrogate(x_pred)
             else:
                 pred_raw = (
                     self.compression_surrogate.forward_raw(x_pred)
                     if hasattr(self.compression_surrogate, "forward_raw")
                     else self.compression_surrogate(x_pred)
                 )
-                pred = self.compression_surrogate(x_pred)
+                pred = pred_raw if bool(getattr(args,'multi_condition_training',False)) else self.compression_surrogate(x_pred)
             if not self._all_finite(pred):
                 if detach_surrogate_from_network:
                     with torch.no_grad():
@@ -2342,6 +2342,14 @@ class SurrogateCompressionLossMixin:
             "timing": {key: round(float(value), 6) for key, value in timing.items()},
         }
         self.last_compression_debug.update(actual_occupancy_debug)
+        if bool(getattr(args,'multi_condition_training',False)):
+            self.last_compression_debug.update(surrogate_input_feature_dim=int(x_surrogate_pred.shape[1]),
+                surrogate_input_version='paired_context_v3',surrogate_uses_before_after_delta=True,
+                surrogate_uses_operation_features=True,
+                soft_auxiliary_input_feature_names=','.join(feature_names),
+                surrogate_input_feature_names=','.join('paired_'+str(i) for i in range(int(x_surrogate_pred.shape[1]))),
+                surrogate_input_feature_groups=dict(gt=[0,16],mine=[16,32],per_edit_delta=[32,48],
+                    native=[48,88],action=[88,112],edited_context=[112,145],baseline_condition=[145,152]))
         debug_gen_xyz = gen_xyz if actual_gen_xyz is None else actual_gen_xyz
         self._maybe_update_sparsepcgc_debug(
             args,

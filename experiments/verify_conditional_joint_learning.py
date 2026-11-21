@@ -17,6 +17,9 @@ sys.path.insert(0, str(ROOT))
 
 
 def main():
+    import faulthandler,signal
+    faulthandler.enable()
+    faulthandler.register(signal.SIGUSR1)
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=24)
@@ -38,7 +41,13 @@ def main():
     parser.add_argument('--disable-patch',action='store_true')
     parser.add_argument('--fixed-frame-audit',action='store_true',
                         help='Same GT and reset model weights/RNG each step; gradient audit, not training')
-    parser.add_argument('--rd-mode',choices=['legacy','constrained','rd'])
+    parser.add_argument('--rd-mode',choices=['legacy','constrained','rd','rate_aux'])
+    parser.add_argument('--design',choices=['previous','recovered'])
+    parser.add_argument('--curve-root',type=Path)
+    parser.add_argument('--rd-aux-weight',type=float)
+    parser.add_argument('--voxel-expand-updates',type=int)
+    parser.add_argument('--condition-points-json',type=Path,help='Isolated fixed-condition gradient audit; does not alter the production curriculum')
+    parser.add_argument('--split-rd-sources',action='store_true',help='Read-only gradient probes for edit Geometry and RD auxiliary separately')
     parser.add_argument('--joint-actor',action='store_true')
     parser.add_argument('--cv-alpha',type=float,default=0.)
     parser.add_argument('--save-step-state',action='store_true')
@@ -87,6 +96,15 @@ def main():
         return config
 
     training.parse_pugan_args = parse_with_integer_seed
+    if options.condition_points_json:
+        from models.utils.training import compression_conditions
+        points=json.loads(options.condition_points_json.read_text())
+        def audit_condition(args,step):
+            result=compression_conditions.set_condition(args,points[int(step)%len(points)])
+            args._conditional_selection_probability=1.
+            args._conditional_importance_weight=1.
+            return result
+        compression_conditions.select_training_condition=audit_condition
     original_train = training.train
     original_adam = torch.optim.Adam.step
     roles = dict(
@@ -114,6 +132,8 @@ def main():
         joint_where=("actuator.conditional_joint_actor.region_where.","actuator.conditional_joint_actor.region_state.","actuator.conditional_joint_actor.site_where."),
         joint_amount=("actuator.conditional_joint_actor.amount.","actuator.conditional_joint_actor.single_amount."),
         joint_type=("actuator.conditional_joint_actor.arbitration.","actuator.conditional_joint_actor.direction."),
+        joint_allocation=("actuator.conditional_joint_actor.allocation.",),
+        joint_reference=("actuator.conditional_joint_actor.reference_level.",),
         condition_where=("actuator.conditional_where_adapter.",),
         condition_amount=("actuator.conditional_amount_adapter.",),
         feature_adapter=("point_transformer_feature_adapter.",),
@@ -191,7 +211,14 @@ def main():
 
         def observe_policy(*a, **kw):
             result = policy(*a, **kw)
-            for source, objective in getattr(model, "_den6_policy_source_losses", {}).items():
+            source_losses=dict(getattr(model, "_den6_policy_source_losses", {}))
+            rd=getattr(args,'_conditional_rd_result',None)
+            if options.split_rd_sources and rd and rd['mode']=='rate_aux':
+                lp=model.last_actuator_voxel_state['ana_den6_exact_residual_plan_debug']['_joint_policy_log_prob']
+                coefficient=max(float(args.heuristic_guidance_online_policy_weight),0.)/max(float(args.heuristic_guidance_online_policy_backward_scale),1.)
+                source_losses['edit_geometry_only']=coefficient*rd['geometry_cost']*lp
+                source_losses['rd_auxiliary']=coefficient*float(args.conditional_rd_aux_weight)*rd['rd_loss']*lp
+            for source, objective in source_losses.items():
                 if not torch.is_tensor(objective) or not objective.requires_grad:
                     continue
                 model.zero_grad(set_to_none=True)
@@ -432,6 +459,10 @@ def main():
     if options.disable_patch:argv += ['--conditional_patch_enabled','false']
     if options.deterministic:argv+=['--deterministic','true','--use_tf32','false']
     if not options.source_root:
+        if options.design is not None:argv+=['--conditional_design',options.design]
+        if options.curve_root is not None:argv+=['--conditional_rd_curve_root',str(options.curve_root)]
+        if options.rd_aux_weight is not None:argv+=['--conditional_rd_aux_weight',str(options.rd_aux_weight)]
+        if options.voxel_expand_updates is not None:argv+=['--conditional_voxel_expand_updates',str(options.voxel_expand_updates)]
         if options.rd_mode is not None:argv+=['--conditional_rd_mode',options.rd_mode]
         if options.joint_actor:argv+=['--conditional_joint_actor','true']
         if options.cv_alpha:argv+=['--conditional_cv_alpha',str(options.cv_alpha)]
