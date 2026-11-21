@@ -63,8 +63,10 @@ def main():
         current = model.state_dict()
         missing_trainable = [k for k, p in model.named_parameters() if p.requires_grad and k not in saved]
         mismatches = [k for k, v in saved.items() if k not in current or tuple(v.shape) != tuple(current[k].shape)]
+        from utils.bdrate.checkpoint_policy import checkpoint_tensor_matches
         differences = [k for k, v in saved.items() if k in current and tuple(v.shape) == tuple(current[k].shape)
-                       and not torch.equal(v.cpu(), current[k].cpu())]
+                       and not checkpoint_tensor_matches(k, v.cpu(), current[k].cpu(),
+                           conditional=bool(getattr(args,'multi_condition_training',False)))]
         audit = dict(missing_trainable=missing_trainable, shape_or_unexpected=mismatches, changed_values=differences)
         save_json(folder / "checkpoint_audit.json", audit)
         if missing_trainable or mismatches or differences:

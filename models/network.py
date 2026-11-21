@@ -262,6 +262,8 @@ class Network(nn.Module):
             # Actual plan value now lives in the shared paired predictor.
             self.actuator.den6_candidate_critic.requires_grad_(False)
             self.actuator.den6_plan_critic.requires_grad_(False)
+            from .utils.training.conditional_initialization import initialize_policy
+            initialize_policy(self.actuator, args)
         self.network_only_codec_policy = NetworkOnlyCodecPolicy(
             in_channels=actuator_feature_dim,
             hidden_dim=int(getattr(self.args, "network_only_policy_hidden_dim", 48)),

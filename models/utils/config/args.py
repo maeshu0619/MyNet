@@ -3620,6 +3620,10 @@ def parse_pugan_args(parser, file_day, file_time):
         help='True-only native D1/D2 metric parallelism; codec models remain unchanged')
     parser.add_argument('--conditional_design',default='recovered',choices=['previous','recovered'],
         help='True only: recovered Amount-owned joint actor; previous keeps the pre-extension True route')
+    parser.add_argument('--conditional_initialization_manifest',default='',type=str,
+        help='True only: training-only Actual AE/SR initialization JSON; initializes learnable offsets, never replays a Plan')
+    parser.add_argument('--conditional_anneal_exploration',default=False,type=str2bool,
+        help='True only: smoothly narrow current learned noise by condition-local update count, including joint actors')
     parser.add_argument('--conditional_voxel_sizes',type=float,nargs='+',default=[1.,1.25,1.5,2.,3.,4.])
     parser.add_argument('--conditional_voxel_expand_updates',type=int,default=300)
     parser.add_argument('--conditional_validation_voxel_panel',type=float,nargs=6,default=[1.,1.25,1.5,2.,3.,4.],
@@ -8204,6 +8208,8 @@ def parse_pugan_args(parser, file_day, file_time):
             if not _cli_option_was_provided('--conditional_rd_mode'):args.conditional_rd_mode='rate_aux'
             if not _cli_option_was_provided('--conditional_joint_actor'):args.conditional_joint_actor=True
             if not _cli_option_was_provided('--conditional_joint_policy'):args.conditional_joint_policy='budgeted'
+            if not _cli_option_was_provided('--conditional_anneal_exploration'):
+                args.conditional_anneal_exploration=True
             if not args.conditional_rd_curve_root:
                 args.conditional_rd_curve_root=str(Path(args.out_path)/'training_gt_rd_v1')
                 args._conditional_collect_training_curves=True
@@ -8248,4 +8254,13 @@ def parse_pugan_args(parser, file_day, file_time):
             args.surrogate_pretrained_root=str(Path(args.surrogate_pretrained_root)/'rate_aux_budgeted_v3_gt_reference')
         args.surrogate_pretrain_cache_dir = str(Path(args.surrogate_pretrain_cache_dir)/'conditional_v1')
         args.sparsepcgc_cpu_actual_overlap = False
+        if args.conditional_initialization_manifest and str(getattr(args,'trainORtest','train')).lower()=='train':
+            from models.utils.training.conditional_initialization import load_manifest
+            load_manifest(args)
+            if not _cli_option_was_provided('--conditional_anneal_exploration'):
+                args.conditional_anneal_exploration=True
+            if not _cli_option_was_provided('--conditional_voxel_sizes'):
+                args.conditional_voxel_sizes=[1.]
+            if not _cli_option_was_provided('--conditional_validation_voxel_panel'):
+                args.conditional_validation_voxel_panel=[1.]*6
     return args

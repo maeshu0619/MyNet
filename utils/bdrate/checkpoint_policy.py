@@ -4,6 +4,18 @@ POLICY_FIELDS=('conditional_operation_conditioning','conditional_design','condit
                'conditional_joint_decisions','conditional_rd_mode','conditional_patch_max_regions','conditional_value_rate_fit')
 
 
+def checkpoint_tensor_matches(name, saved, restored, conditional=False):
+    """Exact equality, including the True-only inactive shadow NaN sentinel.
+
+    Never accept NaN in an arbitrary parameter or replace the sentinel value.
+    """
+    import torch
+    if torch.equal(saved, restored):return True
+    return bool(conditional and name=='single_plan_shadow_balance_scale'
+        and saved.shape==restored.shape and saved.numel()==1 and saved.dtype==restored.dtype
+        and saved.dtype.is_floating_point and torch.isnan(saved).all() and torch.isnan(restored).all())
+
+
 def policy_switches(payload):
     saved=payload.get('args',{}) if isinstance(payload,dict) else {}
     if not isinstance(saved,dict):saved=vars(saved)

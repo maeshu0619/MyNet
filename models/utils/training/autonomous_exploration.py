@@ -45,12 +45,16 @@ def exploration_controls(actor, args):
     fine_base = max(float(getattr(args, 'sparsepcgc_amount_exploration_log_sigma', .3)), 0.)
     # Positive numerical floors bound score-function sensitivity; they do not
     # set an operation amount or terminate Actual policy learning.
-    return dict(native_std=(native_base*value[0].clamp(-8., 4.).exp()).clamp(.05, 8.) if native_base else value[0]*0.,
+    controls = dict(native_std=(native_base*value[0].clamp(-8., 4.).exp()).clamp(.05, 8.) if native_base else value[0]*0.,
         where_temperature=value[1].clamp(-8., 4.).exp().clamp(.05, 2.),
         amount_temperature=(2.*value[2].clamp(-8., 4.).exp()).clamp(.1, 4.),
         fine_std=(fine_base*value[3].clamp(-8., 4.).exp()).clamp(.02, .6) if fine_base else value[3]*0.,
         uniform_fraction=value[4].sigmoid().clamp(1e-6, 1.-1e-6)
             if float(getattr(args, 'test_route_amount_uniform_fraction', .25)) > 0. else value[4]*0.)
+    if bool(getattr(args, 'multi_condition_training', False)) and bool(getattr(args, 'conditional_anneal_exploration', False)):
+        from .conditional_initialization import anneal_controls
+        controls = anneal_controls(controls, actor, args)
+    return controls
 
 
 def exploration_parameter(model):

@@ -4919,7 +4919,9 @@ class VoxelEditController(nn.Module):
         joint_search_controls = exploration_controls(self.candidate_actor, self.args) if autonomous else None
         if joint_search_controls is not None:
             from ..utils.training.autonomous_local_search import neighbourhood_controls
-            joint_search_controls = neighbourhood_controls(joint_search_controls, local_neighbourhood)
+            if not (bool(getattr(self.args,'multi_condition_training',False))
+                    and bool(getattr(self.args,'conditional_anneal_exploration',False))):
+                joint_search_controls = neighbourhood_controls(joint_search_controls, local_neighbourhood)
         if joint_search_controls is not None:
             # The sampling distribution learns its own uncertainty. The
             # legacy Episode envelope must not silently disable its credit.
