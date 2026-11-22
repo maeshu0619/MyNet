@@ -37,6 +37,22 @@ class BudgetedJointActor(ConditionalJointActor):
         from .conditional_plan_value import condition_index
         started = time.perf_counter()
         rows = source[0].detach().cpu().T.numpy().astype(np.int64)
+        if not any(limits.values()):
+            # Given zero Amount, every executor decision is unobserved and
+            # integrates to one. Do not train Where/Patch on unused draws.
+            from models.utils.loss.autonomous_native_loader import lexicographic_unique_rows
+            canonical=lexicographic_unique_rows(rows)
+            if canonical is None:canonical=np.unique(rows,axis=0)
+            zero=source.new_zeros(())
+            return source.new_tensor(canonical.T.copy()).unsqueeze(0),dict.fromkeys(OPS,0),zero,zero,[],dict(
+                regions=0,individual_choices=0,rejected=0,rejection_reasons=dict.fromkeys(
+                    ('conflict','absent','occupied','boundary','budget','empty'),0),
+                attempted=dict.fromkeys(OPS,0),decisions=[],shared_budget=True,network_only=True,
+                amount_owner='existing_joint_amount_heads',requested_counts=dict(limits),
+                allocations={o:dict(patch_fraction=0.,reference_width=None,patch_budget=0) for o in OPS},
+                budget_utilization=dict.fromkeys(OPS,0.),stop_decisions=0,noop=True,
+                reference_widths=[2,4,8],candidate_counts={o:len(pools[o]) for o in OPS},
+                zero_budget_marginalized=True,forward_seconds=time.perf_counter()-started)
         # Compact exact occupancy avoids allocating three NumPy scalars and a
         # tracked Python tuple for every input voxel on every Step.
         from models.utils.pointcloud.packed_voxel_set import PackedVoxelSet
@@ -52,11 +68,11 @@ class BudgetedJointActor(ConditionalJointActor):
         rejected = dict(conflict=0, absent=0, occupied=0, boundary=0, budget=0, empty=0)
         attempts = dict.fromkeys(OPS, 0); primitives = []; decisions = []; allocations = {}
 
-        def choose(scores):
+        def choose(scores, credit=True):
             nonlocal lp, entropy
             d = Categorical(logits=scores/temperature)
             i = d.sample() if self.training else scores.argmax()
-            if self.training: lp=lp+d.log_prob(i); entropy=entropy+d.entropy()
+            if self.training and credit: lp=lp+d.log_prob(i); entropy=entropy+d.entropy()
             return int(i.detach().cpu())
 
         def order(scores, count, credit=True):
@@ -92,12 +108,20 @@ class BudgetedJointActor(ConditionalJointActor):
             allocation_logits=self.allocation(inputs).reshape(3,5)
             level_logits=self.reference_level(inputs).reshape(3,3)
             fraction=(0.,.125,.25,.5,1.)[choose(allocation_logits[op_index])]
-            width=(2,4,8)[choose(level_logits[op_index])]
+            width=(2,4,8)[choose(level_logits[op_index],credit=int(limits[op]*fraction)>0)]
             allocations[op]=dict(patch_fraction=fraction,reference_width=width,patch_budget=int(limits[op]*fraction))
             inputs=inputs.clone();inputs[0,6+op_index]=fraction
         order_scores=self.arbitration(inputs)[0,:3]
         if operation_logits is not None:order_scores=order_scores+operation_logits.reshape(3).to(order_scores)
-        op_order=order(order_scores,3).detach().cpu().tolist()
+        op_order=order(order_scores,3,credit=False).detach().cpu().tolist()
+        # Zero-budget operations cannot change occupancy or relative order of
+        # active operations. The Plackett-Luce order restricted to that subset
+        # has the same logits, so marginalize unused positions exactly.
+        active_order=[i for i in op_order if limits[OPS[i]]>0]
+        if self.training and len(active_order)>1:
+            lp=lp+where_prefix_log_prob(order_scores,
+                torch.as_tensor(active_order,device=order_scores.device),
+                len(active_order),1.,True,temperature)
         marginal=bool(getattr(args,'conditional_marginalize_unused_regions',True))
         spatial_indexes={}
         for op_index in op_order:

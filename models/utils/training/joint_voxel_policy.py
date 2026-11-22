@@ -15,6 +15,18 @@ import torch.nn.functional as F
 OPERATIONS = ('Add', 'Prune', 'Adjust')
 
 
+def sampled_operation_order_logits(operation_shares):
+    """Condition the joint executor on a fixed sampled Amount action.
+
+    Fine Amount already receives its Normal score-function gradient. Letting
+    its reparameterized sample also differentiate through the conditional
+    order likelihood adds an extra, biased estimator term. Detaching this
+    context keeps exactly the same ordering probabilities and executed edits.
+    The executor's own learned arbitration logits remain differentiable.
+    """
+    return operation_shares.detach().clamp_min(1e-8).log()
+
+
 def sample_joint_amounts(selector, means, gate_logits, bins, maximum, phase,
                          training, fine_sigma=.30, uniform_fraction=0.,
                          temperature_override=None, fine_std_override=None, neighbourhood=None):

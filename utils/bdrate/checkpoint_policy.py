@@ -19,6 +19,13 @@ def checkpoint_tensor_matches(name, saved, restored, conditional=False):
 def policy_switches(payload):
     saved=payload.get('args',{}) if isinstance(payload,dict) else {}
     if not isinstance(saved,dict):saved=vars(saved)
+    if saved.get('training_route')==3:
+        from models.utils.testing.simple_inference import POLICY_FIELDS as SIMPLE_POLICY_FIELDS
+        result=['--test_route','3','--test_force_single_plan_student','false']
+        for name in SIMPLE_POLICY_FIELDS:
+            if name in saved:
+                result+=['--'+name,str(saved[name])]
+        return result+['--conditional_cv_alpha','0','--conditional_rd_curve_root','']
     if not saved.get('multi_condition_training'):return []
     saved=dict(saved)
     saved.setdefault('conditional_operation_conditioning',False)

@@ -1,6 +1,10 @@
 """点群前処理Networkの組立てと、特徴から共同Voxel編集までの接続。
 
-test_route=True の主経路:
+build_networkのルート選択:
+    1（旧False）/ 2（旧True）: このファイルのNetwork
+    3: modules/simple_conditional_policy.py の小型Actor・状態価値推定器
+
+ルート2（test_route=True）の主経路:
     canonical occupied voxels
     -> 固定PointTransformer + 学習Feature Adapter
     -> VoxelStructureFeatureExtractor（40chの固定観測）
@@ -7943,3 +7947,15 @@ class Network(nn.Module):
 # Legacy import names; mode strings and saved payloads retain the old spelling.
 attach_ana_den6_online_guidance = attach_voxel_candidate_guidance
 attach_ana_den6_reference_anchor = attach_reference_voxel_plan
+
+
+def build_network(args, writer=None):
+    """Route 1/2 keep Network; route 3 constructs only its compact Actor/value.
+
+    This factory does not instantiate an old Network and then disable heads.
+    The route-3 architecture lives in modules/simple_conditional_policy.py.
+    """
+    if bool(getattr(args, 'simple_route', False)):
+        from .modules.simple_conditional_policy import SimpleConditionalVoxelPolicy
+        return SimpleConditionalVoxelPolicy(args)
+    return Network(args, writer)

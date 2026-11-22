@@ -1,0 +1,64 @@
+"""Bounded one-training-frame sanity check, explicitly NOT full training.
+
+Six repeated visits make each AE/SR condition observable under a small Actual
+budget. The production frame sampler is patched only in this child process.
+Before/after validation uses a disjoint frame and cannot update the Actor.
+"""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+
+
+def main():
+    p=argparse.ArgumentParser(__doc__)
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--cache',type=Path,required=True)
+    p.add_argument('--native',type=Path,required=True)
+    p.add_argument('--steps',type=int,default=60)
+    opt=p.parse_args();opt.out.mkdir(parents=True,exist_ok=False)
+    import torch
+    import train
+    import models.network as network
+    from models.utils.training import simple_training as training
+    from models.utils.training.simple_validation import validate
+    from models.utils.training.simple_codec_context import SimpleCodecContext
+    original_manifest=training.training_manifest
+    original_factory=network.build_network
+    def diagnostic_manifest(args):
+        frames,held,manifest=original_manifest(args)
+        frame=frames[0][2]
+        repeats=[(1,i+1,frame) for i in range(6)]
+        manifest=dict(manifest, diagnostic_repeated_training_frame=True,
+            executed_training_files=[frame]*6, actual_steps_per_episode=6,
+            warning='Overfit sanity check, not production data diversity or final benchmark')
+        return repeats,held,manifest
+    training.training_manifest=diagnostic_manifest
+    def validated_factory(args,writer):
+        model=original_factory(args,writer)
+        if torch.cuda.is_available() and not args.cpu:model=model.cuda()
+        before={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
+        manifest=json.loads((Path(args.out_path)/'simple_route_v1/manifest.json').read_text())
+        codec=SimpleCodecContext(args,writer)
+        try:
+            validate(model,args,codec,manifest['validation'],Path(args.out_path)/'simple_route_v1',0,writer)
+        finally:codec.close()
+        assert all(torch.equal(value,model.state_dict()[key].cpu()) for key,value in before.items())
+        torch.save(before,opt.out/'initial_model.pth')
+        return model
+    network.build_network=validated_factory
+    sys.argv=['train.py','--test_route','3','--max_train_steps',str(opt.steps),
+        '--episodes',str((opt.steps+5)//6),'--train_full_cloud_val_frames','1',
+        '--conditional_validation_interval',str((opt.steps+5)//6),
+        '--mail_notify','false','--deterministic','true',
+        '--simple_cache_dir',str(opt.cache),'--heuristic_guidance_online_cache_dir',str(opt.native),
+        '--out_path',str(opt.out/'checkpoints'),'--log_root',str(opt.out/'logs'),
+        '--sparsepcgc_tmp_dir',str(opt.out/'tmp')]
+    (opt.out/'command.json').write_text(json.dumps(sys.argv,indent=2))
+    train.main()
+
+
+if __name__=='__main__':main()

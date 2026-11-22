@@ -6612,6 +6612,16 @@ def main():
     # ログのセットアップ
     writer = Writing( args, file_day, file_time, filename="MyNetwork_train", flush_every=args.log_flush_every, sync_every=args.log_sync_every, log_root=args.log_root)
     writer.write(f"SetupTiming: writer_init={time.time() - setup_t0:.3f}s")
+    if bool(getattr(args, 'simple_route', False)):
+        from models.utils.training.simple_training import run_simple_training
+        try:
+            return run_simple_training(args, writer)
+        except Exception:
+            import traceback
+            writer.write(traceback.format_exc())
+            raise
+        finally:
+            writer.close()
     runtime_knn_backend = configure_knn_backend(args, writer=writer)
     globals()["KNN_BACKEND"] = runtime_knn_backend
     network_module.KNN_BACKEND = runtime_knn_backend

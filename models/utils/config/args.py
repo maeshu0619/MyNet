@@ -26,8 +26,9 @@ method_com = "SparsePCGC"
 # method_com = "G-PCC"
 method_name = "Mine"
 
-# False: 単一条件の自律Amount/Where本筋。True: 6条件を共有する実験。
-test_route = False
+# 1: 従来False、2: 従来True、3: 簡素化した複数圧縮条件Network。
+# CLIのTrue/Falseも2/1の別名として引き続き使用できる。
+test_route = 1
 
 model_name = "best_loss_joint"
 
@@ -3610,7 +3611,25 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--checkpoint_min_optimizer_step_ratio', default=0.20, type=float, help='この割合未満しかoptimizer更新できないepisodeはbest/guard対象外')
     parser.add_argument('--max_train_steps', default=0, type=int, help='デバッグ用: 0より大きい場合、そのglobal step数でtrain loopを早期終了する')
     parser.add_argument('--sparsepcgc_matched_frame_repeats', default=2, type=int, choices=[1, 2], help='train_fixed_episode_frames=0の診断時だけSparsePCGC ana_den6学習を同一frameの2-viewへ拡張する。固定Episodeでは指定値によらず各frameを1回処理する')
-    parser.add_argument('--test_route', default=test_route, type=str2bool, help='SparsePCGCの複数圧縮条件を学ぶ実験ルート。Falseの通常訓練も従来の自律Amount/Where方策を使用する')
+    from .training_route import parse_training_route
+    parser.add_argument('--test_route', default=parse_training_route(test_route), type=parse_training_route,
+                        help='1: 従来False（通常）、2: 従来True、3: 簡素化した条件付き方策。False/Trueも1/2の別名として使用可能')
+    parser.add_argument('--simple_hidden_dim', default=32, type=int)
+    parser.add_argument('--simple_candidate_limit', default=65536, type=int, help='ルート3の操作別合法位置配列上限。完成Planの候補数ではない')
+    parser.add_argument('--simple_cache_memory_mb', default=128, type=int)
+    parser.add_argument('--simple_cache_dir', default='', type=str)
+    parser.add_argument('--simple_actor_lr', default=1e-3, type=float)
+    parser.add_argument('--simple_critic_lr', default=1e-3, type=float)
+    parser.add_argument('--simple_initial_where_std', default=.75, type=float)
+    parser.add_argument('--simple_initial_amount_std', default=1.25, type=float)
+    parser.add_argument('--simple_amount_correlation', default=.9, type=float, help='ルート3：3操作のAmount探索ノイズの相関。各操作の平均・標準偏差は個別に学習する。0で独立探索との比較')
+    parser.add_argument('--simple_min_std', default=.15, type=float)
+    parser.add_argument('--simple_broad_updates', default=128, type=int)
+    parser.add_argument('--simple_refine_updates', default=1024, type=int)
+    parser.add_argument('--simple_replay_weight', default=.1, type=float, help='ルート3：実測で有利だったlatent行動の補助方策回帰。0で無効')
+    parser.add_argument('--simple_replay_per_condition', default=128, type=int)
+    parser.add_argument('--simple_replay_batch', default=24, type=int)
+    parser.add_argument('--simple_resume', default='', type=str, help='ルート3専用checkpointから再開。出力先は新規runとする')
     parser.add_argument('--legacy_route', default=False, type=str2bool, help='移行前のden6固定priorルートを明示的に再現する。test_routeとは併用しない')
     parser.add_argument('--conditional_decoded_quality_weight', default=1., type=float, help='実験ルート：Baseline比の復号後D1 MSE増加率[%%]に対するActual方策の重み')
     parser.add_argument('--conditional_value_lr', default=3e-4, type=float)
@@ -3867,6 +3886,8 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--mail_sendmail_path', default='/usr/sbin/sendmail', type=str, help='sendmailコマンドのパス')
 
     args = parser.parse_args()
+    from .training_route import normalize_training_route
+    normalize_training_route(args)
     args.train_all_datasets = bool(getattr(args, "train_all_datasets", False))
     raw_all_dataset_names = str(
         getattr(args, "train_all_dataset_names", "8i,MVUB,UVG")
@@ -5773,7 +5794,7 @@ def parse_pugan_args(parser, file_day, file_time):
     args.train_window_shuffle_each_cycle = bool(getattr(
         args, "train_window_shuffle_each_cycle", True
     ))
-    args.train_fixed_episode_frames = int(getattr(args, "train_fixed_episode_frames", 100))
+    args.train_fixed_episode_frames = int(getattr(args, "train_fixed_episode_frames", 24))
     if args.train_fixed_episode_frames < 0:
         raise ValueError("train_fixed_episode_frames must be nonnegative")
     args.full_cloud_empty_cache_threshold_mb = max(float(getattr(
@@ -8263,4 +8284,5 @@ def parse_pugan_args(parser, file_day, file_time):
                 args.conditional_voxel_sizes=[1.]
             if not _cli_option_was_provided('--conditional_validation_voxel_panel'):
                 args.conditional_validation_voxel_panel=[1.]*6
-    return args
+    from .training_route import configure_simple_route
+    return configure_simple_route(args, _cli_option_was_provided)

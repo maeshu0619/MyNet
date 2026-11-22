@@ -8431,13 +8431,17 @@ class VoxelEditController(nn.Module):
                 # The budgeted executor and its on-policy auxiliary samples
                 # must use the actual conditional behaviour distribution.
                 execution_logits=combined_logits if budgeted_joint else debug['_joint_replay_logits']
-                joint_options={'operation_logits':gate_probs.clamp_min(1e-8).log()} if budgeted_joint else {}
+                if budgeted_joint:
+                    from ..utils.training.joint_voxel_policy import sampled_operation_order_logits
+                    joint_options={'operation_logits':sampled_operation_order_logits(gate_probs)}
+                else:
+                    joint_options={}
                 final_coords,counts,joint_lp,joint_entropy,primitives,audit=self.conditional_joint_actor.propose(
                     voxel_coords,pools,execution_logits,limits,self.args,self.conditional_patch_policy.local_native,
                     native_global=self._conditional_feature_builder.observation(self.args)[0],**joint_options)
                 # The old builder supplied learned proposal logits and Amount;
                 # its incumbent coordinates are not the joint actor's input.
-                if budgeted_joint and native_sample_lp is not None:
+                if budgeted_joint and native_sample_lp is not None and any(limits.values()):
                     joint_native_lp=native_sample_lp
                     debug['_joint_native_sample_log_prob']=joint_native_lp
                 debug['_joint_policy_log_prob']=joint_amount_lp+joint_native_lp+joint_lp

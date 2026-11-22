@@ -46,6 +46,8 @@ def main():
         ("sparsepcgc_tmp_dir", "codec_tmp"),
     ):
         setattr(args, name, str(folder / "cache" / subdir))
+    if bool(getattr(args, 'simple_route', False)):
+        args.simple_cache_dir = str(folder/'cache'/'simple_route3')
     if str(args.compress).lower().replace("-", "") == "sparsepcgc" and args.test_force_single_plan_student:
         args.heuristic_guidance_mode = "single_plan_student"
         args.heuristic_guidance_enabled = False

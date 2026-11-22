@@ -333,6 +333,9 @@ def _load_state_payload(path):
 
 
 def _load_trained_model(args, writer):
+    if bool(getattr(args, 'simple_route', False)):
+        from models.utils.testing.simple_inference import load_simple_model
+        return load_simple_model(args, writer)
     model = Network(args, writer)
     model_state = _load_state_payload(args.ckpt)
     checkpoint_has_encoder = any(str(key).startswith("encoder.") for key in model_state.keys())
@@ -433,6 +436,9 @@ def _write_summary(rows, writer):
 
 
 def test(model, args, writer):
+    if bool(getattr(args, 'simple_route', False)):
+        from models.utils.testing.simple_inference import run_simple_inference
+        return run_simple_inference(model, args, writer, _save_output_points)
     model.eval()
     args.trainORtest = "test"
     # test.pyは推論・操作数ログ・PLY保存専用にする。
