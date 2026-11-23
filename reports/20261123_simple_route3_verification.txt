@@ -1,0 +1,148 @@
+簡素化したルート3の実装・追加検証報告（2026-11-23）
+結論：ルート3の実装、勾配・更新、保存／復元、推論と実符号化評価の接続は検証した。
+しかし圧縮性能・BD-rate改善は未達であり、問題全体を解決済みとは判断しない。
+ルート3は研究・検証用であり、既存ルートの代わりとして性能を保証するものではない。
+
+1. 実行方法と既存経路の維持
+python train.py                  : 従来Falseと同じルート1
+python train.py --test_route 1   : 従来False
+python train.py --test_route 2   : 従来True（True表記も2の別名）
+python train.py --test_route 3   : 新しい簡素化した条件付き方策
+False表記は1の別名。未対応番号はエラー。既存の1／2のNetwork本体は変更していない。
+既存の未コミット編集を含む開始時snapshotは実験フォルダbefore/に保持した。
+中断前HEADはb2e6d007860a5cff34af74e03052a0cea04925f5、今回再開時HEADは325dd18。
+8i/MVUB/UVGの旧設定値は全て一致。NetworkクラスASTも一致。
+既存ルートの実訓練比較では損失・符号量・操作・計測勾配が一致。
+更新後全重みの最大差は1で3.1665e-8、2で7.4506e-9。bit単位の完全一致とは主張しない。
+既存codecソース、既存checkpoint、既存ログ、ユーザーのprocessは変更・停止していない。
+
+2. ルート3の構成と計算
+Original GT（全点、CPU座標）→固定Native観測／合法編集位置配列→32次元状態→小型MLP Actor
+→3個のAmount＋3×16個のWhere係数→1つの合法Plan→既存Actual Codec→既存の幾何／RD評価→更新。
+学習可能パラメータは5496（Actor 4407、状態価値baseline 1089）。codec内の固定モデルは別。
+従来Network、RepKPU、Point Transformer、Candidate Critic、Patch Network、Surrogate、二重Amount決定を起動しない。
+既存モジュールはルート1／2で必要なため削除せず、3では生成・計算を通さない。
+状態はNative CDF確率・NLL統計、SLNE集約特徴、GT構造、AE/SR one-hot、voxel size、Baseline bitsなど。
+Whereの16特徴はNative固定context gain、1操作当たりgain、点数、位置、方向、group情報など。
+Native固定context gainは編集後Actualの代用教師ではなく、学習入力にすぎない。
+Actor：32→32→32（SiLU）。Amount head=3、Where head=48、条件offset=6×51。
+状態価値baselineは別MLP 32→32→1。Actorと学習パラメータを共有しない。
+Amountの3平均・標準偏差は独立に学習し、探索ノイズに固定相関rho=0.9を設定（0との比較も可能）。
+完全な3変量Gaussianの同時log likelihoodを使用。Whereは独立Gaussian。再パラメータ化した偽の座標勾配は作らない。
+Amount_op = floor(N_unique * 0.03 * sigmoid(z_op))。最低操作数は設けない。
+初期の平均logitはほぼ0で、平均行動の操作予算は各1.5%付近。den6の操作率ではない。
+上限は各操作3%、合計では最大9%。操作予算を満たす候補が不足すれば実行数は下がり、ログに記録する。
+Where重み = 2*tanh(z_where/2)。固定16特徴との内積を学習スコアとする。
+各操作の合法編集位置配列を最大65536件に制限し、一度だけスコア順に並べて競合を検査する。
+これは複数完成Planを探索・Actual比較するPoolではないが、Whereが完全に無制限という意味でもない。
+入力点群はダウンサンプリングしない。Add/Adjustはgrid各軸1以内、Pruneは単点とcoded-cell全点group。
+group全点を操作数に計上。bbox anchor、重複、既に編集した点／追加先の競合を検査する。
+Actual符号量の編集による相互作用は完成Planに対して教師化し、個々の候補へ一律割り当てしない。
+
+3. 目的関数と勾配
+C = 100 * (B_MINE / B_GT - 1) [%]。同一AE/SR/voxelとモデルで実符号化・復号する。
+G = mean_GT min_MINE ||x-y||^2 + mean_MINE min_GT ||y-x||^2（入力物理座標の二乗距離）。
+J = 3*C + 150*max(G-tau,0) + 0.25*RD。今回のTrue系設定ではtau=0。
+RDは訓練GTの実測RD Pareto曲線に対する同品質rate差（D1/D2を別々にPCHIP補間）。BD-rateそのものではない。
+補間可能範囲外やデータ不足ではRD補助を無効にし、理由を保存する。外挿・架空PSNRは使用しない。
+最終復号品質が悪化してもJが改善する可能性は残る。今回の性能未達の重要な制約である。
+更新はcontextual-bandit型の即時Actual score-function。TD学習・action-Qによる強制選択ではない。
+L_actor = (J - J_noedit - V(state)).detach() * log pi(z|state) / U + L_profitable_replay/U。
+U=100*w_com*51=15300（固定）。全Actor項に同じ正の単位換算を行う。forwardのJや損失比率は変えない。
+Vは選択前の状態だけを入力し、現在Stepのrelative J/300をSmoothL1回帰する。推論では計算しない。
+ActorとVは別Adam、各lr=0.001、clip L2=1。旧勾配置換・balance処理を通さない。
+Replayは過去のon-policy方策勾配ではなく、有利だった訓練latentの別の補助尤度学習（重み0.1）。
+Actual C<0、relative J<0に加え、利用可能なら同品質RD改善、なければ実測D1/D2 MSE非悪化を要求する。
+RD曲線更新で教師条件が変わった古い記録は除外。推論へReplay／正解Plan／最良行動を渡さない。
+探索幅は各条件の実更新回数で、128回までは広く、その後1024回で滑らかに縮小。学習済みstdと下限0.15も適用。
+初期Amount stdを1.25→4に拡大。3操作全て0.05%未満を試す確率は約0.0155%→9.5195%（合成分布検証）。
+この変更は特定比率の強制ではなく、小量域も実際に試せるようにするもの。固定Validation性能の優位は未確認。
+
+4. 同条件短期比較（全て同じ初期重み、seed、1訓練frameを60 Step、各条件10更新）
+通常の100 Step/Episodeではない。独立子processだけで6 Stepの診断Episodeを10回実行した。
+訓練frame=longdress 1051。固定Validation=longdress 1151。どちらも論文比較用予約frameではない。
+run	負のC件数	有利Replay教師件数	Actor clip率	固定Validation平均BD[%]	warm中央値[s]
+final_independent	0	0	1.000	58.19933491786219	4.7947
+final_correlated	0	0	1.000	52.45793768351048	4.5869
+final_scaled	0	0	0.000	54.5816964594667	4.5612
+final_broad_amount	2	1	0.000	57.71576998870769	4.5245
+平均BDはD1/D2の診断用平均であり、正式評価は各々を独立記載する。
+最終の広い探索版はD1 BD=+81.43603112%、D2 BD=+33.99550886%。依然悪化している。
+広い探索では負のCが2件、有利教師が1件、Replayを使った更新が34 Step。
+探索中のC平均は最初12 Stepが+33.1370%、最後12 Stepが+43.2394%。平均Cの低下は確認できなかった。
+これだけで長期収束の失敗とは断定しないが、性能改善が実証されたという解釈もしない。
+良い例：26 Step目、AE0/SR3、Prune 1点、C=-0.0590318772%、G=1.305788e-6。
+D1 MSE 1.35512→1.35507、D2 MSE 1.10727→1.10718。微小な改善であり-5%ではない。
+Where/Amount/Valueの平均計測（換算後の実際のbackward単位）：
+role	clip前L2	clip後L2	clip後RMS	parameter update L2
+Where	0.0630391068	0.0630391068	0.00158391715	0.0101170251
+Amount	0.00707445813	0.00707445813	0.000711009794	0.00255791049
+Shared	0.00264458291	0.00264458291	5.75453491e-05	0.0123643984
+Condition	0.060877399	0.060877399	0.00348012927	0.00425694469
+Exploration	0.066921924	0.066921924	0.00382567176	0.00444499929
+Value	0.492332095	0.433875767	0.0131477505	0.0209334986
+勾配が流れること、更新されることは確認したが、圧縮性能の改善の証明とはしない。
+
+5. 時間・メモリ・再現性
+最終広い探索の同一frame繰り返しwarm中央値=4.5245s。
+別の通常データ順12-Step検証では未観測frameのStepは12～14秒程度。初回GT encode、Native観測、PLY parseを含む。
+キャッシュはOriginal全点float32、GT Actual、Native固定観測、合法位置配列のみ。学習特徴やActor出力は再利用しない。
+Originalキャッシュは内容SHA256も確認し、元ファイルの同サイズ即時書換えによる古い値の再利用を防ぐ。
+3秒/Stepは未達。warm時の主時間はActual encode/decodeと品質評価。既存codec内部は変更していない。
+Torch student allocatorだけを全GPU使用量とは呼ばない。自分のmain＋workerのGPU/RSS peakはExcel ProcessMemory参照。
+std1.25の対照条件における連続12 Stepと6+保存/再開+6 Stepで全モデル重み、条件別更新数、C/G/bits/操作/latent mean/stdが完全一致。
+checkpointは同設定での再開に限定し、optimizer、Replay、RNG、条件経験数を保存する。古い試作revisionは拒否。
+inference_*.pthはoptimizer、Replay、frame manifest、訓練RNGを含まない別export。
+推論はmeanのみによる決定。訓練RD-bank収集とresumeを明示的に無効化。修正前後の出力点座標は完全一致。
+関連152テスト合格。Gaussian log likelihoodの値と微分は標準MultivariateNormalとのdouble精度比較で一致。
+
+6. 独立した実符号化・復号・BD-rate接続検証
+別系列loot 1100をGTに6条件それぞれで個別推論。モデルはfinal_scaled（std1.25、60-Step）のweights-only export。
+新しいstd4版の未知系列BD改善は未検証。上の固定Validation値とは区別する。
+MINE推論6、Actual encode/decode12、Original GT対最終復号点群のMPEG D1/D2測定12、RD測定12/12成功。
+D1 BD=+78.28611631%、D2 BD=+34.12544691%。正常実行は性能成功を意味しない。
+BPPの分母は両手法ともOriginal点数780699。実streamのSOPA/SLNE/side bitsを計上。
+PSNR peak=3*1023^2。D2法線はGTだけからOpen3D KNN16で推定、float32に統一。公式CTC法線ではない。
+BD-rateは共通PSNR範囲でlog10(bpp)をAkima補間して積分し、外挿しない。
+単一設定の-5%符号量差をBD-rateと呼ばず、1dB以内を同一品質とみなす操作もしない。
+
+7. 残る原因と次の優先事項
+・Amountの狭い分布、全Stepのclip、学習状態の推論への持込みを避ける構造は改善した。
+・一方、負のActual行動の発見は2/60、品質を含む有利教師は1/60。良い経験が依然少ない。
+・実測36個の手作業Planは各条件でCを下げても、6条件RDとしてはD1/D2とも+2.4～+13.8%だった。
+  これらは訓練frameだけの有限プローブであり、全候補空間に改善余地がないという証明ではない。
+・簡素化したWhereは16固定特徴の条件付き線形順位。表現できる局所配置、候補上限、編集後contextの扱いに制約が残る。
+・Gは編集前後の距離で、最終復号PSNRと同一ではない。RD補助が範囲外で利用できないStepもある。
+・小量操作を見つけたこと、clipをなくしたことだけでは、大きな品質維持下の符号量削減につながっていない。
+優先1：同じ操作上限で、品質を含むActual RD改善が可能なWhere/局所編集空間を訓練データだけで確認する。
+優先2：その差分から必要な局所品質・階層特徴を特定し、小型Where表現へ追加する。大型Q群へ直ちに戻さない。
+優先3：複数訓練frame・seed・十分な条件別経験数で、良い行動の発見とmean方策への定着を検証する。
+優先4：探索なしValidationが改善してから独立した最終評価とBD-rate比較を行う。
+-5%達成、全条件での収束、既存論文を超える性能は今回証明していない。評価値や初期性能は加工していない。
+
+8. ソースと成果物
+/home/maejima/MasterEx/myNet/train.py: 
+/home/maejima/MasterEx/myNet/test.py: 
+/home/maejima/MasterEx/myNet/models/network.py: build_network@7952
+/home/maejima/MasterEx/myNet/models/utils/config/args.py: 
+/home/maejima/MasterEx/myNet/models/utils/config/training_route.py: parse_training_route@5, normalize_training_route@16, configure_simple_route@25
+/home/maejima/MasterEx/myNet/models/modules/simple_conditional_policy.py: SimpleConditionalVoxelPolicy@22
+/home/maejima/MasterEx/myNet/models/modules/simple_action_distribution.py: JointActionDistribution@14
+/home/maejima/MasterEx/myNet/models/utils/pointcloud/simple_voxel_observation.py: _reservoir@30, build_observation@35, ObservationCache@135, state_features@181
+/home/maejima/MasterEx/myNet/models/utils/pointcloud/simple_voxel_execution.py: amount_counts@8, effective_where_mask@16, execute@28
+/home/maejima/MasterEx/myNet/models/utils/training/simple_training.py: reserved_evaluation_frame@25, training_manifest@34, public_args@78, save_checkpoint@83, _append@106, _episode_summary@112, run_simple_training@155
+/home/maejima/MasterEx/myNet/models/utils/training/simple_policy_learning.py: curve_stamp@17, norm@24, operation_norms@28, SimplePolicyLearning@39
+/home/maejima/MasterEx/myNet/models/utils/training/simple_codec_context.py: SimpleCodecContext@13
+/home/maejima/MasterEx/myNet/models/utils/training/simple_validation.py: validate@11
+/home/maejima/MasterEx/myNet/models/utils/testing/simple_inference.py: load_simple_model@13, run_simple_inference@29
+/home/maejima/MasterEx/myNet/models/utils/cache/original_geometry_cache.py: OriginalGeometryCache@25
+/home/maejima/MasterEx/myNet/utils/bdrate/checkpoint_policy.py: 
+/home/maejima/MasterEx/myNet/utils/bdrate/inference_worker.py: 
+実験root: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc
+統合Excel: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc/continued_20261123/summary_final/verification.xlsx
+全6条件のRD実測Excel: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc/continued_20261123/bd_evaluation/results.xlsx
+保存/再開比較: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc/continued_20261123/resume_comparison.json
+推論状態分離・座標一致: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc/continued_20261123/inference_isolation_result.json
+既存ルート実測比較: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc/legacy_numerical_regression.json
+既存引数最終比較: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc/continued_20261123/legacy_argument_equality_final.json
+テスト出力: /data/maejima/log/independent_experiments/20261122_simple_route_ggfk7bpc/continued_20261123/unit_final.stdout

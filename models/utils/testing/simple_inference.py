@@ -7,7 +7,7 @@ import torch
 
 POLICY_FIELDS = ('simple_hidden_dim', 'simple_candidate_limit', 'test_route_max_operation_ratio',
                  'seed', 'simple_initial_where_std', 'simple_initial_amount_std',
-                 'simple_min_std', 'simple_broad_updates', 'simple_refine_updates')
+                 'simple_min_std', 'simple_broad_updates', 'simple_refine_updates', 'simple_amount_correlation')
 
 
 def load_simple_model(args, writer=None):
@@ -16,7 +16,8 @@ def load_simple_model(args, writer=None):
     if payload.get('schema') != 'simple_conditional_voxel_policy_v1':
         raise ValueError('Route 3 needs a route-3 checkpoint; route-1/2 weights have a different architecture')
     for name in POLICY_FIELDS:
-        setattr(args, name, payload['args'][name])
+        # Earlier experimental exports used independent Amount exploration.
+        setattr(args, name, payload['args'].get(name, 0.) if name=='simple_amount_correlation' else payload['args'][name])
     model = build_network(args, writer)
     model.load_state_dict(payload['model_state_dict'], strict=True)
     if torch.cuda.is_available() and not args.cpu:

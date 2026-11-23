@@ -19,6 +19,8 @@ from .quantization_reference import prepare_reference
 from ..loss.exact_geometry_reference import GeometryReferenceCache
 from ..cache.original_geometry_cache import OriginalGeometryCache
 
+TRAINING_REVISION = 'joint_gaussian_fixed_score_unit_v3'
+
 
 def reserved_evaluation_frame(path):
     """Published comparison frames are never training/model-selection data."""
@@ -79,9 +81,13 @@ def public_args(args):
 
 
 def save_checkpoint(path, model, learner, step, manifest, best_bd):
+    from .conditional_progress import progress
+    rd_state = getattr(progress(model.args), 'rd_objective', None)
     payload = dict(schema='simple_conditional_voxel_policy_v1', training_route=3,
+        training_revision=TRAINING_REVISION,
         model_state_dict=model.state_dict(), args=public_args(model.args),
         training_state=learner.state_dict(), next_step=step, manifest=manifest, best_validation_bd=best_bd,
+        rd_logging_state=None if rd_state is None else dict(cost_ema=rd_state.cost_ema, updates=rd_state.updates),
         torch_rng=torch.get_rng_state(), cuda_rng=torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [])
     with Path(path).open('xb') as handle:
         torch.save(payload, handle)
@@ -112,7 +118,20 @@ def _episode_summary(root, episode, rows, validation):
         step_seconds=float(np.mean([r['seconds']['total'] for r in rows])),
         **{op:float(np.mean([r['action']['executed_counts'][op]/r['input_voxels']*100. for r in rows]))
            for op in ('Add', 'Prune', 'Adjust')})
-    _append(root/'episodes.jsonl', dict(record, validation=validation))
+    conditions = {}
+    for row in rows:
+        c = row['condition']
+        key = 'v%s_ae%d_sr%d'%(c['voxel_size'],c['scale_ae'],c['scale_sr'])
+        conditions.setdefault(key, []).append(row)
+    by_condition = {key:dict(steps=len(group),
+        actual=float(np.mean([r['actual_percent'] for r in group])),
+        geometry=float(np.mean([r['geometry'] for r in group])),
+        rd=float(np.mean([r['objective']['rd_loss'] for r in group])),
+        profitable_steps=sum(r['gradients']['profitable'] for r in group),
+        actor_clip_rate=float(np.mean([r['gradients']['actor_clipped'] for r in group])),
+        **{op:float(np.mean([r['action']['executed_counts'][op]/r['input_voxels']*100. for r in group]))
+           for op in ('Add','Prune','Adjust')}) for key,group in conditions.items()}
+    _append(root/'episodes.jsonl', dict(record, validation=validation, by_condition=by_condition))
     table = root/'episodes.csv'
     new = not table.exists()
     with table.open('a', newline='') as handle:
@@ -151,7 +170,12 @@ def run_simple_training(args, writer):
         if (payload.get('schema')!='simple_conditional_voxel_policy_v1' or payload.get('manifest')!=manifest
                 or 'training_state' not in payload):
             raise ValueError('Resume requires a route 3 checkpoint with the same frame manifest')
-        for name in ('simple_hidden_dim', 'simple_candidate_limit', 'test_route_max_operation_ratio', 'seed', 'simple_amount_correlation'):
+        if payload.get('training_revision') != TRAINING_REVISION:
+            raise ValueError('Resume training revision differs; earlier route-3 prototypes require a fresh training run')
+        for name in ('simple_hidden_dim', 'simple_candidate_limit', 'test_route_max_operation_ratio', 'seed',
+                     'simple_amount_correlation', 'simple_initial_where_std', 'simple_initial_amount_std',
+                     'simple_min_std', 'simple_broad_updates', 'simple_refine_updates',
+                     'w_com', 'cp_lambda_geom', 'cp_tau_geom', 'conditional_rd_aux_weight', 'simple_score_unit'):
             if payload['args'].get(name, 0.)!=getattr(args, name):
                 raise ValueError('Resume policy configuration mismatch: '+name)
         old_bank = Path(payload['args']['conditional_rd_curve_root'])
@@ -161,6 +185,13 @@ def run_simple_training(args, writer):
             shutil.copytree(old_bank, new_bank)
         model.load_state_dict(payload['model_state_dict'], strict=True)
         learner.load_state_dict(payload['training_state'])
+        if payload.get('rd_logging_state'):
+            from .conditional_progress import progress
+            from .conditional_rd_objective import ConditionalRDObjective
+            tracker = progress(args)
+            tracker.rd_objective = ConditionalRDObjective()
+            tracker.rd_objective.cost_ema = list(payload['rd_logging_state']['cost_ema'])
+            tracker.rd_objective.updates = list(payload['rd_logging_state']['updates'])
         start, best = int(payload['next_step']), float(payload['best_validation_bd'])
         for pool in learner.replay:
             for row in pool:
@@ -178,6 +209,9 @@ def run_simple_training(args, writer):
     (root/'effective_args.json').write_text(json.dumps(public_args(args), indent=2))
     writer.write('TrainingRoute: route=3, model=SimpleConditionalVoxelPolicy, Actual=one condition/one executed Plan per Step')
     writer.write('SimpleNetwork: '+str(sum(p.numel() for p in model.parameters()))+' parameters; no legacy Network instantiated')
+    writer.write('SimpleObjective: J=%g*C + %g*max(G-%g,0) + %g*RD; C=100*(B_MINE/B_GT-1); '
+        'Actual score + profitable-training-action replay; Actor score unit=%g; no Surrogate instantiated' %
+        (args.w_com,args.cp_lambda_geom,args.cp_tau_geom,args.conditional_rd_aux_weight,learner.score_unit))
     print('Route 3 outputs: '+str(root), flush=True)
     codec = SimpleCodecContext(args, writer)
     point_cache = OriginalGeometryCache(args.simple_cache_dir)

@@ -19,6 +19,9 @@ def main():
     p.add_argument('--cache',type=Path,required=True)
     p.add_argument('--native',type=Path,required=True)
     p.add_argument('--steps',type=int,default=60)
+    p.add_argument('--correlation',type=float,default=.9)
+    p.add_argument('--score-unit',type=float,default=0.)
+    p.add_argument('--amount-std',type=float)
     opt=p.parse_args();opt.out.mkdir(parents=True,exist_ok=False)
     import torch
     import train
@@ -51,13 +54,18 @@ def main():
         return model
     network.build_network=validated_factory
     sys.argv=['train.py','--test_route','3','--max_train_steps',str(opt.steps),
+        '--simple_amount_correlation',str(opt.correlation),
+        '--simple_score_unit',str(opt.score_unit),
         '--episodes',str((opt.steps+5)//6),'--train_full_cloud_val_frames','1',
         '--conditional_validation_interval',str((opt.steps+5)//6),
         '--mail_notify','false','--deterministic','true',
         '--simple_cache_dir',str(opt.cache),'--heuristic_guidance_online_cache_dir',str(opt.native),
         '--out_path',str(opt.out/'checkpoints'),'--log_root',str(opt.out/'logs'),
         '--sparsepcgc_tmp_dir',str(opt.out/'tmp')]
-    (opt.out/'command.json').write_text(json.dumps(sys.argv,indent=2))
+    if opt.amount_std is not None:
+        sys.argv+=['--simple_initial_amount_std',str(opt.amount_std)]
+    with (opt.out/'command.json').open('x') as handle:
+        json.dump(sys.argv,handle,indent=2)
     train.main()
 
 

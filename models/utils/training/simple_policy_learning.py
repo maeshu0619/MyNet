@@ -1,8 +1,9 @@
 """Actual on-policy update and explicitly separate profitable-latent replay.
 
-The regression replay is NOT an on-policy score estimator. It contains only
+The profitable-action likelihood replay is NOT an on-policy score estimator. It contains only
 executed training actions, never evaluation frames, and is not loaded by the
-inference Network. State-value targets whose RD bank changed are discarded.
+inference Network. Replay labels whose RD bank changed are discarded. The
+state-only baseline regresses the fresh observation, not old policy returns.
 """
 from collections import deque
 from pathlib import Path
@@ -38,6 +39,14 @@ def operation_norms(values):
 class SimplePolicyLearning:
     def __init__(self, model, args):
         self.model, self.args = model, args
+        # C is logged in percent. Use a fixed objective-unit conversion before
+        # clipping; otherwise clipping erases most of the sampled reward's
+        # magnitude. This scales ALL Actor terms equally and changes no measured
+        # objective, action, teacher, or relative auxiliary-loss coefficient.
+        requested = float(getattr(args, 'simple_score_unit', 0.))
+        # Average over the FIXED latent dimensionality, not a sampled action's
+        # active dimension count (which would bias the score estimator).
+        self.score_unit = requested if requested > 0. else model.value_unit*model.log_std.shape[1]
         self.actor_optimizer = torch.optim.Adam(model.actor_parameters(), lr=args.simple_actor_lr)
         self.value_optimizer = torch.optim.Adam(model.value.parameters(), lr=args.simple_critic_lr)
         self.replay = [deque(maxlen=args.simple_replay_per_condition) for _ in range(6)]
@@ -87,6 +96,7 @@ class SimplePolicyLearning:
                 weights = (margins/margins.mean().clamp_min(1e-8)).clamp_max(5.).detach()
                 imitation = -args.simple_replay_weight*(weights*log_prob[profitable]).sum()/weights.sum()
         sources['profitable_replay'] = imitation
+        sources = {name:loss/self.score_unit for name,loss in sources.items()}
         source_norms, source_operations = {}, {}
         flat = [p for ps in groups.values() for p in ps]
         for name, loss in sources.items():
@@ -96,7 +106,7 @@ class SimplePolicyLearning:
             source_operations[name] = operation_norms({n:by_id.get(id(p)) for n,p in named.items()})
         before = {name:p.detach().clone() for name,p in named.items()}
         self.actor_optimizer.zero_grad(set_to_none=True)
-        (policy+imitation).backward()
+        ((policy+imitation)/self.score_unit).backward()
         operation_pre = operation_norms({n:p.grad for n,p in named.items()})
         pre = {role:norm(p.grad for p in ps) for role,ps in groups.items()}
         total_before = float(torch.nn.utils.clip_grad_norm_(params, 1.))
@@ -149,6 +159,7 @@ class SimplePolicyLearning:
             value_gradient_l2=value_pre, value_loss=float(value_loss.detach()),
             value_mae=float((value_prediction.detach()-target).abs().mean())*model.value_unit,
             value_regression_unit=model.value_unit,
+            actor_score_unit=self.score_unit, optimized_actor_loss=float(((policy+imitation)/self.score_unit).detach()),
             advantage=relative-float(action['baseline'].detach()), policy_loss=float(policy.detach()),
             imitation_loss=float(imitation.detach()), profitable=profitable,
             replay_batch=len(replay), profitable_replay=sum(r['profitable'] for r in replay))

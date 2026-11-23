@@ -31,6 +31,8 @@ def configure_simple_route(args, option_provided):
         raise ValueError('Route 3 currently supports SparsePCGC dense_lossy only')
     if args.conditional_initialization_manifest:
         raise ValueError('Route 3 does not load den6/conditional initialization manifests')
+    if args.train_until_converged or args.loss_type != 'cd':
+        raise ValueError('Route 3 uses fixed episodes and squared symmetric Chamfer (loss_type=cd)')
     if option_provided('--conditional_rd_mode') and args.conditional_rd_mode != 'rate_aux':
         raise ValueError('Route 3 uses rate_aux; use route 2 for constrained/rd comparisons')
     for name in ('simple_actor_lr', 'simple_critic_lr', 'simple_initial_where_std',
@@ -41,7 +43,8 @@ def configure_simple_route(args, option_provided):
             args.simple_cache_memory_mb < 0 or args.simple_replay_per_condition < 1 or
             args.simple_replay_batch < 1 or args.simple_broad_updates < 0 or
             args.simple_refine_updates < 1 or not math.isfinite(args.simple_replay_weight) or
-            args.simple_replay_weight < 0 or not 0<=args.simple_amount_correlation<=.99):
+            args.simple_replay_weight < 0 or not 0<=args.simple_amount_correlation<=.99 or
+            not math.isfinite(args.simple_score_unit) or args.simple_score_unit < 0):
         raise ValueError('Invalid simple route configuration')
     args.conditional_rd_mode = 'rate_aux'
     args.conditional_joint_actor = False
@@ -49,6 +52,14 @@ def configure_simple_route(args, option_provided):
     args.point_transformer_node_features = False
     args.single_plan_shadow_distillation = False
     args.heuristic_guidance_enabled = False
+    args.simple_learning_signal = 'Actual complete-plan score-function; state-only value baseline'
+    args.simple_surrogate_instantiated = False
+    if str(getattr(args,'trainORtest','train')).lower() == 'test':
+        # The shared parser creates a default training RD-bank path even when
+        # an empty path was forwarded. Route-3 inference has no training state.
+        args.conditional_rd_curve_root = ''
+        args._conditional_collect_training_curves = False
+        args.simple_resume = ''
     args.batch_size = 1
     args.simple_cache_dir = args.simple_cache_dir or str(Path(args.out_path)/'simple_observations_v1')
     if not option_provided('--conditional_voxel_sizes'):

@@ -1,6 +1,6 @@
 """Lossless disk cache for repeatedly parsed original geometry (route 3).
 
-Source identity includes inode/ctime/mtime/size and loader convention. Array
+Source identity includes content SHA256, inode/ctime/mtime/size and loader convention. Array
 shape, dtype and content digest are checked before reuse. No point is sampled,
 quantized or reordered; cache publication never replaces an existing file.
 """
@@ -14,6 +14,14 @@ import numpy as np
 from ..data.dataset import load_ply
 
 
+def source_digest(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as handle:
+        for block in iter(lambda:handle.read(1024*1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 class OriginalGeometryCache:
     def __init__(self, root):
         self.root = Path(root)/'original_geometry_float32_v1'
@@ -21,7 +29,7 @@ class OriginalGeometryCache:
     def get(self, path, loader='numpy'):
         source = Path(path).resolve()
         stat = source.stat()
-        identity = dict(path=str(source), stat=(stat.st_dev, stat.st_ino, stat.st_size,
+        identity = dict(path=str(source), source_sha256=source_digest(source), stat=(stat.st_dev, stat.st_ino, stat.st_size,
             stat.st_mtime_ns, stat.st_ctime_ns), loader=loader, geometry_dtype='float32')
         key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         file, meta = self.root/(key+'.npy'), self.root/(key+'.json')

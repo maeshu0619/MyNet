@@ -29,7 +29,7 @@ def fixture(folder):
     args = SimpleNamespace(simple_hidden_dim=32, simple_cache_dir=str(Path(folder)/'cache'),
         simple_candidate_limit=128, simple_cache_memory_mb=8, seed=42,
         simple_initial_where_std=.75, simple_initial_amount_std=1.25, simple_min_std=.15,
-        simple_broad_updates=128, simple_refine_updates=1024, test_route_max_operation_ratio=.03,
+        simple_broad_updates=128, simple_refine_updates=1024, simple_amount_correlation=.9, test_route_max_operation_ratio=.03,
         sparsepcgc_voxel_size=1., sparsepcgc_scale_ae=0, sparsepcgc_scale_sr=1,
         _autonomous_native_context_path=str(path), simple_actor_lr=.001, simple_critic_lr=.001,
         simple_replay_weight=.1, simple_replay_per_condition=16, simple_replay_batch=6,
@@ -38,6 +38,97 @@ def fixture(folder):
 
 
 class SimpleRouteTests(unittest.TestCase):
+    def test_inference_configuration_explicitly_clears_training_state(self):
+        from models.utils.config.training_route import configure_simple_route
+        with tempfile.TemporaryDirectory() as folder:
+            _,_,args=fixture(folder)
+            vars(args).update(simple_route=True,compress='SparsePCGC',multi_condition_training=True,
+                conditional_initialization_manifest='',conditional_rd_mode='rate_aux',
+                train_until_converged=False,loss_type='cd',simple_score_unit=0.,
+                trainORtest='test',conditional_rd_curve_root='must_not_read_training_bank',
+                _conditional_collect_training_curves=True,simple_resume='must_not_load_training_state')
+            configure_simple_route(args,lambda option:False)
+            self.assertEqual(args.conditional_rd_curve_root,'')
+            self.assertEqual(args.simple_resume,'')
+            self.assertFalse(args._conditional_collect_training_curves)
+
+    def test_score_unit_changes_only_training_gradient_units(self):
+        from models.utils.training.simple_policy_learning import SimplePolicyLearning
+        with tempfile.TemporaryDirectory() as folder:
+            rows,path,args=fixture(folder)
+            results=[]; outputs=[]
+            for unit in (1.,300.):
+                args.simple_score_unit=unit
+                torch.manual_seed(9)
+                model=SimpleConditionalVoxelPolicy(args).train()
+                learner=SimplePolicyLearning(model,args)
+                outputs.append(model(torch.tensor(rows.T.copy(),dtype=torch.float32).unsqueeze(0),12345.))
+                rd=dict(reference_relative_cost=-8.,geometry_cost=1.,rd_loss=0.,reference_relative_rd=0.,
+                    known_no_edit_reference=dict(geometry=0.,rd_loss=0.),rd_reference=dict(available=False))
+                mine=dict(sparsepcgc_decoded_d1_mse=.9,sparsepcgc_decoded_d2_mse=.4)
+                baseline=dict(sparsepcgc_decoded_d1_mse=1.,sparsepcgc_decoded_d2_mse=.5)
+                results.append(learner.update(model.last_action,rd,-3.,mine,baseline,'synthetic.ply'))
+            self.assertTrue(torch.equal(*outputs))
+            for role in ('Where','Amount','Shared','Condition','Exploration'):
+                raw=results[0]['source_gradient_l2']['compression'][role]
+                converted=results[1]['source_gradient_l2']['compression'][role]
+                self.assertAlmostEqual(raw/converted,300.,delta=.001)
+
+    def test_inference_export_has_no_training_state_or_actions(self):
+        from models.utils.training.simple_policy_learning import SimplePolicyLearning
+        from models.utils.training.simple_training import save_checkpoint,TRAINING_REVISION
+        with tempfile.TemporaryDirectory() as folder:
+            rows,path,args=fixture(folder)
+            vars(args).update(training_route=3,multi_condition_training=True,conditional_design='recovered',
+                conditional_validation_voxel_panel=[1.]*6,conditional_voxel_sizes=[1.],
+                sparsepcgc_ckptdir='main.pth',sparsepcgc_ckptdir_ae='ae.pth',sparsepcgc_ckptdir_sr='sr.pth')
+            model=SimpleConditionalVoxelPolicy(args)
+            learner=SimplePolicyLearning(model,args)
+            checkpoint=Path(folder)/'test.pth'
+            save_checkpoint(checkpoint,model,learner,0,dict(training=[],validation=[]),float('inf'))
+            full=torch.load(checkpoint,map_location='cpu')
+            inference=torch.load(checkpoint.with_name('inference_test.pth'),map_location='cpu')
+            self.assertEqual(full['training_revision'],TRAINING_REVISION)
+            self.assertEqual(set(inference),{'schema','training_route','inference_only','args','model_state_dict'})
+            self.assertEqual(inference['args']['simple_amount_correlation'],.9)
+            self.assertNotIn('manifest',inference)
+            self.assertNotIn('training_state',inference)
+            for name,value in full['model_state_dict'].items():
+                self.assertTrue(torch.equal(value,inference['model_state_dict'][name]))
+
+    def test_joint_distribution_matches_full_gaussian_values_and_gradients(self):
+        from models.modules.simple_action_distribution import JointActionDistribution
+        from torch.distributions import MultivariateNormal, Normal
+        for rho in (0., .9, .99):
+            torch.manual_seed(12)
+            mean=torch.randn(4,51,dtype=torch.float64,requires_grad=True)
+            log_std=torch.randn(4,51,dtype=torch.float64,requires_grad=True)
+            std=log_std.exp(); action=torch.randn_like(mean)
+            mask=torch.rand(4,48)>.3
+            predicted=JointActionDistribution(mean,std,rho).log_prob(action,mask)
+            correlation=torch.full((3,3),rho,dtype=torch.float64)
+            correlation.fill_diagonal_(1.)
+            covariance=std[:,:3,None]*correlation*std[:,None,:3]
+            expected=MultivariateNormal(mean[:,:3],covariance_matrix=covariance).log_prob(action[:,:3])
+            expected=expected+(Normal(mean[:,3:],std[:,3:]).log_prob(action[:,3:])*mask).sum(1)
+            self.assertTrue(torch.allclose(predicted,expected,rtol=1e-10,atol=1e-9))
+            actual_grad=torch.autograd.grad(predicted.sum(),(mean,log_std),retain_graph=True)
+            expected_grad=torch.autograd.grad(expected.sum(),(mean,log_std))
+            for a,b in zip(actual_grad,expected_grad):
+                self.assertTrue(torch.allclose(a,b,rtol=1e-9,atol=1e-8))
+
+    def test_correlated_amount_preserves_marginals_and_where_draws(self):
+        from models.modules.simple_action_distribution import JointActionDistribution
+        mean=torch.zeros(100000,51); std=torch.ones_like(mean)
+        torch.manual_seed(37); independent=JointActionDistribution(mean,std,0.).sample()
+        torch.manual_seed(37); coupled=JointActionDistribution(mean,std,.9).sample()
+        self.assertTrue(torch.equal(independent[:,3:],coupled[:,3:]))
+        self.assertTrue(torch.allclose(coupled[:,:3].std(0),torch.ones(3),atol=.015))
+        self.assertTrue((coupled[:,:3].mean(0).abs()<.015).all())
+        small_independent=float((independent[:,:3]<-1.5).all(1).float().mean())
+        small_coupled=float((coupled[:,:3]<-1.5).all(1).float().mean())
+        self.assertGreater(small_coupled,small_independent*10.)
+
     def test_original_geometry_cache_is_lossless_and_invalidates_changed_source(self):
         from models.utils.cache.original_geometry_cache import OriginalGeometryCache
         from models.utils.data.dataset import load_ply
