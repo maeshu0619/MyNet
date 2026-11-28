@@ -23,6 +23,8 @@ class SimpleCodecContext(InferenceNativeContext):
             input_sha256=hashlib.sha256(values.tobytes()).hexdigest(),
             codec=encoder._codec_cache_fingerprint(),
             d2_measured=str(self.args.trainORtest).lower()=='train' and self.args.conditional_rd_mode!='legacy')
+        quality=getattr(self.args,'simple_quality_features','none')=='decoded'
+        if quality:identity['decoded_observation']=True
         digest = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         key = str(frame)+'|simple:'+digest
         root = Path(self.args.simple_cache_dir)/'original_gt_actual_v1'
@@ -30,16 +32,42 @@ class SimpleCodecContext(InferenceNativeContext):
         payload = json.loads(file.read_text()) if file.is_file() else None
         # Native cells and bits are immutable GT observations, never learned
         # feature tensors or replay actions. Missing context forces re-encode.
-        if payload and Path(payload['native_path']).is_file():
+        if payload and Path(payload['native_path']).is_file() and (not quality or Path(payload.get('decoded_observation','')).is_file()):
             self.gt_cache[key] = dict(payload['stats'])
             path = payload['native_path']
             self.args._autonomous_native_context_path = path
             self.args._conditional_q_gt_baseline = dict(payload['stats'])
             encoded = False
         else:
-            path = super().prepare(points, key)
-            payload = dict(identity=identity, stats=self.gt_cache[key], native_path=str(path))
             root.mkdir(parents=True, exist_ok=True)
+            if quality:
+                import numpy as np
+                from utils.bdrate.io import read_vertices
+                previous={n:getattr(self.args,n,None) for n in ('sparsepcgc_decoded_copy_dir','_sparsepcgc_force_fresh_actual_encode')}
+                try:
+                    with tempfile.TemporaryDirectory(dir=root,prefix='.gt_decode_') as staging:
+                        self.args.sparsepcgc_decoded_copy_dir=staging
+                        self.args._sparsepcgc_force_fresh_actual_encode=True
+                        path=super().prepare(points,key)
+                        decoded_copy=self.gt_cache[key].get('decoded_copy_path','')
+                        if not decoded_copy or not Path(decoded_copy).is_file():
+                            raise RuntimeError('Actual GT encode did not persist its decoded observation')
+                        decoded=read_vertices(decoded_copy)[0]
+                        destination=root/(digest+'.decoded.npy')
+                        fd,pending=tempfile.mkstemp(dir=root)
+                        try:
+                            with os.fdopen(fd,'wb') as handle:np.save(handle,decoded,allow_pickle=False)
+                            try:os.link(pending,destination)
+                            except FileExistsError:pass
+                        finally:Path(pending).unlink()
+                finally:
+                    for name,value in previous.items():
+                        if value is None:
+                            if hasattr(self.args,name):delattr(self.args,name)
+                        else:setattr(self.args,name,value)
+            else:path = super().prepare(points, key)
+            payload = dict(identity=identity, stats=self.gt_cache[key], native_path=str(path))
+            if quality:payload['decoded_observation']=str(destination)
             # Do not replace an existing cache entry or a legacy run artifact.
             if not file.exists():
                 fd, temporary = tempfile.mkstemp(dir=str(root))
@@ -54,6 +82,7 @@ class SimpleCodecContext(InferenceNativeContext):
                     Path(temporary).unlink()
             encoded = True
         self.current_baseline = dict(self.gt_cache[key])
+        if quality:self.args._simple_gt_decoded_path=payload['decoded_observation']
         self.args._autonomous_native_context_debug = dict(gt_encoded=encoded, context_file=str(path),
             prepare_seconds=time.perf_counter()-started)
         return path

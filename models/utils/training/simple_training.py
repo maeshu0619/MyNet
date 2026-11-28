@@ -19,7 +19,15 @@ from .quantization_reference import prepare_reference
 from ..loss.exact_geometry_reference import GeometryReferenceCache
 from ..cache.original_geometry_cache import OriginalGeometryCache
 
-TRAINING_REVISION = 'joint_gaussian_fixed_score_unit_v3'
+LEGACY_TRAINING_REVISION = 'joint_gaussian_fixed_score_unit_v3'
+TRAINING_REVISION = 'categorical_quality_matched_rd_v4'
+LOCAL_TRAINING_REVISION = 'local_stopped_ranking_v5'
+
+
+def training_revision(model):
+    if getattr(model,'local_policy',False):return LOCAL_TRAINING_REVISION
+    if getattr(model,'amount_conditioned_where',False):return 'amount_conditioned_where_v6'
+    return TRAINING_REVISION if model.categorical else LEGACY_TRAINING_REVISION
 
 
 def reserved_evaluation_frame(path):
@@ -84,7 +92,7 @@ def save_checkpoint(path, model, learner, step, manifest, best_bd):
     from .conditional_progress import progress
     rd_state = getattr(progress(model.args), 'rd_objective', None)
     payload = dict(schema='simple_conditional_voxel_policy_v1', training_route=3,
-        training_revision=TRAINING_REVISION,
+        training_revision=training_revision(model),
         model_state_dict=model.state_dict(), args=public_args(model.args),
         training_state=learner.state_dict(), next_step=step, manifest=manifest, best_validation_bd=best_bd,
         rd_logging_state=None if rd_state is None else dict(cost_ema=rd_state.cost_ema, updates=rd_state.updates),
@@ -93,12 +101,13 @@ def save_checkpoint(path, model, learner, step, manifest, best_bd):
         torch.save(payload, handle)
     # Explicit inference artifact: no replay, optimizer, frame manifest or
     # training RNG is even deserialized by the evaluation process.
-    from ..testing.simple_inference import POLICY_FIELDS
+    from ..testing.simple_inference import POLICY_FIELDS,LEGACY_POLICY_DEFAULTS
     fields = (*POLICY_FIELDS, 'training_route', 'multi_condition_training', 'conditional_design',
               'conditional_validation_voxel_panel', 'conditional_voxel_sizes',
               'sparsepcgc_ckptdir', 'sparsepcgc_ckptdir_ae', 'sparsepcgc_ckptdir_sr')
     inference = dict(schema=payload['schema'], training_route=3, inference_only=True,
-        args={name:getattr(model.args,name) for name in fields}, model_state_dict=model.state_dict())
+        args={name:getattr(model.args,name,LEGACY_POLICY_DEFAULTS[name]) if name in LEGACY_POLICY_DEFAULTS else getattr(model.args,name)
+              for name in fields}, model_state_dict=model.state_dict())
     with Path(path).with_name('inference_'+Path(path).name).open('xb') as handle:
         torch.save(inference, handle)
 
@@ -159,6 +168,9 @@ def run_simple_training(args, writer):
     root.mkdir(parents=True, exist_ok=False)
     frames, validation, manifest = training_manifest(args)
     (root/'manifest.json').write_text(json.dumps(manifest, indent=2))
+    if not (args.simple_resume or args.more_training):
+        from .simple_rd_learning import seed_training_references
+        seed_training_references(args,[f[2] for f in frames],root)
     model = build_network(args, writer)
     if torch.cuda.is_available() and not args.cpu:
         model = model.cuda()
@@ -170,8 +182,14 @@ def run_simple_training(args, writer):
         if (payload.get('schema')!='simple_conditional_voxel_policy_v1' or payload.get('manifest')!=manifest
                 or 'training_state' not in payload):
             raise ValueError('Resume requires a route 3 checkpoint with the same frame manifest')
-        if payload.get('training_revision') != TRAINING_REVISION:
+        if payload.get('training_revision') != training_revision(model):
             raise ValueError('Resume training revision differs; earlier route-3 prototypes require a fresh training run')
+        from ..testing.simple_inference import LEGACY_POLICY_DEFAULTS
+        for name,default in LEGACY_POLICY_DEFAULTS.items():
+            if payload['args'].get(name,default)!=getattr(args,name,default):
+                raise ValueError('Resume policy configuration mismatch: '+name)
+        if payload['args'].get('simple_objective','rate_aux')!=getattr(args,'simple_objective','rate_aux'):
+            raise ValueError('Resume objective mismatch')
         for name in ('simple_hidden_dim', 'simple_candidate_limit', 'test_route_max_operation_ratio', 'seed',
                      'simple_amount_correlation', 'simple_initial_where_std', 'simple_initial_amount_std',
                      'simple_min_std', 'simple_broad_updates', 'simple_refine_updates',
@@ -207,11 +225,14 @@ def run_simple_training(args, writer):
         if payload['cuda_rng'] and torch.cuda.is_available():
             torch.cuda.set_rng_state_all(payload['cuda_rng'])
     (root/'effective_args.json').write_text(json.dumps(public_args(args), indent=2))
-    writer.write('TrainingRoute: route=3, model=SimpleConditionalVoxelPolicy, Actual=one condition/one executed Plan per Step')
+    writer.write('TrainingRoute: route=3, model='+type(model).__name__+', Actual=one condition/one executed Plan per Step')
     writer.write('SimpleNetwork: '+str(sum(p.numel() for p in model.parameters()))+' parameters; no legacy Network instantiated')
-    writer.write('SimpleObjective: J=%g*C + %g*max(G-%g,0) + %g*RD; C=100*(B_MINE/B_GT-1); '
-        'Actual score + profitable-training-action replay; Actor score unit=%g; no Surrogate instantiated' %
-        (args.w_com,args.cp_lambda_geom,args.cp_tau_geom,args.conditional_rd_aux_weight,learner.score_unit))
+    if getattr(args,'simple_objective','rate_aux')=='matched_rd':
+        writer.write('SimpleObjective: measured same-quality RD rate is primary; G penalty retained; unsupported RD ranges use explicitly logged quality-constrained fallback; raw Actual C is unchanged')
+    else:
+        writer.write('SimpleObjective: J=%g*C + %g*max(G-%g,0) + %g*RD; C=100*(B_MINE/B_GT-1); '
+            'Actual score + profitable-training-action replay; Actor score unit=%g; no Surrogate instantiated' %
+            (args.w_com,args.cp_lambda_geom,args.cp_tau_geom,args.conditional_rd_aux_weight,learner.score_unit))
     print('Route 3 outputs: '+str(root), flush=True)
     codec = SimpleCodecContext(args, writer)
     point_cache = OriginalGeometryCache(args.simple_cache_dir)
@@ -253,7 +274,13 @@ def run_simple_training(args, writer):
             mine = codec.encode_edited(edited[0])
             encoded = time.perf_counter()
             actual = 100.*(float(mine['bit'])/float(baseline['bit'])-1.)
-            rd = objective(args, baseline, mine, geometry, training=True)
+            if getattr(args,'simple_objective','rate_aux')=='matched_rd':
+                from .simple_rd_learning import ensure_lower_reference,policy_objective
+                preview=objective(args,baseline,mine,geometry,training=False)
+                if ensure_lower_reference(args,codec,xyz,baseline,preview):
+                    prepare_reference(args,codec,raw,input_grid,baseline,training=True)
+                rd=policy_objective(args,objective(args,baseline,mine,geometry,training=True),baseline,mine)
+            else:rd = objective(args, baseline, mine, geometry, training=True)
             gradients = learner.update(action, rd, actual, mine, baseline, frame)
             finished = time.perf_counter()
             row = dict(step=step, episode=episode, epoch=epoch, position=position, frame=frame,
@@ -265,6 +292,10 @@ def run_simple_training(args, writer):
                 baseline_d1_mse=baseline['sparsepcgc_decoded_d1_mse'], mine_d1_mse=mine['sparsepcgc_decoded_d1_mse'],
                 baseline_d2_mse=baseline['sparsepcgc_decoded_d2_mse'], mine_d2_mse=mine['sparsepcgc_decoded_d2_mse'],
                 latent_mean=action['mean'].cpu().tolist(), latent_std=action['std'].cpu().tolist(),
+                amount_mode=getattr(args,'simple_amount_mode','gaussian'),
+                latent_semantics=('sampled Amount indices; Where location conditional on those Amounts' if getattr(model,'amount_conditioned_where',False)
+                    else 'Amount indices; local Where ranking likelihood recorded separately' if getattr(model,'local_policy',False)
+                    else 'Amount indices / Where coefficients' if model.categorical else 'Gaussian latent logits / Where coefficients'),
                 gradients=gradients, condition_updates=list(learner.updates),
                 codec_worker_launches=int(codec.encoder._worker_launch_count),
                 seconds=dict(load=loaded-started, gt_native=observed-loaded, network=proposed-observed,

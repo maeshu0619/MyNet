@@ -22,6 +22,12 @@ def main():
     p.add_argument('--correlation',type=float,default=.9)
     p.add_argument('--score-unit',type=float,default=0.)
     p.add_argument('--amount-std',type=float)
+    p.add_argument('--policy',choices=['gaussian','categorical'],default='gaussian')
+    p.add_argument('--where-mode',choices=['coefficients','local'],default='coefficients')
+    p.add_argument('--amount-conditioned-where',action='store_true')
+    p.add_argument('--quality-features',choices=['none','decoded'],default='none')
+    p.add_argument('--objective',choices=['rate_aux','matched_rd'],default='rate_aux')
+    p.add_argument('--rd-bank',default='')
     opt=p.parse_args();opt.out.mkdir(parents=True,exist_ok=False)
     import torch
     import train
@@ -54,6 +60,10 @@ def main():
         return model
     network.build_network=validated_factory
     sys.argv=['train.py','--test_route','3','--max_train_steps',str(opt.steps),
+        '--simple_amount_mode',opt.policy,'--simple_quality_features',opt.quality_features,
+        '--simple_where_mode',opt.where_mode,
+        '--simple_amount_conditioned_where',str(opt.amount_conditioned_where),
+        '--simple_objective',opt.objective,'--simple_training_rd_bank',opt.rd_bank,
         '--simple_amount_correlation',str(opt.correlation),
         '--simple_score_unit',str(opt.score_unit),
         '--episodes',str((opt.steps+5)//6),'--train_full_cloud_val_frames','1',

@@ -76,7 +76,7 @@ class SimpleRouteTests(unittest.TestCase):
 
     def test_inference_export_has_no_training_state_or_actions(self):
         from models.utils.training.simple_policy_learning import SimplePolicyLearning
-        from models.utils.training.simple_training import save_checkpoint,TRAINING_REVISION
+        from models.utils.training.simple_training import save_checkpoint,LEGACY_TRAINING_REVISION
         with tempfile.TemporaryDirectory() as folder:
             rows,path,args=fixture(folder)
             vars(args).update(training_route=3,multi_condition_training=True,conditional_design='recovered',
@@ -88,7 +88,7 @@ class SimpleRouteTests(unittest.TestCase):
             save_checkpoint(checkpoint,model,learner,0,dict(training=[],validation=[]),float('inf'))
             full=torch.load(checkpoint,map_location='cpu')
             inference=torch.load(checkpoint.with_name('inference_test.pth'),map_location='cpu')
-            self.assertEqual(full['training_revision'],TRAINING_REVISION)
+            self.assertEqual(full['training_revision'],LEGACY_TRAINING_REVISION)
             self.assertEqual(set(inference),{'schema','training_route','inference_only','args','model_state_dict'})
             self.assertEqual(inference['args']['simple_amount_correlation'],.9)
             self.assertNotIn('manifest',inference)
@@ -154,7 +154,7 @@ class SimpleRouteTests(unittest.TestCase):
             self.assertEqual(a.test_route, expected!=1)
             self.assertEqual(a.simple_route, expected==3)
         with self.assertRaises(argparse.ArgumentTypeError):
-            parse_training_route('4')
+            parse_training_route('5')
 
     def test_observations_preserve_full_cloud_and_feature_contract(self):
         with tempfile.TemporaryDirectory() as folder:

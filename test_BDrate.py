@@ -26,6 +26,11 @@ network_extra_args = ["--test_route", "false", "--test_force_single_plan_student
 # True only for a NEW shared-condition checkpoint trained by --test_route True.
 # Existing 20261104/174041 remains a single-condition checkpoint.
 conditioned_network = False
+# None preserves the existing checkpoint route. 4: frozen Route-1 checkpoint,
+# quantize -> Network on unit grid -> Codec -> serialized inverse scaling.
+# Route 4 defaults to args.py's route4_model_date/time/name. Override any of
+# them with --model-date/--model-time/--model-name (e.g. --model-name 42).
+test_route = None
 
 # ---------- 2. 評価するOriginal GT（Networkの出力PLYを入力しない） ----------
 dataset_name = ""  # 空ならdataset familyと選択条件をExcelの評価名へ記録する。
@@ -73,6 +78,9 @@ def parse_args(argv=None):
     p.add_argument("--network-codec", default=network_compression, choices=("G-PCC", "Draco", "OctAttention", "SparsePCGC"))
     p.add_argument('--conditioned-network', action='store_true', default=conditioned_network,
                    help='Conditional checkpoint: separate MINE per (voxel_size, AE, SR); use --points-json for a mixed or dense sweep')
+    from models.utils.config.training_route import parse_training_route
+    p.add_argument('--test_route','--test-route',type=parse_training_route,default=test_route,
+                   help='4: 既存Route1 checkpointを各RD点の量子化後gridへ適用する。1/2/3も指定可能')
     p.add_argument("--network-dataset", default=network_dataset, choices=("8i", "MVUB", "UVG"), help="Dataset family used for MINE inference configuration, not an input-directory selector")
     p.add_argument("--model-date", default=model_date)
     p.add_argument("--model-time", default=model_time)
@@ -117,6 +125,20 @@ def parse_args(argv=None):
     else:
         extra = []
     args = p.parse_args(tokens)
+    args.grid_route4=args.test_route==4
+    if args.grid_route4:
+        from models.utils.config import args as network_config
+        provided={t.split('=',1)[0] for t in tokens}
+        for field in ('model_date','model_time','model_name'):
+            if '--'+field.replace('_','-') not in provided:
+                setattr(args,field,getattr(network_config,'route4_'+field))
+        from utils.bdrate.grid_route import checkpoint_stem
+        try:args.model_name=checkpoint_stem(args.model_name)
+        except ValueError as exc:p.error(str(exc))
+        if args.codec!='SparsePCGC' or args.network_codec!='SparsePCGC' or args.conditioned_network:
+            p.error('Route 4 requires a frozen route-1 SparsePCGC model, not --conditioned-network')
+        if any(t.split('=',1)[0] in ('--test_route','--test-route') for t in extra):
+            p.error('Select Route 4 before --; do not forward a second route override')
     from utils.bdrate.inputs import resolve_evaluation_inputs, select_dataset_frames
     configured_inputs = not args.input_dir and not args.input
     # Explicit --input-dir also overrides a populated point_clouds file preset.
@@ -142,6 +164,8 @@ def parse_args(argv=None):
             # Explicit checkpoint paths take precedence over the example dates;
             # never accidentally label an October checkpoint as the August one.
             args.model_date, args.model_time, args.model_name = match.groups()
+        if args.grid_route4:
+            args.model_name=Path(args.checkpoint).stem
     args.checkpoint_condition_config = None
     if args.codec=='SparsePCGC' and not args.identity_control:
         from models.utils.config.args import _pretrained_checkpoint_path
@@ -152,10 +176,13 @@ def parse_args(argv=None):
             saved=payload.get('args',{}) if isinstance(payload,dict) else {}
             if not isinstance(saved,dict):saved=vars(saved)
             if saved.get('multi_condition_training') and saved.get('conditional_design')=='recovered':
+                if args.grid_route4:p.error('Route 4 needs an original route-1 checkpoint, not a route-2/3 checkpoint')
                 args.conditioned_network=True
                 args.checkpoint_condition_config=dict(voxel_panel=saved.get('conditional_validation_voxel_panel',[1.,1.25,1.5,2.,3.,4.]))
             del payload
     args.network_extra_args = list(network_extra_args) + extra
+    if args.test_route is not None and not args.grid_route4:
+        args.network_extra_args+=['--test_route',str(args.test_route)]
     if args.conditioned_network:
         if args.codec != 'SparsePCGC' or args.network_codec != 'SparsePCGC':
             p.error('Conditioned evaluation currently supports SparsePCGC only')
@@ -228,6 +255,8 @@ def main(argv=None):
     for path in args.input:
         print("[INPUT] " + path, flush=True)
     print('[RD SOURCE] ' + args.rd_point_source, flush=True)
+    if args.grid_route4:
+        print('[ROUTE 4] Frozen Route-1 checkpoint; independent inference AFTER quantization for every RD point. Actual decode is compared to Original GT.',flush=True)
     for index, point in enumerate(args.points, 1):
         print('[RD {}/{}] {}'.format(index, len(args.points), point), flush=True)
     return run(args)

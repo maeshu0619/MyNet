@@ -1,0 +1,95 @@
+2026-11-29 Route 4：量子化後grid上で既存Route1 checkpointを使う推論・BD評価
+
+1. 範囲
+Route4は推論・評価専用。再学習、optimizer更新、checkpoint自動選定は行わない。
+Route1のNetworkと学習済み重みを再利用し、各RD点で別々の入力gridからWhere/Amountを決める。
+通常のpython train.py、Route1/2/3の既定値と計算経路を維持。作業開始時の未commit差分は保持。
+python train.py --test_route 4は誤用防止で停止し、test.py/test_BDrate.pyを案内する。
+これは新しい複数条件学習済みNetworkではない。旧重みの新しい推論アルゴリズムである。
+
+2. 設定とcheckpoint名
+args.py冒頭のroute4_model_date="20261104", route4_model_time="174041", route4_model_name="candidate_loss_joint"が共有の既定。
+--model-date / --model-time / --model-nameで上書き。42または42.pthは保存名42.pthを指定する。
+保存名はEpisode表示番号とは別。現在runの数字ファイルは0～337.pthである。
+明示--checkpointがある場合はその実ファイルを優先。存在しない場合は別のモデルに代替せず失敗する。
+Route2/3の新しい条件付きcheckpointとは互換にしない。strict auditで未学習headの代用を拒否する。
+
+3. BD-rate実行
+python test_BDrate.py --test_route 4 --model-date 20261104 --model-time 174041 --model-name 42 --network-dataset 8i
+--model-name candidate_loss_joint とすれば同じrunの候補モデルを指定できる。自動的に最良とはみなさない。
+既定はAE=0/SR=2、voxel_size=[1,1.25,1.5,2,3,4]。8iは設定済み各系列index150の4フレーム。
+評価入力は--input / --input-dirで明示指定もできる。圧縮設定はcheckpointの学習条件と整合させる。
+入力をCLI指定するときは--resolution 1023と--d1-only、または正しいGT法線を--normalsへ指定して--d1-d2。
+D2法線を勝手にダミー生成しない。デフォルトのGTに法線がないため既定はD1のみ。
+一般の出力先：log_root/YYYYMMDD/MyNetwork_test_BDrate/SparsePCGC/run/results.xlsx。--outputは新しいdirectoryを指定。
+
+4. 推論のみの実行
+python test.py --test_route 4 --model-name 42 --route4_voxel_size 1.25 --data_dir <評価GT directory> --output_dir <新しい出力directory> --max_test_samples 1
+このコマンドはMINE保存だけでBD測定ではない。実測に使ったplaceholderなしのargvは独立成果物のdirect_v1_fixed.command.jsonに保存。
+出力先を省略すると新規MyNetwork_test_Route4/runを使用する。既存の出力先を上書きしない。
+
+5. データフロー・座標
+X_v = unique_first(round(X/v)); M_v = frozen_Route1(X_v; internal voxel_size=1)。
+Baseline = v*Decode(Encode(X_v; voxel=1, AE, SR))。
+MINE = v*Decode(Encode(M_v; voxel=1, AE, SR))。
+GTは非負int32範囲の整数座標。非整数GTを勝手に整数化しない。MINEのhard整数grid出力を検査する。
+浮動小数点の物理座標v*M_vをNative int32 loaderへ直接渡さず、unit gridへ正確に戻してから圧縮する。
+v=1.25でq=3を物理3.75からint32の3へ切り捨て、再量子化でq=2にする誤りを回避する。
+Native SOPA/SR/AEの内部処理はそのまま使う。参照Native観測のdownsampling結果を編集点群として二重適用しない。
+既存MYSP0001 side streamのvoxel倍率fieldへvを書き、decoderはその保存値から逆変換する。余分な非送信情報を使わない。
+総bits=物理SOPA stream+AE side bytes+wrapper/stage counts。両系列のbpp分母は元GTの点数。
+D1/D2は元GTと最終物理座標の復号点群で測る。加工直後MINEをGTへ置き換えない。
+
+6. 再現性と既存Route1
+既存候補生成のseedは入力PLYのbyte SHAに依存する。座標が同じでもgeometryだけ再保存すると候補が変わった。
+恒等量子化では元PLYへのsymlinkを使い、属性・headerを含むbyte identityを保つよう修正した。
+v>1はfirst-seen順を保ったunique gridを決定的なfloat64 PLYで保存する。
+初回pilot direct_v1とlegacy_actual_regression.jsonのv1不一致はこの問題の発見用で、合格結果として扱わない。
+修正後direct_v1_fixedとlegacy_actual_regression_final.jsonが有効な回帰結果。
+
+7. 検証
+関連127テスト合格。ルート1/2/3×8i/MVUB/UVGの既存引数が作業開始時と一致。
+作業開始時からtrain.pyとmodels/network.pyはbyte単位で不変。Codec native source・既存checkpoint・既存ログ・利用者の訓練processは変更/停止していない。
+42.pth / longdress1151 / voxel=1でRoute1とRoute4の出力座標集合が完全一致。
+Add=1949、Prune=1757、Adjust=347。MINE総bits=42640、D1=69.2887dB、D2=71.3403dB、両MSEも完全一致。
+Baseline voxel=1では双方44800bits、1.25では双方31192bits。復号座標集合も両ケースで一致。
+以上はこの実測条件での一致であり、全dataset・全checkpoint・異なるGPUでのbitwise保証ではない。
+
+8. 全6点Actual/PSNR/BD実測
+対象は42.pth、longdress1151のValidation 1フレーム。再学習と最終テスト評価ではない。
+GT法線はOpen3D 0.17 KNN16で推定し、両系列へ同じfloat32法線を使用。公式CTC法線との一致は未確認。
+6回の個別MINE推論、12回の評価用encode/decode、12回のMPEG D1/D2測定が正常完了。
+Native入力観測用のGT encodeは別途行われる。評価用12回だけが全実行codec回数であるとは主張しない。
+voxel_size | Actual変化[%] | 復号D1差[dB] | 復号D2差[dB]
+1.00 | -4.82142857 | -0.467900 | -0.588500
+1.25 | -3.56501667 | -0.319400 | -0.468000
+1.50 | -3.57142857 | -0.467300 | -0.639800
+2.00 | -2.82279143 | -0.147700 | -0.438700
+3.00 | -2.59159964 | -0.563300 | -0.596300
+4.00 | -2.71668823 | -0.511800 | -0.530600
+D1 BD-rate = +2.0073024633%; D2 BD-rate = +3.2221463321%
+BDは共通PSNR範囲のlog10(bpp)差をAkimaで積分。外挿・PSNR同値化・都合のよいRD点の除外は行わない。
+処理時間は約479.89s（約8分）。1フレームで6回の推論/Native準備が必要な評価で、訓練Step時間ではない。
+正のBDなので改善未確認。全条件-5%・BD-5%達成とは報告しない。
+この結果と以前の4フレーム平均はframe/checkpoint/推論方式が違うため、差をRoute4単体の効果と断定しない。
+
+9. 変更ファイル
+models/utils/config/training_route.py：4の受付、旧NetworkのBoolean route維持、推論専用の設定。
+models/utils/config/args.py：Route4モデル日時・保存名・倍率・CLI。1/2/3の既定値は維持。
+models/utils/testing/grid_inference.py：推論directory entry。
+utils/bdrate/grid_route.py：量子化、単位変換、既存Route1 isolated workerへの委譲。
+test.py：Route4だけ独立entryへ分岐。test_BDrate.py：Route4・共有モデル名設定。
+utils/bdrate/runner.py：Route4では各RD点で推論。codecs.py：unit-grid圧縮入力。learned_worker.py：保存倍率と内部量子化倍率の分離。
+このlearned_worker.pyはmyNet側wrapperでありSparsePCGC sourceではない。既存Route1/2/3では同じ倍率値を使う。
+tests/test_grid_route.py：丸め、合法座標、CLI、checkpoint選択、委譲、side倍率読み出し。test_simple_route.py：無効route番号を5へ更新。
+
+10. 制約
+Native int32に入る非負整数GT、既存Route1 SparsePCGC checkpointが対象。他CodecはRoute4へ分岐しない。
+実測はAE=0/SR=2。異なる学習条件/データセット/AE設定の性能や互換性は保証しない。
+操作率は現在の量子化grid voxel数が分母で、grid1の移動は元座標ではv。元の物理1voxel編集制限と同一ではない。
+途中checkpointのRD最良選定は未実装。ユーザーが保存名で指定する。今後選定するならValidationを使い、その後の独立テストで確認する。
+全長期学習、未知系列汎化、先行法比較、BD-rate改善は未確認。Route4を性能改善済みの方式とは扱わない。
+
+独立成果物: /data/maejima/log/independent_experiments/20261129_route4_p32_4a47
+BD Excel: /data/maejima/log/independent_experiments/20261129_route4_p32_4a47/bd_route4/results.xlsx
+実行argv、Source前後snapshot、checkpoint/source不変性、全stream/復号PLY/PSNR stdoutを保存。

@@ -26,11 +26,17 @@ method_com = "SparsePCGC"
 # method_com = "G-PCC"
 method_name = "Mine"
 
-# 1: 従来False、2: 従来True、3: 簡素化した複数圧縮条件Network。
+# 1: 従来False、2: 従来True、3: 簡素化Network、4: 旧checkpointのgrid推論専用。
 # CLIのTrue/Falseも2/1の別名として引き続き使用できる。
 test_route = 1
 
 model_name = "best_loss_joint"
+
+# Route 4: frozen Route-1 checkpoint. Numeric names are the saved .pth stem,
+# not a one-based Episode label (e.g. 42.pth normally corresponds to Episode43).
+route4_model_date = "20261104"
+route4_model_time = "174041"
+route4_model_name = "candidate_loss_joint"
 
 dataname = "8i"
 # dataname = "MVUB"
@@ -3613,14 +3619,32 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--sparsepcgc_matched_frame_repeats', default=2, type=int, choices=[1, 2], help='train_fixed_episode_frames=0の診断時だけSparsePCGC ana_den6学習を同一frameの2-viewへ拡張する。固定Episodeでは指定値によらず各frameを1回処理する')
     from .training_route import parse_training_route
     parser.add_argument('--test_route', default=parse_training_route(test_route), type=parse_training_route,
-                        help='1: 従来False（通常）、2: 従来True、3: 簡素化した条件付き方策。False/Trueも1/2の別名として使用可能')
+                        help='1: 従来False、2: 従来True、3: 簡素化方策、4: Route1 checkpointの量子化後grid推論・評価専用。False/Trueは1/2')
+    parser.add_argument('--route4_model_date','--model-date','--model_date',dest='route4_model_date',default=route4_model_date)
+    parser.add_argument('--route4_model_time','--model-time','--model_time',dest='route4_model_time',default=route4_model_time)
+    parser.add_argument('--route4_model_name','--model-name','--model_name',dest='route4_model_name',default=route4_model_name,help='Route4で使用する保存名。42または42.pthなど')
+    parser.add_argument('--route4_voxel_size',type=float,default=None,help='Route4の外部量子化倍率。省略時はsparsepcgc_voxel_size。Networkと内部Codecはvoxel=1')
+    parser.add_argument('--route4_threads',type=int,default=2)
+    parser.add_argument('--route4_timeout',type=float,default=3600)
     parser.add_argument('--simple_hidden_dim', default=32, type=int)
     parser.add_argument('--simple_candidate_limit', default=65536, type=int, help='ルート3の操作別合法位置配列上限。完成Planの候補数ではない')
+    parser.add_argument('--simple_candidate_layout',default='uniform',choices=['uniform','balanced_native','balanced_joint'],help='ルート3：合法位置の一様抽出／符号化cell帯域保持／AddとAdjustの共同効果を別々に保持')
+    parser.add_argument('--simple_amount_mode',default='categorical',choices=['gaussian','categorical'],help='ルート3：no-opを含む離散Amountの共同方策。gaussianで従来の比較実験が可能')
+    parser.add_argument('--simple_amount_bins',type=float,nargs='+',default=[0.,.00005,.0001,.0002,.0005,.001,.002,.003,.004,.006,.01,.02,.03])
+    parser.add_argument('--simple_amount_exploration',type=float,default=.15,help='ルート3 categorical：3操作を同時に広く探索する混合確率')
+    parser.add_argument('--simple_amount_exploration_floor',type=float,default=.005)
+    parser.add_argument('--simple_where_mode',default='coefficients',choices=['coefficients','local'],help='ルート3：従来の全体係数Actor、または局所候補を直接学習する小規模Actor')
+    parser.add_argument('--simple_amount_conditioned_where',default=True,type=str2bool,help='ルート3 categorical：選択した3操作のAmountをWhere平均へ条件付けする小型adapter。Falseで独立Whereとの比較')
+    parser.add_argument('--simple_where_transform',default='tanh',choices=['tanh','linear'])
+    parser.add_argument('--simple_where_prior',default='neutral',choices=['neutral','native'],help='ルート3：条件・dataset共通の学習可能Native gain係数の初期化。Amount表や保存Planではない')
+    parser.add_argument('--simple_quality_features',default='decoded',choices=['none','decoded'],help='ルート3：元GTの復号誤差と候補位置の距離を固定観測としてWhereへ渡す')
+    parser.add_argument('--simple_objective',default='matched_rd',choices=['rate_aux','matched_rd'],help='ルート3：同品質rate差を主目的とするBD整合目的。rate_auxで従来C優先の比較')
+    parser.add_argument('--simple_training_rd_bank',default='auto',type=str,help='ルート3：autoは既存log内の適合する訓練GT実測だけを再利用。空文字で無効、実在bank指定も可能。MINE/評価frameは取り込まない')
     parser.add_argument('--simple_cache_memory_mb', default=128, type=int)
     parser.add_argument('--simple_cache_dir', default='', type=str)
     parser.add_argument('--simple_actor_lr', default=1e-3, type=float)
     parser.add_argument('--simple_critic_lr', default=1e-3, type=float)
-    parser.add_argument('--simple_score_unit', default=0., type=float, help='ルート3：方策勾配の数値単位。0なら100*w_com*51（固定latent次元で平均）。forward目的関数は不変、1で未換算scoreとの比較')
+    parser.add_argument('--simple_score_unit', default=0., type=float, help='ルート3：方策勾配の固定数値単位。0なら100*w_com*(3+3*Where特徴数)。選択数には依存せずforward目的関数は不変。1で未換算scoreと比較')
     parser.add_argument('--simple_initial_where_std', default=.75, type=float)
     parser.add_argument('--simple_initial_amount_std', default=4., type=float, help='ルート3：Amount logitの初期探索幅。小操作量も実際に試せる分布とする。1.25で狭い探索との比較')
     parser.add_argument('--simple_amount_correlation', default=.9, type=float, help='ルート3：3操作のAmount探索ノイズの相関。各操作の平均・標準偏差は個別に学習する。0で独立探索との比較')
@@ -8285,5 +8309,5 @@ def parse_pugan_args(parser, file_day, file_time):
                 args.conditional_voxel_sizes=[1.]
             if not _cli_option_was_provided('--conditional_validation_voxel_panel'):
                 args.conditional_validation_voxel_panel=[1.]*6
-    from .training_route import configure_simple_route
-    return configure_simple_route(args, _cli_option_was_provided)
+    from .training_route import configure_simple_route, configure_grid_route
+    return configure_grid_route(configure_simple_route(args, _cli_option_was_provided), _cli_option_was_provided)

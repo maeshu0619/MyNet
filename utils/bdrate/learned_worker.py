@@ -154,6 +154,11 @@ def sparsepcgc(request, encoder=None, geometry_observer=None):
     for model in (encoder.coder.basic_coder.model, encoder.coder.model_AE, encoder.coder.model_SR):
         model.eval()
     ae, sr, voxel = int(point["scale_ae"]), int(point["scale_sr"]), float(point.get("voxel_size", 1))
+    output_voxel=voxel
+    if s.get('grid_route4',False):
+        from utils.bdrate.grid_route import validate_voxel_size
+        if voxel!=1.:raise ValueError('Route 4 codec input must already be on the integer unit grid')
+        output_voxel=validate_voxel_size(s['route4_output_voxel_size'])
     original, _ = read_vertices(request["source"])
     codec_input=request['source'];grid_bridge=False
     if s.get('mynet_conditional_grid_bridge',False):
@@ -185,7 +190,7 @@ def sparsepcgc(request, encoder=None, geometry_observer=None):
         side = folder / "geometry.side.bin"
         ae_bytes = b"" if ae_bytes is None else bytes(ae_bytes)
         with side.open("xb") as handle:
-            handle.write(struct.pack("<8sBId3dIQ", b"MYSP0001", ae, sr, voxel, *ref_xyz, len(counts), len(ae_bytes)))
+            handle.write(struct.pack("<8sBId3dIQ", b"MYSP0001", ae, sr, output_voxel, *ref_xyz, len(counts), len(ae_bytes)))
             handle.write(np.asarray(counts, dtype="<u8").tobytes())
             handle.write(ae_bytes)
         raw = side.read_bytes()
@@ -214,7 +219,10 @@ def sparsepcgc(request, encoder=None, geometry_observer=None):
                 quantization_note=quantization_note, native_integer_grid_bridge=grid_bridge, scale_ae=ae, scale_sr=sr,
                 sopa_main_bits=stream.stat().st_size*8, slne_side_bits=len(ae_bytes)*8,
                 wrapper_bits=(side.stat().st_size-len(ae_bytes))*8,
-                compatibility_note="MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention")
+                compatibility_note="MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+                **(dict(route=4,codec_input_voxel_size=voxel,serialized_output_voxel_size=output_voxel,
+                        coordinate_note='prequantized Route-4 grid; inverse scale read from the serialized side stream')
+                   if s.get('grid_route4',False) else {}))
 
 
 def main():

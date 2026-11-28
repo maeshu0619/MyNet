@@ -20,11 +20,12 @@ def policy_switches(payload):
     saved=payload.get('args',{}) if isinstance(payload,dict) else {}
     if not isinstance(saved,dict):saved=vars(saved)
     if saved.get('training_route')==3:
-        from models.utils.testing.simple_inference import POLICY_FIELDS as SIMPLE_POLICY_FIELDS
+        from models.utils.testing.simple_inference import POLICY_FIELDS as SIMPLE_POLICY_FIELDS,LEGACY_POLICY_DEFAULTS
         result=['--test_route','3','--test_force_single_plan_student','false']
         for name in SIMPLE_POLICY_FIELDS:
-            if name in saved:
-                result+=['--'+name,str(saved[name])]
+            if name in saved or name in LEGACY_POLICY_DEFAULTS:
+                value=saved.get(name,LEGACY_POLICY_DEFAULTS.get(name))
+                result+=['--'+name]+([str(v) for v in value] if isinstance(value,(list,tuple)) else [str(value)])
         return result+['--conditional_cv_alpha','0','--conditional_rd_curve_root','']
     if not saved.get('multi_condition_training'):return []
     saved=dict(saved)

@@ -2,8 +2,9 @@
 
 The original cloud is never subsampled. A bounded, deterministic reservoir of
 legal edit locations is constructed from native coded cells and local sites.
-No native gain is used to rank or select the final action. CDF observations
-are features; only Actual complete-plan measurements are learning targets.
+CDF gain is an observation and, optionally, a trainable initial score prior.
+The reservoir does not Actual-evaluate or choose the final action. Only
+Actual complete-plan measurements are learning targets.
 """
 from collections import OrderedDict
 import hashlib
@@ -23,6 +24,7 @@ WHERE_FEATURE_NAMES = ('bias','native_fixed_context_gain','native_gain_per_edit'
     'log_source_population','log_destination_population','x','y','z','dx','dy','dz',
     'move_length','whole_coded_cell','native_source_known','native_destination_known')
 WHERE_DIM = len(WHERE_FEATURE_NAMES)
+QUALITY_FEATURE_NAMES=('baseline_source_decode_error','target_distance_to_unedited_grid','target_distance_to_baseline_decode')
 STATE_DIM = 32
 SCHEMA = 'simple_voxel_observation_v1'
 
@@ -32,7 +34,7 @@ def _reservoir(indices, count, rng):
     return indices if len(indices) <= count else indices[rng.choice(len(indices), count, replace=False)]
 
 
-def build_observation(raw, context_path, limit, seed):
+def build_observation(raw, context_path, limit, seed, layout='uniform',decoded_path=None,voxel_size=1.):
     from scipy.spatial import cKDTree
     rows = np.asarray(raw, dtype=np.int64)
     canonical = lexicographic_unique_rows(rows)
@@ -84,19 +86,53 @@ def build_observation(raw, context_path, limit, seed):
     target, source_ids = target[valid], source_ids[valid]
     pairs = np.c_[source_ids, target]
     pairs = pairs[first_rows(pairs)]
-    pairs = pairs[_reservoir(np.arange(len(pairs)), limit, rng)]
+    if layout in ('balanced_native','balanced_joint'):
+        from .simple_candidate_sampling import balanced_pairs
+        pairs=balanced_pairs(rows,cells,probability,occupied,scale,pairs,limit,rng,full=layout=='balanced_joint')
+    elif layout=='uniform':
+        pairs = pairs[_reservoir(np.arange(len(pairs)), limit, rng)]
+    else:raise ValueError('Unknown simple candidate layout: '+str(layout))
 
     result = dict(rows=rows, group_order=order, group_starts=starts, protected=protected)
     for op in OPS:
         if op == 'Prune':
-            group_ids = _reservoir(np.flatnonzero(~unsafe_group), limit//2, rng)
-            singles = _reservoir(np.flatnonzero(~protected & (counts[inverse] > 1)), limit-len(group_ids), rng)
+            if layout in ('balanced_native','balanced_joint'):
+                from .simple_candidate_sampling import signed_reservoir
+                native_ids=native.find(coarse)
+                cell_gain=np.zeros(len(coarse));known=native_ids>=0
+                cell_gain[known]=-log_odds[native_ids[known]]
+                groups=np.flatnonzero(~unsafe_group&(counts>1))
+                group_ids=signed_reservoir(groups,cell_gain[groups]/counts[groups],limit//4,rng)
+                solo=np.flatnonzero(~protected&(counts[inverse]==1))
+                solo=signed_reservoir(solo,cell_gain[inverse[solo]],limit//2,rng)
+                spatial=_reservoir(np.flatnonzero(~protected&(counts[inverse]>1)),limit-len(group_ids)-len(solo),rng)
+                singles=np.r_[solo,spatial]
+            else:
+                group_ids = _reservoir(np.flatnonzero(~unsafe_group), limit//2, rng)
+                singles = _reservoir(np.flatnonzero(~protected & (counts[inverse] > 1)), limit-len(group_ids), rng)
             src = np.r_[order[starts[group_ids]], singles]
             group = np.r_[group_ids, np.full(len(singles), -1)]
             dst = np.zeros((len(src), 3), dtype=np.int64)
             cost = np.r_[counts[group_ids], np.ones(len(singles), dtype=int)]
         else:
             candidates = pairs[first_rows(pairs[:, 1:])] if op == 'Add' else pairs[~protected[pairs[:, 0]]]
+            if layout=='balanced_joint':
+                from .simple_candidate_sampling import signed_reservoir
+                sc=inverse[candidates[:,0]]
+                dc=coarse_index.find(candidates[:,1:]//scale)
+                ns=native.find(rows[candidates[:,0]]//scale)
+                nd=native.find(candidates[:,1:]//scale)
+                gains=np.zeros(len(candidates))
+                change=(dc<0)&(nd>=0);gains[change]+=log_odds[nd[change]]
+                if op=='Adjust':
+                    change=(counts[sc]==1)&(ns>=0);gains[change]-=log_odds[ns[change]]
+                    # Preserve support for coded-count-conserving paired moves.
+                    paired=np.flatnonzero((counts[sc]==1)&(dc<0))
+                    keep=signed_reservoir(paired,gains[paired],limit//2,rng)
+                    rest=np.setdiff1d(np.arange(len(candidates)),keep,assume_unique=True)
+                    keep=np.r_[keep,signed_reservoir(rest,gains[rest],limit-len(keep),rng)]
+                else:keep=signed_reservoir(np.arange(len(candidates)),gains,limit,rng)
+                candidates=candidates[keep]
             src, dst = candidates[:, 0], candidates[:, 1:]
             group = np.full(len(src), -1)
             cost = np.ones(len(src), dtype=int)
@@ -129,6 +165,26 @@ def build_observation(raw, context_path, limit, seed):
         *(np.log1p(span)/16.), float(latent.mean()) if len(latent) else 0.,
         float(latent.std()) if len(latent) else 0., float(np.abs(latent).max()) if len(latent) else 0.,
         float(len(latent)>0)], dtype=np.float32)
+    if decoded_path:
+        # Frozen ORIGINAL-GT decode, not edited outcomes or a stored action.
+        decoded=np.load(decoded_path,allow_pickle=False)
+        if decoded.ndim!=2 or decoded.shape[1]!=3 or not len(decoded) or not np.isfinite(decoded).all():
+            raise ValueError('Invalid baseline decoded observation')
+        physical=rows*float(voxel_size)
+        tree=cKDTree(decoded);gt_tree=cKDTree(physical)
+        source_error=tree.query(physical,workers=2)[0]**2
+        unit=max(float(source_error.mean()),float(voxel_size)**2*1e-6)
+        group_error=np.bincount(inverse,weights=source_error,minlength=len(counts))/counts
+        for op in OPS:
+            src=result[op+'_src'];group=result[op+'_group']
+            own=np.where(group>=0,group_error[np.maximum(group,0)],source_error[src])
+            if op=='Prune':direct=np.zeros(len(src));target_error=source_error[src]
+            else:
+                dst=result[op+'_dst']*float(voxel_size)
+                direct=gt_tree.query(dst,workers=2)[0]**2
+                target_error=tree.query(dst,workers=2)[0]**2
+            local=np.c_[np.log1p(own/unit),np.log1p(direct/float(voxel_size)**2),np.log1p(target_error/unit)]/8.
+            result[op+'_features']=np.c_[result[op+'_features'],np.clip(local,0.,4.)].astype(np.float32)
     return result
 
 
@@ -137,6 +193,8 @@ class ObservationCache:
         self.root = Path(args.simple_cache_dir)/SCHEMA
         self.limit = int(args.simple_candidate_limit)
         self.seed = int(args.seed)
+        self.layout = getattr(args,'simple_candidate_layout','uniform')
+        self.args=args
         self.maximum = int(args.simple_cache_memory_mb)*1024**2
         self.entries = OrderedDict()
         self.bytes = 0
@@ -147,6 +205,12 @@ class ObservationCache:
         identity = dict(schema=SCHEMA, context=str(Path(path).resolve()),
             stat=(Path(path).stat().st_mtime_ns, Path(path).stat().st_size),
             voxels=canonical_voxel_sha(rows), limit=self.limit, seed=self.seed)
+        if self.layout!='uniform':identity['candidate_layout']=self.layout
+        decoded=getattr(self.args,'_simple_gt_decoded_path',None) if getattr(self.args,'simple_quality_features','none')=='decoded' else None
+        if getattr(self.args,'simple_quality_features','none')=='decoded' and not decoded:
+            raise ValueError('Baseline decoded quality features must be prepared before proposing edits')
+        if decoded:
+            p=Path(decoded);identity['decoded_observation']=(str(p.resolve()),p.stat().st_mtime_ns,p.stat().st_size,float(self.args.sparsepcgc_voxel_size))
         key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         if key in self.entries:
             self.entries.move_to_end(key)
@@ -156,7 +220,7 @@ class ObservationCache:
             with np.load(file, allow_pickle=False) as data:
                 result = {name: data[name] for name in data.files}
         else:
-            result = build_observation(rows, path, self.limit, self.seed)
+            result = build_observation(rows, path, self.limit, self.seed,self.layout,decoded,self.args.sparsepcgc_voxel_size)
             self.root.mkdir(parents=True, exist_ok=True)
             fd, temporary = tempfile.mkstemp(dir=str(self.root))
             try:

@@ -20,6 +20,9 @@ from .progress import completion_status, print_completion, timed_stage
 
 
 def _network_output(args, gt, folder, checkpoint, point=None):
+    if getattr(args,'grid_route4',False):
+        from .grid_route import network_output
+        return network_output(args,gt,folder,checkpoint,point,_network_output)
     folder.mkdir()
     # PlyDirDataset requires .../<dataset>/<sequence>. Preserve that convention
     # for explicitly selected arbitrary GT locations, without scanning other data.
@@ -75,6 +78,7 @@ def _versions():
 
 def run(args):
     started = time.perf_counter()
+    per_rate_inference=bool(getattr(args,'conditioned_network',False) or getattr(args,'grid_route4',False))
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
     run_name = now.strftime("%H%M%S") + "_" + uuid.uuid4().hex[:8]
     folder = (Path(args.output).expanduser() if args.output else
@@ -109,15 +113,21 @@ def run(args):
                     protected_source_hashes=before, source_sha256={str(p.relative_to(REPO)): sha256(p) for p in [REPO / "test_BDrate.py"] + list(Path(__file__).parent.glob("*.py"))},
                     evaluation_protocol="Original GT versus final decoded geometry; physical geometry streams including decoder side data; bpp denominator=Original GT vertex count",
                     network_rate_conditioning=('separate deterministic inference per cloud AND RD condition'
-                        if getattr(args, 'conditioned_network', False) else
+                        if per_rate_inference else
                         'one deterministic original test.py output per cloud, reused across codec rate settings'),
                     expected_mine_inferences=(0 if args.identity_control else len(clouds)*(
-                        len(args.points) if getattr(args, 'conditioned_network', False) else 1)),
+                        len(args.points) if per_rate_inference else 1)),
                     mine_inferences_completed=0, codec_roundtrips_completed=0, psnr_measurements_completed=0,
                     caveats=["No automatic training/test split inference; explicit held-out selection is the researcher's responsibility",
                              "Custom OA/SP serialized wrapper overhead differs from native paper conventions; see codec_metadata",
                              "MPEG executable textual precision retained; no extra pre-integration rounding"])
     rows = []
+    if getattr(args,'grid_route4',False):
+        metadata['route4_protocol']=dict(base_network_route=1,checkpoint_selection='explicit model name/path; no oracle selection',
+            inference='quantize Original GT separately per RD point; unit-grid route-1 Network',
+            codec='unit-grid input, inverse scale serialized in MYSP0001 side stream',
+            metric_reference='Original GT in original physical coordinates',
+            warning='Operation ratios refer to quantized voxels; one grid step has physical length voxel_size')
     with (folder / "run.log").open("x", buffering=1) as log, (folder / "rd_points.jsonl").open("x", buffering=1) as journal:
         def announce(message, error=False):
             print(message, file=sys.stderr if error else sys.stdout, flush=True)
@@ -140,7 +150,7 @@ def run(args):
             announce("[DONE] Preflight. Plan: {} cloud(s), {} RD settings, {} Actual encode/decode + metric pairs; {}.".format(
                 len(clouds), len(args.points), 2 * len(clouds) * len(args.points),
                 "IDENTITY CONTROL (no trained model)" if args.identity_control else
-                'one MINE inference per cloud AND RD condition' if getattr(args,'conditioned_network',False) else
+                'one MINE inference per cloud AND RD condition' if per_rate_inference else
                 "one MINE model inference per cloud, reused across rates"))
             metadata["pc_error_sha256"] = sha256(args.pc_error)
             if checkpoint:
@@ -165,7 +175,7 @@ def run(args):
                     if args.identity_control:
                         mine = gt
                         announce("[CONTROL] Identity output: Network inference is intentionally disabled")
-                    elif not getattr(args, 'conditioned_network', False):
+                    elif not per_rate_inference:
                         with timed_stage("MINE Network inference: " + gt.name, cloud_timings, "mine_inference_seconds", announce):
                             mine = _network_output(args, gt, cloud_folder / "network", checkpoint)
                             # Count only a completed inference with a readable PLY.
@@ -181,7 +191,7 @@ def run(args):
                 save_json(cloud_folder / "stage_timings.json", cloud_timings)
                 for rate_index, point in enumerate(args.points):
                     rate_error = mine_error
-                    if getattr(args, 'conditioned_network', False) and not args.identity_control and not mine_error:
+                    if per_rate_inference and not args.identity_control and not mine_error:
                         mine = None
                         try:
                             with timed_stage('Condition-specific MINE inference: '+str(point), cloud_timings,
@@ -198,7 +208,7 @@ def run(args):
                                    experiment_mode=metadata["mode"], model_date=args.model_date, model_time=args.model_time,
                                    rate_index=rate_index, parameters=point, original_points=n_original, mine_points=n_mine,
                                    status="error", resolution=args.resolution, timings={})
-                        if series == 'MINE' and getattr(args,'conditioned_network',False):
+                        if series == 'MINE' and per_rate_inference:
                             row['timings']['network_seconds'] = cloud_timings.get('mine_inference_'+str(rate_index))
                         try:
                             if n_original is None or (not args.d1_only and not normal):

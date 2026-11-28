@@ -7956,6 +7956,9 @@ def build_network(args, writer=None):
     The route-3 architecture lives in modules/simple_conditional_policy.py.
     """
     if bool(getattr(args, 'simple_route', False)):
+        if getattr(args, 'simple_where_mode', 'coefficients') == 'local':
+            from .modules.simple_local_policy import SimpleLocalVoxelPolicy
+            return SimpleLocalVoxelPolicy(args)
         from .modules.simple_conditional_policy import SimpleConditionalVoxelPolicy
         return SimpleConditionalVoxelPolicy(args)
     return Network(args, writer)

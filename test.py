@@ -436,6 +436,9 @@ def _write_summary(rows, writer):
 
 
 def test(model, args, writer):
+    if bool(getattr(args,'grid_route4',False)):
+        from models.utils.testing.grid_inference import run_grid_inference
+        return run_grid_inference(args)
     if bool(getattr(args, 'simple_route', False)):
         from models.utils.testing.simple_inference import run_simple_inference
         return run_simple_inference(model, args, writer, _save_output_points)
@@ -801,6 +804,10 @@ if __name__ == "__main__":
     parser.add_argument("--trainORtest", default="test", type=str, help="run mode")
     args = parse_pugan_args(parser, file_day, file_time)
     args.trainORtest = "test"
+    if bool(getattr(args,'grid_route4',False)):
+        from models.utils.testing.grid_inference import run_grid_inference
+        run_grid_inference(args)
+        raise SystemExit(0)
     compress_key = str(getattr(args, "compress", "")).strip().lower().replace(
         "-", ""
     ).replace("_", "")

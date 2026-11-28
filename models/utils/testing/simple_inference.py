@@ -5,9 +5,14 @@ import time
 import torch
 
 
-POLICY_FIELDS = ('simple_hidden_dim', 'simple_candidate_limit', 'test_route_max_operation_ratio',
+POLICY_FIELDS = ('simple_hidden_dim', 'simple_candidate_limit', 'simple_candidate_layout','test_route_max_operation_ratio',
                  'seed', 'simple_initial_where_std', 'simple_initial_amount_std',
-                 'simple_min_std', 'simple_broad_updates', 'simple_refine_updates', 'simple_amount_correlation')
+                 'simple_min_std', 'simple_broad_updates', 'simple_refine_updates', 'simple_amount_correlation',
+                 'simple_amount_mode','simple_amount_bins','simple_amount_exploration','simple_amount_exploration_floor','simple_where_transform','simple_where_prior','simple_quality_features','simple_where_mode','simple_amount_conditioned_where')
+
+LEGACY_POLICY_DEFAULTS=dict(simple_amount_conditioned_where=False,simple_where_mode='coefficients',simple_candidate_layout='uniform',simple_amount_mode='gaussian',
+    simple_amount_bins=[0.,.00005,.0001,.0002,.0005,.001,.002,.003,.004,.006,.01,.02,.03],
+    simple_amount_exploration=.15,simple_amount_exploration_floor=.005,simple_where_transform='tanh',simple_where_prior='neutral',simple_quality_features='none')
 
 
 def load_simple_model(args, writer=None):
@@ -16,6 +21,9 @@ def load_simple_model(args, writer=None):
     if payload.get('schema') != 'simple_conditional_voxel_policy_v1':
         raise ValueError('Route 3 needs a route-3 checkpoint; route-1/2 weights have a different architecture')
     for name in POLICY_FIELDS:
+        if name in LEGACY_POLICY_DEFAULTS:
+            setattr(args,name,payload['args'].get(name,LEGACY_POLICY_DEFAULTS[name]))
+            continue
         # Earlier experimental exports used independent Amount exploration.
         setattr(args, name, payload['args'].get(name, 0.) if name=='simple_amount_correlation' else payload['args'][name])
     model = build_network(args, writer)
