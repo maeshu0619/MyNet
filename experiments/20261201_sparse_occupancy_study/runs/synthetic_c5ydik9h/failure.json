@@ -1,0 +1,5 @@
+{
+  "type": "RuntimeError",
+  "error": "Unexpected native protocol output: ninja: no work to do.\n",
+  "completed_actuals": 0
+}

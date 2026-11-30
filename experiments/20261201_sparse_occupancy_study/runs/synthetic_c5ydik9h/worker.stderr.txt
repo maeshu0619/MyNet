@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/worker.py", line 80, in <module>
+    if __name__=='__main__':main()
+  File "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/worker.py", line 49, in main
+    print(json.dumps(dict(ready=True)),flush=True)
+BrokenPipeError: [Errno 32] Broken pipe
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe

@@ -1,0 +1,5 @@
+{
+  "type": "TypeError",
+  "error": "type object got multiple values for keyword argument 'method'",
+  "completed_actuals": 0
+}

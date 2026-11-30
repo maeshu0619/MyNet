@@ -1,0 +1,9 @@
+{
+  "settings": {
+    "codec_device": "cuda",
+    "sp_checkpoint": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense/epoch_last.pth",
+    "sp_ae_checkpoint": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_slne/epoch_last.pth",
+    "sp_sr_checkpoint": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_1stage/epoch_last.pth"
+  },
+  "bootstrap": "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_c5ydik9h/worker_bootstrap.txt"
+}

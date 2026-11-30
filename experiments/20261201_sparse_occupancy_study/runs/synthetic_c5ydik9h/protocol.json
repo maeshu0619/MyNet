@@ -1,0 +1,251 @@
+{
+  "points": 8192,
+  "coordinate_range": [
+    0,
+    127
+  ],
+  "voxel_size": 1.0,
+  "AE": 0,
+  "SR": 2,
+  "families": [
+    "plane",
+    "sphere",
+    "clusters",
+    "random_sparse",
+    "leaf_phase_control",
+    "coarse_sibling_control"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "edit_budget": 64,
+  "planned_cases": 36,
+  "max_new_actual_encodes": 36,
+  "normal_method": "GT KNN16 PCA, common within each GT; diagnostic D2 for nonsurfaces",
+  "bbox_anchors": "8 common immutable corners, included in all counts and Actual bits",
+  "settings": {
+    "codec_device": "cuda",
+    "sp_checkpoint": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense/epoch_last.pth",
+    "sp_ae_checkpoint": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_slne/epoch_last.pth",
+    "sp_sr_checkpoint": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_1stage/epoch_last.pth"
+  },
+  "checkpoints_sha256": {
+    "sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"
+  },
+  "pc_error": "/data/maejima/log/mynet_tools/pc_error_v0.13.4_release",
+  "pc_error_sha256": "97053ae93f910ae61778d1f930e95c799b18201053ed72c69d27754e9da42f41",
+  "resolution": 127,
+  "matched_controls": "random_sparse vs leaf_phase: identical coded grid/counts; random_sparse vs coarse_sibling: all hierarchy counts match",
+  "rule_table": {
+    "plane": [
+      "sibling_swap",
+      "prune_coded_cells"
+    ],
+    "sphere": [
+      "add_fine",
+      "add_coded_cells"
+    ],
+    "clusters": [
+      "prune_fine",
+      "prune_coded_cells"
+    ],
+    "random_sparse": [
+      "sibling_swap",
+      "prune_isolated"
+    ],
+    "leaf_phase_control": [
+      "coarse_sibling_swap",
+      "create_isolation"
+    ],
+    "coarse_sibling_control": [
+      "prune_isolated",
+      "reduce_isolation"
+    ]
+  },
+  "large_bit_change": "abs(total-rate percent)>=1 OR abs(total bits)>=128; all raw cases retained",
+  "inference_or_training": "No Network inference/training; fixed native codec only",
+  "git_head": "950403786e13b7fae264c4e5e3751cc27d20f18c",
+  "git_status": " M experiments/route4_local_replacement.py\n?? experiments/20261201_sparse_occupancy_study/\n?? experiments/route4_local_replacement_report.py\n",
+  "source_sha256": {
+    "worker.py": "955b1ff5b4f009039dbca1fbce86eb3da9184ee51f67ba1fc2cfc183eb903c24",
+    "structure.py": "8a868737af871802dbfdca0233503929e50d2cde53b41288a1f2ad0c69355b30",
+    "distributions.py": "1fd94efe6c128d4bce8d6a9d5432bc00d8718ec50279e04a058be1f4b554d621",
+    "run.py": "1ee8fff6ba78933ed847ef3c4b75d476dd1fdcd582254ef7dd382a14e057534c"
+  },
+  "argv": [
+    "experiments/20261201_sparse_occupancy_study/run.py"
+  ],
+  "validation_contracts": [
+    [
+      "plane",
+      0,
+      "sibling_swap",
+      32,
+      32
+    ],
+    [
+      "plane",
+      0,
+      "prune_coded_cells",
+      64,
+      0
+    ],
+    [
+      "sphere",
+      0,
+      "add_fine",
+      0,
+      64
+    ],
+    [
+      "sphere",
+      0,
+      "add_coded_cells",
+      0,
+      64
+    ],
+    [
+      "clusters",
+      0,
+      "prune_fine",
+      64,
+      0
+    ],
+    [
+      "clusters",
+      0,
+      "prune_coded_cells",
+      64,
+      0
+    ],
+    [
+      "random_sparse",
+      0,
+      "sibling_swap",
+      32,
+      32
+    ],
+    [
+      "random_sparse",
+      0,
+      "prune_isolated",
+      64,
+      0
+    ],
+    [
+      "leaf_phase_control",
+      0,
+      "coarse_sibling_swap",
+      32,
+      32
+    ],
+    [
+      "leaf_phase_control",
+      0,
+      "create_isolation",
+      32,
+      32
+    ],
+    [
+      "coarse_sibling_control",
+      0,
+      "prune_isolated",
+      64,
+      0
+    ],
+    [
+      "coarse_sibling_control",
+      0,
+      "reduce_isolation",
+      32,
+      32
+    ],
+    [
+      "plane",
+      1,
+      "sibling_swap",
+      32,
+      32
+    ],
+    [
+      "plane",
+      1,
+      "prune_coded_cells",
+      64,
+      0
+    ],
+    [
+      "sphere",
+      1,
+      "add_fine",
+      0,
+      64
+    ],
+    [
+      "sphere",
+      1,
+      "add_coded_cells",
+      0,
+      64
+    ],
+    [
+      "clusters",
+      1,
+      "prune_fine",
+      64,
+      0
+    ],
+    [
+      "clusters",
+      1,
+      "prune_coded_cells",
+      64,
+      0
+    ],
+    [
+      "random_sparse",
+      1,
+      "sibling_swap",
+      32,
+      32
+    ],
+    [
+      "random_sparse",
+      1,
+      "prune_isolated",
+      64,
+      0
+    ],
+    [
+      "leaf_phase_control",
+      1,
+      "coarse_sibling_swap",
+      32,
+      32
+    ],
+    [
+      "leaf_phase_control",
+      1,
+      "create_isolation",
+      32,
+      32
+    ],
+    [
+      "coarse_sibling_control",
+      1,
+      "prune_isolated",
+      64,
+      0
+    ],
+    [
+      "coarse_sibling_control",
+      1,
+      "reduce_isolation",
+      32,
+      32
+    ]
+  ]
+}

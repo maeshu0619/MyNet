@@ -339,10 +339,61 @@ def validation9(study,anchors,selected):
         independent_test_run=False,scope='Validation discovery only; independent generalization not established'))
 
 
+def cover_add(parent):
+    """Four extra points ensure that training-voxel Add recovery is tested.
+
+    This follow-up is declared before its measurements and remains within the
+    user40-encode pilot budget. Parent observations are immutable.
+    """
+    data=json.loads((parent/'pilot_results.json').read_text())
+    if any(family(p['profiles'][0])=='add' for p in data['expanded']):
+        raise RuntimeError('Add already covered at1/2/3; no redundant follow-up')
+    source=min([p for p in data['policies'] if family(p['profiles'][0])=='add'],key=lambda p:p['screen']['objective'])
+    folder=parent/'add_coverage';initial(folder)
+    for name in ('normal_convention_v2.json','metric_release_control.json'):shutil.copyfile(ARCHIVE/name,folder/name)
+    protected=json.loads((parent/'protected_extended.json').read_text())
+    for f in parent.glob('*.json'):protected[str(f)]=sha256(f)
+    save_json(folder/'protected_extended.json',protected)
+    save_json(folder/'coverage_protocol.json',dict(parent=str(parent),profiles=source['profiles'],sizes=[1.,3.],
+        new_encode_cap=4,reason='Check Add replacements at training voxel1 even when voxel2 rank did not shortlist Add',
+        parent_encodes=sum(json.loads(p.read_text())['actual_encodes'] for p in parent.glob('pilot_timings*.json')),
+        source_sha256=sha256(__file__),selection_rule_unchanged=True))
+    study=ReplacementStudy(folder);study.limit=4
+    for f in (parent/'generation').glob('*.json'):
+        r=json.loads(f.read_text());templates=r['templates']
+        for t in templates.values():t['replace']={int(i):c for i,c in t['replace'].items()}
+        study.generated[r['gt'],r['voxel']]=templates
+    for line in (parent/'replacement_observations.jsonl').read_text().splitlines():
+        r=json.loads(line);study.exact_cache[r['gt'],r['voxel_size'],r['grid_hash']]=r
+    try:
+        starting={(r['gt'],r['voxel_size']):r for r in data['starting']}
+        p=copy.deepcopy(source)
+        p['rows'] += [study.replacement(gt,v,tuple(p['profiles']),label='add_coverage') for gt in VALIDATION for v in (1.,3.)]
+        p['pilot']=assess(p['rows'],starting,data['anchors']);data['expanded'].append(p)
+        save_json(folder/'pilot_results.json',data)
+        good=sorted([p for p in data['expanded'] if p['pilot']['eligible']],key=lambda p:p['pilot']['objective'])
+        if good:
+            selected=good[0]['profiles']
+            save_json(folder/'fixed_policy.json',dict(profiles=selected,chosen_on_Validation_only=True,extra_index_bits=0,
+                inference='One frozen NN Plan plus deterministic replacements; no Actual candidate search at inference'))
+            validation9(study,data['anchors'],selected)
+        else:
+            save_json(folder/'decision.json',dict(advance=False,new_BD_measured=False,independent_test_run=False,
+                reason='No fixed replacement profile passed joint per-frame RD improvement across1/2/3, including Add follow-up'))
+    finally:study.close()
+    changed=[p for p,h in protected.items() if sha256(p)!=h]
+    save_json(folder/'integrity.json',dict(protected_files=len(protected),changed=changed));assert not changed
+    save_json(folder/'completed.json',dict(actual_experiment_completed=True))
+    print('ADD_COVERAGE',folder,flush=True)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path)
     parser.add_argument('--resume-validation',type=Path,help='Continue saved fixed-policy Validation; completed Actual observations are reused')
+    parser.add_argument('--cover-add',type=Path,help='At most4 extra Actuals, only when initial shortlist omitted Add at1/3')
     args=parser.parse_args()
+    if args.cover_add:
+        cover_add(args.cover_add);return
     if args.resume_validation:
         folder=args.resume_validation
         if (folder/'validation9.json').exists():raise FileExistsError('Validation already complete')
