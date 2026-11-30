@@ -1,0 +1,12 @@
+﻿feature,status,n,spearman,pearson
+input_points,constant; correlation undefined,12,,
+N1,"exploratory; confounded, not causal",12,0.9248512438882022,0.9207758164831835
+N2,"exploratory; confounded, not causal",12,0.9248512438882022,0.9932105252733326
+N3,"exploratory; confounded, not causal",12,0.9374616975497824,0.9982860949643271
+N2_isolated6,"exploratory; confounded, not causal",12,0.9154052150936665,0.9994020094354928
+N2_single_child_ratio,"exploratory; confounded, not causal",12,0.7728691857662328,0.8196196880655573
+N2_mask_entropy,"exploratory; confounded, not causal",12,0.7957484198559116,0.6890658083558915
+N2_mean_degree6,"exploratory; confounded, not causal",12,-0.9787985865724381,-0.9984827684721436
+N2_connected_components6,"exploratory; confounded, not causal",12,0.7375293704105101,0.9995278906708043
+N2_largest_component_fraction,"exploratory; confounded, not causal",12,-0.7526501766784452,-0.7524448737887649
+native_CDF_NLL,"exploratory; confounded, not causal",12,1.0,0.999931283574247

@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        /home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/coarse_sibling_control_seed0/reduce_isolation/metrics/metric_gt.ply
+infile2:        /home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/coarse_sibling_control_seed0/reduce_isolation/codec/decoded.ply
+normal1:        /home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/coarse_sibling_control_seed0/reduce_isolation/metrics/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     127
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 127 127 127
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 127 127 127
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 66 64 62
+Reading file 2 done.
+Imported intrinsic resoluiton: 127
+Peak distance for PSNR: 127
+Point cloud sizes for org version, dec version, and the scaling ratio: 8192, 8192, 1
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 28.766
+   mse1,PSNR (p2point): 32.2585
+   mse1      (p2plane): 4.5689
+   mse1,PSNR (p2plane): 40.2492
+   h.       1(p2point): 440
+   h.,PSNR  1(p2point): 20.4128
+   h.       1(p2plane): 177.549
+   h.,PSNR  1(p2plane): 24.3541
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 5.60608
+   mse2,PSNR (p2point): 39.3607
+   mse2      (p2plane): 1.60045
+   mse2,PSNR (p2plane): 44.8049
+   h.       2(p2point): 22
+   h.,PSNR  2(p2point): 33.4231
+   h.       2(p2plane): 18.74
+   h.,PSNR  2(p2plane): 34.1196
+3. Final (symmetric).
+   mseF      (p2point): 28.766
+   mseF,PSNR (p2point): 32.2585
+   mseF      (p2plane): 4.5689
+   mseF,PSNR (p2plane): 40.2492
+   h.        (p2point): 440
+   h.,PSNR   (p2point): 20.4128
+   h.        (p2plane): 177.549
+   h.,PSNR   (p2plane): 24.3541
+Job done! 0.02 seconds elapsed (excluding the time to load the point clouds).

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "experiments/20261201_sparse_occupancy_study/run.py",
+    "--resume",
+    "experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77"
+  ],
+  "source_sha256": {
+    "report.py": "6739547b72fc5a77ac6a63dc5abebad67a2f296016482cfe8e7cdd4c8ceab8b5",
+    "worker.py": "955b1ff5b4f009039dbca1fbce86eb3da9184ee51f67ba1fc2cfc183eb903c24",
+    "structure.py": "8a868737af871802dbfdca0233503929e50d2cde53b41288a1f2ad0c69355b30",
+    "distributions.py": "1fd94efe6c128d4bce8d6a9d5432bc00d8718ec50279e04a058be1f4b554d621",
+    "run.py": "4d615e8f2bd8fba849cca89432c9fb7736485fcfe437949bb85bc8be4dadf086"
+  },
+  "actual_reuse": "Reuse completed codec/result.json; never encode completed cases again"
+}

@@ -1,0 +1,97 @@
+人工Sparse Tensor占有構造のActual実験（2026-12-01）
+
+新規訓練・Network編集なし。AE0/SR2、Voxel1.0、GT8192点、座標0～127、共通8bboxアンカー。
+各GTのAdd/Prune編集は64回（pairedは32Prune+32Add）。Adjustと全体座標変換は使わない。
+6分布×2seed×3case=36回。各caseは新規encode1/decode1。未実行の値は実測値として記録しない。
+構造の単純さ・node数・密度だけで有利と仮定せず、実stream bytesで判定。
+表のbaseline同士は符号化難易度の比較のみ。品質改善は同じGT内だけで判定。
+D1/D2はOriginal synthetic GT対Actual復号点群のMPEG pc_error、resolution127、dropdups2。
+共通GT法線はKNN16 PCA推定。ランダム/孤立分布には真の表面法線がなく、D2はこの推定場に依存する診断値。
+固定条件のみのためBD-rateは算出しない。8iでの性能や先行研究超えを主張しない。
+
+1. 未編集人工分布の符号化難易度
+family seed | N0/N1/N2/N3 | total/main/overhead bits | SOPA integer-CDF NLL
+plane 0 | 8192/3818/1032/264 | 3480/2896/584 | 582.882987
+plane 1 | 8192/3806/1031/264 | 3488/2904/584 | 593.276664
+sphere 0 | 8192/5307/1932/536 | 4008/3424/584 | 1514.261331
+sphere 1 | 8192/5248/1926/532 | 4040/3456/584 | 1536.778826
+clusters 0 | 8192/1734/224/72 | 2688/2104/584 | 544.322481
+clusters 1 | 8192/1734/224/72 | 2688/2104/584 | 544.322481
+random_sparse 0 | 8192/8192/8192/3688 | 40480/39896/584 | 37983.983793
+random_sparse 1 | 8192/8192/8192/3679 | 40456/39872/584 | 37936.435924
+leaf_phase_control 0 | 8192/8192/8192/3688 | 40480/39896/584 | 37983.983793
+leaf_phase_control 1 | 8192/8192/8192/3679 | 40456/39872/584 | 37936.435924
+coarse_sibling_control 0 | 8192/8192/8192/3688 | 40576/39992/584 | 38076.885844
+coarse_sibling_control 1 | 8192/8192/8192/3679 | 40560/39976/584 | 38025.670961
+
+2. 全階層の占有数を一致させた対照
+{"seed": 0, "family": "leaf_phase_control", "all_level_counts_equal": true, "coded_coordinates_equal": true, "native_counts_equal": true, "random_bits": 40480, "control_bits": 40480, "delta_bits": 0, "random_NLL": 37983.98379335609, "control_NLL": 37983.98379335609, "decoded_coordinate_set_equal": false, "main_stream_bytes_equal": false, "arithmetic_payload_bytes_equal": true, "coarsest_coordinate_order_equal": false, "coarsest_coordinate_set_equal": true, "side_stream_bytes_equal": true, "use": "Same-count structural difficulty control, NOT RD between different GTs"}
+{"seed": 0, "family": "coarse_sibling_control", "all_level_counts_equal": true, "coded_coordinates_equal": false, "native_counts_equal": true, "random_bits": 40480, "control_bits": 40576, "delta_bits": 96, "random_NLL": 37983.98379335609, "control_NLL": 38076.885844212535, "decoded_coordinate_set_equal": false, "main_stream_bytes_equal": false, "arithmetic_payload_bytes_equal": false, "coarsest_coordinate_order_equal": false, "coarsest_coordinate_set_equal": true, "side_stream_bytes_equal": true, "use": "Same-count structural difficulty control, NOT RD between different GTs"}
+{"seed": 1, "family": "leaf_phase_control", "all_level_counts_equal": true, "coded_coordinates_equal": true, "native_counts_equal": true, "random_bits": 40456, "control_bits": 40456, "delta_bits": 0, "random_NLL": 37936.43592373632, "control_NLL": 37936.43592373632, "decoded_coordinate_set_equal": true, "main_stream_bytes_equal": false, "arithmetic_payload_bytes_equal": true, "coarsest_coordinate_order_equal": false, "coarsest_coordinate_set_equal": true, "side_stream_bytes_equal": true, "use": "Same-count structural difficulty control, NOT RD between different GTs"}
+{"seed": 1, "family": "coarse_sibling_control", "all_level_counts_equal": true, "coded_coordinates_equal": false, "native_counts_equal": true, "random_bits": 40456, "control_bits": 40560, "delta_bits": 104, "random_NLL": 37936.43592373632, "control_NLL": 38025.67096133921, "decoded_coordinate_set_equal": false, "main_stream_bytes_equal": false, "arithmetic_payload_bytes_equal": false, "coarsest_coordinate_order_equal": false, "coarsest_coordinate_set_equal": true, "side_stream_bytes_equal": true, "use": "Same-count structural difficulty control, NOT RD between different GTs"}
+
+3. 同一GTからの全編集比較（負Cが改善、PSNR差は正が改善）
+family seed variant | Add/Prune | Δbits | C[%] | ΔD1[dB] | ΔD2[dB] | N2 | 両品質維持してbits減
+plane 0 sibling_swap | 32/32 | 0 | +0.000000 | +0.000000 | +0.000000 | 1032 | False
+plane 0 prune_coded_cells | 0/64 | 32 | +0.919540 | +0.498400 | +0.003700 | 1027 | False
+plane 1 sibling_swap | 32/32 | 0 | +0.000000 | +0.005800 | +0.000000 | 1031 | False
+plane 1 prune_coded_cells | 0/64 | 40 | +1.146789 | +0.606100 | +0.086900 | 1026 | False
+sphere 0 add_fine | 64/0 | 0 | +0.000000 | +0.028100 | +0.001700 | 1932 | False
+sphere 0 add_coded_cells | 64/0 | 208 | +5.189621 | -0.041100 | -1.395400 | 1996 | False
+sphere 1 add_fine | 64/0 | 0 | +0.000000 | +0.034000 | +0.214600 | 1926 | False
+sphere 1 add_coded_cells | 64/0 | 152 | +3.762376 | -0.234700 | +0.883200 | 1990 | False
+clusters 0 prune_fine | 0/64 | 0 | +0.000000 | -0.035000 | -0.025000 | 224 | False
+clusters 0 prune_coded_cells | 0/64 | 8 | +0.297619 | -0.162100 | +0.013800 | 223 | False
+clusters 1 prune_fine | 0/64 | 0 | +0.000000 | -0.034100 | -0.028700 | 224 | False
+clusters 1 prune_coded_cells | 0/64 | 8 | +0.297619 | -0.322600 | -0.024900 | 223 | False
+random_sparse 0 sibling_swap | 32/32 | 0 | +0.000000 | -0.000700 | -0.000700 | 8192 | False
+random_sparse 0 prune_isolated | 0/64 | -160 | -0.395257 | -0.021200 | +0.012300 | 8128 | False
+random_sparse 1 sibling_swap | 32/32 | 0 | +0.000000 | +0.000000 | +0.000000 | 8192 | False
+random_sparse 1 prune_isolated | 0/64 | -264 | -0.652561 | -0.017000 | +0.009800 | 8128 | False
+leaf_phase_control 0 coarse_sibling_swap | 32/32 | 0 | +0.000000 | +0.026400 | +0.044600 | 8192 | False
+leaf_phase_control 0 create_isolation | 32/32 | 64 | +0.158103 | +0.017000 | +0.037000 | 8192 | False
+leaf_phase_control 1 coarse_sibling_swap | 32/32 | -32 | -0.079098 | -0.008100 | +0.032000 | 8192 | False
+leaf_phase_control 1 create_isolation | 32/32 | 56 | +0.138422 | +0.004200 | +0.055400 | 8192 | False
+coarse_sibling_control 0 prune_isolated | 0/64 | -224 | -0.552050 | +0.008300 | +0.006800 | 8128 | True
+coarse_sibling_control 0 reduce_isolation | 32/32 | -64 | -0.157729 | -0.012600 | -0.009200 | 8192 | False
+coarse_sibling_control 1 prune_isolated | 0/64 | -248 | -0.611440 | -0.095500 | -0.072300 | 8128 | False
+coarse_sibling_control 1 reduce_isolation | 32/32 | -112 | -0.276134 | -0.002100 | -0.040100 | 8192 | False
+
+4. 大きくbitsが変わった事例（事前定義: |C|>=1%または|Δbits|>=128）
+{"family": "random_sparse", "seed": 1, "variant": "prune_isolated", "delta_bits": -264, "C_percent": -0.6525608068024491, "counts": [8128, 8128], "D1_delta": -0.016999999999995907, "D2_delta": 0.009800000000005582, "NLL": {"shared_symbols": 33920, "changed_labels": 63, "unchanged_label_symbols_with_changed_CDF": 32336, "new_symbols": 0, "removed_symbols": 184, "fixed_baseline_CDF_label_delta_bits": -36.649615980355826, "recalculated_context_delta_bits": -38.87625882313224, "context_delta_on_unchanged_labels_bits": -38.086842408274, "topology_NLL_delta_bits": -186.0660358562319, "actual_integer_CDF_NLL_delta_bits": -261.5919106591027, "closure_error": 6.172626854095142e-10, "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate", "family": "random_sparse", "seed": 1, "variant": "prune_isolated", "actual_main_bit_delta": -264, "payload_delta": -264, "seed_coords_delta": 0, "pack_header_delta": 0}}
+{"family": "coarse_sibling_control", "seed": 1, "variant": "prune_isolated", "delta_bits": -248, "C_percent": -0.6114398422090717, "counts": [8128, 8128], "D1_delta": -0.09550000000000125, "D2_delta": -0.07229999999999848, "NLL": {"shared_symbols": 34000, "changed_labels": 64, "unchanged_label_symbols_with_changed_CDF": 32051, "new_symbols": 0, "removed_symbols": 104, "fixed_baseline_CDF_label_delta_bits": -77.8426891118064, "recalculated_context_delta_bits": -41.945065027186196, "context_delta_on_unchanged_labels_bits": -41.567396255156844, "topology_NLL_delta_bits": -111.27511276517687, "actual_integer_CDF_NLL_delta_bits": -231.0628669044163, "closure_error": 2.468283355483436e-10, "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate", "family": "coarse_sibling_control", "seed": 1, "variant": "prune_isolated", "actual_main_bit_delta": -248, "payload_delta": -248, "seed_coords_delta": 0, "pack_header_delta": 0}}
+{"family": "coarse_sibling_control", "seed": 0, "variant": "prune_isolated", "delta_bits": -224, "C_percent": -0.5520504731861164, "counts": [8128, 8128], "D1_delta": 0.008300000000005525, "D2_delta": 0.006799999999998363, "NLL": {"shared_symbols": 34040, "changed_labels": 64, "unchanged_label_symbols_with_changed_CDF": 32062, "new_symbols": 0, "removed_symbols": 136, "fixed_baseline_CDF_label_delta_bits": -75.40323547739544, "recalculated_context_delta_bits": 6.621778721053459, "context_delta_on_unchanged_labels_bits": 7.225884384814541, "topology_NLL_delta_bits": -165.59560184641495, "actual_integer_CDF_NLL_delta_bits": -234.37705860249116, "closure_error": 2.6577140488370787e-10, "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate", "family": "coarse_sibling_control", "seed": 0, "variant": "prune_isolated", "actual_main_bit_delta": -224, "payload_delta": -224, "seed_coords_delta": 0, "pack_header_delta": 0}}
+{"family": "sphere", "seed": 0, "variant": "add_coded_cells", "delta_bits": 208, "C_percent": 5.189620758483038, "counts": [8256, 5371], "D1_delta": -0.041100000000000136, "D2_delta": -1.395399999999995, "NLL": {"shared_symbols": 5760, "changed_labels": 61, "unchanged_label_symbols_with_changed_CDF": 4442, "new_symbols": 80, "removed_symbols": 0, "fixed_baseline_CDF_label_delta_bits": 175.93738485927207, "recalculated_context_delta_bits": -0.45216359423363744, "context_delta_on_unchanged_labels_bits": 18.506022412651685, "topology_NLL_delta_bits": 24.576219891949787, "actual_integer_CDF_NLL_delta_bits": 200.06144115698999, "closure_error": 1.765698698363849e-12, "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate", "family": "sphere", "seed": 0, "variant": "add_coded_cells", "actual_main_bit_delta": 208, "payload_delta": 208, "seed_coords_delta": 0, "pack_header_delta": 0}}
+{"family": "random_sparse", "seed": 0, "variant": "prune_isolated", "delta_bits": -160, "C_percent": -0.39525691699604515, "counts": [8128, 8128], "D1_delta": -0.02120000000000033, "D2_delta": 0.012300000000003308, "NLL": {"shared_symbols": 34000, "changed_labels": 63, "unchanged_label_symbols_with_changed_CDF": 32090, "new_symbols": 0, "removed_symbols": 176, "fixed_baseline_CDF_label_delta_bits": 24.14550818532313, "recalculated_context_delta_bits": -2.15225343956815, "context_delta_on_unchanged_labels_bits": 0.3134057463389138, "topology_NLL_delta_bits": -209.69724463429475, "actual_integer_CDF_NLL_delta_bits": -187.70398988839588, "closure_error": 1.4387069313670509e-10, "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate", "family": "random_sparse", "seed": 0, "variant": "prune_isolated", "actual_main_bit_delta": -160, "payload_delta": -160, "seed_coords_delta": 0, "pack_header_delta": 0}}
+{"family": "sphere", "seed": 1, "variant": "add_coded_cells", "delta_bits": 152, "C_percent": 3.7623762376237657, "counts": [8256, 5312], "D1_delta": -0.23470000000000368, "D2_delta": 0.8832000000000022, "NLL": {"shared_symbols": 5728, "changed_labels": 60, "unchanged_label_symbols_with_changed_CDF": 4552, "new_symbols": 120, "removed_symbols": 0, "fixed_baseline_CDF_label_delta_bits": 107.39256057621039, "recalculated_context_delta_bits": 26.366335792872786, "context_delta_on_unchanged_labels_bits": 71.26407973146452, "topology_NLL_delta_bits": 21.79664368212725, "actual_integer_CDF_NLL_delta_bits": 155.55554005120712, "closure_error": 3.304023721284466e-12, "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate", "family": "sphere", "seed": 1, "variant": "add_coded_cells", "actual_main_bit_delta": 152, "payload_delta": 152, "seed_coords_delta": 0, "pack_header_delta": 0}}
+{"family": "plane", "seed": 1, "variant": "prune_coded_cells", "delta_bits": 40, "C_percent": 1.1467889908256979, "counts": [8128, 3786], "D1_delta": 0.6060999999999979, "D2_delta": 0.08689999999999998, "NLL": {"shared_symbols": 2880, "changed_labels": 5, "unchanged_label_symbols_with_changed_CDF": 522, "new_symbols": 0, "removed_symbols": 0, "fixed_baseline_CDF_label_delta_bits": 25.113181624737877, "recalculated_context_delta_bits": 5.129232411808556, "context_delta_on_unchanged_labels_bits": 5.249193035849468, "topology_NLL_delta_bits": 0.0, "actual_integer_CDF_NLL_delta_bits": 30.242414036545824, "closure_error": 6.084022174945858e-13, "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate", "family": "plane", "seed": 1, "variant": "prune_coded_cells", "actual_main_bit_delta": 40, "payload_delta": 40, "seed_coords_delta": 0, "pack_header_delta": 0}}
+
+5. 品質と符号量の両立
+両MPEG MSE非悪化かつ総bits減少: 1/24編集case。
+「単にPSNRが1dB以内」は品質一致にしない。PSNRとMSEはnative tool出力精度の値を追加丸めせず計算。
+Actual main bits = hierarchy arithmetic payload + coarsest raw-coordinate payload + uint32 pack header。
+総bitsはさらに共通584bit wrapperを含む。AE0なのでSLNEは0。NLLと物理bytesは同一指標ではない。
+固定CDF label差＋編集後context差＋出現/消滅symbol NLL差=Actual整数CDF NLL差を全編集で照合。
+未編集labelのCDF変化はcontext変化として別集計した。新symbolにはGT側確率を外挿しない。
+
+同じcoded占有集合・同じ保存点数でも、coarsest座標のserialize順序が異なる場合がある。
+Native SRはhard global top-kであり、同じ意味の入力でも順序/数値/tieに敏感な復号差を観測した。
+該当対の微小PSNR差を葉編集の意味的効果と断定しない。追加encode/decodeによる反復精度検証は36case上限のため未実施。
+
+6. Route1の設計への含意（人工分布の限定結論）
+入力N0や葉のmask entropyだけで符号量を予測しない。符号化される1/4格子と、その上の祖先構造を優先する。
+保存点数N0/N1は固定長side streamだがSRのtop-k復元点数を変える。rate特徴と復号品質特徴に分けて使う。
+単点Pruneのほか、1/4セルを完全に空にする小さなPrune bundle、粗いmaskを変えるAdd/Prune pairを候補にする。
+粗い構造を変えない操作は符号量候補として無駄になる場合があるが、SR点数・品質を調整する役割は別に検証する。
+最小Network: 既存幾何Encoder + 各階層のcounts/mask/6近傍 + frozen SOPA入力 + 編集後構造差分 → 小型Where/Amount + Plan RD回帰器。
+最初から全体AttentionやCodecの作り直しは必要としない。予測器はActual総bitsと復号D1/D2を教師にする。
+上記は追加設計案であり、学習済みNetworkの改善を実証したものではない。
+
+7. 再現
+myNet、myOA環境: PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -B experiments/20261201_sparse_occupancy_study/run.py --output NEW_DIRECTORY
+条件限定例: 同コマンドに --families plane sphere --seeds 0 を追加。最大6分布/2seed、36Actualを超えない。
+生成/合法性検査のみ: python -B experiments/20261201_sparse_occupancy_study/run.py --self-check
+保存値の再集計のみ: python -B experiments/20261201_sparse_occupancy_study/run.py --analyze RUN_DIRECTORY （report未作成の場合）
+根拠: distributions.py generate/edit、worker.py encode wrapper、structure.py hierarchy/decompose。
+Native根拠: SparsePCGC/test/coder.py BasicCoder.encode:46/pack_bitstream:99、LossyCoderDense.downscale:354/upscale:373、models/decoder.py upsample:87。
+すべて新しい独立ディレクトリ内の成果物。Route1～4、Codecソース、checkpoint、既存ログは変更しない。

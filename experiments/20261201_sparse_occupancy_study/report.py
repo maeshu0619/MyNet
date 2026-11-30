@@ -15,9 +15,29 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
 from utils.bdrate.io import save_json,read_vertices,sha256,json_safe
 
 
-def summarize(folder):
-    folder=Path(folder);out=folder/'report';out.mkdir(exist_ok=False)
-    records=[json.loads(s) for s in (folder/'records.jsonl').read_text().splitlines()]
+def split_packed(raw):
+    n=int(np.frombuffer(raw,dtype='<u4',count=1)[0]);sizes=np.frombuffer(raw,dtype='<u4',count=n,offset=4)
+    off=4+4*n;chunks=[]
+    for length in sizes:chunks.append(raw[off:off+int(length)]);off+=int(length)
+    if off!=len(raw):raise ValueError('Packed byte count mismatch')
+    return chunks
+
+
+def stream_identity(a,b):
+    def unpack(path):
+        raw=Path(path).read_bytes();chunks=split_packed(raw)
+        seed=np.frombuffer(chunks[-1],dtype='<i2');coords=seed[3:].reshape(-1,3)+seed[:3]
+        return raw,chunks,coords
+    x,xc,xs=unpack(a['codec']['streams'][0]);y,yc,ys=unpack(b['codec']['streams'][0])
+    return dict(main_stream_bytes_equal=x==y,arithmetic_payload_bytes_equal=xc[:-1]==yc[:-1],
+        coarsest_coordinate_order_equal=np.array_equal(xs,ys),coarsest_coordinate_set_equal=np.array_equal(rows(xs),rows(ys)),
+        side_stream_bytes_equal=Path(a['codec']['streams'][1]).read_bytes()==Path(b['codec']['streams'][1]).read_bytes())
+
+
+def summarize(folder,report_name='report'):
+    if Path(report_name).name!=report_name:raise ValueError('Report name must be one new directory name')
+    folder=Path(folder);out=folder/report_name;out.mkdir(exist_ok=False)
+    records=json.loads((folder/'complete_records.json').read_text()) if (folder/'complete_records.json').exists() else [json.loads(s) for s in (folder/'records.jsonl').read_text().splitlines()]
     baseline={(r['family'],r['seed']):r for r in records if r['variant']=='baseline'}
     table=[];levels=[];payload=[];stages=[];deltas=[]
     for r in records:
@@ -45,6 +65,8 @@ def summarize(folder):
                 decoded_coordinate_set_equal=np.array_equal(rcoords,bcoords),
                 same_GT_quality_nonworse=bool(r['d1_mse']<=b['d1_mse'] and r['d2_mse']<=b['d2_mse']),
                 rate_and_quality_success=bool(r['bits']<b['bits'] and r['d1_mse']<=b['d1_mse'] and r['d2_mse']<=b['d2_mse']))
+            row.update(stream_identity(b,r))
+            row['decoded_symmetric_difference_points']=len(set(map(tuple,rcoords))^set(map(tuple,bcoords)))
             d=decompose(b['codec']['sopa_observation'],r['codec']['sopa_observation'])
             d.update(family=r['family'],seed=r['seed'],variant=r['variant'],actual_main_bit_delta=r['sopa_main_bits']-b['sopa_main_bits'],
                 payload_delta=sum(r['codec']['hierarchy_payload_bits'])-sum(b['codec']['hierarchy_payload_bits']),
@@ -54,10 +76,24 @@ def summarize(folder):
             deltas.append(d)
         table.append(row)
         for level in h:levels.append(dict(family=r['family'],seed=r['seed'],variant=r['variant'],**level))
-        for s in r['codec']['sopa_stages']:stages.append(dict(family=r['family'],seed=r['seed'],variant=r['variant'],**s))
+        level_chunks=split_packed(Path(r['codec']['streams'][0]).read_bytes())[:-1]
+        arithmetic_chunks=[split_packed(c) for c in level_chunks];stage_counts={}
+        with np.load(r['codec']['sopa_observation'],allow_pickle=False) as z:
+            for i,s in enumerate(r['codec']['sopa_stages']):
+                level=s['level'];j=stage_counts.get(level,0);stage_counts[level]=j+1
+                p=z['sopa_stage_%03d_probability'%i];y=z['sopa_stage_%03d_occupied'%i].astype(bool)
+                true=np.where(y,p,1-p)
+                stages.append(dict(family=r['family'],seed=r['seed'],variant=r['variant'],stage=i,**s,
+                    physical_arithmetic_stream_bits=8*len(arithmetic_chunks[level][j]),
+                    mean_probability_occupied_voxels=float(p[y].mean()) if y.any() else None,
+                    mean_probability_empty_voxels=float(p[~y].mean()) if (~y).any() else None,
+                    true_probability_median=float(np.median(true)),true_probability_min=float(true.min()),
+                    mean_NLL_per_symbol=float(-np.log2(true).mean())))
         for i,bits in enumerate(r['codec']['hierarchy_payload_bits']):
             payload.append(dict(family=r['family'],seed=r['seed'],variant=r['variant'],coded_level=i+2,
-                basic_encode_level=i,payload_bits=bits,integer_CDF_NLL=sum(s['integer_cdf_nll_bits'] for s in r['codec']['sopa_stages'] if s['level']==i)))
+                basic_encode_level=i,payload_bits=bits,arithmetic_stream_bits=8*sum(map(len,arithmetic_chunks[i])),
+                stage_pack_header_bits=bits-8*sum(map(len,arithmetic_chunks[i])),
+                integer_CDF_NLL=sum(s['integer_cdf_nll_bits'] for s in r['codec']['sopa_stages'] if s['level']==i)))
     # Cross-family comparisons below are structural coding difficulty only.
     # Matched controls verify hierarchical-count and coded-state confounds.
     controls=[]
@@ -74,6 +110,7 @@ def summarize(folder):
                 random_bits=b['bits'],control_bits=r['bits'],delta_bits=r['bits']-b['bits'],
                 random_NLL=b['codec']['sopa_integer_cdf_nll_bits'],control_NLL=r['codec']['sopa_integer_cdf_nll_bits'],
                 decoded_coordinate_set_equal=np.array_equal(rows(read_vertices(b['codec']['decoded_path'])[0]),rows(read_vertices(r['codec']['decoded_path'])[0])),
+                **stream_identity(b,r),
                 use='Same-count structural difficulty control, NOT RD between different GTs'))
     correlation=[];base_table=[r for r in table if r['variant']=='baseline']
     for feature in ('input_points','N1','N2','N3','N2_isolated6','N2_single_child_ratio','N2_mask_entropy','N2_mean_degree6',
@@ -136,6 +173,9 @@ def summarize(folder):
         '総bitsはさらに共通584bit wrapperを含む。AE0なのでSLNEは0。NLLと物理bytesは同一指標ではない。',
         '固定CDF label差＋編集後context差＋出現/消滅symbol NLL差=Actual整数CDF NLL差を全編集で照合。',
         '未編集labelのCDF変化はcontext変化として別集計した。新symbolにはGT側確率を外挿しない。','',
+        '同じcoded占有集合・同じ保存点数でも、coarsest座標のserialize順序が異なる場合がある。',
+        'Native SRはhard global top-kであり、同じ意味の入力でも順序/数値/tieに敏感な復号差を観測した。',
+        '該当対の微小PSNR差を葉編集の意味的効果と断定しない。追加encode/decodeによる反復精度検証は36case上限のため未実施。','',
         '6. Route1の設計への含意（人工分布の限定結論）',
         '入力N0や葉のmask entropyだけで符号量を予測しない。符号化される1/4格子と、その上の祖先構造を優先する。',
         '保存点数N0/N1は固定長side streamだがSRのtop-k復元点数を変える。rate特徴と復号品質特徴に分けて使う。',
@@ -157,5 +197,19 @@ def summarize(folder):
         actual_encodes=len(records),actual_decodes=len(records),new_training_steps=0,BD_rate_measured=False,
         maximum_NLL_closure_error=max((d['closure_error'] for d in deltas),default=0),
         matched_controls=controls))
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(13,5))
+    labels=[r['family']+' s'+str(r['seed']) for r in base_table]
+    axes[0].barh(range(len(base_table)),[r['total_bits'] for r in base_table]);axes[0].set_yticks(range(len(labels)));axes[0].set_yticklabels(labels,fontsize=8)
+    axes[0].set_xlabel('Actual total stream bits (different GTs; not RD)')
+    for r in edits:
+        axes[1].scatter(r['actual_C_percent'],r['delta_D1_dB'],marker='o',c='tab:blue',alpha=.65)
+        axes[1].scatter(r['actual_C_percent'],r['delta_D2_dB'],marker='x',c='tab:orange',alpha=.65)
+    axes[1].axhline(0,c='gray',lw=.6);axes[1].axvline(0,c='gray',lw=.6)
+    axes[1].set_xlabel('Actual rate change vs SAME GT [%]');axes[1].set_ylabel('Decoded PSNR change [dB]')
+    axes[1].set_title('D1: blue circles; D2: orange crosses')
+    fig.tight_layout();fig.savefig(out/'occupancy_actual_quality.png',dpi=180);plt.close(fig)
     save_json(out/'manifest.json',{p.name:sha256(p) for p in out.iterdir() if p.is_file()})
     print('REPORT',out,flush=True)

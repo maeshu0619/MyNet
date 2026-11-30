@@ -1,0 +1,20 @@
+{
+  "hierarchy.csv": "aebadaeea8f6156df157049d7203d645df658760ac2997b1e23c5494ec8a2808",
+  "actual_level_payload.json": "a6298f84831e791430e17c44195874f007c5506521cdda2db5c259f40c04358e",
+  "NLL_decomposition.csv": "11dde19d5fd4712c2e312ab73e3032ae0c19c53a81e11df17b71e0ac2edc5458",
+  "hierarchy.json": "f6b3b897cd672444501538d01ea45297f29e8b959c9fcd7904e1377ad7109a25",
+  "SOPA_stages.json": "766d4cba0f9118f7d649e2c82f155519f72651ad63c00662ceec49951d32591e",
+  "case_results.json": "073ccf51a23bb3777baafa2af9430091066814984e124711765b79bee2df3ed9",
+  "case_results.csv": "071b92d5ceccb5e2f3e06b078139ca8b5b2c07f4cca14ef8177078a42c6fe5d0",
+  "baseline_correlations.csv": "b52a797487c63996685fde32b27aec5444cff29741a982f1cdc758ae3662eb01",
+  "baseline_correlations.json": "c168354f834cefabfb91857824c9c2417d250792269674c43b740d28b9177966",
+  "summary.json": "12bf523f985537fc252b9b1728b62f7c3b94dedd66c443c0d525c4f54fe99216",
+  "matched_controls.json": "f82cf5af75f048c2503e75d8b924cbb554251610c315fe51f2342bb1ccf5e3ec",
+  "NLL_decomposition.json": "79e7f35840616b40f3d9f25ccd75b32dbaac19bfce99e8daf4c38b3d8e6cd5cf",
+  "matched_controls.csv": "554e99c5c817b265f095f8fd5cfd74890cb0fd09eb1802ebf19002a7f5e3fd0a",
+  "report.txt": "dd9c156e080e709c7de470413de77884bde1970a74348920e38fa2577800ebe2",
+  "occupancy_actual_quality.png": "b7b65b744a4d3b6b770f3767afe2cd539a59a905108c4e6094a6b8956eebac4c",
+  "results.xlsx": "ca5ae6b28862a9d5ad85f916ef0d3f7f7c93298b1617fd7d7bded1789e085e3b",
+  "SOPA_stages.csv": "ba1cad19a72ea1cf493f876fd509d5ab98dbb0590b4873f3013da3800ab19507",
+  "actual_level_payload.csv": "615675a8095c00efb0144603afc76227a1b79f98a89844d56c4e83580be07331"
+}

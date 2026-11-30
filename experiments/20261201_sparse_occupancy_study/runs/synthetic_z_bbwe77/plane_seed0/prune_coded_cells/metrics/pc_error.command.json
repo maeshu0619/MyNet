@@ -1,0 +1,14 @@
+[
+  "/data/maejima/log/mynet_tools/pc_error_v0.13.4_release",
+  "--fileA=/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/plane_seed0/prune_coded_cells/metrics/metric_gt.ply",
+  "--fileB=/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/plane_seed0/prune_coded_cells/codec/decoded.ply",
+  "--resolution=127.0",
+  "--singlePass=0",
+  "--hausdorff=1",
+  "--color=0",
+  "--dropdups=2",
+  "--neighborsProc=1",
+  "--averageNormals=1",
+  "--nbThreads=1",
+  "--inputNorm=/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/plane_seed0/prune_coded_cells/metrics/metric_normals.ply"
+]

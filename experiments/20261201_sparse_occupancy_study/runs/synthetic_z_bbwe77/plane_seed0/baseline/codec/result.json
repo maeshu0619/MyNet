@@ -1,0 +1,182 @@
+{
+  "streams": [
+    "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/plane_seed0/baseline/codec/occupancy.bin",
+    "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/plane_seed0/baseline/codec/geometry.side.bin"
+  ],
+  "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+  "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+  "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+  "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+  "quantization_note": "integer input on requested voxel grid",
+  "native_integer_grid_bridge": false,
+  "scale_ae": 0,
+  "scale_sr": 2,
+  "sopa_main_bits": 2896,
+  "slne_side_bits": 0,
+  "wrapper_bits": 584,
+  "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+  "codec_and_observer_seconds": 5.643086891999701,
+  "encode_count": 1,
+  "decode_count": 1,
+  "native_counts": [
+    8192,
+    3818
+  ],
+  "main_pack_header_bits": 160,
+  "coded_seed_coords_bits": 1200,
+  "hierarchy_payload_bits": [
+    664,
+    456,
+    416
+  ],
+  "sopa_stages": [
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 257,
+      "integer_cdf_nll_bits": 250.81072760017653
+    },
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 16.285271525809236
+    },
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 257,
+      "integer_cdf_nll_bits": 23.205068848338545
+    },
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 7.141668385268723
+    },
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 5.67251609274456
+    },
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 257,
+      "integer_cdf_nll_bits": 26.304449284598476
+    },
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 257,
+      "integer_cdf_nll_bits": 7.8762889935019516
+    },
+    {
+      "level": 0,
+      "symbols": 264,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 2.7840029039673575
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 65,
+      "integer_cdf_nll_bits": 73.87524797382994
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 10.483539618327319
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 65,
+      "integer_cdf_nll_bits": 15.37103799058686
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 6.873701599235169
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 5.5438628553702225
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 65,
+      "integer_cdf_nll_bits": 17.931527014257302
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 65,
+      "integer_cdf_nll_bits": 6.997162916081109
+    },
+    {
+      "level": 1,
+      "symbols": 72,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 2.75044932158481
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 17,
+      "integer_cdf_nll_bits": 30.227904727080006
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 12.938778154996758
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 17,
+      "integer_cdf_nll_bits": 15.737408324435222
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 9.4985757571335
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 9.034510289641096
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 17,
+      "integer_cdf_nll_bits": 14.021099952099148
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 17,
+      "integer_cdf_nll_bits": 6.983688332285969
+    },
+    {
+      "level": 2,
+      "symbols": 24,
+      "occupied": 1,
+      "integer_cdf_nll_bits": 4.534498087670088
+    }
+  ],
+  "sopa_integer_cdf_nll_bits": 582.8829865490197,
+  "coded_input": "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/plane_seed0/baseline/codec/coded_input.npy",
+  "sopa_observation": "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/plane_seed0/baseline/codec/sopa_context.npz",
+  "no_training": true
+}

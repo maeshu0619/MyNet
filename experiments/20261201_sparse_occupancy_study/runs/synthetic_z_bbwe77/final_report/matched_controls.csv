@@ -1,0 +1,5 @@
+﻿seed,family,all_level_counts_equal,coded_coordinates_equal,native_counts_equal,random_bits,control_bits,delta_bits,random_NLL,control_NLL,decoded_coordinate_set_equal,main_stream_bytes_equal,arithmetic_payload_bytes_equal,coarsest_coordinate_order_equal,coarsest_coordinate_set_equal,side_stream_bytes_equal,use
+0,leaf_phase_control,True,True,True,40480,40480,0,37983.98379335609,37983.98379335609,False,False,True,False,True,True,"Same-count structural difficulty control, NOT RD between different GTs"
+0,coarse_sibling_control,True,False,True,40480,40576,96,37983.98379335609,38076.885844212535,False,False,False,False,True,True,"Same-count structural difficulty control, NOT RD between different GTs"
+1,leaf_phase_control,True,True,True,40456,40456,0,37936.43592373632,37936.43592373632,True,False,True,False,True,True,"Same-count structural difficulty control, NOT RD between different GTs"
+1,coarse_sibling_control,True,False,True,40456,40560,104,37936.43592373632,38025.67096133921,False,False,False,False,True,True,"Same-count structural difficulty control, NOT RD between different GTs"

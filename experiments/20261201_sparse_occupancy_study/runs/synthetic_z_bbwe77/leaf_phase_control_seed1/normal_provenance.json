@@ -1,0 +1,14 @@
+{
+  "method": "Original synthetic GT Open3D KNN16 PCA + existing MST sign orientation",
+  "caution": "No true surface normals exist for random/isolated distributions; D2 is conditional on this estimated field",
+  "orientation": {
+    "knn": 16,
+    "graph_edges": 122880,
+    "components": 1,
+    "flipped_normals": 3918,
+    "sampled_negative_neighbor_fraction_before": 0.4007568359375,
+    "sampled_negative_neighbor_fraction_after": 0.206634521484375,
+    "unchanged_planes": true,
+    "method": "GT kNN minimum spanning forest, cost=1-abs(dot)+1e-6, sign propagation only; no RD optimization"
+  }
+}

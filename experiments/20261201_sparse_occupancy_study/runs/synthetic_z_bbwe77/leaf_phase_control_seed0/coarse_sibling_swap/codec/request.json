@@ -1,0 +1,5 @@
+{
+  "command": "encode",
+  "source": "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/leaf_phase_control_seed0/coarse_sibling_swap/input_grid.ply",
+  "folder": "/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/leaf_phase_control_seed0/coarse_sibling_swap/codec"
+}

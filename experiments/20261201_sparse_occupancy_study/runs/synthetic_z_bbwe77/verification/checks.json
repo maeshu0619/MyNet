@@ -1,0 +1,18 @@
+{
+  "actual_encodes": 36,
+  "actual_decodes": 36,
+  "training_steps": 0,
+  "protected_files": 288,
+  "changed_protected_files": [],
+  "all_integer_set_and_charged_operation_checks": true,
+  "stream_byte_accounting": true,
+  "coded_grid_and_saved_counts": true,
+  "all_decoded_point_counts_match_saved_N0": true,
+  "maximum_integer_CDF_sum_error": 3.5652192309498787e-10,
+  "maximum_PSNR_formula_error_dB": 6.268480613158545e-05,
+  "MPEG_D1_vs_independent_KDTree_MSE": true,
+  "all_36_Excel_cases": true,
+  "physical_arithmetic_stage_bytes": true,
+  "initial_runner_failures": "Two startup/metadata attempts performed zero Actual cases. One interrupted run was continued by reusing every completed result; no completed case was reencoded.",
+  "limitations": "No additional codec repeatability runs, independent test frames, BD-rate, or Network learning tests"
+}

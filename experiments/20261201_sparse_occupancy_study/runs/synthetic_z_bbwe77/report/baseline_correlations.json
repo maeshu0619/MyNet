@@ -1,0 +1,77 @@
+[
+  {
+    "feature": "input_points",
+    "status": "constant; correlation undefined",
+    "n": 12
+  },
+  {
+    "feature": "N1",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 0.9248512438882022,
+    "pearson": 0.9207758164831835
+  },
+  {
+    "feature": "N2",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 0.9248512438882022,
+    "pearson": 0.9932105252733326
+  },
+  {
+    "feature": "N3",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 0.9374616975497824,
+    "pearson": 0.9982860949643271
+  },
+  {
+    "feature": "N2_isolated6",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 0.9154052150936665,
+    "pearson": 0.9994020094354928
+  },
+  {
+    "feature": "N2_single_child_ratio",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 0.7728691857662328,
+    "pearson": 0.8196196880655573
+  },
+  {
+    "feature": "N2_mask_entropy",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 0.7957484198559116,
+    "pearson": 0.6890658083558915
+  },
+  {
+    "feature": "N2_mean_degree6",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": -0.9787985865724381,
+    "pearson": -0.9984827684721436
+  },
+  {
+    "feature": "N2_connected_components6",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 0.7375293704105101,
+    "pearson": 0.9995278906708043
+  },
+  {
+    "feature": "N2_largest_component_fraction",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": -0.7526501766784452,
+    "pearson": -0.7524448737887649
+  },
+  {
+    "feature": "native_CDF_NLL",
+    "status": "exploratory; confounded, not causal",
+    "n": 12,
+    "spearman": 1.0,
+    "pearson": 0.999931283574247
+  }
+]
