@@ -1,0 +1,189 @@
+SparsePCGC AE=0/SR=2: 人工占有構造・Add/Prune Actual実験の結論
+2026-12-01。初期commit 950403786e13b7fae264c4e5e3751cc27d20f18c。
+
+結論
+符号化される1/4格子の配置、編集後に再計算されるSOPA context、SRへ保存するN0/N1を分けて扱う必要がある。
+入力Voxel数・単一子数・maskの経験エントロピーだけでは符号量を決められない。
+今回、64 Add/Pruneでbitsを減らした例は7/24件、bits減かつ復号D1/D2非悪化は1/24件だった。
+後者は-0.552050%、D1 +0.0083dB、D2 +0.0068dBという微小な1seedの結果である。
+全条件で品質を維持して有利になる編集規則、8iでの汎化、Network改善、-5%やBD-rate改善は実証していない。
+
+1. 実験条件・計算の定義
+6種類×2seedの12人工GT、それぞれbaseline+2編集、計36回の新規Actual encode/decode。新規訓練0回。
+GTは各8192 unique整数Voxel、bbox[0,127]^3、原点0、Voxel Size1、AE0/SR2。
+8個の共通bbox角アンカーを含み、編集時も保持。アンカーも点数・bits・全品質計算に含める。
+各編集は64操作=GTの0.78125%。再配置は32 Prune+32 Addと課金し、Adjustは全caseで0。
+実座標移動・全体スケーリングは使わず、元集合から削除集合を除き、空位置の追加集合を合併した。
+同一GT内だけで品質とrateの改善を比較。異なるGT同士のbitsは構造による符号化難易度の比較のみ。
+固定1条件なのでBD-rateは未測定。PSNRの丸めや1dB以内を同一品質扱いする処理はない。
+
+N_l=|unique(floor(X/2^l))|。AE0/SR2では実際のentropy入力はX2=unique(floor(X/4))。
+下のtotal bitsは物理main stream+584bit wrapper。AE0のSLNE streamは0。
+mainには階層ごとの8-stage算術stream、stageの個数/長さheader、最粗座標、外側headerを含む。
+bppの分母は各Original GTの8192点。編集後点数ではない。
+
+実SOPA logitsを実算術coderと同じ16bit整数CDFへ変換し、真のbinary labelでNLLを記録した。
+occupancy maskの経験エントロピー、固定CDFの反実仮想、再計算後の整数CDF NLL、物理stream bitsは区別した。
+Stageごとの物理算術stream bitsも保存。個々のNodeへ物理bytesを一意に割り当てたとは主張しない。
+
+D1/D2はMPEG pc_error v0.13.4、Original synthetic GT対実復号点群、resolution127、dropdups2。
+PSNR=10 log10(3*127^2/MSE)。法線は同一GTのKNN16 PCA+既存MST符号整合を全候補で共用。
+ランダム/孤立分布には真の連続表面がないため、D2は推定法線場に依存する診断値。
+CD=sum(mean GT->rec squared NN distance, mean rec->GT squared NN distance)。両方向最大距離も別記録。
+
+2. どの構造が圧縮しやすかったか
+全てN0=8192、同一bbox/voxel/codec。値は2seedの範囲。
+分布                         | N1         | N2        | total bits      | 実整数CDF NLL[bits]
+8クラスタ                    | 1734       | 224       | 2688            | 544.322
+サンプリング平面             | 3806-3818  | 1031-1032 | 3480-3488       | 582.883-593.277
+球殻                         | 5248-5307  | 1926-1932 | 4008-4040       | 1514.261-1536.779
+ランダム疎分布               | 8192       | 8192      | 40456-40480     | 37936.436-37983.984
+同じcoded格子・葉位相を固定   | 8192       | 8192      | 40456-40480     | 37936.436-37983.984
+全階層数一致・粗い兄弟配置変更| 8192       | 8192      | 40560-40576     | 38025.671-38076.886
+
+クラスタ/平面はランダム疎分布より符号化が容易だった。しかしN2/N3なども異なり、規則性だけの因果効果ではない。
+クラスタはN2での単一子parent率22.22%、平面は約3.03%なのに、クラスタのbitsの方が小さい。
+クラスタのN2 mask entropyは3.440bit/parent、平面は0.287-0.323なのに、クラスタのbitsの方が小さい。
+したがって単一子率・mask entropyを単独で最小化する編集方針は、この結果からは正当化できない。
+
+baseline12点のmain bitsとの探索的Pearson相関:
+N2:0.99321、N3:0.99829、N2孤立数:0.99940、N2平均6近傍数:-0.99848、mask entropy:0.68907、実SOPA NLL:0.99993。
+N0は一定なので相関は未定義。12点には意図的な対照・重複構造を含み、独立した大規模統計ではない。
+これらの相関を「孤立点を消せば必ず良い」という因果規則にはしない。
+
+3. 占有数を統制した重要な対照
+random_sparse対leaf_phase_control:
+全階層の占有数、1/4 coded格子、保存N0/N1が一致。葉の位相/細かいmaskは異なる。
+両seedともbits差0、整数CDF NLL差0、全算術payload bytes一致。
+この条件では、poolingで消える葉の配置を変えてもentropy符号量は改善しなかった。
+
+random_sparse対coarse_sibling_control:
+全階層の占有数、兄弟占有数hist、mask entropyを一致させ、coded格子内の兄弟配置を変更。
+seed0:40480->40576bits(+96)、NLL +92.902051bits。
+seed1:40456->40560bits(+104)、NLL +89.235038bits。
+数やエントロピーが同じでもActual costは変わる。maskの位置・向きと周辺contextが必要。
+これは異なる人工GT間の構造対照であり、64編集のRD改善結果ではない。
+
+この配置対照では元CDF固定のlabel変更ならNLL -2865.189/-3243.196bitsだった。
+しかし編集後context再計算が+2958.091/+3332.431bitsとなり、合計では悪化した。
+固定CDFだけを用いた候補gainをActual gainと呼べないことが、SparsePCGCでも確認された。
+再計算項にはlabelを変えたNode自身のcontext変化と、未変更labelのcontext変化の両方を含む。
+
+4. 同一人工GTのAdd/Pruneによる結果
+同じGTからの比較。ΔPSNR正が改善、C負が符号量削減。
+分布/seed・編集             | total bits前->後 | C[%]      | ΔD1[dB] | ΔD2[dB]
+平面0・64 Prune, N2 1032->1027 | 3480->3512    | +0.919540 | +0.4984 | +0.0037
+平面1・64 Prune, N2 1031->1026 | 3488->3528    | +1.146789 | +0.6061 | +0.0869
+球殻0・既存親内64 Add        | 4008->4008      |  0        | +0.0281 | +0.0017
+球殻1・既存親内64 Add        | 4040->4040      |  0        | +0.0340 | +0.2146
+球殻0・新codedセル64 Add     | 4008->4216      | +5.189621 | -0.0411 | -1.3954
+球殻1・新codedセル64 Add     | 4040->4192      | +3.762376 | -0.2347 | +0.8832
+クラスタ0・親保持64 Prune    | 2688->2688      |  0        | -0.0350 | -0.0250
+ランダム0・孤立セル64 Prune  | 40480->40320    | -0.395257 | -0.0212 | +0.0123
+ランダム1・孤立セル64 Prune  | 40456->40192    | -0.652561 | -0.0170 | +0.0098
+粗い配置対照0・孤立64 Prune  | 40576->40352    | -0.552050 | +0.0083 | +0.0068
+粗い配置対照1・孤立64 Prune  | 40560->40312    | -0.611440 | -0.0955 | -0.0723
+
+全24編集はresults.xlsxのCases / case_results.csv。9件はbits不変、7件はbits減、8件はbits増。
+最大の符号量減少は-264bits(-0.652561%)だがD1は悪化。最大の増加は+208bits(+5.189621%)。
+
+両立例:粗い配置対照seed0の孤立Prune。
+D1 32.2711->32.2794、D2 40.2584->40.2652dB、復号CD 34.273193->34.202980、最大距離17.204651で不変。
+入力自体の編集CDは0.183594で0ではない。実測上は両立したが1seedのみ・微小差で、安定した一般則ではない。
+seed1の同じ規則はD1/D2とも悪化した。単純な孤立Pruneを全データへ採用する根拠は得られなかった。
+
+5. bits変化の分解とSOPA/SRからの原因
+平面seed0のPruneは、符号化格子で5個の占有labelを1->0へ変えた。
+これらのGT占有確率の中央値は0.987762。予測しやすい占有を消したため元CDF固定でも+25.709855bits悪化。
+context再計算は+6.157063bits、NLL合計+31.866918bits。物理mainは+32bits。
+「Nodeを減らしたのにbitsが増えた」原因は、少なくともこの対ではActual確率と整合している。
+
+ランダムseed0の孤立Prune:
+固定CDF label差+24.1455、context差-2.1523、出現/消滅symbol差-209.6972、NLL合計-187.7040bits。
+物理mainは-160bits。符号化対象集合の減少が主なNLL削減項だったが、byte丸め・終端等で値は一致しない。
+
+葉位相対照seed1・孤立生成32 Prune+32 Add:
+固定CDF label差-15.4453、context差+51.0567、出現/消滅symbol差+39.9235、NLL合計+75.5349bits。
+未変更labelのCDFが変わったNodeは29003個で、そのcontext項は+27.1688bits。物理mainは+56bits。
+編集位置だけの改善では、周辺と符号化対象集合の悪化を見落とす。
+Node数はstage/level/座標で識別したbinary symbol数。大きな受容野への影響を示すが、全Nodeが大幅悪化したという意味ではない。
+
+粗い配置対照の孤立性削減32 Prune+32 Addでは、両seedでbitsは-64/-112減ったがD1/D2は悪化した。
+孤立性を減らすことも、bitsと品質を同時に改善する十分条件ではない。
+
+Native実装ではN0,N1はSRの各段階のglobal top-k個数として使われる。
+既存親内のAdd/Pruneはcoded格子を変えず、主stream bitsを変えずにSR出力数/品質を変えた。
+保存点数は固定長uint64なので、点数値を変えても今回のside stream長は584bitsのまま。
+局所の入力を編集しても、その変更位置がそのまま復号Voxelとして再現されるとは限らない。
+
+物理bitsの内訳例(seed0):
+分布 | 算術stream | 8stage header合計 | 最粗座標 | 外側header | wrapper | 合計
+平面 | 672        | 864               | 1200     | 160        | 584     | 3480
+球殻 | 1648       | 1152              | 432      | 192        | 584     | 4008
+クラスタ | 648    | 864               | 432      | 160        | 584     | 2688
+ランダム | 38120 | 1152              | 432      | 192        | 584     | 40480
+8k点の小規模人工形状ではheader・seed座標が相対的に大きい。NLL削減をそのまま総bits削減率にしない。
+
+6. 復号の再現性と人工GT特有の重要な留保
+同じcoded占有集合・N0/N1でも、最粗座標の格納順序は変わる場合があった。
+葉位相対照は算術payload bytesもside bytesも同じだが、最粗座標は同じ集合で順序が異なった。
+平面の兄弟内入れ替えでは、復号集合の対称差が2/316点、D1差0/+0.0058dBだった。
+基本符号化格子のlossless roundtripは各caseで確認済み。SRのglobal hard top-kには順序/数値/tieへの感度がある。
+ただし、そのどれが支配的かは追加反復なしには断定できない。微小差を葉編集の意味的な品質効果と主張しない。
+36case上限を守るため追加符号化/復号反復は行わず、1件の微小な両立例にも反復精度確認が必要とする。
+
+共通角アンカーは平面/球殻から離れた孤立点で、SRで正確に復元されない。
+平面/球殻のbaselineではGT->rec二乗誤差総和の約54.5-62.9%がこの8点に由来した。
+公式D1/D2/CDからアンカーを除外していない。anchor_diagnostics.csvは原因診断のみで、評価値の差替えではない。
+このため人工形状の絶対PSNR・品質改善幅を8iの通常形状へ移せない。ランダム分布のD2法線も別の留保を要する。
+
+7. Route1に必要な特徴と候補生成規則
+優先して追加/整理する特徴:
+(a) 条件に対応した実coded格子(X/4)と上位階層の占有、各親の8-child bit位置、近傍mask。
+(b) 編集前後のΔN1/ΔN2/祖先占有差、最後の子を消すか、親を新設するか、符号化対象の生成/消滅。
+(c) frozen SOPAのtrue-label NLL/確信度の局所・階層集約、周辺contextを含む編集後Δcostの教師。
+(d) SR保存N0/N1と、編集中の局所配置がSR後にも残るかという別の品質特徴。
+(e) 同じGTのActual総bitsと実復号D1/D2を使ったPlan全体のrate/quality教師。
+単独のraw葉entropy、単一子率、点数/孤立数に符号量gainを決め打ちするスコアは採用しない。
+ただし幾何特徴として不要という意味ではなく、これらだけを圧縮コストの代用にしないという結論。
+
+候補生成は小さな合法Add/Prune bundleを併用する:
+・1/4セルを完全に空ける少数Prune。ただし元の高確率占有の削除コストも見る。
+・同じ祖先内でcoded maskを変える32P+32A等の対。個々のgainを加算せず最終Planで評価。
+・coded構造を保ちN0/N1だけ変える候補は、rate候補ではなくSR品質調整候補として別扱い。
+・孤立生成/除去は候補の一種として残すが、密度の増減を成功条件や報酬にしない。
+本実験は幾何規則による候補の有限比較で、最適な候補生成器や学習法の実証ではない。
+
+最小限の軽量Network案（設計提案、未実装）:
+既存幾何Encoder
+ -> scatter/uniqueによる2/4/8倍格子の疎なcounts・mask・6近傍集約
+ -> 小型共有MLPで局所WhereとAmount、合法Add/Prune bundleを1 Plan生成
+ -> 編集後占有差分と保存N0/N1を加えた共有Plan回帰器(rate,D1,D2)
+ -> Actual方策教師と補助回帰学習。
+Native SOPA観測は既存Actual呼び出しの中で収集し、GT側の固定観測だけ再利用可能とする。
+学習で変わるEncoder特徴や編集後contextを無条件にキャッシュしない。
+大域Attentionや新しい重いEncoderを最初から追加する根拠は今回得ていない。
+Qを強制選択に用いたりhard特徴を微分可能と偽装せず、まず同frame内でのActual順位/品質の予測を検証する。
+
+8. 根拠・成果物・再現
+既存Codecは一切変更していない。
+SparsePCGC/test/coder.py BasicCoder.encode:46、pack_bitstream:99、LossyCoderDense.downscale:354、upscale:373。
+SparsePCGC/models/decoder.py UpSampler8Stage.encode:233、pack_bitstream:252、UpSampler1Stage.upsample:87。
+SparsePCGC/data_utils/sparse_tensor.py istopk:29。
+myNet/models/utils/loss/autonomous_codec_context.py NativeOccupancyRecorder:109（整数CDF観測の再利用）。
+myNet/utils/bdrate/learned_worker.py sparsepcgc:138（実encode/decodeとside情報serializeの再利用）。
+myNet/utils/bdrate/metrics.py evaluate:39（MPEG工具、共通GT法線、dropdups、peak）。
+独立コード:distributions.py generate:27/edit:71、structure.py hierarchy:15/decompose:78、worker.py main:16。
+report.py summarize:37、verify.py main:21。パスはexperiments/20261201_sparse_occupancy_study/内。
+
+results.xlsx:36case、階層統計、各階層/Stageの実bitsと整数CDF NLL、context分解、対照、相関。
+case_results.csv:36caseの圧縮率・入力CD・復号CD・最大距離・D1/D2・操作数。
+hierarchy.csv + 各case/hierarchy.npz:全8階層の座標・親inverse・mask・分岐数・単一子連鎖・6/26近傍・連結性。
+各case/codec/sopa_context.npz:全symbolの座標・整数CDF確率・label。
+occupancy_actual_quality.png:異なるGTのbits難易度比較と、同じGT内のrate/quality差。
+verification/checks.json:36ケースの集合操作・bits実ファイル・coded grid・保存/復号点数・PSNR・独立KDTree照合。
+整数CDF NLLの独立再集計最大誤差3.57e-10bits、PSNR式の再計算との差6.27e-5dB。
+保護対象288ファイルはSHA256不変。Network/Route1-4/設定/codec/checkpoint/既存ログ/既存processを変更していない。
+Actual+decode+観測の合計244.204秒、平均6.783秒/case。共有GPU環境・観測付きで、通常訓練Step時間ではない。
+初期runnerのprotocol/metadata/JSON連携の失敗は保存し、成功した符号化は全て再利用した。総Actualは36回のまま。
+再現コマンドはreproduce.txt。今後の実データ検証は別途必要で、本実験の結果だけでRoute1の改善を保証しない。

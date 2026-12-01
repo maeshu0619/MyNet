@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 132, in run
+    codec=Codec(output,args.sparse_python,settings)
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 37, in __init__
+    config=folder/'worker_config.json';save_json(config,dict(settings=settings,bootstrap=str(folder/'worker_bootstrap.txt')))
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 75, in save_json
+    with open(path, "x", encoding="utf-8") as handle:
+FileExistsError: [Errno 17] File exists: '/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/worker_config.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 198, in <module>
+    else:run(args)
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 174, in run
+    save_json(output/'failure.json',dict(type=type(error).__name__,error=str(error),completed_actuals=len(records)));raise
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 75, in save_json
+    with open(path, "x", encoding="utf-8") as handle:
+FileExistsError: [Errno 17] File exists: '/home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77/failure.json'

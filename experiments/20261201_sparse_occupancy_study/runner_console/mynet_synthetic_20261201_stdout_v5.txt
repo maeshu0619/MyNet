@@ -1,0 +1,2 @@
+OUTPUT /home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77
+ACTUAL 1 plane 0 baseline bits 3480 D1/D2 38.3223 43.8478 N0/N1/N2 [8192, 3818, 1032]

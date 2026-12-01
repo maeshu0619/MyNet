@@ -1,0 +1,23 @@
+既存成果物や本訓練を変更しない独立runner。myNetを作業ディレクトリにする。
+
+1. 集合生成・合法性・階層一致の検査のみ（codec実行なし）
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 /home/maejima/miniconda3/envs/myOA/bin/python -B experiments/20261201_sparse_occupancy_study/run.py --self-check
+
+2. 全36caseの再現（新規Actualが36回、出力先は未作成の新しいパスにする）
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 /home/maejima/miniconda3/envs/myOA/bin/python -B experiments/20261201_sparse_occupancy_study/run.py --output experiments/20261201_sparse_occupancy_study/runs/NEW_RUN
+
+3. 条件を限定した例（平面・球殻、seed0だけ、6Actual）
+上記コマンドの出力先を別の未作成パスにして --families plane sphere --seeds 0 を追加する。
+familyはplane/sphere/clusters/random_sparse/leaf_phase_control/coarse_sibling_control。
+seedは0または1、最大2個。各GTの2編集はdistributions.pyのRULESを参照。
+
+4. 保存済み36caseだけ再集計（新規Actual0、NEW_REPORTは未作成名）
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 /home/maejima/miniconda3/envs/myOA/bin/python -B experiments/20261201_sparse_occupancy_study/run.py --analyze experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77 --report-name NEW_REPORT
+
+5. 自分の途中失敗runの継続（完了済codec/result.jsonとmeasurement.jsonを再利用）
+上記runnerに --resume RUN_DIRECTORY を指定する。既存protocolと同じfamily/seed順を維持する。
+既存結果や失敗記録は上書きせず、新しいworker起動ログと継続記録を保存する。
+
+AE0/SR2/Voxel1/原点0/8192点/128grid/64AddPruneの基本プロトコルは固定。
+Native重み・codec/evaluation設定・MPEG binaryのSHA256はrunのprotocol.jsonに記録。
+D2はGTから推定した法線を使う。真の法線が存在しない疎分布でのD2解釈には注意する。

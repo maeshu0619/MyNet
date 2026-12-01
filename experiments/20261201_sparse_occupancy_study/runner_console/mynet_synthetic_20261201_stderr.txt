@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 50, in response
+    try:return json.loads(line)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/json/__init__.py", line 357, in loads
+    return _default_decoder.decode(s)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 163, in <module>
+    else:run(args)
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 110, in run
+    codec=Codec(output,args.sparse_python,settings)
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 43, in __init__
+    if not self.response().get('ready'):raise RuntimeError('Native initialization failed')
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 51, in response
+    except ValueError:raise RuntimeError('Unexpected native protocol output: '+line[:300])
+RuntimeError: Unexpected native protocol output: ninja: no work to do.
+

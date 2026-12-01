@@ -1,0 +1,36 @@
+[
+  {
+    "shared_symbols": 34176,
+    "changed_labels": 12232,
+    "unchanged_label_symbols_with_changed_CDF": 14827,
+    "new_symbols": 0,
+    "removed_symbols": 0,
+    "fixed_baseline_CDF_label_delta_bits": -2865.188625990571,
+    "recalculated_context_delta_bits": 2958.090676847005,
+    "context_delta_on_unchanged_labels_bits": -93.97337492186806,
+    "topology_NLL_delta_bits": 0.0,
+    "actual_integer_CDF_NLL_delta_bits": 92.90205085626803,
+    "closure_error": 1.659827830735594e-10,
+    "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate",
+    "seed": 0,
+    "actual_delta_bits": 96,
+    "comparison": "Different artificial GTs; structural control only, not RD or 64-op edit"
+  },
+  {
+    "shared_symbols": 34104,
+    "changed_labels": 12236,
+    "unchanged_label_symbols_with_changed_CDF": 14796,
+    "new_symbols": 0,
+    "removed_symbols": 0,
+    "fixed_baseline_CDF_label_delta_bits": -3243.1963685066794,
+    "recalculated_context_delta_bits": 3332.431406109601,
+    "context_delta_on_unchanged_labels_bits": 193.77191647098343,
+    "topology_NLL_delta_bits": 0.0,
+    "actual_integer_CDF_NLL_delta_bits": 89.23503760316817,
+    "closure_error": 2.4647306418046355e-10,
+    "scope": "NLL not physical bytes; fixed-CDF term is a counterfactual diagnostic, not Actual codec rate",
+    "seed": 1,
+    "actual_delta_bits": 104,
+    "comparison": "Different artificial GTs; structural control only, not RD or 64-op edit"
+  }
+]

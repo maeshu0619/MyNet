@@ -1,0 +1,1 @@
+OUTPUT /home/maejima/MasterEx/myNet/experiments/20261201_sparse_occupancy_study/runs/synthetic_z_bbwe77

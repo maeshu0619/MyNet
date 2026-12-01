@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 174, in <module>
+    else:run(args)
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 137, in run
+    assert actual['bits']==sum(Path(p).stat().st_size*8 for p in actual['streams'])
+KeyError: 'bits'

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 174, in <module>
+    else:run(args)
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 127, in run
+    normalfile=group/'GT_normals.ply';save_json(group/'normal_provenance.json',normals(gt,normalfile))
+  File "experiments/20261201_sparse_occupancy_study/run.py", line 31, in normals
+    return dict(method='Original synthetic GT Open3D KNN16 PCA + existing MST sign orientation',
+TypeError: type object got multiple values for keyword argument 'method'
