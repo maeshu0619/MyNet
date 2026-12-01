@@ -135,7 +135,9 @@ def _checkpoint_hash(encoder,path):
     return cache[key]
 
 
-def sparsepcgc(request, encoder=None, geometry_observer=None):
+def sparsepcgc(request, encoder=None, geometry_observer=None, decode=True):
+    if not decode and geometry_observer is not None:
+        raise ValueError('Decoded geometry observer requires decode=True')
     import importlib.util
     import numpy as np
     from types import SimpleNamespace
@@ -201,13 +203,15 @@ def sparsepcgc(request, encoder=None, geometry_observer=None):
         ae_dec_bytes = raw[head_size + 8*ncounts:]
         if magic != b"MYSP0001" or len(ae_dec_bytes) != nbytes or ncounts != sr_dec + ae_dec:
             raise RuntimeError("Invalid SparsePCGC wrapper side information")
-        decoded_low = basic.decode(basic.unpack_bitstream(str(stream)))
-        if not _same_sparse_coordinates(decoded_low.C,x_low.C):
-            raise RuntimeError("SparsePCGC lossless low-resolution roundtrip mismatch")
-        # Crucial: upscale DECODED low resolution, never encoder x_low.
-        reconstructed = encoder.coder.upscale(decoded_low, ae_dec_bytes if ae_dec else None, counts_dec)
-        xyz = (reconstructed.C[:, 1:].cpu().numpy() + np.array([rx, ry, rz])) * voxel_dec
-    write_geometry(folder / "decoded.ply", xyz)
+        if decode:
+            decoded_low = basic.decode(basic.unpack_bitstream(str(stream)))
+            if not _same_sparse_coordinates(decoded_low.C,x_low.C):
+                raise RuntimeError("SparsePCGC lossless low-resolution roundtrip mismatch")
+            # Crucial: upscale DECODED low resolution, never encoder x_low.
+            reconstructed = encoder.coder.upscale(decoded_low, ae_dec_bytes if ae_dec else None, counts_dec)
+            xyz = (reconstructed.C[:, 1:].cpu().numpy() + np.array([rx, ry, rz])) * voxel_dec
+    if decode:
+        write_geometry(folder / "decoded.ply", xyz)
     if geometry_observer is not None:
         # These are precisely the float64 coordinates serialized above and
         # the already-read input; no additional quantization or downsampling.

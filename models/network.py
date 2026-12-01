@@ -3,6 +3,8 @@
 build_networkのルート選択:
     1（旧False）/ 2（旧True）: このファイルのNetwork
     3: modules/simple_conditional_policy.py の小型Actor・状態価値推定器
+    4: Route1 checkpointの外部grid推論
+    5: Encoder Phase1診断。Phase2は明示的なroute5-modeで起動。
 
 ルート2（test_route=True）の主経路:
     canonical occupied voxels
@@ -7950,11 +7952,25 @@ attach_ana_den6_reference_anchor = attach_reference_voxel_plan
 
 
 def build_network(args, writer=None):
-    """Route 1/2 keep Network; route 3 constructs only its compact Actor/value.
+    """Routes1/2/4 keep Network; route3 is compact; route5 is explicitly phased.
 
     This factory does not instantiate an old Network and then disable heads.
     The route-3 architecture lives in modules/simple_conditional_policy.py.
     """
+    if getattr(args, 'training_route', None) == 5:
+        if any(bool(getattr(args, flag, False)) for flag in ('autonomous_route', 'multi_condition_training', 'simple_route', 'grid_route4', 'legacy_route')):
+            raise ValueError('Route5 Phase1 cannot share a legacy/conditional editing route')
+        if (getattr(args, 'compress', 'SparsePCGC') != 'SparsePCGC'
+                or getattr(args, 'sparsepcgc_scale_ae', 0) != 0
+                or getattr(args, 'sparsepcgc_scale_sr', 2) != 2
+                or getattr(args, 'sparsepcgc_voxel_size', 1.) != 1.):
+            raise ValueError('Route5 Phase1 requires SparsePCGC AE0/SR2/unit grid')
+        if getattr(args,'route5_phase',1)==2:
+            from .modules.route5_policy import Route5VoxelEditor
+            return Route5VoxelEditor()
+        from .modules.hierarchical_sparse_encoder import HierarchicalSparseEncoder
+        return HierarchicalSparseEncoder(width=int(getattr(args, 'route5_width', 32)),
+            max_level=int(getattr(args, 'route5_max_level', 4)))
     if bool(getattr(args, 'simple_route', False)):
         if getattr(args, 'simple_where_mode', 'coefficients') == 'local':
             from .modules.simple_local_policy import SimpleLocalVoxelPolicy

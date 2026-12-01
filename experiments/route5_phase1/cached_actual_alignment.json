@@ -1,0 +1,50 @@
+[
+  {
+    "family": "plane",
+    "seed": 0,
+    "counts": [
+      [
+        8192,
+        3818,
+        1032,
+        264,
+        72
+      ]
+    ],
+    "actual_coded_coordinates_equal": true,
+    "actual_saved_counts_equal": true,
+    "independent_numpy_masks_equal": true
+  },
+  {
+    "family": "clusters",
+    "seed": 0,
+    "counts": [
+      [
+        8192,
+        1734,
+        224,
+        72,
+        34
+      ]
+    ],
+    "actual_coded_coordinates_equal": true,
+    "actual_saved_counts_equal": true,
+    "independent_numpy_masks_equal": true
+  },
+  {
+    "family": "random_sparse",
+    "seed": 0,
+    "counts": [
+      [
+        8192,
+        8192,
+        8192,
+        3688,
+        512
+      ]
+    ],
+    "actual_coded_coordinates_equal": true,
+    "actual_saved_counts_equal": true,
+    "independent_numpy_masks_equal": true
+  }
+]

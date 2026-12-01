@@ -1,0 +1,11 @@
+{
+  "steps": 4,
+  "records": 1,
+  "Actual_calls": 1,
+  "encoder_parameters": 7296,
+  "policy_parameters": 10816,
+  "performance_qualified": false,
+  "BD_rate_measured": false,
+  "compression_target_percent": -10.0,
+  "BD_rate_target_percent": -5.0
+}

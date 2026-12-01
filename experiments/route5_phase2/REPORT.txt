@@ -1,0 +1,249 @@
+Route5 Phase2 実装・短期検証報告（2026-12-01）
+基準HEAD: 56067a7b30168570463ed317a031f74fdd95a94f
+開始時の未コミットPhase1変更を保持した。baseline.jsonに開始状態・267ファイルのSHA256を記録。
+
+結論
+Phase2の独立した訓練・推論・検証・保存再開経路を実装した。
+Actual Rate/CDからEncoderと単一Policyへの正しいscore-function勾配、実更新、
+合法Add/Prune、固定観測再利用、実符号化・検証時復号を確認した。
+ただし圧縮性能は未合格。5 StepともActual圧縮損失が正で、固定Validationは
+初期・更新後ともKeep。圧縮損失−10%以下、D1/D2 BD-rate−5%以下は達成していない。
+BD-rateは測定していない。長期訓練は実施していない。
+
+1. 構成・データフロー
+
+整数X0と条件一致のGT Native観測
+  →固定X0～X4、親子対応、26近傍index（再利用）
+  →Hierarchical Sparse Encoder（7,296 parameters、Phase1と同じ重み構成）
+  →単一共有Editing Policy（10,816 parameters）
+  →Keep/操作予算の確率選択
+  →同じPolicyによる合法Add/Pruneイベントの条件付き確率選択
+  →既存ExecutableVoxelPlanBuilderによる合法合成（Adjust無効）
+  →編集後X0～X4を再計算し完成Planの構造差分を記録
+  →Actual総stream bits＋元GTに対する編集CD
+  →正確なtrajectory log probabilityを用いる方策勾配
+  →global norm clip、Adam、独立checkpoint保存。
+
+モデル全体18,112 parameters。学習モジュールはEncoderとPolicyの2個のみ。
+PolicyはLinear(336,32)→GELU→Linear(32,1,bias=False)。
+336次元=局所X0～X4の160次元＋各階層global平均160次元＋操作記述16次元。
+予算トークンと操作トークンで同じMLPを共有する。Where/Amount/Gate/Actor/
+Proposal/Criticを別々のNetworkとして増設していない。出力scalar biasは
+softmaxで相殺されるため持たせない。Heuristicの良い行動初期値は使用しない。
+
+2. 候補・操作量・合法性
+
+候補はGT構造から一様に抽出し、Actual/品質に基づく優先順位を付けない。
+候補familyは単点Prune、X1親全体Prune、X2符号化セル全体Prune、空6近傍Add。
+各family上限512、全体最大2,048イベントが既定。本実測は各128、最大512。
+単点/親束を併存させ、SR保存N0/N1の変更と1/4符号化格子X2の変更を両方許す。
+子mask・兄弟・近傍はEncoderから、単位編集によるN0/N1/N2差分・親内点数・
+方向・予算は操作記述から参照する。Node減少自体への報酬はない。
+
+操作上限C=floor(N0*r)、既定r=.006、許容上限.03。本短期実験r=.002。
+Policyが {0,.05C,.1C,.2C,.35C,.5C,.75C,C} の整数化・重複排除集合から
+予算Kを1回選択する。K=0がKeep。正予算は上限ではなく目標chargeで、
+合致する合法候補がなくなった場合はexhaustedとして不足分を記録する。
+親束Pruneのchargeは消すX0の実個数。Addは1Voxel=1charge。Adjustは0。
+
+bbox各軸の最小/最大を担うVoxelを保護し、Addはbbox内、整数6近傍へ限定。
+Prune重複、Add対象重複、Add anchorのPrune、同一anchorの複数Addを選択前に
+maskする。既存合成器がサンプル済み編集を棄却した場合はエラーとし、
+実行されなかった編集のlog probabilityで学習しない。
+全5 Stepで要求budget=実charge、棄却0、exhausted=False。
+
+重要な範囲制限:
+全Voxel・全共同maskを網羅していない。3つのPrune familyと1つのAdd familyは、
+イベントの一様性と編集点数の一様性が異なる。Pruneが多かった原因候補になる。
+各イベントのscoreは初期GTと選択budgetから計算し、選択途中のlegal maskを更新する。
+サブ操作ごとのEncoder再計算や局所Native確率再測定は行わない。
+編集後の総Actual符号量を評価し、単位gainの加算でPlan性能を代用しない。
+過去研究の良いPlan・den6・Actual候補総当たりは使用していない。
+
+3. 目的関数とBackward
+
+R=100*(B_MINE/B_GT−1) [%]
+CD=(1/|GT|)sum_x min_y ||x−y||² +(1/|MINE|)sum_y min_x ||y−x||²
+J=3*R+150*CD （係数はCLIで指定可能、正数必須）。
+CDは既存ExactGeometryReferenceのfloat64最近傍距離二乗和を再利用する。
+GT→編集後と編集後→GTの両方向平均の和であり、復号CDではない。
+毎訓練StepでPSNR計算を追加していない。Critic/BCE/entropy補助lossもない。
+
+π(τ|X)=π(K|X) product_t π(a_t | X,K,合法履歴_t)
+logπ=logsoftmax(budget)[K]+sum_t logsoftmax(その時点の合法score)[a_t]
+CPU float64で正規化・multinomial抽出。GPUからlogitを移した場合も
+log probabilityのautograd接続は維持する。独立一様menu抽出は方策パラメータに
+依存しない。これは順序付き内部trajectoryの確率であり、順序を潰した
+編集集合の周辺確率とは呼ばない。
+
+frame/Codecに依存する過去EMA (b_R,b_CD) を現在行動取得前に参照し、
+A_R=3*(R−b_R), A_CD=150*(CD−b_CD)
+L_PG=(A_R+A_CD)*logπ を最小化する。
+悪い行動の正costはその確率を下げ、負costは確率を上げる符号。
+EMAは現在action取得後に.9*old+.1*teacherで更新し、現在action依存baselineを
+補正なしで引くことはしない。新frameのEMA初期値は0。
+
+g_score=autograd.grad(logπ,θ)を1回計算し、grad=(A_R+A_CD)*g_scoreとする。
+これは上のL_PGの厳密な連鎖則。従来のSurrogate/pathwise勾配を置換している
+わけではなく、このRouteではそれらを作らない。Rate/CD別の勾配L2/RMSは
+A_R*g_score、A_CD*g_scoreを同じ計算から測定する。
+同一trajectory内では両者は平行または反平行になるため、cosine=±1だけから
+一般的な圧縮/幾何タスク競合の有無を判断できない。
+
+Actual Codec、整数座標編集、mask/indexは通常の微分対象ではない。
+PolicyとEncoderは上記score-function経由で学習する。
+global clip=1、Adam lr=1e−4が既定。loss倍率やclip上限を性能が良く見えるように
+調整していない。5/5 Stepでclip発生。長いtrajectoryの分散・clip頻度は残課題。
+
+4. 実装ファイルと再利用
+
+新規:
+ models/modules/route5_policy.py: 共有PolicyとEncoder統合。
+ models/utils/pointcloud/route5_actions.py: 中立候補、正確なlogπ、合法合成。
+ models/utils/training/route5_learning.py: 2項Actual PG、診断、Adam、保存再開。
+ models/utils/training/route5_training.py: 明示train/infer/validate、GT cache、逐次実行。
+ utils/bdrate/route5_actual.py: 別Python環境のresident Native Codec接続。
+ tests/test_route5_phase2.py: 確率則・勾配・合法性・互換・再開テスト。
+ experiments/route5_phase2/: 計測、比較、CSV、レポート。
+
+最小変更:
+ models/network.py: Route5 guard内だけにPhase2 factory分岐。
+ models/utils/training/route5_phase1.py: --route5-mode明示時だけPhase2へ。
+ models/modules/hierarchical_sparse_encoder.py: 固定観測API、正確な近傍平均高速化。
+ models/utils/pointcloud/hierarchical_occupancy.py: canonical行順情報と差分用neighbors=False。
+ utils/bdrate/learned_worker.py: decode=Trueを従来既定とするencode-only追加。
+
+再利用: 既存ExecutableVoxelPlanBuilder/apply_selected_executable_plan、RowIndex、
+NativeOccupancyRecorder、load_native_context、ExactGeometryReference、BD-rate側
+SparsePCGC実encode/decodeと物理side serialization、conditional_rd_metricsのpc_error。
+SparsePCGC本体は変更していない。
+
+5. Native条件・Actual・固定観測
+
+AE=0/SR=2/Voxel Size=1。非負整数入力のみを許可し、勝手なrounding/原点移動なし。
+Native load_dataは負座標だけ原点移動するため、今回の非負X0と同一原点。
+GTをunique整数集合にしてGTとMINEで同じ物理stream形式を使う。
+総bitsは実ファイルbytes*8。主streamとgeometry.side.binを含み、今回AE=0の
+SLNE bytesは0、wrapperは584 bits。元GTの符号量を分母にする。
+この物理wrapper overheadは過去訓練のlogical bit定義と完全同一とは保証しない。
+
+frozen Nativeモデルは独立worker内で1回だけロードし、以後保持。
+GT encode/decode/Native記録は同一GT・重みSHA・deviceに対して再利用。
+入力hash、Codec重みSHA、物理stream SHAを検証する。GT graph/親子/近傍/
+Native特徴のみを保持し、学習embeddingは毎回再計算。in-memory frame cache最大2。
+親子・mask差分だけ必要な編集後グラフでは26近傍indexを再構築しない。
+
+訓練MINEはencode-only。Baseline観測、Validation、推論では実decodeする。
+encode-only検証は既存8,192点clustersの保存済みfull encode/decodeと比較し、
+2688 bits→2688 bits、主/side両ファイルbyte完全一致、復号ファイル未作成を確認。
+PSNRを取得していない訓練候補に品質値を埋めていない。
+Nativeソースへの改変や実行中の他process停止は行っていない。
+
+6. 短期実データ結果（新規5 optimizer stepsのみ）
+
+train: longdress_vox10_1052.ply、775,745点、X0～X4数
+[775745,214535,55880,14196,3531]。無間引き、GT総39256 bits。
+上限0.2%、各family128の限定smoke（既定値を0.2%へ変更していない）。
+
+Step | MINE bits | R[%]       | CD          | Add/Prune | 合計操作率[%] | Step秒
+ 1   | 39360     | +0.264928  | .000577516  | 14/296    | .0399616      | 63.499
+ 2   | 39432     | +0.448339  | .001022267  | 30/512    | .0698683      | 28.412
+ 3   | 39344     | +0.224170  | .000656147  |  7/303    | .0399616      | 25.443
+ 4   | 39328     | +0.183411  | .000328718  |  6/149    | .0199808      | 27.643
+ 5   | 39712     | +1.161606  | .002253396  | 44/1119   | .1499204      | 19.060
+
+Step4はstep3から、Step5はstep4から別出力先へ再開。異なる初期モデルの比較ではない。
+Step1はGT観測・graph準備を含むcold時間。worker初期化はStep計時前。
+Step4/5もprocess再開後の固定graph再準備を含む。時間差を同一Planの完全な
+対照実験と扱わない。Step5だけ訓練MINE復号を省いている。
+Step5内訳: Policy forward 1.391秒、Actual encode 7.698秒、backward+Adam 2.530秒。
+残りはmenu/合成/構造差分/CD/観測準備/checkpoint等。3秒Stepは未達。
+Native Torch CUDA peak Step5: 464.203 MiB（ME非Torch確保・他processは含まない）。
+実フレームNetworkはCPUで検証した。全実フレームGPU訓練速度・peakは未測定。
+
+7. 勾配・実更新
+
+Step1 | Rate L2/RMS    | CD L2/RMS       | clip前L2→後L2 | update L2 | 相対更新
+Encoder|3.7481/.0438805|.408527/.00478276|4.15665→.330631|.00854147  |.000754134
+Policy |10.6987/.102873|1.16611/.0112126 |11.8649→.943761|.0103965   |.00316984
+
+Step5 | Rate L2/RMS    | CD L2/RMS       | clip前L2→後L2 | update L2 | 相対更新
+Encoder|27.3332/.319999|2.60740/.0305257 |29.9406→.213729|.00377343  |.000333156
+Policy |124.932/1.20127|11.9177/.114593  |136.850→.976893|.00423432  |.00129102
+
+15個の全parameter tensorについて、initial→step1およびinitial→step5の更新L2>0。
+全parameterがoptimizer登録され、score gradientが有限・接続済みであることを実行時検査。
+これは全要素が常に非ゼロ勾配という意味ではない。
+Rate/CD勾配は今回5 Stepとも同方向。Actualは悪化しているので、両項がこの行動の
+確率を下げる信号となる。勾配が届いたことから性能改善を推定しない。
+
+8. 固定Validation・未知入力
+
+固定Validation longdress1053、初期と3 Step後を探索なしで評価。
+両者ともKeep: R=0%、編集CD=0、Add/Prune=0/0。
+Original GT対Actual復号PSNRはGT/MINEとも D1=70.139 dB、D2=72.2999 dB。
+MPEG pc_error v0.13.4、resolution/peak=1023、dropdups=2、共通GT法線。
+法線はOriginal GTからOpen3D KNN16推定。公式CTC normalsではない。
+同一stream再利用のため復号品質一致は必然であり、品質改善の成果ではない。
+
+5 Step後inference.pthを別processでlongdress1054（訓練/固定Validationと別frame）に適用。
+入力794641点、GT/MINE40208 bits、Keep、R=0%、CD=0。
+この入力自身のGT/Native観測を新規取得し、訓練cache/EMA/Replay/最良Planを参照しない。
+未知frameへの自律実行は確認したが、系列は同じlongdressであり、系列間汎化や
+未知入力の圧縮改善を実証したものではない。未知frameのPSNRは測定していない。
+
+訓練予算の確率は概ね各1/8のままで、実sampleは5 Step全て非ゼロ編集。
+greedyでKeepとなるのは僅差のargmaxであり、確率がKeepに集中した証拠はない。
+しかし圧縮改善行動未発見・greedy無編集という性能上の問題は残っている。
+
+9. Phase1と数値・速度・メモリの比較
+
+同じ重み、8,192合成整数Voxel、同じ固定graph、fresh learned featuresで比較。
+CPU Forward値max差0、勾配relative L2差3.63e−8。
+GPU Forward値max差0、勾配relative L2差9.84e−8。
+丸め順による勾配最下位bit差は存在するためbitwise gradient一致とは主張しない。
+
+Encoder Forward+Backward中央値（3回、shared GPU環境）:
+ CPU: 旧Phase1 .067023秒 → 最適化後 .044377秒
+ GPU: 旧Phase1 .349256秒 → 最適化後 .099635秒
+ GPU Torch peak: 79.100 → 51.973 MiB
+固定graphおよび両比較モデルが同一processに常駐した計測で、モデル単独メモリではない。
+CPU process peak RSS: 466.20 MiB（CPU比較全体）。GPU比較process RSS:4972.37 MiB。
+8192点ベンチを775745点の本訓練Step性能へ外挿しない。
+
+高速化内容: 既知onesの冗長pool省略、canonical行orderの余分なgather省略、
+固定Native featuresの再投影前再利用、近傍平均のchunk forwardと1個のgrad入力への
+index_add backward。後者は線形平均演算の厳密な微分でありActualへの偽勾配ではない。
+float64有限差分gradcheckとPhase1参照比較を実施。
+
+10. 回帰・保護確認
+
+関連166テスト合格（final_acceptance.stderr.txt）。
+有限行動空間で確率総和=1、baseline付きscore勾配=期待costの厳密微分、
+実samplerの合法mask付きlogπ再構築一致、合法合成/Keep、zero-capacity、
+Rate/CD正符号、optimizer更新、checkpoint乱数復元後の次行動一致を確認。
+旧Route1～4は同seedの全初期state/buffer、ゼロ編集出力が完全一致。
+旧Prune Whereが存在するRoute1/2/4ではそのheadの勾配・Adam後weightも完全一致。
+旧Routeの全本訓練Step/長期曲線一致まで実行したとは主張しない。
+共有BD helperはdecode=Trueが既定で、既存呼び出し側の経路は維持。
+train.py/args/既存training_route/Codec source/checkpointは開始時SHAから変更なし。
+267対象ファイル中の変更は上記5共有/Phase1ファイルのみ。既存ログ上書きなし。
+
+11. Phase3判断と未解決点
+
+実装土台・短期更新・保存再開は動作するため、Phase2の機能確認は完了。
+ただし性能面から直ちに長期訓練を推奨する根拠はない。
+未解決: 負Actual行動未発見、Pruneの多数選択、greedy Keep、score-function分散と
+clip5/5、限定候補空間、実フレームGPU性能、全品質RD/BD-rate。
+
+Phase3前の最小課題は、同じ予算・複数訓練frameでこの候補空間に品質維持した
+負Actual行動が含まれるかを限定的に確認すること。その教師を歪めずに学習へ
+反映できるか、選択確率と固定Validationを確認する必要がある。
+clipの強制緩和、操作数報酬、Keepの禁止、loss補正で達成扱いにはしない。
+復号品質は今のJでは直接最適化されないため、CDが小さいことからBD-rate改善を
+保証できない。後続PhaseでOriginal GT基準の実RD曲線を必ず評価する。
+今回はこれらの追加Phase・長期訓練を実施せず終了する。
+
+再現方法はREADME.txt。全精度値・操作位置は各measurement.json、steps.jsonlに保存。
+集計はsummary.json、steps.csv、gradients.csv。既存実験を再実行せずsummarize.pyで集計。
+出力が存在する場合は停止し、過去成果物を上書きしない。

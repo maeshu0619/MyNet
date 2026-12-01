@@ -1,0 +1,97 @@
+{
+  "step": 0,
+  "frame": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1054.ply",
+  "GT_points": 794641,
+  "input_voxels": 794641,
+  "output_voxels": 794641,
+  "GT_bits": 40208,
+  "MINE_bits": 40208,
+  "rate_percent": 0.0,
+  "CD": 0.0,
+  "max_edit_distance": 0.0,
+  "operations": {
+    "Add": 0,
+    "Prune": 0,
+    "Adjust": 0,
+    "requested_budget": 0,
+    "realized_charge": 0,
+    "selected_events": 0,
+    "menu_candidates": 512,
+    "source_indices": [],
+    "add_coordinates": [],
+    "rejected_sampled_edits": 0
+  },
+  "budget_probabilities": [
+    0.12506170025379118,
+    0.12495881478268848,
+    0.12496315886117212,
+    0.12497189705296599,
+    0.1249850173592867,
+    0.12499806808899447,
+    0.12501980024994036,
+    0.12504154335116074
+  ],
+  "amount_choices": [
+    0,
+    79,
+    158,
+    317,
+    556,
+    794,
+    1191,
+    1589
+  ],
+  "support_exhausted": false,
+  "log_probability": -2.078948061430916,
+  "hierarchy_delta": [
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    }
+  ],
+  "before_counts": [
+    [
+      794641,
+      219436,
+      57199,
+      14473,
+      3583
+    ]
+  ],
+  "after_counts": [
+    [
+      794641,
+      219436,
+      57199,
+      14473,
+      3583
+    ]
+  ],
+  "policy_seconds": 1.4393645630334504,
+  "actual_seconds": 1.2519885785877705e-06,
+  "forward_and_encode_seconds": 2.7846069750376046,
+  "CUDA_peak_allocated_MiB": null,
+  "MINE_actual_encodes": 0,
+  "noop_stream_reused": true
+}

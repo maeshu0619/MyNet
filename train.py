@@ -15,6 +15,16 @@ lossの式: models/utils/training/compression_primary_loss.py
 L_totalの表示値、Actual圧縮率、Surrogate予測は別の数値である。
 """
 
+# Phase1 exits before legacy training imports, log creation, codec or optimizer.
+# For routes1-4 the following dispatch has no state/RNG/config side effects.
+if __name__ == '__main__':
+    import sys as _route_argv
+    from models.utils.config.training_route import route5_requested as _route5_requested
+    if _route5_requested(_route_argv.argv[1:]):
+        from models.utils.training.route5_phase1 import main as _route5_phase1_main
+        _route5_phase1_main()
+        raise SystemExit(0)
+
 from models.utils.training.train_runtime import *
 from models.utils.training.sparsepcgc_actual_credit import (
     matched_frame_repeats, matched_sparsepcgc_dataset,
@@ -6576,6 +6586,8 @@ def main():
     parser = argparse.ArgumentParser(description='Training Arguments')
     parser.add_argument('--trainORtest', default="train", type=str, help='date')
     args = parse_pugan_args(parser, file_day, file_time)
+    if getattr(args, 'training_route', None) == 5:
+        raise ValueError('Route5 Phase1: invoke the exact --test_route 5 spelling; no legacy training entry is allowed')
     from models.utils.training.autonomous_cpu import configure_autonomous_cpu
     configure_autonomous_cpu(args)
     # Network/optimizer生成前にseedを固定する。従来のtrain()冒頭だけでは

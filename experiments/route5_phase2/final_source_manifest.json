@@ -1,0 +1,26 @@
+{
+  "source_sha256": {
+    "utils/bdrate/learned_worker.py": "a03a6c5108c60f27dd4d8d0d46f12fcee9739af789d03b92d583850d4aeb5f20",
+    "models/utils/pointcloud/hierarchical_occupancy.py": "f27e28043fd289e851be6712d80494dbf4a5069da14d83b7d26d25ea85c7682c",
+    "models/utils/training/route5_phase1.py": "1cfa4abec33d26acb42d79810b6db72a14ea858552437bb7239250ca09ad157f",
+    "models/modules/hierarchical_sparse_encoder.py": "b76b54ec8758294d4fc63d1479a5d0179613394c6942d219043ee0f786cb814b",
+    "models/network.py": "d7a720ef987f71b980852c327aacdaf2eba65125480888f152d63cac17cba8a8",
+    "models/modules/route5_policy.py": "e1b59823e9a9d27483a8ba734851ad3f77bd2772fbb594a0e776944e201e8c55",
+    "models/utils/pointcloud/route5_actions.py": "c31ae98d797320a906cf5f0dd606aa9cecec028d32609974a4b88608af2554dc",
+    "models/utils/training/route5_learning.py": "58bd7b1e4bdaafb14c57a1b2257e71d61e46f07faa1b9cebaee266d159c59cd2",
+    "models/utils/training/route5_training.py": "6104b8d2267555cfcdc4358c0a144c46b209740f273dfaf617678c203f6e2616",
+    "utils/bdrate/route5_actual.py": "409f00144593ce1c0a3377c9766487731ded8809589c427cd3b84988234f3344",
+    "tests/test_route5_phase2.py": "3a5af5b945223205e9c8fb92a5471daf03c536a1a2333d03b38002d9e939034a"
+  },
+  "protected_files_checked": 267,
+  "intentional_changes_from_start": [
+    "models/network.py",
+    "models/modules/hierarchical_sparse_encoder.py",
+    "models/utils/pointcloud/hierarchical_occupancy.py",
+    "models/utils/training/route5_phase1.py",
+    "utils/bdrate/learned_worker.py"
+  ],
+  "unintentional_changes": [],
+  "performance_qualified": false,
+  "BD_rate_measured": false
+}

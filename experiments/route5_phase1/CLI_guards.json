@@ -1,0 +1,34 @@
+[
+  {
+    "flags": [
+      "--legacy_route",
+      "True"
+    ],
+    "returncode": 2,
+    "last_error": "train.py: error: unrecognized arguments: --legacy_route True"
+  },
+  {
+    "flags": [
+      "--compress",
+      "G-PCC"
+    ],
+    "returncode": 2,
+    "last_error": "train.py: error: Phase1 requires explicit Route5, SparsePCGC AE0/SR2/unit grid"
+  },
+  {
+    "flags": [
+      "--sparsepcgc_scale_sr",
+      "3"
+    ],
+    "returncode": 2,
+    "last_error": "train.py: error: Phase1 requires explicit Route5, SparsePCGC AE0/SR2/unit grid"
+  },
+  {
+    "flags": [
+      "--route5-output",
+      "experiments/route5_phase1/final_dry_run.json"
+    ],
+    "returncode": 2,
+    "last_error": "train.py: error: Output exists; use a new JSON filename"
+  }
+]

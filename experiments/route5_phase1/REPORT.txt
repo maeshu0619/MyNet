@@ -1,0 +1,202 @@
+Route5 Phase1: Hierarchical Sparse Encoder 実装・検証報告
+2026-12-01 / 作業開始commit 56067a7b30168570463ed317a031f74fdd95a94f
+
+1. 完成した範囲
+Phase1のみ完了。Route5を明示指定した場合だけ、Encoder単体のdry-runを行う。
+Policy、Add/Prune合成、Actual Rate/CDを用いる本訓練、checkpoint保存は未実装。
+Adjustは有効にしていない。既存Route1～4の学習・推論への新Encoder混入はない。
+圧縮損失-10%以上は最終的な性能合格条件として保持するが、Phase1で達成・検証したとは扱わない。
+本作業で新規Actual符号化/復号、PSNR評価、本訓練は0回。
+有限・非ゼロ勾配の検査に限り、一時的なテストHeadとAdamを使う。モデルは保存せず各dry-runで破棄する。
+
+2. 構成図とTensor契約
+整数COO X0 [N,4]=(batch,x,y,z), optional F [N,C]
+  -> 厳密なunique/floor pooling、親子inverse、8-child mask、6/26近傍
+  -> X0, X1=floor(X0/2), X2=floor(X0/4), X3, X4
+  -> 共有stem -> 子から親への疎な平均集約 -> 親・近傍の共有fusion
+  -> 各階層 [N_l,32]、入力行順 [N_input,32]、batch別集約 [B,5,32]
+  -> Phase2の単一Editing Policyへ接続予定（Phase1では接続しない）
+
+batch列はpoolingしていない。batch_idsは非連続でもよい。N_lはunique占有数。
+同一座標の入力特徴はmeanで併合し、input_inverseで元の行順へ戻す。
+実際の編集は将来unique X0に対して行い、重複入力行を複数操作として数えない。
+原点の平行移動、round、量子化、全体スケーリング、点数cap、ランダム間引きはない。
+ME SparseTensorは.C/.Fを対応させて受け取る。非unit tensor_strideは拒否して二重の格子解釈を防ぐ。
+入力はNativeの単位整数格子X0。負座標を受け取るが、Native loaderの原点補正を代行するわけではない。
+Phase2で物理座標を接続する際は、Native loaderと同じ原点・量子化を一度だけ行う必要がある。
+
+既定はmax_level=4。より上の階層は--route5-max-levelで2～16に変更でき、共有重みなのでパラメータ数は増えない。
+既定X0～X4が全ての入力でNativeの最粗符号化階層までを網羅するという主張はしない。
+
+3. 数式と内部構成
+C_l = unique{(b, floor(x/2^l), floor(y/2^l), floor(z/2^l))}
+slot=4*(x mod 2)+2*(y mod 2)+(z mod 2)
+parent mask = sum_{unique occupied child} 2^slot
+子がuniqueなので同一parent/slotの重複はなく、このsumはbitwise ORと同じ。
+
+構造入力58ch:
+child mask 8 + sibling mask 8 + 26近傍占有 26 + 格子位相3
++ log(N0,N1,N2) 3 + 階層位置1 + entropy入力以上のflag1 + Native観測8。
+既定の入力特徴は占有を示す1chのones。計59chをstemへ渡す。
+Native観測8chは、Node自身のp/NLL/観測数/label割合/availability 5chと、
+親に集約した全child symbolのNLL/観測数/availability 3ch。
+空childの符号化コストを「占有Nodeでないから」と捨てない。
+Native観測なしは0とavailability=0。未観測を高確率・低costと偽装しない。
+
+stem: Linear(59,32) -> GELU -> LayerNorm(32)
+upward: Linear(64,32) -> GELU -> LayerNorm(32)
+fusion: Linear(96,32) -> GELU -> LayerNorm(32)
+u_0=stem(z_0)
+u_l=stem(z_l)+upward([stem(z_l), mean_{child} u_(l-1)])
+h_l=u_l+fusion([u_l, mean_{26 neighbors}u_l, h_parent])
+最上位のparentおよび未占有近傍は0。近傍平均の分母は有効近傍数。
+学習重みを階層間で共有し、全体Attention、Point Transformer、Sparse Conv、Criticを追加していない。
+これはCOO上の疎なmessage passingであり、Minkowski sparse convolutionを実装したものではない。
+本Encoderの出力をSOPAの予測確率やActual符号量そのものと同一視しない。
+
+4. Native ContextとPlan差分API
+load_native_context()は既存NativeOccupancyRecorderのbase/extended NPZを読む。Codecは起動しない。
+extendedでは観測された全階層を対応付け、baseでは観測されたX2のみを使用する。
+AE/SR/voxel/scaleを検査し、旧metadataでAE/SRを識別できない場合は検証済みcodec fingerprintを要求する。
+input_voxel_sha256があれば既存canonical_voxel_shaで照合する。
+Native source X0とEncoder X0、実占有と観測labelの対応も照合し、古いContextの誤付与を拒否する。
+Codec重み自体を本runnerがロードしてfingerprintを再生成するわけではない。
+旧NPZのexpected fingerprintは、呼出側が対象Codec条件について検証した値を渡す契約である。
+
+plan_structure_difference(before,after)は各階層の追加/消滅COO、shared行対応、child mask変化、前後countsを返す。
+beforeのCDFをafterへ継承せず、rate_prediction=None、native_context_reused=Falseとする。
+Node数削減に報酬を与えたり、編集前CDFをActual改善量と呼んだりする処理はない。
+Node数・孤立数が同じでもbitsが異なった36ケースの結果に沿う設計である。
+
+prepare_hierarchy()で固定GTの整数構造だけを再利用できる。
+forward(...,hierarchy=prepared)は入力座標・行順・device・depthの一致を検査する。
+学習で変化するembeddingをcacheせず、重み変更後は常に特徴を再計算する。
+Native入力を使う訓練と、使わない推論が同等になることは未検証。Phase2で観測生成条件を統一する必要がある。
+
+5. 公開実装の調査・採否
+SparsePCGC: MIT。Nativeの整数floor poolingとSR保存点数の契約を採用。
+実装を変更せず、Native downscale関数とME.MaxPooling(kernel2,stride2)で照合した。
+既存myNetのNativeOccupancyRecorderと保存済みActual観測を再利用した。
+https://github.com/NJUVISION/SparsePCGC
+https://github.com/NJUVISION/SparsePCGC/blob/main/models/model.py
+https://github.com/NJUVISION/SparsePCGC/blob/main/LICENSE
+
+O-CNN: MIT。親子・8兄弟・疎な近傍対応の設計を参照。
+O-CNNの正規化[-1,1]、独自shuffled keys、空Nodeを含むOctree表現は移植しない。
+整数単位格子のME座標を維持し、PyTorchのindex_addと整数lookupで独自実装した。
+https://github.com/octree-nn/ocnn-pytorch/blob/master/ocnn/octree/octree.py
+https://github.com/octree-nn/ocnn-pytorch/blob/master/LICENSE
+
+PCGFormer: multiscale sparse tensorsと局所Attentionの実装を参照。
+transformer_pos.pyのkNN/PyTorch3D/ME依存は追加せず、局所集約を固定26近傍で実現した。
+root LICENSEを確認できなかったためライセンスは未確認とし、コードは移植していない。
+https://github.com/3dpcc/PCGFormer
+https://github.com/3dpcc/PCGFormer/blob/main/transformer_pos.py
+
+OctAttention: Apache-2.0。親・祖先occupancyをcontextとして扱う設計を参照。
+Octree/祖先系列Transformerや255-symbol確率をSparsePCGCのbinary SOPA確率として流用しない。
+https://github.com/zb12138/OctAttention/blob/master/Octree.py
+https://github.com/zb12138/OctAttention/blob/master/LICENSE
+
+大型Networkや外部実装のコード断片を直接コピーしていない。新しいoctree/kNN/Attentionライブラリは不要。
+新EncoderはPyTorchのみ、保存Native NPZの読込時だけNumPyを使用する。
+
+6. 検証結果
+52テスト合格。うちRoute5固有14テスト。合成集合・既存実行plan・Route3・Route4の回帰テストを含む。
+親mask/slot/近傍を独立なPython集合計算と照合し、負座標・非連続batch・重複・行順も確認。
+Native downscaleのX0/X1/X2および上位X3/X4を3fixtureで照合。
+実ME SparseTensor.C/.Fを使う入口と明示的なC/F入力の出力も一致。
+Native Codecは1点群/batch0を前提とし、複数batchは点群ごとにNativeへ渡して外部IDを戻して照合した。
+Nativeのdownscaleがbatch列もdivする点は既存制約であり、本作業では変更していない。
+
+既存36ケースから平面・クラスタ・ランダム各seed0を選び、実coded_input.npyと保存N0/N1を照合。
+独立NumPy実装の階層座標・8-child masksとも一致。新規Actualは0。
+8192点クラスタの実Native SOPA観測を融合したdry-runも成功（counts=8192/1734/224/72/34）。
+
+ME併用のSparsePCGC用Python環境ではCUDA torch.unique(dim=0)のmerge_sortがillegal addressで失敗した。
+collision-freeな4D整数キーの1D sort/unique_consecutiveへ置換し、実ME/NativeのCUDA照合が成功。
+CPUで旧方式と診断loss・全勾配・全更新量・階層出力が完全一致することも確認した。
+これは整数集合演算の置換であり、近似uniqueや丸めによる回避ではない。Codecは変更していない。
+問題のCUDA/ABI内部原因まで解明したという主張はしない。
+さらに同期無しの実行で浮動小数点index_addの再実行差を観測したため、CUDAの平均集約は
+固定順序のsegment sumへ変更した。FP64 prefix sumから平均を計算し、出力を元dtypeへ戻す。
+数学的な平均や勾配経路は維持し、Node数を報酬化したり測定値を補正したりしていない。
+native_pool_segmented.jsonでは実ME Tensor・通常CUDAで3fixtureの照合に成功。
+final_native_context_cuda.jsonでは8192点の実保存SOPA観測を使った全Encoder勾配と実更新も確認。
+検証dtypeはfloat32。AMP/halfや任意の旧CUDA環境への対応を保証する検証ではない。
+
+テストHead MSE由来の勾配（411点、width32、seed42、Adam lr=.001、診断1更新）:
+module | parameters | gradient L2 | RMS | update L2 | relative update
+stem   | 1984 | 4.946169 | 0.111045 | 0.041569 | 0.006357
+upward | 2144 | 2.091862 | 0.045177 | 0.046303 | 0.007095
+fusion | 3168 | 4.367354 | 0.077594 | 0.056285 | 0.008591
+全12parameter Tensorで有限・非ゼロ勾配と実更新を確認。登録重複なし。
+これらはActual/圧縮/CD由来の勾配ではなく、Encoderの微分経路の検査値である。
+入力特徴への勾配は存在するが、整数座標・mask・離散編集・Actual Codecに通常の微分経路を作っていない。
+
+7. Route1との比較・計算量
+                         | 旧Route1側                         | Route5 Phase1
+幾何Encoderパラメータ     | 432096                             | 7296
+追加feature adapter      | 2344                               | 別adapterなし
+構造抽出器の学習parameter| 0                                  | 上記Encoder内で共有学習
+Encoder登録module数      | PointTransformer 214               | 13（共有学習blockは3つ）
+既定訓練時のEncoder      | freeze（adapter等は別）             | 全7296学習可能
+旧Network全登録module数  | 428                                | Policy未実装なので同等範囲の比較ではない
+削減/省略した機構         | Route5にWhere/Amount/Gate/Actor/Proposal/Criticの旧重複headを生成しない
+保持したもの             | 旧Route1～4はそのまま。Route5の方策機構はPhase2で最小限に実装する
+
+8192点・warm5回の中央値。Actual/PSNR/Policyの時間は含めない。
+CPU: 旧特徴経路0.100838s / 新Encoder0.077331s。
+CUDA: 旧特徴経路0.130003s / 新Encoder0.211459s（最終の固定順序平均集約版）。
+CPU process peak RSS: 旧511.90MiB / 新351.12MiB（importやallocatorも含み、モデル単体の占有量ではない）。
+CUDA PyTorch peak allocated: 旧31.58MiB / 新59.25MiB（CUDA context、他process、非Torch領域は含まない）。
+固定GT graphを事前生成したCPU特徴計算は参考0.038198s。出力は未再利用時と完全一致。
+比較の旧経路は実node-feature adapter + 40ch構造抽出で、最後のpolicy-guidance付加だけ実験process内で除外した。
+旧経路は幾何Encoderへ343点を渡す既定の粗視化を維持。新経路は全8192点の階層・26近傍を保持する。
+これは同等能力のNetworkや訓練Step全体の速度比較ではない。GPU速度改善・GPU使用量削減は達成扱いにしない。
+GPUは共有環境、測定は小規模で統計的な速度保証ではない。Phase2ではGT整数graphの再利用と近傍集約memoryを確認する。
+
+8. 既存経路の保護と変更ファイル
+Route1～4の変更前後: 設定値、factoryの型、parameter数、ゼロ編集結果が一致。
+Route1/4の幾何Encoder出力はbitwise一致。
+開始時のNetworkソースから各モデルを再生成し、4経路全ての初期parameter/bufferが完全一致。
+Route1/2/4のPrune Where Headの勾配L2=5.906878、勾配TensorとAdam後のparameterも完全一致。
+これは初期state・個別head・小規模機能の回帰検証であり、長期訓練やActual性能の再現実験ではない。
+Route3は既存方策回帰テストも実施。本作業で旧checkpointの上書きや既存processの停止はない。
+開始時に266ファイルをSHA256記録。意図した4共有ファイル以外の262ファイルは不変。
+旧NetworkクラスのASTも完全一致。Native Codec/保存モデルと、既存36case報告書manifestの一致を確認。
+
+既存変更（5ファイル）:
+train.py: 明示Route5を旧runtime/log生成前にdispatchし、Phase1だけで終了。
+models/utils/config/training_route.py: 5の番号・明示dispatch・Phase1条件検査。False/True=1/2を維持。
+models/utils/config/args.py: 5の説明・Route5だけ早期設定。既定1は変更しない。
+models/network.py: build_network()の5分岐のみ追加。旧Networkクラスの計算は変更しない。
+tests/test_simple_route.py: 無効番号テストを5から6へ更新（5が新設されたため）。
+
+新設（production）:
+models/utils/pointcloud/hierarchical_occupancy.py: COO階層、親mask、近傍、Native入力、Plan全体差分。
+models/modules/hierarchical_sparse_encoder.py: 共有MLPと疎な上下/近傍集約。前者だけに依存。
+models/utils/training/route5_phase1.py: 専用CLI・一時Headによるdry-run。旧trainer/codecをimportしない。
+tests/test_route5_phase1.pyおよびexperiments/route5_phase1/に小規模検証と成果物を追加。
+
+9. Phase2で行うべき最小限の実装（今回は実装しない）
+単一PolicyをEncoder特徴とcountsに接続し、no-opを含むAdd/Pruneの位置・総操作量を学習する。
+空VoxelのAddには親/近傍の特徴をlookupし、小さいbundleと単点を同じ合法編集契約で扱う。
+操作上限・競合・重複・最後の子の消滅を検査し、最終Plan全体をActual1回/Stepで評価する。
+Actual符号量変化率と同じGTへのCDを記録し、離散選択のlog probabilityを用いる方策勾配を主経路にする。
+まず複数Criticや階層BCEなしで検証し、補助valueが必要ならActualに対する効果を確認してから追加する。
+固定GTのNative観測/整数graphは再利用してよいが、編集後context・学習embeddingは無条件に再利用しない。
+Native観測の生成条件、原点・Voxel Size・SR保存点数を訓練/推論で統一する。
+訓練中は毎Step PSNRを計算せず、固定Validationと最終複数RD点で実復号D1/D2・標準BD-rateを測る。
+CDを犠牲にした過度なPrune、評価値の丸め/補正、Node削減の固定報酬、-10%への見せかけの補正は採用しない。
+-10%以上とBD-rate改善は未検証であり、Phase1の合格や非ゼロ勾配を性能合格の代用にしない。
+
+主要根拠:
+models/utils/pointcloud/hierarchical_occupancy.py: build_hierarchy / native_features / compare_hierarchies
+models/modules/hierarchical_sparse_encoder.py: forward / prepare_hierarchy / plan_structure_difference
+models/utils/training/route5_phase1.py: dry_run / main
+SparsePCGC/test/coder.py:354 LossyCoderDense.downscale、373 upscale
+SparsePCGC/models/decoder.py:87 upsample、data_utils/sparse_tensor.py:29 istopk
+既存36caseのconclusion.txtとfinal_report/results.xlsx（読み取りのみ）。
+
+再現コマンド・API例はREADME.txt。生の計測値は各JSON/CSV、保護確認はprotection.jsonを参照。

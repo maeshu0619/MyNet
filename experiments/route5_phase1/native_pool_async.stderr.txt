@@ -1,0 +1,14 @@
+/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/functional.py:1069: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.cartesian_prod(tensors)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File "experiments/route5_phase1/native_pool_check.py", line 68, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_phase1/native_pool_check.py", line 43, in main
+    torch.testing.assert_close(a.input_features,b.input_features,rtol=1e-6,atol=1e-6)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/testing/_asserts.py", line 971, in assert_close
+    raise error_meta.to_error()
+AssertionError: Tensor-likes are not close!
+
+Mismatched elements: 62 / 4096 (1.5%)
+Greatest absolute difference: 0.0003217458724975586 at index (278, 6) (up to 1e-06 allowed)
+Greatest relative difference: 0.0005229407596570801 at index (279, 7) (up to 1e-06 allowed)

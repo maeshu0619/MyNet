@@ -7,9 +7,9 @@ def parse_training_route(value):
         return 2 if value else 1
     text = str(value).strip().lower()
     aliases = {'false': 1, 'no': 1, 'off': 1, '0': 1,
-               'true': 2, 'yes': 2, 'on': 2, '1': 1, '2': 2, '3': 3, '4': 4}
+               'true': 2, 'yes': 2, 'on': 2, '1': 1, '2': 2, '3': 3, '4': 4, '5': 5}
     if text not in aliases:
-        raise argparse.ArgumentTypeError('test_route must be 1, 2, 3, 4, False (=1), or True (=2)')
+        raise argparse.ArgumentTypeError('test_route must be 1, 2, 3, 4, 5, False (=1), or True (=2)')
     return aliases[text]
 
 
@@ -21,6 +21,32 @@ def normalize_training_route(args):
     args.test_route = args.training_route in (2, 3)
     args.simple_route = args.training_route == 3
     args.grid_route4 = args.training_route == 4
+    return args
+
+
+def route5_requested(argv):
+    """Inspect only an explicit, final --test_route value before legacy imports."""
+    value = None
+    for i, token in enumerate(argv):
+        if token == '--test_route' and i+1 < len(argv):
+            value = argv[i+1]
+        elif token.startswith('--test_route='):
+            value = token.split('=', 1)[1]
+    return value is not None and str(value).strip() == '5'
+
+
+def configure_hierarchical_route(args):
+    """Phase1 cannot silently enter a legacy autonomous/multi-condition trainer."""
+    if (args.compress != 'SparsePCGC' or args.sparsepcgc_scale_ae != 0
+            or args.sparsepcgc_scale_sr != 2 or args.sparsepcgc_voxel_size != 1.):
+        raise ValueError('Route5 Phase1 requires SparsePCGC AE0/SR2/Voxel1')
+    if getattr(args, 'legacy_route', False):
+        raise ValueError('Route5 cannot enable legacy_route')
+    if str(getattr(args, 'trainORtest', 'train')).lower() != 'train':
+        raise ValueError('Route5 Phase1 is Encoder-only: use train.py --test_route 5 or the Encoder API, not test/BD-rate')
+    args.autonomous_route = False
+    args.multi_condition_training = False
+    args.route5_phase = 1
     return args
 
 

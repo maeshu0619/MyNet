@@ -1,0 +1,34 @@
+{
+  "mode": "legacy",
+  "device": "cpu",
+  "input_points": 8192,
+  "forward_seconds": [
+    0.10199702897807583,
+    0.09815408196300268,
+    0.10083843499887735,
+    0.1472839590278454,
+    0.09526805800851434
+  ],
+  "median_seconds": 0.10083843499887735,
+  "process_peak_RSS_MiB": 511.8984375,
+  "CUDA_peak_torch_allocated_MiB": null,
+  "CUDA_memory_note": "PyTorch allocated memory only, excludes other processes and non-Torch allocations",
+  "encoder_parameters": 432096,
+  "encoder_trainable_parameters": 0,
+  "model_parameters": 625792,
+  "model_module_instances": 428,
+  "feature_adapter_parameters": 2344,
+  "structure_parameters": 0,
+  "scope": "Route1 node-feature adapter + 40ch structural extractor, uncached. Final policy-guidance append mocked out in this benchmark process; existing coarse sampling retained. NOT whole Route1 inference/Step.",
+  "used": true,
+  "reason": "frozen_point_transformer_to_node",
+  "feature_dim": 8,
+  "coarse_counts": [
+    343
+  ],
+  "cache_hits_this_forward": 0,
+  "cache_entries": 0,
+  "cache_bytes": 0,
+  "encoder_frozen": true,
+  "flows_to_actuator": true
+}

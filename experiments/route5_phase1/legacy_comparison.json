@@ -1,0 +1,32 @@
+[
+  {
+    "route": 1,
+    "configuration_equal": true,
+    "model_type_equal": true,
+    "parameters_equal": true,
+    "zero_edit_equal": true,
+    "encoder_outputs_bitwise_equal": true
+  },
+  {
+    "route": 2,
+    "configuration_equal": true,
+    "model_type_equal": true,
+    "parameters_equal": true,
+    "zero_edit_equal": true
+  },
+  {
+    "route": 3,
+    "configuration_equal": true,
+    "model_type_equal": true,
+    "parameters_equal": true,
+    "zero_edit_equal": true
+  },
+  {
+    "route": 4,
+    "configuration_equal": true,
+    "model_type_equal": true,
+    "parameters_equal": true,
+    "zero_edit_equal": true,
+    "encoder_outputs_bitwise_equal": true
+  }
+]

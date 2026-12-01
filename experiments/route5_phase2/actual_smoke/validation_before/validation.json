@@ -1,0 +1,116 @@
+{
+  "step": 0,
+  "frame": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1053.ply",
+  "GT_points": 783559,
+  "input_voxels": 783559,
+  "output_voxels": 783559,
+  "GT_bits": 39960,
+  "MINE_bits": 39960,
+  "rate_percent": 0.0,
+  "CD": 0.0,
+  "max_edit_distance": 0.0,
+  "operations": {
+    "Add": 0,
+    "Prune": 0,
+    "Adjust": 0,
+    "requested_budget": 0,
+    "realized_charge": 0,
+    "selected_events": 0,
+    "menu_candidates": 512,
+    "source_indices": [],
+    "add_coordinates": [],
+    "rejected_sampled_edits": 0
+  },
+  "budget_probabilities": [
+    0.12505413125761386,
+    0.12496210403796369,
+    0.12496615494327218,
+    0.12497430382078772,
+    0.12498649129193178,
+    0.12499866656397587,
+    0.12501894928831267,
+    0.12503919879614223
+  ],
+  "amount_choices": [
+    0,
+    78,
+    156,
+    313,
+    548,
+    783,
+    1175,
+    1567
+  ],
+  "support_exhausted": false,
+  "log_probability": -2.079008585358041,
+  "hierarchy_delta": [
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    }
+  ],
+  "before_counts": [
+    [
+      783559,
+      216396,
+      56562,
+      14333,
+      3553
+    ]
+  ],
+  "after_counts": [
+    [
+      783559,
+      216396,
+      56562,
+      14333,
+      3553
+    ]
+  ],
+  "policy_seconds": 1.5037224129773676,
+  "actual_seconds": 1.3120006769895554e-06,
+  "forward_and_encode_seconds": 2.8587347700376995,
+  "CUDA_peak_allocated_MiB": null,
+  "MINE_actual_encodes": 0,
+  "noop_stream_reused": true,
+  "decoded_quality": {
+    "baseline": {
+      "sparsepcgc_decoded_d1_mse": 0.30407,
+      "sparsepcgc_decoded_d1_psnr": 70.139,
+      "sparsepcgc_decoded_d2_mse": 0.184876,
+      "sparsepcgc_decoded_d2_psnr": 72.2999,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/validation_before/normals/2d90ec59f9ed2d1f6c740b9f9143f87d33b284ba270b8ab1e2ae90b4b3aded51/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    },
+    "MINE": {
+      "sparsepcgc_decoded_d1_mse": 0.30407,
+      "sparsepcgc_decoded_d1_psnr": 70.139,
+      "sparsepcgc_decoded_d2_mse": 0.184876,
+      "sparsepcgc_decoded_d2_psnr": 72.2999,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/validation_before/normals/2d90ec59f9ed2d1f6c740b9f9143f87d33b284ba270b8ab1e2ae90b4b3aded51/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    }
+  },
+  "normal_convention": "Original GT Open3D KNN16, shared; estimated, not CTC normals"
+}

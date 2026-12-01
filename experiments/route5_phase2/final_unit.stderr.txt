@@ -1,0 +1,12 @@
+test_checkpoint_rng_and_resume (tests.test_route5_phase2.Route5Phase2Tests) ... ok
+test_full_trajectory_probability_and_score_gradient (tests.test_route5_phase2.Route5Phase2Tests) ... ok
+test_prepared_native_observations_and_noop_capacity (tests.test_route5_phase2.Route5Phase2Tests) ... ok
+test_shared_policy_and_exact_chain_rule (tests.test_route5_phase2.Route5Phase2Tests) ... ok
+test_sparse_neighbor_derivative_and_phase1_equivalence (tests.test_route5_phase2.Route5Phase2Tests) ... ok
+test_stochastic_plan_log_probability_and_legality (tests.test_route5_phase2.Route5Phase2Tests) ... ok
+test_zero_edit_and_no_capacity (tests.test_route5_phase2.Route5Phase2Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.459s
+
+OK

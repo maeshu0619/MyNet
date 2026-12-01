@@ -1,0 +1,29 @@
+[
+  {
+    "module": "stem",
+    "parameters": 1984,
+    "gradient_L2": 4.946169286378691,
+    "gradient_RMS": 0.11104477856945032,
+    "update_L2": 0.04156932667418099,
+    "relative_parameter_update": 0.006356537648974515,
+    "signal": "temporary diagnostic head MSE, NOT Actual compression gradient"
+  },
+  {
+    "module": "upward",
+    "parameters": 2144,
+    "gradient_L2": 2.0918617438981797,
+    "gradient_RMS": 0.04517733278087997,
+    "update_L2": 0.04630335506408202,
+    "relative_parameter_update": 0.007094939207830521,
+    "signal": "temporary diagnostic head MSE, NOT Actual compression gradient"
+  },
+  {
+    "module": "fusion",
+    "parameters": 3168,
+    "gradient_L2": 4.367354267121568,
+    "gradient_RMS": 0.07759358819408753,
+    "update_L2": 0.056284651610412094,
+    "relative_parameter_update": 0.008590915816222844,
+    "signal": "temporary diagnostic head MSE, NOT Actual compression gradient"
+  }
+]

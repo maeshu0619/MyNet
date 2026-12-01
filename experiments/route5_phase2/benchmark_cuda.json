@@ -1,0 +1,104 @@
+{
+  "device": "cuda",
+  "input_points": 8192,
+  "encoder_parameters": 7296,
+  "policy_parameters": 10816,
+  "max_forward_difference": 0.0,
+  "gradient_relative_L2_difference": 9.839497579027892e-08,
+  "timings": {
+    "phase1": {
+      "forward_backward_seconds": [
+        0.34917455696268007,
+        0.3492556480341591,
+        0.34941985504701734
+      ],
+      "median_seconds": 0.3492556480341591,
+      "CUDA_peak_MiB": 79.099609375
+    },
+    "phase2": {
+      "forward_backward_seconds": [
+        0.0994200769928284,
+        0.20045518496772274,
+        0.09963474003598094
+      ],
+      "median_seconds": 0.09963474003598094,
+      "CUDA_peak_MiB": 51.97314453125
+    }
+  },
+  "policy_gradient_diagnostic": {
+    "objective": 1.65,
+    "policy_loss": -25.151787102072824,
+    "rate_advantage": 1.5,
+    "CD_advantage": 0.15,
+    "baseline_before": [
+      0.0,
+      0.0
+    ],
+    "gradient_pre_clip_L2": 5.489819526672363,
+    "clipped": true,
+    "gradients": {
+      "encoder": {
+        "score": {
+          "l2": 1.083970235712117,
+          "rms": 0.012690389286810416,
+          "elements": 7296
+        },
+        "rate": {
+          "l2": 1.6259553536630045,
+          "rms": 0.019035583931325817,
+          "elements": 7296
+        },
+        "CD": {
+          "l2": 0.1625955418193732,
+          "rms": 0.0019035584686807863,
+          "elements": 7296
+        },
+        "before_clip": {
+          "l2": 1.7885508628709794,
+          "rms": 0.02093914201821444,
+          "elements": 7296
+        },
+        "rate_CD_cosine": 1.0,
+        "after_clip": {
+          "l2": 0.3257940658801591,
+          "rms": 0.0038141762450108582,
+          "elements": 7296
+        },
+        "update_L2": 0.008389833970937434,
+        "relative_update": 0.0007406533425495211
+      },
+      "policy": {
+        "score": {
+          "l2": 3.1456357459501674,
+          "rms": 0.030246497557213148,
+          "elements": 10816
+        },
+        "rate": {
+          "l2": 4.718453609391599,
+          "rms": 0.04536974624414999,
+          "elements": 10816
+        },
+        "CD": {
+          "l2": 0.4718453871841374,
+          "rms": 0.004536974876770552,
+          "elements": 10816
+        },
+        "before_clip": {
+          "l2": 5.190298894733353,
+          "rms": 0.049906720141666853,
+          "elements": 10816
+        },
+        "rate_CD_cosine": 1.0,
+        "after_clip": {
+          "l2": 0.9454405756656019,
+          "rms": 0.009090774766015403,
+          "elements": 10816
+        },
+        "update_L2": 0.010382005939540327,
+        "relative_update": 0.0031769148162932768
+      }
+    }
+  },
+  "CPU_process_peak_RSS_MiB": 4972.37109375,
+  "notes": "Synthetic diagnostic cost .5/.001, NOT Actual data/performance; cached fixed topology, fresh learned features"
+}

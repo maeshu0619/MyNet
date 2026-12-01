@@ -1,0 +1,54 @@
+{
+  "config": {
+    "seed": 42,
+    "max_ratio": 0.002,
+    "family_limit": 128,
+    "lr": 0.0001,
+    "w_rate": 3.0,
+    "w_cd": 150.0,
+    "clip": 1.0,
+    "device": "cpu",
+    "inputs": [
+      "/data/maejima/data/ground/8i/longdress/longdress_vox10_1054.ply"
+    ],
+    "input_sha256": [
+      "2200ae6dbb25e697024291fe16e22c18090c384ad03250f1a33050389fe8815b"
+    ],
+    "condition": {
+      "voxel": 1.0,
+      "AE": 0,
+      "SR": 2
+    },
+    "codec_sha256": {
+      "sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"
+    },
+    "codec_device": "cuda"
+  },
+  "arguments": {
+    "test_route": 5,
+    "route5_mode": "infer",
+    "route5_input": [
+      "/data/maejima/data/ground/8i/longdress/longdress_vox10_1054.ply"
+    ],
+    "route5_output": "experiments/route5_phase2/unseen_inference",
+    "route5_steps": 0,
+    "route5_device": "cpu",
+    "route5_codec_device": "cuda",
+    "route5_sparse_python": "/home/maejima/miniconda3/envs/sparsepcgc/bin/python",
+    "route5_checkpoint": "experiments/route5_phase2/fast_smoke/inference.pth",
+    "route5_resume": null,
+    "route5_validation": null,
+    "route5_resolution": 1023.0,
+    "route5_pc_error": "/data/maejima/log/mynet_tools/pc_error_v0.13.4_release",
+    "route5_max_ratio": 0.006,
+    "route5_family_limit": 512,
+    "route5_lr": 0.0001,
+    "route5_rate_weight": 3.0,
+    "route5_cd_weight": 150.0,
+    "route5_clip": 1.0,
+    "route5_seed": 42
+  },
+  "trainable_parameters": 18112
+}

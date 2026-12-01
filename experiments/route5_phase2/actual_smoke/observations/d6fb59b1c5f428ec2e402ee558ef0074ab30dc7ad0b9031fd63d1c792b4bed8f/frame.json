@@ -1,0 +1,31 @@
+{
+  "identity": "d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f",
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "source_sha256": "a5d85c52753ef79676232597a6b55e6fa606817641fc224dd9141ab88bf30c42",
+  "grid": "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/observations/d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f/GT_grid.ply",
+  "actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/observations/d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/observations/d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 38672,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "bits": 39256,
+    "decoded_path": "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/observations/d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f/codec/decoded.ply",
+    "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/observations/d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f/codec/native.npz"
+  },
+  "stream_sha256": {
+    "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/observations/d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f/codec/occupancy.bin": "659dd9ebbca1b3e54a6119bbe6baa203fc82786bb306cb72a6908947ae21c5c0",
+    "/home/maejima/MasterEx/myNet/experiments/route5_phase2/actual_smoke/observations/d6fb59b1c5f428ec2e402ee558ef0074ab30dc7ad0b9031fd63d1c792b4bed8f/codec/geometry.side.bin": "c4111a7c8e1d04dbf1a3ff0a38a1c2b3c1bb15920dd9452c88d22f8763b04b8a"
+  }
+}

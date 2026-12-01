@@ -154,7 +154,7 @@ class SimpleRouteTests(unittest.TestCase):
             self.assertEqual(a.test_route, expected!=1)
             self.assertEqual(a.simple_route, expected==3)
         with self.assertRaises(argparse.ArgumentTypeError):
-            parse_training_route('5')
+            parse_training_route('6')
 
     def test_observations_preserve_full_cloud_and_feature_contract(self):
         with tempfile.TemporaryDirectory() as folder:

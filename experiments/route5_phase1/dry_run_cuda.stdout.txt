@@ -1,0 +1,149 @@
+Route5 Phase1: Encoder-only dry-run completed; policy/training/Actual performance NOT implemented.
+{
+  "route": 5,
+  "phase": 1,
+  "codec": "SparsePCGC",
+  "voxel_size": 1.0,
+  "AE": 0,
+  "SR": 2,
+  "policy_implemented": false,
+  "adjust_enabled": false,
+  "actual_encodes": 0,
+  "PSNR_evaluations": 0,
+  "training_steps": 0,
+  "diagnostic_optimizer_steps": 1,
+  "diagnostic_loss": 0.2535041570663452,
+  "compression_target_percent": -10.0,
+  "compression_target_achieved": false,
+  "compression_performance_measured": false,
+  "parameters": 7296,
+  "trainable_parameters": 7296,
+  "learned_blocks": [
+    "stem",
+    "upward",
+    "fusion"
+  ],
+  "module_instances": 13,
+  "batch_ids": [
+    0
+  ],
+  "level_counts": [
+    [
+      411,
+      64,
+      8,
+      1,
+      1
+    ]
+  ],
+  "level_feature_shapes": [
+    [
+      411,
+      32
+    ],
+    [
+      64,
+      32
+    ],
+    [
+      8,
+      32
+    ],
+    [
+      1,
+      32
+    ],
+    [
+      1,
+      32
+    ]
+  ],
+  "global_shape": [
+    1,
+    5,
+    32
+  ],
+  "warm_forward_seconds": [
+    0.21311222697841004,
+    0.21311457100091502,
+    0.21310971200000495
+  ],
+  "median_forward_seconds": 0.21311222697841004,
+  "CPU_process_peak_RSS_MiB": 4985.13671875,
+  "CUDA_peak_allocated_MiB": 3.63525390625,
+  "gradients": {
+    "stem.0.weight": {
+      "l2": 4.823341369628906,
+      "rms": 0.11100614815950394,
+      "update_l2": 0.0403980053961277,
+      "relative_update": 0.01242394931614399
+    },
+    "stem.0.bias": {
+      "l2": 1.012172818183899,
+      "rms": 0.17892855405807495,
+      "update_l2": 0.005656858906149864,
+      "relative_update": 0.012858306057751179
+    },
+    "stem.2.weight": {
+      "l2": 0.32360273599624634,
+      "rms": 0.05720542371273041,
+      "update_l2": 0.0056569078005850315,
+      "relative_update": 0.0010000094771385193
+    },
+    "stem.2.bias": {
+      "l2": 0.32236945629119873,
+      "rms": 0.05698740854859352,
+      "update_l2": 0.005656821187585592,
+      "relative_update": 5656821248.0
+    },
+    "upward.0.weight": {
+      "l2": 2.061018228530884,
+      "rms": 0.04554249718785286,
+      "update_l2": 0.04525436833500862,
+      "relative_update": 0.013990283012390137
+    },
+    "upward.0.bias": {
+      "l2": 0.2992132902145386,
+      "rms": 0.05289393663406372,
+      "update_l2": 0.005656851921230555,
+      "relative_update": 0.015770198777318
+    },
+    "upward.2.weight": {
+      "l2": 0.12662824988365173,
+      "rms": 0.022384924814105034,
+      "update_l2": 0.005656897556036711,
+      "relative_update": 0.0010000077309086919
+    },
+    "upward.2.bias": {
+      "l2": 0.17142195999622345,
+      "rms": 0.030303407460451126,
+      "update_l2": 0.005656844470649958,
+      "relative_update": 5656844288.0
+    },
+    "fusion.0.weight": {
+      "l2": 4.340290546417236,
+      "rms": 0.07830837368965149,
+      "update_l2": 0.055425457656383514,
+      "relative_update": 0.016853448003530502
+    },
+    "fusion.0.bias": {
+      "l2": 0.38049328327178955,
+      "rms": 0.06726234406232834,
+      "update_l2": 0.005656852852553129,
+      "relative_update": 0.01715599000453949
+    },
+    "fusion.2.weight": {
+      "l2": 0.2567802369594574,
+      "rms": 0.04539276286959648,
+      "update_l2": 0.0056569394655525684,
+      "relative_update": 0.001000015065073967
+    },
+    "fusion.2.bias": {
+      "l2": 0.2315780520439148,
+      "rms": 0.040937602519989014,
+      "update_l2": 0.005656848661601543,
+      "relative_update": 5656848896.0
+    }
+  },
+  "notes": "One temporary diagnostic head/update; no editing, codec, reward or saved model"
+}

@@ -1,0 +1,30 @@
+{
+  "reviewed": "2026-12-01",
+  "direct_external_code_copies": false,
+  "sources": [
+    {
+      "repo": "NJUVISION/SparsePCGC",
+      "source": "https://github.com/NJUVISION/SparsePCGC/blob/main/models/model.py",
+      "license": "MIT",
+      "reuse": "Native floor pooling/recorded SOPA contracts; unchanged installed implementation"
+    },
+    {
+      "repo": "octree-nn/ocnn-pytorch",
+      "source": "https://github.com/octree-nn/ocnn-pytorch/blob/master/ocnn/octree/octree.py",
+      "license": "MIT",
+      "reuse": "Parent/8-child/neighbor design reference; no library/code transplant"
+    },
+    {
+      "repo": "3dpcc/PCGFormer",
+      "source": "https://github.com/3dpcc/PCGFormer/blob/main/transformer_pos.py",
+      "license": "unverified",
+      "reuse": "Reviewed local attention/dependencies; no transplant"
+    },
+    {
+      "repo": "zb12138/OctAttention",
+      "source": "https://github.com/zb12138/OctAttention/blob/master/Octree.py",
+      "license": "Apache-2.0",
+      "reuse": "Ancestor occupancy reference only; no probability/Transformer transplant"
+    }
+  ]
+}

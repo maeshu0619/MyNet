@@ -1,0 +1,8 @@
+/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/functional.py:1069: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.cartesian_prod(tensors)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File "experiments/route5_phase1/native_pool_check.py", line 47, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_phase1/native_pool_check.py", line 33, in main
+    assert {tuple(v)for v in low.C.cpu().tolist()}=={tuple(v)for v in h.levels[2].coordinates.tolist()}, ('fixture',i,'native',low.C[:5].cpu().tolist(),'expected',h.levels[2].coordinates[:5].tolist())
+AssertionError: ('fixture', 2, 'native', [[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 0, 0]], 'expected', [[3, 0, 0, 0], [7, 0, 0, 0], [7, 1, 0, 0]])

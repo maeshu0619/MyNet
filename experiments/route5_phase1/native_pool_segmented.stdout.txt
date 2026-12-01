@@ -1,0 +1,1 @@
+PASS native floor-pooling X0..X4; three fixtures, zero Actual encodes

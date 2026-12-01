@@ -1,0 +1,22 @@
+/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/functional.py:1069: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at  ../aten/src/ATen/native/TensorShape.cpp:2157.)
+  return _VF.cartesian_prod(tensors)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File "experiments/route5_phase1/native_pool_check.py", line 68, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_phase1/native_pool_check.py", line 42, in main
+    a=encoder(featured);b=encoder(featured.C,featured.F)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/myNet/models/modules/hierarchical_sparse_encoder.py", line 80, in forward
+    hierarchy = build_hierarchy(coordinates, self.max_level)
+  File "/home/maejima/MasterEx/myNet/models/utils/pointcloud/hierarchical_occupancy.py", line 84, in build_hierarchy
+    current, inverse = torch.unique(coordinates, dim=0, sorted=True, return_inverse=True)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/_jit_internal.py", line 420, in fn
+    return if_true(*args, **kwargs)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/_jit_internal.py", line 422, in fn
+    return if_false(*args, **kwargs)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/functional.py", line 831, in _return_inverse
+    output, inverse_indices, _ = _unique_impl(input, sorted, return_inverse, return_counts, dim)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/functional.py", line 727, in _unique_impl
+    output, inverse_indices, counts = _VF.unique_dim(
+RuntimeError: merge_sort: failed to synchronize: cudaErrorIllegalAddress: an illegal memory access was encountered

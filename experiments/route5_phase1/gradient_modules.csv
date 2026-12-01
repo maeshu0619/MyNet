@@ -1,0 +1,4 @@
+﻿module,parameters,gradient_L2,gradient_RMS,update_L2,relative_parameter_update,signal
+stem,1984,4.946169286378691,0.11104477856945032,0.04156932667418099,0.006356537648974515,"temporary diagnostic head MSE, NOT Actual compression gradient"
+upward,2144,2.0918617438981797,0.04517733278087997,0.04630335506408202,0.007094939207830521,"temporary diagnostic head MSE, NOT Actual compression gradient"
+fusion,3168,4.367354267121568,0.07759358819408753,0.056284651610412094,0.008590915816222844,"temporary diagnostic head MSE, NOT Actual compression gradient"

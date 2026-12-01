@@ -1,0 +1,15 @@
+{
+  "initial_commit": "56067a7b30168570463ed317a031f74fdd95a94f",
+  "protected_files": 266,
+  "intentional_modified_shared_files": [
+    "/home/maejima/MasterEx/myNet/train.py",
+    "/home/maejima/MasterEx/myNet/models/network.py",
+    "/home/maejima/MasterEx/myNet/models/utils/config/args.py",
+    "/home/maejima/MasterEx/myNet/models/utils/config/training_route.py"
+  ],
+  "unexpected_modified_files": [],
+  "unchanged_protected_files": 262,
+  "legacy_Network_class_AST_identical": true,
+  "old_synthetic_report_manifest_unchanged": true,
+  "checkpoint_and_codec_source_hashes_unchanged": true
+}

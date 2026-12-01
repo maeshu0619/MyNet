@@ -1,0 +1,88 @@
+{
+  "device": "cuda",
+  "cases": [
+    {
+      "fixture": 0,
+      "counts": [
+        [
+          512,
+          64,
+          8,
+          1,
+          1
+        ]
+      ],
+      "batch_ids": [
+        0
+      ],
+      "native_saved_counts": [
+        [
+          512,
+          64
+        ]
+      ],
+      "X0_X1_X2_X3_X4_equal": true
+    },
+    {
+      "fixture": 1,
+      "counts": [
+        [
+          252,
+          239,
+          146,
+          27,
+          8
+        ]
+      ],
+      "batch_ids": [
+        0
+      ],
+      "native_saved_counts": [
+        [
+          252,
+          239
+        ]
+      ],
+      "X0_X1_X2_X3_X4_equal": true
+    },
+    {
+      "fixture": 2,
+      "counts": [
+        [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "batch_ids": [
+        3,
+        7
+      ],
+      "native_saved_counts": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "X0_X1_X2_X3_X4_equal": true
+    }
+  ],
+  "Actual_encodes": 0,
+  "Actual_decodes": 0,
+  "native_function": "SparsePCGC/test/coder.py:LossyCoderDense.downscale",
+  "weights_loaded": false,
+  "batching_contract": "Native one cloud/batch0 per call; Route5 preserves external batch ids and matches per-cloud Native outputs"
+}

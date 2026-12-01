@@ -1,0 +1,28 @@
+[
+  {
+    "all_initial_parameters_and_buffers_equal": true,
+    "legacy_prune_where_gradients_and_Adam_update_equal": true,
+    "prune_where_gradient_l2": 5.906877517700195,
+    "scope": "Exact full initial state, isolated Where head update, zero edit; not Actual/full training convergence",
+    "route": 1
+  },
+  {
+    "all_initial_parameters_and_buffers_equal": true,
+    "legacy_prune_where_gradients_and_Adam_update_equal": true,
+    "prune_where_gradient_l2": 5.906877517700195,
+    "scope": "Exact full initial state, isolated Where head update, zero edit; not Actual/full training convergence",
+    "route": 2
+  },
+  {
+    "all_initial_parameters_and_buffers_equal": true,
+    "scope": "Exact full initial state, isolated Where head update, zero edit; not Actual/full training convergence",
+    "route": 3
+  },
+  {
+    "all_initial_parameters_and_buffers_equal": true,
+    "legacy_prune_where_gradients_and_Adam_update_equal": true,
+    "prune_where_gradient_l2": 5.906877517700195,
+    "scope": "Exact full initial state, isolated Where head update, zero edit; not Actual/full training convergence",
+    "route": 4
+  }
+]

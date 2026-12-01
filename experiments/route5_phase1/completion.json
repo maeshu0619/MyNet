@@ -1,0 +1,19 @@
+{
+  "route": 5,
+  "phase": 1,
+  "encoder_foundation_ready": true,
+  "policy_implemented": false,
+  "actual_encodes": 0,
+  "actual_decodes": 0,
+  "PSNR_evaluations": 0,
+  "full_training_steps": 0,
+  "tests_passed": 52,
+  "real_Minkowski_C_F_and_Native_pooling": true,
+  "real_native_context_CPU_CUDA_gradients_and_updates": true,
+  "legacy_configuration_and_initial_state_preserved": true,
+  "legacy_full_training_rerun": false,
+  "compression_target_percent": -10.0,
+  "compression_target_measured": false,
+  "compression_target_achieved": false,
+  "notes": "Temporary diagnostic MSE head/optimizer only. Phase2 not implemented."
+}

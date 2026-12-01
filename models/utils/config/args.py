@@ -26,7 +26,7 @@ method_com = "SparsePCGC"
 # method_com = "G-PCC"
 method_name = "Mine"
 
-# 1: 従来False、2: 従来True、3: 簡素化Network、4: 旧checkpointのgrid推論専用。
+# 1: 従来False、2: 従来True、3: 簡素化Network、4: 旧checkpointのgrid推論専用、5: Encoder Phase1のみ。
 # CLIのTrue/Falseも2/1の別名として引き続き使用できる。
 test_route = 1
 
@@ -3619,7 +3619,7 @@ def parse_pugan_args(parser, file_day, file_time):
     parser.add_argument('--sparsepcgc_matched_frame_repeats', default=2, type=int, choices=[1, 2], help='train_fixed_episode_frames=0の診断時だけSparsePCGC ana_den6学習を同一frameの2-viewへ拡張する。固定Episodeでは指定値によらず各frameを1回処理する')
     from .training_route import parse_training_route
     parser.add_argument('--test_route', default=parse_training_route(test_route), type=parse_training_route,
-                        help='1: 従来False、2: 従来True、3: 簡素化方策、4: Route1 checkpointの量子化後grid推論・評価専用。False/Trueは1/2')
+                        help='1: 従来False、2: 従来True、3: 簡素化方策、4: frozen grid推論、5: 階層Encoder Phase1 dry-runのみ。False/Trueは1/2')
     parser.add_argument('--route4_model_date','--model-date','--model_date',dest='route4_model_date',default=route4_model_date)
     parser.add_argument('--route4_model_time','--model-time','--model_time',dest='route4_model_time',default=route4_model_time)
     parser.add_argument('--route4_model_name','--model-name','--model_name',dest='route4_model_name',default=route4_model_name,help='Route4で使用する保存名。42または42.pthなど')
@@ -3913,6 +3913,9 @@ def parse_pugan_args(parser, file_day, file_time):
     args = parser.parse_args()
     from .training_route import normalize_training_route
     normalize_training_route(args)
+    if args.training_route == 5:
+        from .training_route import configure_hierarchical_route
+        return configure_hierarchical_route(args)
     args.train_all_datasets = bool(getattr(args, "train_all_datasets", False))
     raw_all_dataset_names = str(
         getattr(args, "train_all_dataset_names", "8i,MVUB,UVG")

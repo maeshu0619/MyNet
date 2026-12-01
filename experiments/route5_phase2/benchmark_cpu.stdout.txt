@@ -1,0 +1,1 @@
+cpu {'phase1': {'forward_backward_seconds': [0.07324807101394981, 0.06469518202356994, 0.06702298700110987], 'median_seconds': 0.06702298700110987, 'CUDA_peak_MiB': None}, 'phase2': {'forward_backward_seconds': [0.03918413497740403, 0.045435470005031675, 0.044376914971508086], 'median_seconds': 0.044376914971508086, 'CUDA_peak_MiB': None}}

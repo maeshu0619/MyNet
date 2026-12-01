@@ -1,0 +1,13 @@
+{
+  "input_points": 8192,
+  "output_bitwise_equal": true,
+  "forward_seconds": [
+    0.03830075601581484,
+    0.03819772100541741,
+    0.039515768992714584,
+    0.03642016800586134,
+    0.03465261100791395
+  ],
+  "median_seconds": 0.03819772100541741,
+  "scope": "Learned feature computation with verified prebuilt integer GT graph; graph construction excluded; embeddings always recomputed"
+}

@@ -1,0 +1,5 @@
+﻿mode,device,input_points,median_seconds,encoder_parameters,encoder_trainable_parameters,process_peak_RSS_MiB,CUDA_peak_torch_allocated_MiB,scope
+legacy,cpu,8192,0.10083843499887735,432096,0,511.8984375,,"Route1 node-feature adapter + 40ch structural extractor, uncached. Final policy-guidance append mocked out in this benchmark process; existing coarse sampling retained. NOT whole Route1 inference/Step."
+route5,cpu,8192,0.07733123301295564,7296,7296,351.12109375,,"Full occupied X0..X4 with exact 26-neighbor graphs; no sampling, native context absent, policy/codec absent."
+legacy,cuda,8192,0.13000303803710267,432096,0,5443.0703125,31.5830078125,"Route1 node-feature adapter + 40ch structural extractor, uncached. Final policy-guidance append mocked out in this benchmark process; existing coarse sampling retained. NOT whole Route1 inference/Step."
+route5,cuda,8192,0.20588443201268092,7296,7296,4974.63671875,59.25390625,"Full occupied X0..X4 with exact 26-neighbor graphs; no sampling, native context absent, policy/codec absent."

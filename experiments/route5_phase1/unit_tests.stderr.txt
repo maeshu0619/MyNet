@@ -1,0 +1,20 @@
+test_aliases_and_explicit_route_dispatch (tests.test_route5_phase1.Route5Tests) ... ok
+test_batch_independence (tests.test_route5_phase1.Route5Tests) ... ok
+test_duplicate_features_remain_aligned_and_differentiable (tests.test_route5_phase1.Route5Tests) ... ok
+test_exact_floor_batch_parents_slots_and_masks (tests.test_route5_phase1.Route5Tests) ... ok
+test_factory_does_not_construct_old_network (tests.test_route5_phase1.Route5Tests) ... /home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/faiss/loader.py:28: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  if LooseVersion(numpy.__version__) >= "1.19":
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/setuptools/_distutils/version.py:337: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+  other = LooseVersion(other)
+ok
+test_gradients_registration_and_actual_updates (tests.test_route5_phase1.Route5Tests) ... ok
+test_input_validation_and_key_overflow (tests.test_route5_phase1.Route5Tests) ... ok
+test_native_empty_children_cost_and_stale_context_rejection (tests.test_route5_phase1.Route5Tests) ... ok
+test_neighbors_are_exact_and_never_cross_batches (tests.test_route5_phase1.Route5Tests) ... ok
+test_plan_difference_is_structural_not_a_rate_estimate (tests.test_route5_phase1.Route5Tests) ... ok
+test_sparse_tensor_like_C_F_adapter (tests.test_route5_phase1.Route5Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.952s
+
+OK

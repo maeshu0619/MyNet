@@ -1,0 +1,20 @@
+{
+  "mode": "route5",
+  "device": "cuda",
+  "input_points": 8192,
+  "forward_seconds": [
+    0.21144410001579672,
+    0.21142719400813803,
+    0.21145912201609462,
+    0.21148264803923666,
+    0.21148992999223992
+  ],
+  "median_seconds": 0.21145912201609462,
+  "process_peak_RSS_MiB": 4975.48828125,
+  "CUDA_peak_torch_allocated_MiB": 59.25390625,
+  "CUDA_memory_note": "PyTorch allocated memory only, excludes other processes and non-Torch allocations",
+  "encoder_parameters": 7296,
+  "encoder_trainable_parameters": 7296,
+  "model_module_instances": 13,
+  "scope": "Full occupied X0..X4 with exact 26-neighbor graphs; no sampling, native context absent, policy/codec absent."
+}
