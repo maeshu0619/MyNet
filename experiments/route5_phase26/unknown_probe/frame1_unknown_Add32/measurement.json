@@ -1,0 +1,457 @@
+{
+  "case": "frame1_unknown_Add32",
+  "frame": 1,
+  "budget": 32,
+  "profile": "restored_unknown_Add",
+  "diagnostic_oracle": true,
+  "configured_Policy_probability": 0.0,
+  "reason": "Actions absent from current context-stratified menu",
+  "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+  "GT_bits": 38208,
+  "MINE_bits": 38360,
+  "rate_percent": 0.39782244556114676,
+  "CD": 4.084560616155969e-05,
+  "max_edit_distance": 1.0,
+  "objective": 1.1995941776076742,
+  "operations": {
+    "Add": 32,
+    "Prune": 0,
+    "Adjust": 0,
+    "requested_budget": 32,
+    "realized_charge": 32,
+    "selected_events": 32,
+    "menu_candidates": 16384,
+    "source_indices": [],
+    "add_coordinates": [
+      [
+        257,
+        494,
+        119
+      ],
+      [
+        243,
+        659,
+        144
+      ],
+      [
+        127,
+        227,
+        255
+      ],
+      [
+        280,
+        123,
+        177
+      ],
+      [
+        274,
+        596,
+        144
+      ],
+      [
+        80,
+        697,
+        240
+      ],
+      [
+        376,
+        722,
+        216
+      ],
+      [
+        263,
+        776,
+        272
+      ],
+      [
+        263,
+        338,
+        167
+      ],
+      [
+        320,
+        288,
+        167
+      ],
+      [
+        57,
+        16,
+        241
+      ],
+      [
+        242,
+        645,
+        144
+      ],
+      [
+        376,
+        702,
+        224
+      ],
+      [
+        282,
+        289,
+        159
+      ],
+      [
+        288,
+        682,
+        135
+      ],
+      [
+        353,
+        607,
+        271
+      ],
+      [
+        298,
+        693,
+        143
+      ],
+      [
+        111,
+        252,
+        200
+      ],
+      [
+        203,
+        704,
+        135
+      ],
+      [
+        234,
+        664,
+        144
+      ],
+      [
+        200,
+        706,
+        279
+      ],
+      [
+        361,
+        682,
+        272
+      ],
+      [
+        287,
+        863,
+        222
+      ],
+      [
+        336,
+        17,
+        245
+      ],
+      [
+        293,
+        389,
+        256
+      ],
+      [
+        376,
+        702,
+        227
+      ],
+      [
+        159,
+        368,
+        192
+      ],
+      [
+        341,
+        733,
+        255
+      ],
+      [
+        196,
+        590,
+        136
+      ],
+      [
+        328,
+        272,
+        200
+      ],
+      [
+        311,
+        132,
+        168
+      ],
+      [
+        248,
+        347,
+        195
+      ]
+    ],
+    "rejected_sampled_edits": 0,
+    "family_usage": {
+      "single_prune": {
+        "menu_events": 4096,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "X1_prune": {
+        "menu_events": 4096,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "X2_prune": {
+        "menu_events": 4096,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "axial_add": {
+        "menu_events": 4096,
+        "selected_events": 32,
+        "selected_voxel_charge": 32
+      }
+    }
+  },
+  "before_counts": [
+    [
+      783406,
+      215990,
+      56302,
+      14318,
+      3552
+    ]
+  ],
+  "after_counts": [
+    [
+      783438,
+      216022,
+      56333,
+      14349,
+      3559
+    ]
+  ],
+  "hierarchy_delta": [
+    {
+      "added": 32,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 32,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 31,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 31,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 7,
+      "removed": 0,
+      "mask_changes": 24
+    }
+  ],
+  "families": {
+    "single_prune": {
+      "menu_events": 4096,
+      "menu_charge": 4096,
+      "selected_events": 0,
+      "selected_voxel_charge": 0
+    },
+    "X1_prune": {
+      "menu_events": 4096,
+      "menu_charge": 14827,
+      "selected_events": 0,
+      "selected_voxel_charge": 0
+    },
+    "X2_prune": {
+      "menu_events": 4096,
+      "menu_charge": 56965,
+      "selected_events": 0,
+      "selected_voxel_charge": 0
+    },
+    "axial_add": {
+      "menu_events": 4096,
+      "menu_charge": 4096,
+      "selected_events": 32,
+      "selected_voxel_charge": 32
+    }
+  },
+  "actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase26/unknown_probe/frame1_unknown_Add32/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase26/unknown_probe/frame1_unknown_Add32/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 37776,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "bits": 38360,
+    "decoded_path": null,
+    "decoded": false,
+    "CUDA_peak_torch_allocated_MiB": 466.7509765625,
+    "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase26/unknown_probe/frame1_unknown_Add32/codec/native.npz"
+  },
+  "stream": {
+    "physical_bits": 38360,
+    "outer_header_bits": 256,
+    "side_bits": 584,
+    "coarsest_bits": 816,
+    "coarsest_points": 16,
+    "coarsest_set_sha256": "42ce73afc6acb6d0717798db74788ec91bdfb5c35072047a784a9a75c9952907",
+    "coarsest_bytes_sha256": "d78a66bf09a52ce7f10c8c646b55363293da0b8986f894f4860908e6a80f51bf",
+    "levels": [
+      {
+        "level": 0,
+        "X0_level": 2,
+        "physical_bits": 24904,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          6248,
+          3208,
+          4120,
+          2432,
+          2640,
+          1968,
+          2184,
+          1816
+        ],
+        "arithmetic_bits": 24616,
+        "integer_CDF_NLL": 24587.99545207418,
+        "coding_residual_bits": 28.00454792581877,
+        "block_sha256": "13f009b0a713ada7828f105444a2a2ffb3ff57878196fb62e5366c8796949cd3"
+      },
+      {
+        "level": 1,
+        "X0_level": 3,
+        "physical_bits": 7520,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          1744,
+          1016,
+          1192,
+          712,
+          800,
+          552,
+          648,
+          568
+        ],
+        "arithmetic_bits": 7232,
+        "integer_CDF_NLL": 7183.251515951781,
+        "coding_residual_bits": 48.748484048219325,
+        "block_sha256": "30c55812d9772b0191946c1a4607f6b30fc33a12947501856d7fd9bbe4e40f55"
+      },
+      {
+        "level": 2,
+        "X0_level": 4,
+        "physical_bits": 2416,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          520,
+          344,
+          320,
+          200,
+          264,
+          168,
+          144,
+          168
+        ],
+        "arithmetic_bits": 2128,
+        "integer_CDF_NLL": 2096.778192674449,
+        "coding_residual_bits": 31.2218073255508,
+        "block_sha256": "2cb5cbbe7b1853b2e6d1e030b4a479fa539fe6a63fc3126d7ff645d1822f3700"
+      },
+      {
+        "level": 3,
+        "X0_level": 5,
+        "physical_bits": 912,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          152,
+          120,
+          80,
+          80,
+          64,
+          40,
+          40,
+          48
+        ],
+        "arithmetic_bits": 624,
+        "integer_CDF_NLL": 584.7732596926002,
+        "coding_residual_bits": 39.22674030739984,
+        "block_sha256": "48ce7a21debd5e06122747c4f241b9d63b2e7d72ce50c0fe2ec1b54f525c90fd"
+      },
+      {
+        "level": 4,
+        "X0_level": 6,
+        "physical_bits": 552,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          40,
+          72,
+          32,
+          32,
+          24,
+          16,
+          24,
+          24
+        ],
+        "arithmetic_bits": 264,
+        "integer_CDF_NLL": 211.1569740857203,
+        "coding_residual_bits": 52.84302591427971,
+        "block_sha256": "90f615c362104bffce30f4798b4b6a91b6ac4a49a8b3e36c6f94b9941e7ac00b"
+      },
+      {
+        "level": 5,
+        "X0_level": 7,
+        "physical_bits": 400,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          24,
+          16,
+          16,
+          8,
+          16,
+          16,
+          8,
+          8
+        ],
+        "arithmetic_bits": 112,
+        "integer_CDF_NLL": 61.78643593985589,
+        "coding_residual_bits": 50.21356406014411,
+        "block_sha256": "2465e839d16e104c12ea9a53037ed20e9c7ff1b532b873091653d6edefa8b085"
+      }
+    ],
+    "total_integer_CDF_NLL": 34725.74183041859,
+    "total_arithmetic_bits": 34976,
+    "total_stage_header_bits": 1728
+  },
+  "context": {
+    "before_NLL": 34578.11823200543,
+    "after_NLL": 34725.741830418585,
+    "NLL_delta": 147.6235984131563,
+    "fixed_CDF_label_delta": 70.76270945737666,
+    "recomputed_context_delta": -27.860063366334114,
+    "unchanged_label_context_delta": -6.284655699740989,
+    "topology_delta": 104.72095232211562,
+    "changed_labels": 31,
+    "unchanged_labels_changed_CDF": 52732,
+    "new_symbols": 312,
+    "removed_symbols": 0,
+    "closure_error": 1.8758328224066645e-12,
+    "scope": "Integer-CDF NLL, not physical stream bits"
+  },
+  "seconds": 11.528588327986654,
+  "input_canonical": true,
+  "within_provisional_CD_ceiling": true
+}

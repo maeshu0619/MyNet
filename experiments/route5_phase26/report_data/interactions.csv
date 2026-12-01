@@ -1,0 +1,3 @@
+frame,joint_delta_bits,Add_only_delta_bits,Prune_only_delta_bits,interaction_bits,interaction_NLL
+0,-240,-160,-96,16,3.287259470700519
+1,-112,-48,-80,16,2.719029318606772

@@ -1,0 +1,370 @@
+{
+  "records": [
+    {
+      "frame": 0,
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "cap": 0.002,
+      "saved_checkpoint_cap": 0.002,
+      "Keep_probability": 0.052655302723631524,
+      "free_inference_budget": 0,
+      "free_inference_realized_charge": 0,
+      "exact_same_atomic_menu_across_caps": true,
+      "case_probabilities": [
+        {
+          "case": "frame0_K32_policy_conditional",
+          "budget": 32,
+          "budget_probability": 0.052624952806263635,
+          "ordered_log_probability": -123.25984364695653
+        },
+        {
+          "case": "frame0_K32_favourable_mix",
+          "budget": 32,
+          "budget_probability": 0.052624952806263635,
+          "ordered_log_probability": -115.35532919859584
+        },
+        {
+          "case": "frame0_K32_SR_control",
+          "budget": 32,
+          "budget_probability": 0.052624952806263635,
+          "ordered_log_probability": -107.74818384702547
+        },
+        {
+          "case": "frame0_K128_policy_conditional",
+          "budget": 128,
+          "budget_probability": 0.05263173472149571,
+          "ordered_log_probability": -267.269970244302
+        },
+        {
+          "case": "frame0_K128_favourable_mix",
+          "budget": 128,
+          "budget_probability": 0.05263173472149571,
+          "ordered_log_probability": -502.79959682381195
+        },
+        {
+          "case": "frame0_K128_SR_control",
+          "budget": 128,
+          "budget_probability": 0.05263173472149571,
+          "ordered_log_probability": -517.5410608767651
+        },
+        {
+          "case": "frame0_K512_policy_conditional",
+          "budget": 512,
+          "budget_probability": 0.05263859055570669,
+          "ordered_log_probability": -1115.0021695347716
+        },
+        {
+          "case": "frame0_K512_favourable_mix",
+          "budget": 512,
+          "budget_probability": 0.05263859055570669,
+          "ordered_log_probability": -2056.591742525588
+        },
+        {
+          "case": "frame0_K512_SR_control",
+          "budget": 512,
+          "budget_probability": 0.05263859055570669,
+          "ordered_log_probability": -1848.288619671079
+        },
+        {
+          "case": "frame0_K1024_policy_conditional",
+          "budget": 1024,
+          "budget_probability": 0.05264202358779998,
+          "ordered_log_probability": -2230.9377794685324
+        },
+        {
+          "case": "frame0_K1024_favourable_mix",
+          "budget": 1024,
+          "budget_probability": 0.05264202358779998,
+          "ordered_log_probability": -4208.559513613364
+        },
+        {
+          "case": "frame0_K1024_SR_control",
+          "budget": 1024,
+          "budget_probability": 0.05264202358779998,
+          "ordered_log_probability": -3648.079633026438
+        }
+      ],
+      "probability_scope": "Conditional on fixed GT and sampled menu. Ordered trajectories, not all improving plans."
+    },
+    {
+      "frame": 0,
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "cap": 0.006,
+      "saved_checkpoint_cap": 0.002,
+      "Keep_probability": 0.04764046886722239,
+      "free_inference_budget": 0,
+      "free_inference_realized_charge": 0,
+      "exact_same_atomic_menu_across_caps": true,
+      "case_probabilities": [
+        {
+          "case": "frame0_K32_policy_conditional",
+          "budget": 32,
+          "budget_probability": 0.04761096145802006,
+          "ordered_log_probability": -123.35996885104132
+        },
+        {
+          "case": "frame0_K32_favourable_mix",
+          "budget": 32,
+          "budget_probability": 0.04761096145802006,
+          "ordered_log_probability": -115.45549747746483
+        },
+        {
+          "case": "frame0_K32_SR_control",
+          "budget": 32,
+          "budget_probability": 0.04761096145802006,
+          "ordered_log_probability": -107.8482788750392
+        },
+        {
+          "case": "frame0_K128_policy_conditional",
+          "budget": 128,
+          "budget_probability": 0.04761630340458847,
+          "ordered_log_probability": -267.3700545287852
+        },
+        {
+          "case": "frame0_K128_favourable_mix",
+          "budget": 128,
+          "budget_probability": 0.04761630340458847,
+          "ordered_log_probability": -502.90037087197106
+        },
+        {
+          "case": "frame0_K128_SR_control",
+          "budget": 128,
+          "budget_probability": 0.04761630340458847,
+          "ordered_log_probability": -517.6416153216793
+        },
+        {
+          "case": "frame0_K512_policy_conditional",
+          "budget": 512,
+          "budget_probability": 0.04762170431662461,
+          "ordered_log_probability": -1115.102183311593
+        },
+        {
+          "case": "frame0_K512_favourable_mix",
+          "budget": 512,
+          "budget_probability": 0.04762170431662461,
+          "ordered_log_probability": -2056.6966167313917
+        },
+        {
+          "case": "frame0_K512_SR_control",
+          "budget": 512,
+          "budget_probability": 0.04762170431662461,
+          "ordered_log_probability": -1848.3906189697045
+        },
+        {
+          "case": "frame0_K1024_policy_conditional",
+          "budget": 1024,
+          "budget_probability": 0.047624409548616915,
+          "ordered_log_probability": -2231.039455112891
+        },
+        {
+          "case": "frame0_K1024_favourable_mix",
+          "budget": 1024,
+          "budget_probability": 0.047624409548616915,
+          "ordered_log_probability": -4208.670782607063
+        },
+        {
+          "case": "frame0_K1024_SR_control",
+          "budget": 1024,
+          "budget_probability": 0.047624409548616915,
+          "ordered_log_probability": -3648.1832863660234
+        }
+      ],
+      "probability_scope": "Conditional on fixed GT and sampled menu. Ordered trajectories, not all improving plans."
+    },
+    {
+      "frame": 1,
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+      "cap": 0.002,
+      "saved_checkpoint_cap": 0.002,
+      "Keep_probability": 0.052654768487009826,
+      "free_inference_budget": 0,
+      "free_inference_realized_charge": 0,
+      "exact_same_atomic_menu_across_caps": true,
+      "case_probabilities": [
+        {
+          "case": "frame1_K32_policy_conditional",
+          "budget": 32,
+          "budget_probability": 0.052625122915372066,
+          "ordered_log_probability": -92.6554215905198
+        },
+        {
+          "case": "frame1_K32_favourable_mix",
+          "budget": 32,
+          "budget_probability": 0.052625122915372066,
+          "ordered_log_probability": -167.7422324716497
+        },
+        {
+          "case": "frame1_K32_SR_control",
+          "budget": 32,
+          "budget_probability": 0.052625122915372066,
+          "ordered_log_probability": -137.64053626949493
+        },
+        {
+          "case": "frame1_K128_policy_conditional",
+          "budget": 128,
+          "budget_probability": 0.05263170447026272,
+          "ordered_log_probability": -358.8521003695308
+        },
+        {
+          "case": "frame1_K128_favourable_mix",
+          "budget": 128,
+          "budget_probability": 0.05263170447026272,
+          "ordered_log_probability": -569.5571335376563
+        },
+        {
+          "case": "frame1_K128_SR_control",
+          "budget": 128,
+          "budget_probability": 0.05263170447026272,
+          "ordered_log_probability": -487.67587448705086
+        },
+        {
+          "case": "frame1_K512_policy_conditional",
+          "budget": 512,
+          "budget_probability": 0.05263835523571783,
+          "ordered_log_probability": -1144.938003839556
+        },
+        {
+          "case": "frame1_K512_favourable_mix",
+          "budget": 512,
+          "budget_probability": 0.05263835523571783,
+          "ordered_log_probability": -2125.238531481422
+        },
+        {
+          "case": "frame1_K512_SR_control",
+          "budget": 512,
+          "budget_probability": 0.05263835523571783,
+          "ordered_log_probability": -1834.023517552739
+        },
+        {
+          "case": "frame1_K1024_policy_conditional",
+          "budget": 1024,
+          "budget_probability": 0.05264168544402355,
+          "ordered_log_probability": -2300.2266507663066
+        },
+        {
+          "case": "frame1_K1024_favourable_mix",
+          "budget": 1024,
+          "budget_probability": 0.05264168544402355,
+          "ordered_log_probability": -4093.120169284912
+        },
+        {
+          "case": "frame1_K1024_SR_control",
+          "budget": 1024,
+          "budget_probability": 0.05264168544402355,
+          "ordered_log_probability": -3589.064523013216
+        }
+      ],
+      "probability_scope": "Conditional on fixed GT and sampled menu. Ordered trajectories, not all improving plans."
+    },
+    {
+      "frame": 1,
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+      "cap": 0.006,
+      "saved_checkpoint_cap": 0.002,
+      "Keep_probability": 0.04763998734410821,
+      "free_inference_budget": 0,
+      "free_inference_realized_charge": 0,
+      "exact_same_atomic_menu_across_caps": true,
+      "case_probabilities": [
+        {
+          "case": "frame1_K32_policy_conditional",
+          "budget": 32,
+          "budget_probability": 0.04761117989043349,
+          "ordered_log_probability": -92.75544943618709
+        },
+        {
+          "case": "frame1_K32_favourable_mix",
+          "budget": 32,
+          "budget_probability": 0.04761117989043349,
+          "ordered_log_probability": -167.84261349064536
+        },
+        {
+          "case": "frame1_K32_SR_control",
+          "budget": 32,
+          "budget_probability": 0.04761117989043349,
+          "ordered_log_probability": -137.7408892884516
+        },
+        {
+          "case": "frame1_K128_policy_conditional",
+          "budget": 128,
+          "budget_probability": 0.047616364698334274,
+          "ordered_log_probability": -358.9522904548784
+        },
+        {
+          "case": "frame1_K128_favourable_mix",
+          "budget": 128,
+          "budget_probability": 0.047616364698334274,
+          "ordered_log_probability": -569.6579737639644
+        },
+        {
+          "case": "frame1_K128_SR_control",
+          "budget": 128,
+          "budget_probability": 0.047616364698334274,
+          "ordered_log_probability": -487.77641363777866
+        },
+        {
+          "case": "frame1_K512_policy_conditional",
+          "budget": 512,
+          "budget_probability": 0.0476216060418812,
+          "ordered_log_probability": -1145.0380455222378
+        },
+        {
+          "case": "frame1_K512_favourable_mix",
+          "budget": 512,
+          "budget_probability": 0.0476216060418812,
+          "ordered_log_probability": -2125.343036271785
+        },
+        {
+          "case": "frame1_K512_SR_control",
+          "budget": 512,
+          "budget_probability": 0.0476216060418812,
+          "ordered_log_probability": -1834.1258843241476
+        },
+        {
+          "case": "frame1_K1024_policy_conditional",
+          "budget": 1024,
+          "budget_probability": 0.04762423067787476,
+          "ordered_log_probability": -2300.326930550531
+        },
+        {
+          "case": "frame1_K1024_favourable_mix",
+          "budget": 1024,
+          "budget_probability": 0.04762423067787476,
+          "ordered_log_probability": -4093.231650039661
+        },
+        {
+          "case": "frame1_K1024_SR_control",
+          "budget": 1024,
+          "budget_probability": 0.04762423067787476,
+          "ordered_log_probability": -3589.1687459673126
+        }
+      ],
+      "probability_scope": "Conditional on fixed GT and sampled menu. Ordered trajectories, not all improving plans."
+    },
+    {
+      "frame": 2,
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1053.ply",
+      "cap": 0.002,
+      "saved_checkpoint_cap": 0.002,
+      "Keep_probability": 0.05265518546143646,
+      "free_inference_budget": 0,
+      "free_inference_realized_charge": 0,
+      "exact_same_atomic_menu_across_caps": true,
+      "case_probabilities": [],
+      "probability_scope": "Conditional on fixed GT and sampled menu. Ordered trajectories, not all improving plans."
+    },
+    {
+      "frame": 2,
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1053.ply",
+      "cap": 0.006,
+      "saved_checkpoint_cap": 0.002,
+      "Keep_probability": 0.04764036288636565,
+      "free_inference_budget": 0,
+      "free_inference_realized_charge": 0,
+      "exact_same_atomic_menu_across_caps": true,
+      "case_probabilities": [],
+      "probability_scope": "Conditional on fixed GT and sampled menu. Ordered trajectories, not all improving plans."
+    }
+  ],
+  "new_encodes": 0,
+  "training_steps": 0
+}

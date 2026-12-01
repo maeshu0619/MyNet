@@ -1,0 +1,10 @@
+{
+  "new_encodes": 0,
+  "new_decodes": 1,
+  "decoded_X2_sha256": "9e91783cece708c5cb6274cb190733e8996d9c7afc72f8919986ffe829afd9d3",
+  "input_stream_sha256": {
+    "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame0_K1024_favourable_mix/codec/occupancy.bin": "3f44896da824649171c28a1162aa0041ae1dc9f833a44c6e9ed387b1201b89fd",
+    "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame0_K1024_favourable_mix/codec/geometry.side.bin": "ee3a06a85e383256707fbcdec7cceecbc6c48a787c387a27e7e539646009ec65"
+  },
+  "decoded_points": 774977
+}

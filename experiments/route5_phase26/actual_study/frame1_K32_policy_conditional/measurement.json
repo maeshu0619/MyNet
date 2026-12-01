@@ -1,0 +1,343 @@
+{
+  "case": "frame1_K32_policy_conditional",
+  "frame": 1,
+  "budget": 32,
+  "profile": "policy_conditional",
+  "diagnostic_oracle": false,
+  "policy_scope": "Fixed-budget conditional Actor",
+  "configured_budget_probability": 0.04761117989043349,
+  "ordered_policy_log_probability": -92.75544943618709,
+  "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+  "GT_bits": 38208,
+  "MINE_bits": 38216,
+  "rate_percent": 0.02093802345057849,
+  "CD": 4.467683368334726e-05,
+  "max_edit_distance": 1.4142135623730951,
+  "objective": 0.06951559540423756,
+  "operations": {
+    "Add": 3,
+    "Prune": 29,
+    "Adjust": 0,
+    "requested_budget": 32,
+    "realized_charge": 32,
+    "selected_events": 12,
+    "menu_candidates": 2022,
+    "source_indices": [
+      17455,
+      35532,
+      35535,
+      35538,
+      35541,
+      98721,
+      98724,
+      98725,
+      98727,
+      98731,
+      101166,
+      101167,
+      101169,
+      101172,
+      103684,
+      103687,
+      106118,
+      530979,
+      531972,
+      634761,
+      635158,
+      635159,
+      635178,
+      635179,
+      638938,
+      638939,
+      638958,
+      638959,
+      681004
+    ],
+    "add_coordinates": [
+      [
+        344,
+        667,
+        207
+      ],
+      [
+        83,
+        647,
+        304
+      ],
+      [
+        258,
+        933,
+        228
+      ]
+    ],
+    "rejected_sampled_edits": 0,
+    "family_usage": {
+      "single_prune": {
+        "menu_events": 512,
+        "selected_events": 3,
+        "selected_voxel_charge": 3
+      },
+      "X1_prune": {
+        "menu_events": 512,
+        "selected_events": 3,
+        "selected_voxel_charge": 9
+      },
+      "X2_prune": {
+        "menu_events": 512,
+        "selected_events": 3,
+        "selected_voxel_charge": 17
+      },
+      "axial_add": {
+        "menu_events": 486,
+        "selected_events": 3,
+        "selected_voxel_charge": 3
+      }
+    }
+  },
+  "before_counts": [
+    [
+      783406,
+      215990,
+      56302,
+      14318,
+      3552
+    ]
+  ],
+  "after_counts": [
+    [
+      783380,
+      215984,
+      56302,
+      14318,
+      3552
+    ]
+  ],
+  "hierarchy_delta": [
+    {
+      "added": 3,
+      "removed": 29,
+      "mask_changes": 0
+    },
+    {
+      "added": 3,
+      "removed": 9,
+      "mask_changes": 3
+    },
+    {
+      "added": 3,
+      "removed": 3,
+      "mask_changes": 3
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 6
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    }
+  ],
+  "families": {
+    "single_prune": {
+      "menu_events": 512,
+      "menu_charge": 512,
+      "selected_events": 3,
+      "selected_voxel_charge": 3
+    },
+    "X1_prune": {
+      "menu_events": 512,
+      "menu_charge": 1840,
+      "selected_events": 3,
+      "selected_voxel_charge": 9
+    },
+    "X2_prune": {
+      "menu_events": 512,
+      "menu_charge": 4166,
+      "selected_events": 3,
+      "selected_voxel_charge": 17
+    },
+    "axial_add": {
+      "menu_events": 486,
+      "menu_charge": 486,
+      "selected_events": 3,
+      "selected_voxel_charge": 3
+    }
+  },
+  "actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame1_K32_policy_conditional/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame1_K32_policy_conditional/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 37632,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "bits": 38216,
+    "decoded_path": null,
+    "decoded": false,
+    "CUDA_peak_torch_allocated_MiB": 463.9345703125,
+    "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame1_K32_policy_conditional/codec/native.npz"
+  },
+  "stream": {
+    "physical_bits": 38216,
+    "outer_header_bits": 256,
+    "side_bits": 584,
+    "coarsest_bits": 816,
+    "coarsest_points": 16,
+    "coarsest_set_sha256": "42ce73afc6acb6d0717798db74788ec91bdfb5c35072047a784a9a75c9952907",
+    "coarsest_bytes_sha256": "117f7da31274f6269b365cbb587c40bd87040d907ef7774c45d7efd260e7e47e",
+    "levels": [
+      {
+        "level": 0,
+        "X0_level": 2,
+        "physical_bits": 24880,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          6256,
+          3208,
+          4104,
+          2432,
+          2648,
+          1952,
+          2176,
+          1816
+        ],
+        "arithmetic_bits": 24592,
+        "integer_CDF_NLL": 24548.83805971311,
+        "coding_residual_bits": 43.16194028688915,
+        "block_sha256": "feacbfb6afeacb9e7d9ef76b4c3d64b9e498f81f9bf7edd953658183a8786e10"
+      },
+      {
+        "level": 1,
+        "X0_level": 3,
+        "physical_bits": 7408,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          1728,
+          1000,
+          1176,
+          696,
+          800,
+          528,
+          632,
+          560
+        ],
+        "arithmetic_bits": 7120,
+        "integer_CDF_NLL": 7085.596647093205,
+        "coding_residual_bits": 34.40335290679468,
+        "block_sha256": "bfa6a8a2feb01921e6c4a6f996506c43a318611d295eee44a2decba3068f1020"
+      },
+      {
+        "level": 2,
+        "X0_level": 4,
+        "physical_bits": 2416,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          520,
+          336,
+          320,
+          200,
+          264,
+          168,
+          152,
+          168
+        ],
+        "arithmetic_bits": 2128,
+        "integer_CDF_NLL": 2088.3897309127838,
+        "coding_residual_bits": 39.61026908721624,
+        "block_sha256": "17501be0f72ebcc32f35506d15d1feb6ee6e2a64d4e4d5c90ae5d8b2d4696f99"
+      },
+      {
+        "level": 3,
+        "X0_level": 5,
+        "physical_bits": 904,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          152,
+          120,
+          80,
+          80,
+          64,
+          40,
+          32,
+          48
+        ],
+        "arithmetic_bits": 616,
+        "integer_CDF_NLL": 585.0558071012558,
+        "coding_residual_bits": 30.944192898744177,
+        "block_sha256": "360dcac071a5be4667e16ac99ae28c8efcb1093cbccb44b7f73b953df3e94f19"
+      },
+      {
+        "level": 4,
+        "X0_level": 6,
+        "physical_bits": 552,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          40,
+          72,
+          32,
+          32,
+          24,
+          16,
+          24,
+          24
+        ],
+        "arithmetic_bits": 264,
+        "integer_CDF_NLL": 211.1569740857203,
+        "coding_residual_bits": 52.84302591427971,
+        "block_sha256": "90f615c362104bffce30f4798b4b6a91b6ac4a49a8b3e36c6f94b9941e7ac00b"
+      },
+      {
+        "level": 5,
+        "X0_level": 7,
+        "physical_bits": 400,
+        "header_bits": 288,
+        "arithmetic_stage_bits": [
+          24,
+          16,
+          16,
+          8,
+          16,
+          16,
+          8,
+          8
+        ],
+        "arithmetic_bits": 112,
+        "integer_CDF_NLL": 61.78643593985589,
+        "coding_residual_bits": 50.21356406014411,
+        "block_sha256": "2465e839d16e104c12ea9a53037ed20e9c7ff1b532b873091653d6edefa8b085"
+      }
+    ],
+    "total_integer_CDF_NLL": 34580.82365484594,
+    "total_arithmetic_bits": 34832,
+    "total_stage_header_bits": 1728
+  },
+  "context": {
+    "before_NLL": 34578.11823200543,
+    "after_NLL": 34580.82365484593,
+    "NLL_delta": 2.705422840503161,
+    "fixed_CDF_label_delta": -5.942343555798853,
+    "recomputed_context_delta": 8.647766396295616,
+    "unchanged_label_context_delta": 8.647766396295616,
+    "topology_delta": 0.0,
+    "changed_labels": 6,
+    "unchanged_labels_changed_CDF": 2086,
+    "new_symbols": 0,
+    "removed_symbols": 0,
+    "closure_error": 6.398437335519702e-12,
+    "scope": "Integer-CDF NLL, not physical stream bits"
+  },
+  "seconds": 11.293092894018628,
+  "input_canonical": true,
+  "within_provisional_CD_ceiling": true
+}

@@ -1,0 +1,255 @@
+Route5 Phase2.6: 大幅改善の実現可能性検証
+2026-12-02。HEAD c581d290dcd97b81f96317282c2b1fd89a8b3100。
+開始時のPhase2.5 staged変更を保持。既存Network/Codec/損失/checkpoint/logは変更していない。
+
+結論
+−8 bitは3種類の入力順序で再現し、Codecによる復号集合も順序に依存しなかった。
+ただしSOPA整数CDF NLLの改善は−.549655 bitで、物理−8 bitの大部分はbyte丸め・
+終端等を含む符号化残差の変化である。改善は実在するが極めて小さい。
+予算1024の診断Oracleではlongdress−.611372%、loot−.293132%まで改善した。
+同じ予算の現在Policyサンプルは+.611372%、+.816583%へ悪化した。
+有効なPlanは存在し、選択の問題もある。しかし有限Oracleでも−10%には遠く、
+有望4 Planは全て同条件復号D1/D2が低下した。BD-rateは多点未測定のため断定しない。
+Phase3の長期訓練には進まず、追加学習は0 Stepで終了する。
+
+1. 実験範囲・回数・再利用
+
+AE=0/SR=2/Voxel Size=1、非負整数格子、同一原点・重複排除・物理stream形式。
+longdress1052: N0=775745、GT39256 bits。
+loot1001: N0=783406、GT38208 bits。
+既存GT bitstream・復号・Native観測・Phase2.5 multiscale inference checkpointを再利用。
+NetworkはEncoder7296+単一Policy10816、合計18112 parameters。重み更新なし。
+
+Actual新規encode36回=順序対照6+予算比較24+Add/Pruneアブレーション4+未観測Add2。
+順序対照6回は実decodeも実行。有望4 Planは保存済みstreamからdecodeのみ追加した。
+新規評価の全件はreport_data/actual_ledger.csv。既存cacheを新規Actualに数えない。
+Stage NLL・確率は実算術coderと同じ16bit整数CDF。物理bitsとは別の列に記録した。
+固定Validationは探索なしのlongdress1053。評価結果から係数・提案設定を調整しない。
+
+2. −8 bit成功例の入力順序・canonical対照
+
+Phase2.5の通常方策Add1/Prune3による同一MINE集合を使い、GT/MINE双方へ
+lexicographic canonical、reverse、shuffle(seed37)を同じ規則で適用して実encode/decode。
+点の集合・座標値・Voxel Sizeを変える処理はない。
+
+入力順序      | GT bits | MINE bits | 差 | NLL差[bit]   | GT/MINE各復号集合の順序対照差
+canonical     |39256    |39248      |−8  |−.549654838   |0 / 0
+reverse       |39256    |39248      |−8  |−.549654838   |0 / 0
+shuffle37     |39256    |39248      |−8  |−.549654838   |0 / 0
+
+「復号集合差0」は同じGTまたは同じMINEの入力順序間の比較であり、GT=MINEの意味ではない。
+最粗座標のbytes hashはGT/MINEそれぞれ3種類だが、座標集合hashは各1種類。
+全entropy level blockは同じ対象の入力順序間で完全一致した。
+
+canonical GT→MINEの物理内訳:
+ outer header        256→256 bits
+ 6階層のStage header 1728→1728
+ 最粗座標            624→624
+ wrapper/side        584→584
+ 算術payload         36064→36056（−8）
+ 整数CDF NLL         35817.3735163→35816.8238614（−.5496548）
+
+差は最初の符号化階層X2の第8Stage payloadだけ（1 byte短い）。他の階層のNLL・
+物理bytesは不変。header削減や最粗座標の数の減少ではない。
+payload差−NLL差=−7.450345 bitは、byte境界/終端/有限算術状態などの残差差であり、
+全てを純粋なpaddingだけと断定しない。実符号量は−8をそのまま記録し補正しない。
+丸めのないNLLでも改善は残るが、−10%級の根拠にはならない。
+この例について、順序安定性のために本訓練の入力処理を変更する必要は確認されなかった。
+試した3順序・この条件での結果であり、全hardware/全順序の普遍的保証ではない。
+
+3. 同じ候補集合・予算別の比較
+
+各frameで同じcontext-stratified menu(seed17、各Family上限512)を使う。
+予算はAdd/Pruneの実X0編集数。Prune bundleはイベント1個でも全削除点を課金する。
+Planの合成・重複/競合・bbox保護は既存execute_plan/ExecutableVoxelPlanBuilderを再利用。
+完成MINEはcanonical順でCodecへ渡す。GTもcanonicalなので順序規則を揃えている。
+
+3方式を事前定義:
+ P: 現在Policyをその編集予算に条件付け、合法softmaxからサンプル。通常の自由推論ではない。
+ D: 診断用混合。Add予算K/8を空X2のNative p>.5から、残りをp<.5のX2 Pruneと
+    単点Pruneから一様抽出。完成PlanをActual評価し、固定CDF gainをActualとみなさない。
+ S: SR数調整の対照。K/16の既存X2内Addと、X2集合を動的に保持する単点/X1 Prune。
+    実合成後にX2集合不変を検査。これは学習済みActorの選択ではない。
+
+全24 Planは同予算を完全実現し、操作棄却なし。各profileのseedは共通917。
+予算間で全編集が厳密な包含関係になる保証はないため、budgetだけの純粋因果効果とはしない。
+
+Frame      | K    | P: R[%]   / CD        | D: R[%]   / CD        | S: R[%] / CD
+longdress  | 32   |−.020379 / .000042540 |−.020379 / .000048985 |0 / .000041251
+longdress  |128   |+.061137 / .000210122 |−.081516 / .000201100 |0 / .000167582
+longdress  |512   |+.366823 / .000903673 |−.244549 / .000826343 |0 / .000680660
+longdress  |1024  |+.611372 / .001762279 |−.611372 / .001587025 |0 / .001357500
+loot       | 32   |+.020938 / .000044677 |−.041876 / .000042124 |0 / .000040847
+loot       |128   |+.020938 / .000174879 |−.083752 / .000196580 |0 / .000165944
+loot       |512   |+.439698 / .000850160 |−.146566 / .000771032 |0 / .000667621
+loot       |1024  |+.816583 / .001691439 |−.293132 / .001557463 |0 / .001336565
+
+予算を増やすと診断方式Dでは改善したが、Policy Pでは逆に悪化した。
+Sでは全8件がbits不変で、N0/N1変更だけではrate改善にならなかった。
+Sの1024はAdd64/Prune960、Dの1024はAdd128/Prune896。より多く点を減らしたSが
+良いrateになっておらず、点数削減自体を成功指標にはできない。
+
+注意: 主実験の共通上限は既定値.006、checkpointに保存されている学習上限は.002。
+全4予算は両上限で選択可能。両上限の原子的menu/記述は完全一致を追加検査した。
+ただしAmount tokenの個数・特徴が変わるので条件付き確率は異なる。Actualを測った
+P列は診断上限.006でのサンプルである。.002の正しい確率はpolicy_audit/で別途再計算。
+これを保存設定そのままの通常推論の成功率と呼ばない。
+
+4. 最大改善と階層・Context分解
+
+longdress K1024 D: Add128/Prune896、39256→39016 bits（−.6113715101%）。
+ 編集CD=.00158702518、N0 775745→774977、N1 214535→214399、N2 55880→55850。
+ X2新設119/消滅149。X3/X4の占有集合は不変で、X3 child maskは266個変わった。
+ NLL差−229.52998 bits=固定CDF label差−742.85702+Context再計算+513.32704。
+
+loot K1024 D: Add128/Prune896、38208→38096 bits（−.2931323283%）。
+ 編集CD=.00155746268、N0 783406→782638、N1 215990→215875、N2 56302→56281。
+ X2新設121/消滅142。X3/X4集合不変、X3 child mask260個が変化。
+ NLL差−118.65363=固定CDF差−698.76434+Context再計算+580.11071。
+
+Contextの悪化が、元CDFだけから見たgainの約69.1%/83.0%を打ち消した。
+未変更labelでCDFが変わったsymbolは50792/51742個。個々の微小差の累積であり、
+全symbolが大幅に悪化したという意味ではない。
+この2 Planは符号化symbol集合の新設/消滅NLL差0で、X2上のlabel配置と周辺Contextが
+主な変更。上位の符号化格子集合を大きく作り替える探索ではなかった。
+−240/−112 physical bitsに対して−229.53/−118.65 NLLであり、大きいPlanの改善を
+全てbyte丸めだけの見かけとすることも誤り。
+
+一方longdress K32 Dは物理−8 bitsでもNLL+.70080 bitだった。
+1 byte程度のgainではNLL改善と符号量改善が一致しない例もあり、微小な成功の
+ランキング・学習信号を大きく評価しすぎないことが必要。
+
+5. Add/Pruneの非加法性
+
+上記K1024 Dを作った後、同じ選択位置でAddだけ/PruneだけをActual評価した。
+これらは診断アブレーションで、別々に最適化した行動の合成ではない。
+
+Frame | Add128のみ Δbits / CD | Prune896のみ Δbits / CD | Joint Δbits | 非加法性
+long  |−160 / .000164975     |−96 / .001421859         |−240         |+16 bits
+loot  | −48 / .000163362     |−80 / .001393913         |−112         |+16 bits
+
+非加法性=ΔB_joint−(ΔB_Add+ΔB_Prune)。正なので単純和より利益が小さい。
+整数CDF NLLの非加法性は+3.28726/+2.71903 bits。物理+16との差には丸め等も含む。
+今回、操作群間相互作用は存在したが、単独で有利な群を合体して符号量の符号が
+正へ反転したわけではない。最大の制約をこの相互作用だけに帰す根拠はない。
+
+6. CD閾値と復号品質
+
+前回と同じ暫定編集CD<=.001内の最良は、long Add128のみ−.407581%、
+loot K512 D −.146566%。この閾値は研究用診断値であり、公式/知覚品質合格値ではない。
+全域最良2件とCD範囲内最良2件だけ保存済みstreamから実decodeし、Original GT対
+D1/D2を計測した。main低解像度の復号集合はMINEのfloor(X0/4)と一致した。
+
+Frame/Plan       | R[%]     | 編集CD      | D1 PSNR 前→後      | D2 PSNR 前→後
+long K1024 D     |−.611372  |.001587025   |70.1590→70.0706     |72.3504→72.2428
+long Add128      |−.407581  |.000164975   |70.1590→70.1153     |72.3504→72.2952
+loot K1024 D     |−.293132  |.001557463   |69.8961→69.8294     |71.8835→71.8048
+loot K512 D      |−.146566  |.000771032   |69.8961→69.8629     |71.8835→71.8422
+
+MPEG pc_error v0.13.4、peak1023、dropdups2、共通Original GT Open3D KNN16推定法線。
+GT対MINE編集直後のCDと、GT対実復号品質を混同しない。PSNR丸め/同値化は行わない。
+少量Addの編集CDが小さくても、SRのglobal保存点数・復元構造の変化でPSNRは低下した。
+ただしPSNR低下だけからBD-rateの悪化を断定するのも誤り。公平な複数RD点が必要で、
+今回はBD-rate未測定。−5%の根拠は得られていない。
+
+7. 候補の追加範囲監査
+
+現context-stratifiedのAddは、空X2のNative pが観測されていることを要求する。
+観測外の合法位置は除かれるため、新しいX3を作るAddが候補に入らない。
+この制限を診断だけで解除し、旧uniform生成器4096候補から未観測Addを32個抽出。
+両frameとも未観測Add51候補/51 anchorがあり、全51位置は新X3を作り得る位置だった。
+既存Policyのcontext-stratified menuでこのPlanを選ぶ確率は0。
+
+Frame | Add32 実rate[%] | CD          | ΔN0/ΔN1/ΔN2/ΔN3/ΔN4 | NLL差 / 新symbol等のtopology差
+long  |+.387202        |.000041249   |+32/+32/+32/+32/+6     |+168.479 / +101.412 bits
+loot  |+.397822        |.000040846   |+32/+32/+31/+31/+7     |+147.624 / +104.721 bits
+
+上位格子を変えること自体は実行可能だが、単純な未観測領域へのAddは悪化した。
+候補制限は実在する一方、解除しただけで良くなるとは結論しない。productionへは未導入。
+必要なのは親子mask/共有祖先と生成symbolコストを考慮した共同編集の検証であり、
+Node数を増減させるだけの固定Heuristicではない。
+
+8. 有効Plan発見率とPolicy選択
+
+予算比較24 Plan中、Policy条件付きサンプルは1/8がR<0、診断Dは8/8、SR対照は0/8。
+R<0かつ暫定CD閾値内はそれぞれ1/8、6/8、0/8。
+これは2frame・固定seed・予算条件付きの有限結果で、未知データの成功確率ではない。
+Policyの予算確率は診断上限.006では各対象Kが約4.76%。保存上限.002での値も別記した。
+各Planの順序付きtrajectory log probabilityをCSVに保存。順序なし集合の周辺確率や
+「全有効Planを選ぶ確率」は有限実験から正確に推定できない。
+
+PolicyはKを増やしてもAddが約7～8%のcharge、残りの大半をPruneへ配分した。
+DではAdd12.5%であり、確率帯と配分・選択位置の両方が異なる。両要因の寄与分離は
+しておらず、どちらかだけが原因と断定しない。
+現Add family上限は約484～486イベントで、K1024をAdd中心にする能力にも候補数の
+制約がある。N0 chargeとイベント数の不均衡はPhase2.5から残っている。
+
+探索なし固定ValidationはKeep、R0%、編集CD0、Add/Prune0。
+GT/MINE復号D1/D2は70.139/72.2999dBで一致。Keep確率は約4.764%とほぼ一様で、
+確率がKeepに崩壊した状態ではない。僅差argmaxが無編集を選ぶ状態。
+保存上限.002/診断上限.006の自由推論もActual追加なしで別途確認した。
+checkpointは短期学習済みに過ぎず、この結果から長期学習でも改善不能とは言わない。
+
+9. 問題切り分け・最小の次案
+
+(1) 候補空間: 小さな負Actual Planは少なくとも存在する。現在の有限比較では、
+    大幅な−10%は見つからず、Add候補数・未観測領域除外・上位mask操作の被覆に制約。
+(2) Policy: このcheckpointは大きな改善Planを今回の条件付きサンプルでは選べなかった。
+    有効候補の欠如だけで停滞を説明できない。7 Step程度のcheckpointから一般能力の
+    不可能性を主張はできない。
+(3) 相互作用: 未編集symbolへのContext変化はgainの69～83%を相殺する大きな要素。
+    Add群/Prune群間の非加法性はNLL約3 bitsで、この2例では支配的ではない。
+(4) 順序/丸め: 微小−8は順序に頑健だが理想NLL改善は.55 bit。微小比較は残差に敏感。
+    1024 PlanはNLL約119～230 bits減で、全てが丸めの幻ではない。
+(5) CD: 閾値内では最良gainが小さくなるが、編集CDが小さくても復号PSNRは低下。
+    CD閾値だけを調整してBD-rate目標達成とすることはできない。
+
+新Network・Critic・損失は増設しない。次に検討する最小変更は:
+ a) 単一Policyで総予算とAdd/Prune配分を共同に探索するtoken表現。固定割合へ強制せず、
+    Add中心の候補数も学習された予算/配分に応じて確保する。現MLPを再利用する。
+ b) 選択後のΔX1/ΔX2、親child mask、共有祖先の現在状態を疎に更新し、既存Policyの
+    token特徴へ渡す。GT相対の単独Δを何度も使って利益を加算しない。Native pは
+    あくまでGT観測と明記し、編集後pとして偽装しない。
+ c) 未観測stratumの探索枠は明示的な少量オプションとして研究する。今回の2件は悪化
+    したので、単純な候補拡大を既定採用する根拠はない。
+ d) 学習目標の編集CDと最終復号品質の差を、訓練データのActual RDで確認する。
+    RD多点なしにloss係数やPSNR同値幅で結果を良く見せない。
+
+いずれも今回は未実装。追加学習も行わず、良い共同構造と同一品質での利益を
+限定実験で先に確認する。巨大Attentionや複数Criticを足す根拠は得られなかった。
+
+10. Phase3判断・再現・保護
+
+最大観測値は−.611%（暫定CD上限内はlong−.408%、loot−.147%）で、−10%未達。
+物理streamのbyte単位で−10%以下にするにはlongのMINEは35328 bits以下が必要で、
+現最良39016からさらに3688 bitsの削減が必要。lootも現最良38096から34384以下へ
+さらに3712 bitsが必要。これは単一条件のrate目標との差でありBD-rateとの差ではない。
+BD-rate−5%は未測定。全ての合法Planや各frameの上限4654/4700編集を総探索したわけではないため、
+理論的な到達不能とは結論しない。しかし現方式で目標に届く肯定的根拠も不足。
+固定Validationの非自明な改善もないため、Phase3の長期訓練へは進まない。
+
+独立追加はexperiments/route5_phase26/以下だけ。284保護ファイルのSHAを開始時に保存。
+CoreのEncoder・Policy・Actual Rate+CD・gradient/clip/Adam・args・train.pyは変更なし。
+既存172テスト（勾配・optimizer登録・保存再開・合法編集含む）と診断用2テスト合格。
+旧Route1～4の初期state/buffer・ゼロ編集・対象Where head勾配/Adam更新も一致。
+既存staged変更・checkpoint・ログ・Native source/weightを保持した。
+
+実行方法はREADME.txt。全精度CSV/Excel、階層bitsとNLL、編集予算図はreport_data/。
+図は編集予算比較でありRD曲線ではない。新規Actual評価数は36、全て記録済み。
+実行中の既存訓練を停止・再開していない。評価値補正や不利なケース除外は行っていない。
+
+主要コード根拠
+ models/utils/pointcloud/route5_actions.py build_context_menu:113:
+  Native p帯の候補被覆。groupsでisfinite(p)を要求するため未観測の空X2を除く。
+ models/modules/route5_policy.py distribution:23 / act:64:
+  同じMLPがBudget/操作をscoreし、履歴では主に合法maskを更新する現行Policy。
+ models/utils/training/route5_training.py run_plan:54:
+  完成Planの合法合成・階層差分・Actual・編集CD。今回この処理は変更しない。
+ utils/bdrate/learned_worker.py sparsepcgc:138:
+  Nativeへ渡す整数入力、downscale、main/sideの実serialize、decode/upscale/逆変換。
+ models/utils/loss/autonomous_codec_context.py NativeOccupancyRecorder:109:
+  Nativeの実Stage・label・整数CDF確率/NLLを記録する既存観測。
+ compress/octree/SparsePCGC/test/coder.py BasicCoder.encode:46 / num2bits:83 / pack_bitstream:99:
+  各階層符号化と最後のint16最粗座標、uint32 block長header。
+ compress/octree/SparsePCGC/models/decoder.py UpSampler8Stage.pack_bitstream:252:
+  Stageごとの算術streamとuint32長header。実ファイルをstream_audit.pyで独立再集計。

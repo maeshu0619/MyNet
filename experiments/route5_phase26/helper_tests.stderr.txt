@@ -1,0 +1,6 @@
+experiments/route5_phase26/test_helpers.py:39: UserWarning: __floordiv__ is deprecated, and its behavior will change in a future version of pytorch. It currently rounds toward 0 (like the 'trunc' function NOT 'floor'). This results in incorrect rounding for negative values. To keep the current behavior, use torch.div(a, b, rounding_mode='trunc'), or for actual floor division, use torch.div(a, b, rounding_mode='floor').
+  self.assertEqual(set(map(tuple,(edited//4).tolist())),occupied)
+----------------------------------------------------------------------
+Ran 2 tests in 0.185s
+
+OK

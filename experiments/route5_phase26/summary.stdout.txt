@@ -1,0 +1,1 @@
+New encodes 36 discoveries {'policy_conditional': {'tested': 8, 'negative_R': 1, 'negative_R_and_CD_ceiling': 1}, 'favourable_mix': {'tested': 8, 'negative_R': 8, 'negative_R_and_CD_ceiling': 6}, 'SR_control': {'tested': 8, 'negative_R': 0, 'negative_R_and_CD_ceiling': 0}}

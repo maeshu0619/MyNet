@@ -1,0 +1,4 @@
+order,GT_bits,MINE_bits,delta_bits,rate_percent,NLL_delta,arithmetic_bits_delta,coding_residual_delta,outer_header_delta,stage_header_delta,coarsest_delta,side_delta,GT_decoded_set_difference,MINE_decoded_set_difference
+canonical,39256,39248,-8,-0.02037905033625433,-0.5496548376395367,-8,-7.450345162360463,0,0,0,0,0,0
+reverse,39256,39248,-8,-0.02037905033625433,-0.5496548376395367,-8,-7.450345162360463,0,0,0,0,0,0
+shuffle_37,39256,39248,-8,-0.02037905033625433,-0.5496548376395367,-8,-7.450345162360463,0,0,0,0,0,0

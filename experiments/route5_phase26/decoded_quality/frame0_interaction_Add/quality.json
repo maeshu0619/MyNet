@@ -1,0 +1,54 @@
+{
+  "case": "frame0_interaction_Add",
+  "tag": "CD_limit",
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "frame": 0,
+  "actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame0_interaction_Add/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame0_interaction_Add/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 38512,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "bits": 39096,
+    "decoded_path": null,
+    "decoded": false,
+    "CUDA_peak_torch_allocated_MiB": 464.27734375,
+    "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame0_interaction_Add/codec/native.npz"
+  },
+  "MINE": "/home/maejima/MasterEx/myNet/experiments/route5_phase26/actual_study/frame0_interaction_Add/MINE.ply",
+  "destination": "/home/maejima/MasterEx/myNet/experiments/route5_phase26/decoded_quality/frame0_interaction_Add",
+  "rate_percent": -0.40758100672508846,
+  "CD": 0.00016497545345694464,
+  "quality": {
+    "GT": {
+      "sparsepcgc_decoded_d1_mse": 0.302673,
+      "sparsepcgc_decoded_d1_psnr": 70.159,
+      "sparsepcgc_decoded_d2_mse": 0.18274,
+      "sparsepcgc_decoded_d2_psnr": 72.3504,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase26/decoded_quality/frame0_normals/762453feac7a09fb5ae5e18edd43ed01065b4f252399d744f055f47308167677/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    },
+    "MINE": {
+      "sparsepcgc_decoded_d1_mse": 0.305736,
+      "sparsepcgc_decoded_d1_psnr": 70.1153,
+      "sparsepcgc_decoded_d2_mse": 0.185078,
+      "sparsepcgc_decoded_d2_psnr": 72.2952,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase26/decoded_quality/frame0_normals/762453feac7a09fb5ae5e18edd43ed01065b4f252399d744f055f47308167677/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    }
+  },
+  "delta_D1_PSNR": -0.04370000000000118,
+  "delta_D2_PSNR": -0.05519999999999925,
+  "decoded_CD": 0.6055544874188484
+}

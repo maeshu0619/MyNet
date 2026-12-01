@@ -1,0 +1,8 @@
+{
+  "raw_uniform_family_limit": 4096,
+  "unknown_Add_events": 51,
+  "unknown_Add_unique_anchors": 51,
+  "unknown_Add_creates_new_X3_events": 51,
+  "current_context_stratified_excludes_unobserved": true,
+  "normal_Policy_support": false
+}
