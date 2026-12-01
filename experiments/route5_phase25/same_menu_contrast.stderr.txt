@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "experiments/route5_phase25/contrast.py", line 76, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_phase25/contrast.py", line 64, in main
+    if action['exhausted']:raise RuntimeError('Insufficient equal-budget low-p support')
+RuntimeError: Insufficient equal-budget low-p support

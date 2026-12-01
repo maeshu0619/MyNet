@@ -1,0 +1,14 @@
+{
+  "frame": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "context_stratified": false,
+  "prune_X2_Native_probability_histogram": [
+    2,
+    34,
+    94,
+    382
+  ],
+  "low_probability_prune_events": 36,
+  "low_probability_prune_voxel_charge": 103,
+  "initial_probability_mass": 0.017479470686410956,
+  "warning": "Before-edit p is proposal coverage only. Not an Actual gain label."
+}

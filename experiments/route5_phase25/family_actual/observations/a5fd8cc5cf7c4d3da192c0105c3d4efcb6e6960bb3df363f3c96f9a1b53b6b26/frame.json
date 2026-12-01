@@ -1,0 +1,33 @@
+{
+  "identity": "a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26",
+  "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+  "source_sha256": "d50b0c3dd7715c6964defe97f3925729e51f705cbe17ab4950b3f6cc6907ff2d",
+  "grid": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/observations/a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26/GT_grid.ply",
+  "actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/observations/a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/observations/a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 37624,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "bits": 38208,
+    "decoded_path": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/observations/a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26/codec/decoded.ply",
+    "decoded": true,
+    "CUDA_peak_torch_allocated_MiB": 2014.53076171875,
+    "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/observations/a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26/codec/native.npz"
+  },
+  "stream_sha256": {
+    "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/observations/a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26/codec/occupancy.bin": "fb02ef8e3d636fc6dfb67f2be3fcdd66be0e9ca240e13d635b2a0430a908ceaa",
+    "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/observations/a5fd8cc5cf7c4d3da192c0105c3d4efcb6e6960bb3df363f3c96f9a1b53b6b26/codec/geometry.side.bin": "e90eec33837d3d1b44ca198f133418f5042afbb1e2ff3dbcafe09777785a2a41"
+  }
+}

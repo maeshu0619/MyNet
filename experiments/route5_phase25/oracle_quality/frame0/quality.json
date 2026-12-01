@@ -1,0 +1,26 @@
+{
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "frame": 0,
+  "quality": {
+    "baseline": {
+      "sparsepcgc_decoded_d1_mse": 0.302673,
+      "sparsepcgc_decoded_d1_psnr": 70.159,
+      "sparsepcgc_decoded_d2_mse": 0.18274,
+      "sparsepcgc_decoded_d2_psnr": 72.3504,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/oracle_quality/frame0/normals/762453feac7a09fb5ae5e18edd43ed01065b4f252399d744f055f47308167677/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    },
+    "MINE": {
+      "sparsepcgc_decoded_d1_mse": 0.303473,
+      "sparsepcgc_decoded_d1_psnr": 70.1475,
+      "sparsepcgc_decoded_d2_mse": 0.183381,
+      "sparsepcgc_decoded_d2_psnr": 72.3352,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/oracle_quality/frame0/normals/762453feac7a09fb5ae5e18edd43ed01065b4f252399d744f055f47308167677/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    }
+  },
+  "delta_D1_PSNR": -0.011500000000012278,
+  "delta_D2_PSNR": -0.015199999999992997,
+  "estimated_normals": true,
+  "scope": "diagnostic Oracle Add32, not learned inference; no BD-rate measured"
+}

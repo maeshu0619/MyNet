@@ -1,0 +1,17 @@
+{
+  "arguments": {
+    "output": "experiments/route5_phase25/family_actual",
+    "input": [
+      "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply"
+    ],
+    "checkpoint": "experiments/route5_phase2/fast_smoke/inference.pth",
+    "budget": 128,
+    "family_limit": 512,
+    "seeds": [
+      17
+    ]
+  },
+  "CD_ceiling": 0.001,
+  "scope": "finite training-frame diagnostics; no performance qualification"
+}

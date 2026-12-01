@@ -1,0 +1,8 @@
+{
+  "menus_equal": true,
+  "selected_trajectory_equal": true,
+  "edited_coordinates_equal": true,
+  "all_previous_operation_metadata_equal": true,
+  "log_probability_gradients_equal": true,
+  "new_metadata_only": "family_usage"
+}

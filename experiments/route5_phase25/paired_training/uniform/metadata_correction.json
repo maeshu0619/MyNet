@@ -1,0 +1,9 @@
+{
+  "reason": "Comparison runner originally inherited single-frame input metadata; source now records both actual training inputs. Weights/optimizer/RNG unchanged; original artifacts preserved.",
+  "actual_training_inputs": [
+    "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+    "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply"
+  ],
+  "corrected_checkpoint": "experiments/route5_phase25/paired_training/uniform/multi_frame_step_000009.pth",
+  "corrected_inference": "experiments/route5_phase25/paired_training/uniform/multi_frame_inference.pth"
+}

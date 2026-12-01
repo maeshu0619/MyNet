@@ -1,0 +1,230 @@
+{
+  "step": 5,
+  "frame": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "GT_points": 775745,
+  "input_voxels": 775745,
+  "output_voxels": 775743,
+  "GT_bits": 39256,
+  "MINE_bits": 39248,
+  "rate_percent": -0.020379050336249982,
+  "CD": 5.1563369124821194e-06,
+  "max_edit_distance": 1.0,
+  "operations": {
+    "Add": 1,
+    "Prune": 3,
+    "Adjust": 0,
+    "requested_budget": 4,
+    "realized_charge": 4,
+    "selected_events": 4,
+    "menu_candidates": 2003,
+    "source_indices": [
+      262128,
+      345722,
+      591863
+    ],
+    "add_coordinates": [
+      [
+        280,
+        252,
+        59
+      ]
+    ],
+    "rejected_sampled_edits": 0,
+    "family_usage": {
+      "single_prune": {
+        "menu_events": 512,
+        "selected_events": 3,
+        "selected_voxel_charge": 3
+      },
+      "X1_prune": {
+        "menu_events": 512,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "X2_prune": {
+        "menu_events": 512,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "axial_add": {
+        "menu_events": 467,
+        "selected_events": 1,
+        "selected_voxel_charge": 1
+      }
+    }
+  },
+  "budget_probabilities": [
+    0.052652576425176456,
+    0.05261112037586063,
+    0.052613145572537476,
+    0.05261569555995282,
+    0.05261862783440692,
+    0.05262179818043691,
+    0.052625102296647824,
+    0.052628476514367216,
+    0.052629383674930766,
+    0.05263188545657668,
+    0.05263283024829357,
+    0.05263531123752715,
+    0.05263625846827475,
+    0.05263874341843939,
+    0.05263902559932539,
+    0.05264079754945459,
+    0.05264217793130766,
+    0.0526428086164671,
+    0.05264423504001673
+  ],
+  "amount_choices": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    77,
+    128,
+    155,
+    256,
+    310,
+    512,
+    542,
+    775,
+    1024,
+    1163,
+    1551
+  ],
+  "support_exhausted": false,
+  "log_probability": -31.683013075160485,
+  "hierarchy_delta": [
+    {
+      "added": 1,
+      "removed": 3,
+      "mask_changes": 0
+    },
+    {
+      "added": 1,
+      "removed": 0,
+      "mask_changes": 3
+    },
+    {
+      "added": 1,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 1
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    }
+  ],
+  "before_counts": [
+    [
+      775745,
+      214535,
+      55880,
+      14196,
+      3531
+    ]
+  ],
+  "after_counts": [
+    [
+      775743,
+      214536,
+      55881,
+      14196,
+      3531
+    ]
+  ],
+  "policy_seconds": 1.3777716039912775,
+  "actual_seconds": 8.674903714039829,
+  "forward_and_encode_seconds": 11.807678100012708,
+  "CUDA_peak_allocated_MiB": null,
+  "MINE_actual_encodes": 1,
+  "noop_stream_reused": false,
+  "learning": {
+    "objective": -0.06036370047187763,
+    "policy_loss": 23.005357806261664,
+    "rate_advantage": -0.6638106786223632,
+    "CD_advantage": -0.06229948494342124,
+    "baseline_before": [
+      0.20089117587120442,
+      0.00042048623653529035
+    ],
+    "gradient_pre_clip_L2": 2.1816773414611816,
+    "clipped": true,
+    "gradients": {
+      "encoder": {
+        "score": {
+          "l2": 1.0797819202510348,
+          "rms": 0.01264135532636944,
+          "elements": 7296
+        },
+        "rate": {
+          "l2": 0.7167707608884879,
+          "rms": 0.00839146656005966,
+          "elements": 7296
+        },
+        "CD": {
+          "l2": 0.06726985888715657,
+          "rms": 0.0007875499422601696,
+          "elements": 7296
+        },
+        "before_clip": {
+          "l2": 0.7840406229179304,
+          "rms": 0.009179016539107585,
+          "elements": 7296
+        },
+        "rate_CD_cosine": 1.0,
+        "after_clip": {
+          "l2": 0.35937499940625395,
+          "rms": 0.004207319068513464,
+          "elements": 7296
+        },
+        "update_L2": 0.003549401631644191,
+        "relative_update": 0.0003133747176332414
+      },
+      "policy": {
+        "score": {
+          "l2": 2.8038829949099133,
+          "rms": 0.02696041341259532,
+          "elements": 10816
+        },
+        "rate": {
+          "l2": 1.861247453530746,
+          "rms": 0.017896610130103328,
+          "elements": 10816
+        },
+        "CD": {
+          "l2": 0.17468046938211212,
+          "rms": 0.0016796198979049243,
+          "elements": 10816
+        },
+        "before_clip": {
+          "l2": 2.0359279095692036,
+          "rms": 0.01957622989970388,
+          "elements": 10816
+        },
+        "rate_CD_cosine": 1.0,
+        "after_clip": {
+          "l2": 0.9331934680387617,
+          "rms": 0.008973014115757324,
+          "elements": 10816
+        },
+        "update_L2": 0.004006003039041164,
+        "relative_update": 0.0012214116023244123
+      }
+    }
+  },
+  "update_descent_alignment": 0.2538466361435706,
+  "sampled_log_probability_after_update": -31.67891552906053,
+  "mode": "context-stratified",
+  "local_step": 0,
+  "seconds": 15.828494301007595
+}

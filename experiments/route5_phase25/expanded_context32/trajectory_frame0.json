@@ -1,0 +1,20 @@
+{
+  "selected": [
+    1024,
+    1120,
+    1074,
+    1105,
+    1145,
+    1037,
+    1075,
+    1124,
+    1119,
+    1109,
+    1102,
+    1132
+  ],
+  "requested_budget": 32,
+  "menu_seed": 17,
+  "context_stratified": true,
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply"
+}

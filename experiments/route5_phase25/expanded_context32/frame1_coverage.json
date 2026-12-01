@@ -1,0 +1,657 @@
+{
+  "frame": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+  "context_stratified": true,
+  "prune_X2_Native_probability_histogram": [
+    128,
+    128,
+    128,
+    128
+  ],
+  "low_probability_prune_events": 128,
+  "low_probability_prune_voxel_charge": 497,
+  "initial_probability_mass": 0.06311206423987208,
+  "warning": "Before-edit p is proposal coverage only. Not an Actual gain label.",
+  "conditional_policy_samples": [
+    {
+      "low_p_charge": 9,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 4,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 4,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 4,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 16,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 4,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 6,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 4,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 6,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 7,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 7,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 11,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 5,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 18,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 7,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 11,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 5,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 10,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 12,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 6,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 16,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 13,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 10,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 1,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 4,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 11,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 3,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 10,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 2,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 10,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 8,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 4,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    },
+    {
+      "low_p_charge": 0,
+      "total_charge": 32,
+      "all_low_p": false
+    }
+  ],
+  "MC_scope": "128 budget-conditional policy samples without Actual; all_low_p is NOT a performance label"
+}

@@ -1,0 +1,2456 @@
+{
+  "Actual_calls": 8,
+  "records": [
+    {
+      "name": "frame0_seed17_single_prune",
+      "family": "single_prune",
+      "menu_seed": 17,
+      "attempt": 0,
+      "full_policy_log_probability": -967.905322196213,
+      "generating_distribution": "uniform family-only intervention; not on-policy teacher",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "GT_bits": 39256,
+      "MINE_bits": 39256,
+      "rate_percent": 0.0,
+      "CD": 0.0001650026748480493,
+      "max_edit_distance": 1.0,
+      "objective": 0.024750401227207394,
+      "operations": {
+        "Add": 0,
+        "Prune": 128,
+        "Adjust": 0,
+        "requested_budget": 128,
+        "realized_charge": 128,
+        "selected_events": 128,
+        "menu_candidates": 2048,
+        "source_indices": [
+          1057,
+          7820,
+          23634,
+          24292,
+          27731,
+          28170,
+          59704,
+          64648,
+          76214,
+          77882,
+          78054,
+          86085,
+          93004,
+          96686,
+          100918,
+          102372,
+          105613,
+          106181,
+          113509,
+          117002,
+          130772,
+          131655,
+          139434,
+          144774,
+          150136,
+          154471,
+          159290,
+          166671,
+          181345,
+          182097,
+          182496,
+          186137,
+          187422,
+          194625,
+          197078,
+          205139,
+          226779,
+          228651,
+          235864,
+          236601,
+          241337,
+          254995,
+          258924,
+          262188,
+          265072,
+          269315,
+          277974,
+          284578,
+          294374,
+          294894,
+          297640,
+          298905,
+          299796,
+          301529,
+          306191,
+          307182,
+          310124,
+          327615,
+          336937,
+          345373,
+          357345,
+          370025,
+          372327,
+          381291,
+          391538,
+          399862,
+          400786,
+          416337,
+          426986,
+          437416,
+          438592,
+          440988,
+          444234,
+          447051,
+          451628,
+          458316,
+          459692,
+          473456,
+          474019,
+          474549,
+          474589,
+          477541,
+          502966,
+          503808,
+          508461,
+          509519,
+          512824,
+          514018,
+          524819,
+          533388,
+          535306,
+          541143,
+          553913,
+          560756,
+          567238,
+          569767,
+          572720,
+          582120,
+          584641,
+          596024,
+          600442,
+          602606,
+          605964,
+          608685,
+          623152,
+          625117,
+          636306,
+          640661,
+          640972,
+          646037,
+          649093,
+          649505,
+          650007,
+          657238,
+          667038,
+          667617,
+          675479,
+          677813,
+          678863,
+          682776,
+          696041,
+          703762,
+          704127,
+          706503,
+          706745,
+          737036,
+          737877,
+          762301
+        ],
+        "add_coordinates": [],
+        "rejected_sampled_edits": 0
+      },
+      "families": {
+        "single_prune": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 128,
+          "selected_voxel_charge": 128
+        },
+        "X1_prune": {
+          "menu_events": 512,
+          "menu_charge": 1846,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X2_prune": {
+          "menu_events": 512,
+          "menu_charge": 6931,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "axial_add": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        }
+      },
+      "before_counts": [
+        [
+          775745,
+          214535,
+          55880,
+          14196,
+          3531
+        ]
+      ],
+      "after_counts": [
+        [
+          775617,
+          214532,
+          55880,
+          14196,
+          3531
+        ]
+      ],
+      "hierarchy_delta": [
+        {
+          "added": 0,
+          "removed": 128,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 3,
+          "mask_changes": 125
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 3
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 0
+        }
+      ],
+      "Actual": {
+        "streams": [
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_single_prune/codec/occupancy.bin",
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_single_prune/codec/geometry.side.bin"
+        ],
+        "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+        "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+        "quantization_note": "integer input on requested voxel grid",
+        "native_integer_grid_bridge": false,
+        "scale_ae": 0,
+        "scale_sr": 2,
+        "sopa_main_bits": 38672,
+        "slne_side_bits": 0,
+        "wrapper_bits": 584,
+        "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+        "bits": 39256,
+        "decoded_path": null,
+        "decoded": false,
+        "CUDA_peak_torch_allocated_MiB": 464.69482421875,
+        "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_single_prune/codec/native.npz"
+      },
+      "seconds": 8.871018301986624,
+      "diagnostic_oracle_only": true,
+      "acceptable_CD": true,
+      "improves_two_term_objective": false,
+      "context": {
+        "before_NLL": 35817.373516257496,
+        "after_NLL": 35817.373516257496,
+        "NLL_delta": 0.0,
+        "fixed_CDF_label_delta": 0.0,
+        "recomputed_context_delta": 0.0,
+        "unchanged_label_context_delta": 0.0,
+        "topology_delta": 0.0,
+        "changed_labels": 0,
+        "unchanged_labels_changed_CDF": 0,
+        "new_symbols": 0,
+        "removed_symbols": 0,
+        "closure_error": 0.0,
+        "scope": "Integer-CDF NLL, not physical stream bits"
+      }
+    },
+    {
+      "name": "frame0_seed17_X1_prune",
+      "family": "X1_prune",
+      "menu_seed": 17,
+      "attempt": 0,
+      "full_policy_log_probability": -274.2255096682291,
+      "generating_distribution": "uniform family-only intervention; not on-policy teacher",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "GT_bits": 39256,
+      "MINE_bits": 39256,
+      "rate_percent": 0.0,
+      "CD": 0.00017660442542330275,
+      "max_edit_distance": 1.4142135623730951,
+      "objective": 0.02649066381349541,
+      "operations": {
+        "Add": 0,
+        "Prune": 128,
+        "Adjust": 0,
+        "requested_budget": 128,
+        "realized_charge": 128,
+        "selected_events": 36,
+        "menu_candidates": 2048,
+        "source_indices": [
+          9949,
+          9950,
+          9953,
+          9954,
+          28358,
+          28361,
+          29454,
+          29456,
+          32197,
+          34709,
+          34710,
+          34714,
+          34715,
+          35799,
+          35803,
+          40953,
+          43133,
+          43136,
+          52479,
+          52480,
+          52487,
+          52488,
+          82393,
+          82417,
+          82418,
+          85346,
+          85347,
+          127330,
+          127332,
+          127333,
+          128731,
+          128734,
+          129201,
+          129205,
+          129206,
+          141824,
+          156163,
+          158249,
+          158259,
+          158260,
+          194410,
+          194422,
+          194423,
+          236173,
+          236182,
+          241291,
+          241300,
+          254778,
+          286908,
+          286909,
+          286924,
+          286925,
+          298695,
+          298702,
+          307935,
+          325073,
+          325074,
+          325080,
+          325275,
+          325292,
+          330448,
+          330453,
+          335720,
+          335727,
+          340936,
+          340943,
+          349405,
+          349407,
+          349408,
+          354253,
+          354256,
+          354257,
+          385894,
+          385895,
+          385906,
+          385907,
+          395758,
+          395759,
+          395777,
+          395778,
+          400491,
+          400492,
+          400536,
+          406332,
+          406340,
+          411293,
+          411294,
+          411303,
+          411304,
+          515042,
+          515051,
+          515052,
+          520991,
+          520995,
+          520996,
+          524411,
+          524412,
+          524425,
+          524426,
+          526782,
+          526783,
+          526787,
+          526788,
+          531884,
+          531887,
+          651980,
+          651982,
+          667700,
+          667704,
+          670382,
+          686330,
+          715176,
+          715177,
+          715193,
+          715194,
+          733630,
+          736840,
+          736841,
+          737455,
+          737456,
+          737461,
+          752420,
+          752421,
+          752945,
+          761683,
+          761686,
+          762086,
+          762090
+        ],
+        "add_coordinates": [],
+        "rejected_sampled_edits": 0
+      },
+      "families": {
+        "single_prune": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X1_prune": {
+          "menu_events": 512,
+          "menu_charge": 1846,
+          "selected_events": 36,
+          "selected_voxel_charge": 128
+        },
+        "X2_prune": {
+          "menu_events": 512,
+          "menu_charge": 6931,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "axial_add": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        }
+      },
+      "before_counts": [
+        [
+          775745,
+          214535,
+          55880,
+          14196,
+          3531
+        ]
+      ],
+      "after_counts": [
+        [
+          775617,
+          214499,
+          55877,
+          14196,
+          3531
+        ]
+      ],
+      "hierarchy_delta": [
+        {
+          "added": 0,
+          "removed": 128,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 36,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 3,
+          "mask_changes": 33
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 3
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 0
+        }
+      ],
+      "Actual": {
+        "streams": [
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_X1_prune/codec/occupancy.bin",
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_X1_prune/codec/geometry.side.bin"
+        ],
+        "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+        "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+        "quantization_note": "integer input on requested voxel grid",
+        "native_integer_grid_bridge": false,
+        "scale_ae": 0,
+        "scale_sr": 2,
+        "sopa_main_bits": 38672,
+        "slne_side_bits": 0,
+        "wrapper_bits": 584,
+        "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+        "bits": 39256,
+        "decoded_path": null,
+        "decoded": false,
+        "CUDA_peak_torch_allocated_MiB": 465.7412109375,
+        "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_X1_prune/codec/native.npz"
+      },
+      "seconds": 8.567267653008457,
+      "diagnostic_oracle_only": true,
+      "acceptable_CD": true,
+      "improves_two_term_objective": false,
+      "context": {
+        "before_NLL": 35817.373516257496,
+        "after_NLL": 35824.57218238801,
+        "NLL_delta": 7.19866613051272,
+        "fixed_CDF_label_delta": 5.935847150576035,
+        "recomputed_context_delta": 1.2628189799354026,
+        "unchanged_label_context_delta": 1.2628189799354026,
+        "topology_delta": 0.0,
+        "changed_labels": 3,
+        "unchanged_labels_changed_CDF": 536,
+        "new_symbols": 0,
+        "removed_symbols": 0,
+        "closure_error": 1.2823075934420558e-12,
+        "scope": "Integer-CDF NLL, not physical stream bits"
+      }
+    },
+    {
+      "name": "frame0_seed17_X2_prune",
+      "family": "X2_prune",
+      "menu_seed": 17,
+      "attempt": 0,
+      "full_policy_log_probability": -100.02200968240629,
+      "generating_distribution": "uniform family-only intervention; not on-policy teacher",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "GT_bits": 39256,
+      "MINE_bits": 39336,
+      "rate_percent": 0.20379050336254423,
+      "CD": 0.00026426209643632895,
+      "max_edit_distance": 2.23606797749979,
+      "objective": 0.651010824553082,
+      "operations": {
+        "Add": 0,
+        "Prune": 128,
+        "Adjust": 0,
+        "requested_budget": 128,
+        "realized_charge": 128,
+        "selected_events": 13,
+        "menu_candidates": 2048,
+        "source_indices": [
+          12994,
+          12995,
+          12998,
+          12999,
+          13001,
+          13002,
+          13005,
+          119499,
+          119500,
+          119534,
+          119535,
+          119536,
+          130724,
+          130725,
+          130728,
+          130731,
+          130733,
+          132650,
+          132652,
+          132654,
+          132655,
+          132658,
+          132659,
+          134475,
+          134477,
+          134479,
+          134481,
+          136207,
+          136209,
+          136211,
+          136213,
+          275415,
+          275428,
+          275429,
+          275430,
+          275431,
+          275447,
+          275448,
+          275449,
+          275450,
+          301483,
+          303427,
+          303436,
+          303446,
+          303455,
+          404107,
+          404108,
+          407684,
+          407687,
+          407688,
+          407690,
+          407691,
+          407693,
+          412676,
+          412679,
+          412682,
+          412684,
+          417690,
+          417694,
+          417697,
+          417700,
+          422878,
+          422882,
+          445132,
+          447279,
+          447281,
+          447283,
+          447284,
+          447286,
+          449749,
+          449753,
+          451863,
+          451864,
+          451866,
+          451867,
+          451869,
+          454349,
+          454353,
+          456428,
+          456429,
+          456432,
+          456435,
+          458963,
+          461098,
+          461100,
+          557367,
+          557368,
+          557377,
+          557378,
+          557387,
+          557388,
+          557389,
+          557399,
+          557400,
+          557401,
+          563104,
+          563105,
+          563113,
+          563114,
+          563122,
+          563123,
+          563130,
+          563131,
+          597613,
+          652991,
+          652992,
+          653000,
+          653001,
+          653002,
+          653003,
+          653012,
+          655706,
+          655707,
+          655708,
+          655716,
+          655717,
+          655718,
+          658357,
+          658366,
+          658367,
+          658368,
+          658377,
+          660916,
+          660917,
+          660918,
+          660925,
+          660926,
+          660927
+        ],
+        "add_coordinates": [],
+        "rejected_sampled_edits": 0
+      },
+      "families": {
+        "single_prune": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X1_prune": {
+          "menu_events": 512,
+          "menu_charge": 1846,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X2_prune": {
+          "menu_events": 512,
+          "menu_charge": 6931,
+          "selected_events": 13,
+          "selected_voxel_charge": 128
+        },
+        "axial_add": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        }
+      },
+      "before_counts": [
+        [
+          775745,
+          214535,
+          55880,
+          14196,
+          3531
+        ]
+      ],
+      "after_counts": [
+        [
+          775617,
+          214496,
+          55867,
+          14194,
+          3531
+        ]
+      ],
+      "hierarchy_delta": [
+        {
+          "added": 0,
+          "removed": 128,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 39,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 13,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 2,
+          "mask_changes": 11
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 2
+        }
+      ],
+      "Actual": {
+        "streams": [
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_X2_prune/codec/occupancy.bin",
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_X2_prune/codec/geometry.side.bin"
+        ],
+        "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+        "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+        "quantization_note": "integer input on requested voxel grid",
+        "native_integer_grid_bridge": false,
+        "scale_ae": 0,
+        "scale_sr": 2,
+        "sopa_main_bits": 38752,
+        "slne_side_bits": 0,
+        "wrapper_bits": 584,
+        "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+        "bits": 39336,
+        "decoded_path": null,
+        "decoded": false,
+        "CUDA_peak_torch_allocated_MiB": 464.68115234375,
+        "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_X2_prune/codec/native.npz"
+      },
+      "seconds": 9.11062304902589,
+      "diagnostic_oracle_only": true,
+      "acceptable_CD": true,
+      "improves_two_term_objective": false,
+      "context": {
+        "before_NLL": 35817.373516257496,
+        "after_NLL": 35897.2543181027,
+        "NLL_delta": 79.88080184520368,
+        "fixed_CDF_label_delta": 68.52399663925462,
+        "recomputed_context_delta": 12.394892980137103,
+        "unchanged_label_context_delta": 12.402733298551878,
+        "topology_delta": -1.038087774192386,
+        "changed_labels": 13,
+        "unchanged_labels_changed_CDF": 7437,
+        "new_symbols": 0,
+        "removed_symbols": 16,
+        "closure_error": 4.341638160099137e-12,
+        "scope": "Integer-CDF NLL, not physical stream bits"
+      }
+    },
+    {
+      "name": "frame0_seed17_axial_add",
+      "family": "axial_add",
+      "menu_seed": 17,
+      "attempt": 0,
+      "full_policy_log_probability": -966.1849738167934,
+      "generating_distribution": "uniform family-only intervention; not on-policy teacher",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "GT_bits": 39256,
+      "MINE_bits": 39288,
+      "rate_percent": 0.08151620134502213,
+      "CD": 0.00016497545345694464,
+      "max_edit_distance": 1.0,
+      "objective": 0.2692949220536081,
+      "operations": {
+        "Add": 128,
+        "Prune": 0,
+        "Adjust": 0,
+        "requested_budget": 128,
+        "realized_charge": 128,
+        "selected_events": 128,
+        "menu_candidates": 2048,
+        "source_indices": [],
+        "add_coordinates": [
+          [
+            243,
+            246,
+            25
+          ],
+          [
+            227,
+            263,
+            51
+          ],
+          [
+            332,
+            741,
+            100
+          ],
+          [
+            335,
+            448,
+            120
+          ],
+          [
+            240,
+            368,
+            75
+          ],
+          [
+            227,
+            293,
+            62
+          ],
+          [
+            259,
+            564,
+            227
+          ],
+          [
+            433,
+            706,
+            154
+          ],
+          [
+            257,
+            217,
+            216
+          ],
+          [
+            270,
+            466,
+            248
+          ],
+          [
+            371,
+            630,
+            115
+          ],
+          [
+            281,
+            404,
+            200
+          ],
+          [
+            224,
+            315,
+            261
+          ],
+          [
+            196,
+            832,
+            103
+          ],
+          [
+            294,
+            231,
+            137
+          ],
+          [
+            280,
+            388,
+            255
+          ],
+          [
+            356,
+            702,
+            164
+          ],
+          [
+            281,
+            347,
+            75
+          ],
+          [
+            186,
+            448,
+            84
+          ],
+          [
+            265,
+            836,
+            147
+          ],
+          [
+            317,
+            437,
+            142
+          ],
+          [
+            119,
+            579,
+            123
+          ],
+          [
+            129,
+            527,
+            129
+          ],
+          [
+            187,
+            820,
+            97
+          ],
+          [
+            407,
+            703,
+            160
+          ],
+          [
+            302,
+            353,
+            83
+          ],
+          [
+            235,
+            610,
+            88
+          ],
+          [
+            255,
+            860,
+            195
+          ],
+          [
+            177,
+            433,
+            197
+          ],
+          [
+            283,
+            955,
+            130
+          ],
+          [
+            294,
+            953,
+            164
+          ],
+          [
+            191,
+            700,
+            220
+          ],
+          [
+            224,
+            519,
+            228
+          ],
+          [
+            238,
+            830,
+            102
+          ],
+          [
+            214,
+            697,
+            64
+          ],
+          [
+            274,
+            558,
+            79
+          ],
+          [
+            167,
+            607,
+            142
+          ],
+          [
+            248,
+            92,
+            106
+          ],
+          [
+            312,
+            158,
+            164
+          ],
+          [
+            221,
+            40,
+            266
+          ],
+          [
+            336,
+            548,
+            125
+          ],
+          [
+            379,
+            732,
+            107
+          ],
+          [
+            312,
+            175,
+            139
+          ],
+          [
+            270,
+            261,
+            290
+          ],
+          [
+            223,
+            457,
+            273
+          ],
+          [
+            143,
+            575,
+            81
+          ],
+          [
+            273,
+            450,
+            205
+          ],
+          [
+            260,
+            253,
+            167
+          ],
+          [
+            199,
+            947,
+            153
+          ],
+          [
+            306,
+            603,
+            101
+          ],
+          [
+            253,
+            859,
+            175
+          ],
+          [
+            151,
+            575,
+            168
+          ],
+          [
+            229,
+            261,
+            35
+          ],
+          [
+            287,
+            285,
+            232
+          ],
+          [
+            144,
+            770,
+            95
+          ],
+          [
+            250,
+            42,
+            78
+          ],
+          [
+            254,
+            505,
+            71
+          ],
+          [
+            229,
+            1002,
+            169
+          ],
+          [
+            268,
+            874,
+            171
+          ],
+          [
+            197,
+            387,
+            263
+          ],
+          [
+            296,
+            371,
+            121
+          ],
+          [
+            265,
+            74,
+            263
+          ],
+          [
+            295,
+            139,
+            234
+          ],
+          [
+            183,
+            488,
+            61
+          ],
+          [
+            326,
+            168,
+            164
+          ],
+          [
+            216,
+            294,
+            27
+          ],
+          [
+            226,
+            328,
+            104
+          ],
+          [
+            356,
+            753,
+            107
+          ],
+          [
+            290,
+            243,
+            179
+          ],
+          [
+            285,
+            552,
+            198
+          ],
+          [
+            416,
+            686,
+            120
+          ],
+          [
+            218,
+            996,
+            143
+          ],
+          [
+            246,
+            710,
+            211
+          ],
+          [
+            245,
+            158,
+            108
+          ],
+          [
+            149,
+            674,
+            77
+          ],
+          [
+            285,
+            422,
+            191
+          ],
+          [
+            303,
+            493,
+            79
+          ],
+          [
+            224,
+            485,
+            74
+          ],
+          [
+            325,
+            647,
+            191
+          ],
+          [
+            257,
+            60,
+            112
+          ],
+          [
+            129,
+            733,
+            84
+          ],
+          [
+            326,
+            607,
+            182
+          ],
+          [
+            282,
+            313,
+            192
+          ],
+          [
+            230,
+            986,
+            180
+          ],
+          [
+            260,
+            150,
+            276
+          ],
+          [
+            282,
+            317,
+            98
+          ],
+          [
+            253,
+            172,
+            213
+          ],
+          [
+            276,
+            424,
+            261
+          ],
+          [
+            259,
+            484,
+            82
+          ],
+          [
+            150,
+            554,
+            188
+          ],
+          [
+            148,
+            560,
+            154
+          ],
+          [
+            310,
+            683,
+            191
+          ],
+          [
+            183,
+            392,
+            69
+          ],
+          [
+            288,
+            294,
+            209
+          ],
+          [
+            198,
+            376,
+            78
+          ],
+          [
+            273,
+            751,
+            199
+          ],
+          [
+            241,
+            261,
+            297
+          ],
+          [
+            162,
+            569,
+            48
+          ],
+          [
+            177,
+            457,
+            152
+          ],
+          [
+            235,
+            138,
+            237
+          ],
+          [
+            267,
+            192,
+            51
+          ],
+          [
+            274,
+            329,
+            68
+          ],
+          [
+            104,
+            706,
+            107
+          ],
+          [
+            406,
+            736,
+            130
+          ],
+          [
+            273,
+            418,
+            211
+          ],
+          [
+            270,
+            110,
+            223
+          ],
+          [
+            293,
+            785,
+            166
+          ],
+          [
+            144,
+            469,
+            110
+          ],
+          [
+            278,
+            249,
+            89
+          ],
+          [
+            271,
+            1001,
+            166
+          ],
+          [
+            226,
+            375,
+            150
+          ],
+          [
+            233,
+            903,
+            221
+          ],
+          [
+            248,
+            684,
+            218
+          ],
+          [
+            322,
+            448,
+            147
+          ],
+          [
+            109,
+            687,
+            85
+          ],
+          [
+            299,
+            156,
+            113
+          ],
+          [
+            111,
+            764,
+            130
+          ],
+          [
+            347,
+            616,
+            172
+          ],
+          [
+            233,
+            787,
+            186
+          ],
+          [
+            214,
+            388,
+            76
+          ],
+          [
+            289,
+            188,
+            182
+          ],
+          [
+            234,
+            155,
+            266
+          ],
+          [
+            197,
+            931,
+            173
+          ],
+          [
+            112,
+            673,
+            96
+          ],
+          [
+            149,
+            630,
+            133
+          ],
+          [
+            300,
+            300,
+            87
+          ],
+          [
+            215,
+            601,
+            45
+          ],
+          [
+            151,
+            540,
+            125
+          ]
+        ],
+        "rejected_sampled_edits": 0
+      },
+      "families": {
+        "single_prune": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X1_prune": {
+          "menu_events": 512,
+          "menu_charge": 1846,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X2_prune": {
+          "menu_events": 512,
+          "menu_charge": 6931,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "axial_add": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 128,
+          "selected_voxel_charge": 128
+        }
+      },
+      "before_counts": [
+        [
+          775745,
+          214535,
+          55880,
+          14196,
+          3531
+        ]
+      ],
+      "after_counts": [
+        [
+          775873,
+          214572,
+          55890,
+          14197,
+          3531
+        ]
+      ],
+      "hierarchy_delta": [
+        {
+          "added": 128,
+          "removed": 0,
+          "mask_changes": 0
+        },
+        {
+          "added": 37,
+          "removed": 0,
+          "mask_changes": 91
+        },
+        {
+          "added": 10,
+          "removed": 0,
+          "mask_changes": 27
+        },
+        {
+          "added": 1,
+          "removed": 0,
+          "mask_changes": 9
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 1
+        }
+      ],
+      "Actual": {
+        "streams": [
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_axial_add/codec/occupancy.bin",
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_axial_add/codec/geometry.side.bin"
+        ],
+        "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+        "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+        "quantization_note": "integer input on requested voxel grid",
+        "native_integer_grid_bridge": false,
+        "scale_ae": 0,
+        "scale_sr": 2,
+        "sopa_main_bits": 38704,
+        "slne_side_bits": 0,
+        "wrapper_bits": 584,
+        "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+        "bits": 39288,
+        "decoded_path": null,
+        "decoded": false,
+        "CUDA_peak_torch_allocated_MiB": 465.75830078125,
+        "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_axial_add/codec/native.npz"
+      },
+      "seconds": 8.584639099019114,
+      "diagnostic_oracle_only": true,
+      "acceptable_CD": true,
+      "improves_two_term_objective": false,
+      "context": {
+        "before_NLL": 35817.373516257496,
+        "after_NLL": 35856.4938116681,
+        "NLL_delta": 39.12029541060474,
+        "fixed_CDF_label_delta": 31.06556779614397,
+        "recomputed_context_delta": 0.08081580042371339,
+        "unchanged_label_context_delta": 0.08081580042371295,
+        "topology_delta": 7.973911814030618,
+        "changed_labels": 10,
+        "unchanged_labels_changed_CDF": 6337,
+        "new_symbols": 8,
+        "removed_symbols": 0,
+        "closure_error": 6.438405364406208e-12,
+        "scope": "Integer-CDF NLL, not physical stream bits"
+      }
+    },
+    {
+      "name": "frame0_seed17_policy_mix",
+      "family": "policy_mix",
+      "menu_seed": 17,
+      "full_policy_log_probability": -281.81837130754263,
+      "generating_distribution": "policy conditional on predeclared common budget; diagnostic only",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "GT_bits": 39256,
+      "MINE_bits": 39280,
+      "rate_percent": 0.06113715100877215,
+      "CD": 0.00023977183861891368,
+      "max_edit_distance": 2.23606797749979,
+      "objective": 0.2193772288191535,
+      "operations": {
+        "Add": 14,
+        "Prune": 114,
+        "Adjust": 0,
+        "requested_budget": 128,
+        "realized_charge": 128,
+        "selected_events": 37,
+        "menu_candidates": 2048,
+        "source_indices": [
+          145027,
+          145031,
+          145032,
+          145360,
+          145363,
+          145365,
+          145367,
+          146956,
+          147291,
+          147293,
+          147295,
+          147297,
+          149214,
+          149216,
+          149217,
+          149219,
+          149220,
+          149222,
+          151082,
+          151083,
+          151085,
+          151087,
+          151090,
+          164506,
+          181356,
+          181358,
+          181359,
+          181361,
+          181362,
+          181364,
+          181365,
+          184066,
+          184067,
+          184069,
+          184070,
+          184072,
+          184073,
+          184077,
+          184078,
+          186776,
+          186777,
+          186782,
+          186783,
+          212496,
+          212497,
+          228651,
+          261208,
+          261210,
+          261213,
+          261216,
+          261217,
+          266808,
+          266811,
+          266814,
+          266815,
+          266818,
+          272369,
+          272371,
+          272372,
+          272374,
+          272376,
+          278084,
+          278086,
+          278087,
+          278089,
+          278091,
+          295607,
+          298695,
+          298702,
+          299796,
+          330822,
+          330830,
+          416464,
+          416475,
+          416476,
+          421682,
+          421683,
+          421698,
+          424712,
+          425093,
+          425094,
+          425105,
+          425106,
+          430118,
+          450055,
+          450056,
+          466278,
+          466282,
+          470214,
+          470217,
+          470218,
+          482302,
+          513752,
+          519980,
+          519981,
+          520002,
+          520003,
+          564985,
+          596636,
+          596639,
+          601071,
+          601074,
+          605450,
+          605451,
+          605453,
+          605964,
+          609624,
+          609625,
+          609628,
+          653264,
+          653271,
+          655989,
+          655996,
+          677813
+        ],
+        "add_coordinates": [
+          [
+            301,
+            300,
+            86
+          ],
+          [
+            390,
+            751,
+            140
+          ],
+          [
+            274,
+            450,
+            204
+          ],
+          [
+            409,
+            688,
+            118
+          ],
+          [
+            250,
+            152,
+            180
+          ],
+          [
+            411,
+            729,
+            151
+          ],
+          [
+            216,
+            867,
+            186
+          ],
+          [
+            149,
+            766,
+            185
+          ],
+          [
+            254,
+            406,
+            71
+          ],
+          [
+            199,
+            404,
+            267
+          ],
+          [
+            212,
+            384,
+            190
+          ],
+          [
+            398,
+            698,
+            159
+          ],
+          [
+            247,
+            306,
+            152
+          ],
+          [
+            220,
+            476,
+            261
+          ]
+        ],
+        "rejected_sampled_edits": 0
+      },
+      "families": {
+        "single_prune": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 9,
+          "selected_voxel_charge": 9
+        },
+        "X1_prune": {
+          "menu_events": 512,
+          "menu_charge": 1846,
+          "selected_events": 9,
+          "selected_voxel_charge": 33
+        },
+        "X2_prune": {
+          "menu_events": 512,
+          "menu_charge": 6931,
+          "selected_events": 5,
+          "selected_voxel_charge": 72
+        },
+        "axial_add": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 14,
+          "selected_voxel_charge": 14
+        }
+      },
+      "before_counts": [
+        [
+          775745,
+          214535,
+          55880,
+          14196,
+          3531
+        ]
+      ],
+      "after_counts": [
+        [
+          775645,
+          214514,
+          55877,
+          14196,
+          3531
+        ]
+      ],
+      "hierarchy_delta": [
+        {
+          "added": 14,
+          "removed": 114,
+          "mask_changes": 0
+        },
+        {
+          "added": 5,
+          "removed": 26,
+          "mask_changes": 17
+        },
+        {
+          "added": 2,
+          "removed": 5,
+          "mask_changes": 13
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 7
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 0
+        }
+      ],
+      "Actual": {
+        "streams": [
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_policy_mix/codec/occupancy.bin",
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_policy_mix/codec/geometry.side.bin"
+        ],
+        "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+        "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+        "quantization_note": "integer input on requested voxel grid",
+        "native_integer_grid_bridge": false,
+        "scale_ae": 0,
+        "scale_sr": 2,
+        "sopa_main_bits": 38696,
+        "slne_side_bits": 0,
+        "wrapper_bits": 584,
+        "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+        "bits": 39280,
+        "decoded_path": null,
+        "decoded": false,
+        "CUDA_peak_torch_allocated_MiB": 465.7421875,
+        "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_policy_mix/codec/native.npz"
+      },
+      "seconds": 9.432398196018767,
+      "diagnostic_oracle_only": true,
+      "acceptable_CD": true,
+      "improves_two_term_objective": false,
+      "context": {
+        "before_NLL": 35817.373516257496,
+        "after_NLL": 35856.05272079913,
+        "NLL_delta": 38.679204541636864,
+        "fixed_CDF_label_delta": 37.1067529903122,
+        "recomputed_context_delta": 1.572451551322858,
+        "unchanged_label_context_delta": 1.572451551322858,
+        "topology_delta": 0.0,
+        "changed_labels": 7,
+        "unchanged_labels_changed_CDF": 1408,
+        "new_symbols": 0,
+        "removed_symbols": 0,
+        "closure_error": 1.8034462812011043e-12,
+        "scope": "Integer-CDF NLL, not physical stream bits"
+      }
+    },
+    {
+      "name": "frame1_seed17_single_prune",
+      "family": "single_prune",
+      "menu_seed": 17,
+      "attempt": 0,
+      "full_policy_log_probability": -967.973213462777,
+      "generating_distribution": "uniform family-only intervention; not on-policy teacher",
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+      "GT_bits": 38208,
+      "MINE_bits": 38208,
+      "rate_percent": 0.0,
+      "CD": 0.000163389098373002,
+      "max_edit_distance": 1.0,
+      "objective": 0.0245083647559503,
+      "operations": {
+        "Add": 0,
+        "Prune": 128,
+        "Adjust": 0,
+        "requested_budget": 128,
+        "realized_charge": 128,
+        "selected_events": 128,
+        "menu_candidates": 2048,
+        "source_indices": [
+          1273,
+          26616,
+          42675,
+          43664,
+          45512,
+          52386,
+          56604,
+          59940,
+          69972,
+          78087,
+          80715,
+          84769,
+          94320,
+          95078,
+          109480,
+          114483,
+          119159,
+          123384,
+          133465,
+          135660,
+          156512,
+          179149,
+          180338,
+          184404,
+          184535,
+          190397,
+          194288,
+          194575,
+          204416,
+          217494,
+          248007,
+          249132,
+          253724,
+          258852,
+          266542,
+          273802,
+          280251,
+          280892,
+          283184,
+          300868,
+          303996,
+          306750,
+          324647,
+          326829,
+          329572,
+          337000,
+          347073,
+          350032,
+          354000,
+          357212,
+          363518,
+          372536,
+          380422,
+          382596,
+          388908,
+          390746,
+          415674,
+          419359,
+          426492,
+          427334,
+          433954,
+          434771,
+          435240,
+          444369,
+          445442,
+          450262,
+          454517,
+          460226,
+          472963,
+          474073,
+          475404,
+          492100,
+          506562,
+          507123,
+          536076,
+          540586,
+          541541,
+          555216,
+          556923,
+          566875,
+          568527,
+          571955,
+          575029,
+          579623,
+          593369,
+          594314,
+          599172,
+          602354,
+          603014,
+          603265,
+          603785,
+          611270,
+          618481,
+          620500,
+          632787,
+          639930,
+          640489,
+          643663,
+          648901,
+          649351,
+          656917,
+          665609,
+          675703,
+          676549,
+          678460,
+          679886,
+          681488,
+          695008,
+          695695,
+          697980,
+          698049,
+          699371,
+          717000,
+          723868,
+          725633,
+          727208,
+          728048,
+          729141,
+          737528,
+          741480,
+          743403,
+          745164,
+          752129,
+          753851,
+          765672,
+          773216,
+          776364,
+          779765
+        ],
+        "add_coordinates": [],
+        "rejected_sampled_edits": 0
+      },
+      "families": {
+        "single_prune": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 128,
+          "selected_voxel_charge": 128
+        },
+        "X1_prune": {
+          "menu_events": 512,
+          "menu_charge": 1840,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X2_prune": {
+          "menu_events": 512,
+          "menu_charge": 7227,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "axial_add": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        }
+      },
+      "before_counts": [
+        [
+          783406,
+          215990,
+          56302,
+          14318,
+          3552
+        ]
+      ],
+      "after_counts": [
+        [
+          783278,
+          215982,
+          56299,
+          14318,
+          3552
+        ]
+      ],
+      "hierarchy_delta": [
+        {
+          "added": 0,
+          "removed": 128,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 8,
+          "mask_changes": 120
+        },
+        {
+          "added": 0,
+          "removed": 3,
+          "mask_changes": 5
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 3
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 0
+        }
+      ],
+      "Actual": {
+        "streams": [
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame1_seed17_single_prune/codec/occupancy.bin",
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame1_seed17_single_prune/codec/geometry.side.bin"
+        ],
+        "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+        "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+        "quantization_note": "integer input on requested voxel grid",
+        "native_integer_grid_bridge": false,
+        "scale_ae": 0,
+        "scale_sr": 2,
+        "sopa_main_bits": 37624,
+        "slne_side_bits": 0,
+        "wrapper_bits": 584,
+        "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+        "bits": 38208,
+        "decoded_path": null,
+        "decoded": false,
+        "CUDA_peak_torch_allocated_MiB": 463.78564453125,
+        "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame1_seed17_single_prune/codec/native.npz"
+      },
+      "seconds": 8.63625050499104,
+      "diagnostic_oracle_only": true,
+      "acceptable_CD": true,
+      "improves_two_term_objective": false,
+      "context": {
+        "before_NLL": 34578.11823200543,
+        "after_NLL": 34574.541621836695,
+        "NLL_delta": -3.5766101687331684,
+        "fixed_CDF_label_delta": -1.5266517198479885,
+        "recomputed_context_delta": -2.0499584488956666,
+        "unchanged_label_context_delta": -2.0499584488956666,
+        "topology_delta": 0.0,
+        "changed_labels": 3,
+        "unchanged_labels_changed_CDF": 1352,
+        "new_symbols": 0,
+        "removed_symbols": 0,
+        "closure_error": 1.0486722601399379e-11,
+        "scope": "Integer-CDF NLL, not physical stream bits"
+      }
+    },
+    {
+      "name": "frame1_seed17_X1_prune",
+      "family": "X1_prune",
+      "menu_seed": 17,
+      "attempt": 0,
+      "full_policy_log_probability": -252.94848083544525,
+      "generating_distribution": "uniform family-only intervention; not on-policy teacher",
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+      "GT_bits": 38208,
+      "MINE_bits": 38208,
+      "rate_percent": 0.0,
+      "CD": 0.00016977148502819739,
+      "max_edit_distance": 1.4142135623730951,
+      "objective": 0.02546572275422961,
+      "operations": {
+        "Add": 0,
+        "Prune": 128,
+        "Adjust": 0,
+        "requested_budget": 128,
+        "realized_charge": 128,
+        "selected_events": 33,
+        "menu_candidates": 2048,
+        "source_indices": [
+          8394,
+          8395,
+          8400,
+          8401,
+          10913,
+          10914,
+          11613,
+          11614,
+          20541,
+          20542,
+          21758,
+          21759,
+          56175,
+          56176,
+          56184,
+          58389,
+          58396,
+          58397,
+          77374,
+          77376,
+          79786,
+          79787,
+          79789,
+          79790,
+          138222,
+          138226,
+          178938,
+          183094,
+          183095,
+          183109,
+          183110,
+          186126,
+          186127,
+          186150,
+          186151,
+          190141,
+          190142,
+          207562,
+          207563,
+          207671,
+          207684,
+          210376,
+          210377,
+          221811,
+          255039,
+          255040,
+          255042,
+          257217,
+          257220,
+          257221,
+          290155,
+          291737,
+          291740,
+          351093,
+          351098,
+          358137,
+          358143,
+          360510,
+          360511,
+          360514,
+          360515,
+          362359,
+          362360,
+          362365,
+          373120,
+          373122,
+          374976,
+          374978,
+          380669,
+          380672,
+          382557,
+          382559,
+          437609,
+          437611,
+          440002,
+          440004,
+          461897,
+          461899,
+          461900,
+          464431,
+          464432,
+          464435,
+          466795,
+          466799,
+          469491,
+          469492,
+          469507,
+          469508,
+          480451,
+          480453,
+          480454,
+          483502,
+          483504,
+          483505,
+          493018,
+          493019,
+          493021,
+          496278,
+          496280,
+          523387,
+          523390,
+          523391,
+          523955,
+          523956,
+          523982,
+          544896,
+          544900,
+          546236,
+          546251,
+          546252,
+          559092,
+          559094,
+          562530,
+          562532,
+          620351,
+          620356,
+          622873,
+          622877,
+          626349,
+          741055,
+          741057,
+          742802,
+          742804,
+          742805,
+          748945,
+          748949,
+          749961,
+          749964
+        ],
+        "add_coordinates": [],
+        "rejected_sampled_edits": 0
+      },
+      "families": {
+        "single_prune": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "X1_prune": {
+          "menu_events": 512,
+          "menu_charge": 1840,
+          "selected_events": 33,
+          "selected_voxel_charge": 128
+        },
+        "X2_prune": {
+          "menu_events": 512,
+          "menu_charge": 7227,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        },
+        "axial_add": {
+          "menu_events": 512,
+          "menu_charge": 512,
+          "selected_events": 0,
+          "selected_voxel_charge": 0
+        }
+      },
+      "before_counts": [
+        [
+          783406,
+          215990,
+          56302,
+          14318,
+          3552
+        ]
+      ],
+      "after_counts": [
+        [
+          783278,
+          215957,
+          56302,
+          14318,
+          3552
+        ]
+      ],
+      "hierarchy_delta": [
+        {
+          "added": 0,
+          "removed": 128,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 33,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 33
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 0
+        },
+        {
+          "added": 0,
+          "removed": 0,
+          "mask_changes": 0
+        }
+      ],
+      "Actual": {
+        "streams": [
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame1_seed17_X1_prune/codec/occupancy.bin",
+          "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame1_seed17_X1_prune/codec/geometry.side.bin"
+        ],
+        "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+        "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+        "quantization_note": "integer input on requested voxel grid",
+        "native_integer_grid_bridge": false,
+        "scale_ae": 0,
+        "scale_sr": 2,
+        "sopa_main_bits": 37624,
+        "slne_side_bits": 0,
+        "wrapper_bits": 584,
+        "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+        "bits": 38208,
+        "decoded_path": null,
+        "decoded": false,
+        "CUDA_peak_torch_allocated_MiB": 465.61572265625,
+        "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame1_seed17_X1_prune/codec/native.npz"
+      },
+      "seconds": 8.598470357013866,
+      "diagnostic_oracle_only": true,
+      "acceptable_CD": true,
+      "improves_two_term_objective": false,
+      "context": {
+        "before_NLL": 34578.11823200543,
+        "after_NLL": 34578.11823200543,
+        "NLL_delta": 0.0,
+        "fixed_CDF_label_delta": 0.0,
+        "recomputed_context_delta": 0.0,
+        "unchanged_label_context_delta": 0.0,
+        "topology_delta": 0.0,
+        "changed_labels": 0,
+        "unchanged_labels_changed_CDF": 0,
+        "new_symbols": 0,
+        "removed_symbols": 0,
+        "closure_error": 0.0,
+        "scope": "Integer-CDF NLL, not physical stream bits"
+      }
+    }
+  ]
+}

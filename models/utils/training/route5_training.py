@@ -14,7 +14,7 @@ import torch
 
 from ...modules.route5_policy import Route5VoxelEditor
 from ..pointcloud.hierarchical_occupancy import build_hierarchy,compare_hierarchies,load_native_context
-from ..pointcloud.route5_actions import build_menu,prepare_support,execute_plan
+from ..pointcloud.route5_actions import build_menu,build_context_menu,prepare_support,execute_plan
 from ..loss.exact_geometry_reference import ExactGeometryReference
 from ..loss.conditional_rd_metrics import measure as decoded_quality
 from .route5_learning import ActualCDLearner,save_checkpoint,restore_checkpoint
@@ -48,16 +48,21 @@ def frame_observation(path,model,codec,root,known):
     observation=model.encoder.prepare_observation(coords,context)
     return dict(identity=identity,source=str(path),coordinates=observation.hierarchy.levels[0].coordinates,
         observation=observation,actual=result,grid=meta['grid'],reference=ExactGeometryReference(read_vertices(path)[0]),
-        support=prepare_support(observation.hierarchy))
+        support=prepare_support(observation.hierarchy),native_context=context)
 
 
 def run_plan(frame,model,codec,folder,config,generator,step,greedy=False):
     folder.mkdir();start=time.perf_counter();device=next(model.parameters()).device
     seed=0 if greedy else (int(config['seed'])+step*1009)%(2**32)
-    menu=build_menu(frame['observation'].hierarchy,config['max_ratio'],config['family_limit'],seed,frame['support'])
+    if config.get('menu_mode','uniform')=='context-stratified':
+        menu=build_context_menu(frame['observation'].hierarchy,frame['native_context'],frame['support'],
+            config['max_ratio'],config['family_limit'],seed)
+    else:
+        menu=build_menu(frame['observation'].hierarchy,config['max_ratio'],config['family_limit'],seed,frame['support'])
     if device.type=='cuda':torch.cuda.synchronize();torch.cuda.reset_peak_memory_stats()
     t=time.perf_counter()
-    action,encoded=model.act(frame['coordinates'],menu,generator,observation=frame['observation'],greedy=greedy)
+    action,encoded=model.act(frame['coordinates'],menu,generator,observation=frame['observation'],greedy=greedy,
+                             amount_mode=config.get('amount_mode','fractional'))
     if device.type=='cuda':torch.cuda.synchronize()
     policy_seconds=time.perf_counter()-t
     edited,operations=execute_plan(frame['coordinates'],menu,action)
@@ -115,6 +120,10 @@ def main(argv=None):
     p.add_argument('--route5-pc-error',type=Path,default=Path('/data/maejima/log/mynet_tools/pc_error_v0.13.4_release'))
     p.add_argument('--route5-max-ratio',type=float,default=.006)
     p.add_argument('--route5-family-limit',type=int,default=512)
+    p.add_argument('--route5-menu-mode',choices=['uniform','context-stratified'],default='uniform',
+                   help='Opt-in Phase2.5 Native context coverage; original Phase2 remains uniform')
+    p.add_argument('--route5-amount-mode',choices=['fractional','multiscale'],default='fractional',
+                   help='Opt-in integer fine-to-coarse budgets including Keep; no additional head')
     p.add_argument('--route5-lr',type=float,default=1e-4)
     p.add_argument('--route5-rate-weight',type=float,default=3.)
     p.add_argument('--route5-cd-weight',type=float,default=150.)
@@ -136,6 +145,8 @@ def main(argv=None):
     settings=default_settings(args.route5_codec_device)
     config['codec_sha256']={k:sha256(v)for k,v in settings.items()if k.endswith('checkpoint')}
     config['codec_device']=args.route5_codec_device
+    if args.route5_menu_mode!='uniform':config['menu_mode']=args.route5_menu_mode
+    if args.route5_amount_mode!='fractional':config['amount_mode']=args.route5_amount_mode
     model=Route5VoxelEditor().to(args.route5_device)
     learner=ActualCDLearner(model,config['lr'],config['w_rate'],config['w_cd'],config['clip'])
     generator=torch.Generator().manual_seed(config['seed']);known={};saved=None
@@ -147,6 +158,8 @@ def main(argv=None):
         saved=restore_checkpoint(args.route5_checkpoint,model)
         if saved['config']['codec_sha256']!=config['codec_sha256']:raise ValueError('Inference codec weights changed')
         for k in ('max_ratio','family_limit'):config[k]=saved['config'][k]
+        if 'menu_mode'in saved['config']:config['menu_mode']=saved['config']['menu_mode']
+        if 'amount_mode'in saved['config']:config['amount_mode']=saved['config']['amount_mode']
     root=args.route5_output.resolve();root.mkdir(parents=True);(root/'observations').mkdir()
     save_json(root/'config.json',dict(config=config,arguments=vars(args),trainable_parameters=sum(x.numel()for x in model.parameters())))
     codec=None;frames=OrderedDict();records=[]

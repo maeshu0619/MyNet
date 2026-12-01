@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "experiments/route5_phase25/diagnose.py", line 175, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_phase25/diagnose.py", line 160, in main
+    save_json(root/'progress.json',dict(Actual_calls=codec.actual_calls,records=records))
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 75, in save_json
+    with open(path, "x", encoding="utf-8") as handle:
+FileExistsError: [Errno 17] File exists: '/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/progress.json'

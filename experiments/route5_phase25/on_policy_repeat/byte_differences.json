@@ -1,0 +1,7 @@
+{
+  "all_entropy_level_blocks_equal": true,
+  "coarsest_block_equal": false,
+  "coarsest_coordinate_set_equal": true,
+  "coarsest_origin_equal": true,
+  "scope": "Native BasicCoder.pack_bitstream + num2bit layout; byte differences in coarsest coordinate ordering only"
+}

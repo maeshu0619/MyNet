@@ -1,0 +1,39 @@
+{
+  "records": [
+    {
+      "frame": 0,
+      "Original_GT": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+      "decoded": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/oracle_decode/frame0_decoded.ply",
+      "counts": [
+        775777,
+        214567
+      ],
+      "stream_sha256": {
+        "/home/maejima/MasterEx/myNet/experiments/route5_phase25/expanded_context32/frame0_high_p_X2_add/codec/occupancy.bin": "185c09c83e65c58bf9419e2f7ccfcbd198861abed3e18d12e62ff35f65da2c91",
+        "/home/maejima/MasterEx/myNet/experiments/route5_phase25/expanded_context32/frame0_high_p_X2_add/codec/geometry.side.bin": "89eb4482c054250485b210e1fda8fa1dd62c74b577e365dcdee2314e4ce90a18"
+      },
+      "physical_bits": 39184,
+      "new_encodes": 0,
+      "new_decodes": 1
+    },
+    {
+      "frame": 1,
+      "Original_GT": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+      "decoded": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/oracle_decode/frame1_decoded.ply",
+      "counts": [
+        783438,
+        216021
+      ],
+      "stream_sha256": {
+        "/home/maejima/MasterEx/myNet/experiments/route5_phase25/expanded_context32/frame1_high_p_X2_add/codec/occupancy.bin": "3bdd2f3adfb8f34bec906d8cfe65b294bd3503522ca7c8b4a7e91eb583979703",
+        "/home/maejima/MasterEx/myNet/experiments/route5_phase25/expanded_context32/frame1_high_p_X2_add/codec/geometry.side.bin": "5d39a62c292c46858f21ccf7e770366a56acefc403dc7890824f0ea99677f05a"
+      },
+      "physical_bits": 38184,
+      "new_encodes": 0,
+      "new_decodes": 1
+    }
+  ],
+  "new_encodes": 0,
+  "new_decodes": 2,
+  "scope": "diagnostic Oracle plans only"
+}

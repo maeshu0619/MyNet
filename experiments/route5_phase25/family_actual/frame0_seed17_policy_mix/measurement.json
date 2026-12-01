@@ -1,0 +1,325 @@
+{
+  "name": "frame0_seed17_policy_mix",
+  "family": "policy_mix",
+  "menu_seed": 17,
+  "full_policy_log_probability": -281.81837130754263,
+  "generating_distribution": "policy conditional on predeclared common budget; diagnostic only",
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "GT_bits": 39256,
+  "MINE_bits": 39280,
+  "rate_percent": 0.06113715100877215,
+  "CD": 0.00023977183861891368,
+  "max_edit_distance": 2.23606797749979,
+  "objective": 0.2193772288191535,
+  "operations": {
+    "Add": 14,
+    "Prune": 114,
+    "Adjust": 0,
+    "requested_budget": 128,
+    "realized_charge": 128,
+    "selected_events": 37,
+    "menu_candidates": 2048,
+    "source_indices": [
+      145027,
+      145031,
+      145032,
+      145360,
+      145363,
+      145365,
+      145367,
+      146956,
+      147291,
+      147293,
+      147295,
+      147297,
+      149214,
+      149216,
+      149217,
+      149219,
+      149220,
+      149222,
+      151082,
+      151083,
+      151085,
+      151087,
+      151090,
+      164506,
+      181356,
+      181358,
+      181359,
+      181361,
+      181362,
+      181364,
+      181365,
+      184066,
+      184067,
+      184069,
+      184070,
+      184072,
+      184073,
+      184077,
+      184078,
+      186776,
+      186777,
+      186782,
+      186783,
+      212496,
+      212497,
+      228651,
+      261208,
+      261210,
+      261213,
+      261216,
+      261217,
+      266808,
+      266811,
+      266814,
+      266815,
+      266818,
+      272369,
+      272371,
+      272372,
+      272374,
+      272376,
+      278084,
+      278086,
+      278087,
+      278089,
+      278091,
+      295607,
+      298695,
+      298702,
+      299796,
+      330822,
+      330830,
+      416464,
+      416475,
+      416476,
+      421682,
+      421683,
+      421698,
+      424712,
+      425093,
+      425094,
+      425105,
+      425106,
+      430118,
+      450055,
+      450056,
+      466278,
+      466282,
+      470214,
+      470217,
+      470218,
+      482302,
+      513752,
+      519980,
+      519981,
+      520002,
+      520003,
+      564985,
+      596636,
+      596639,
+      601071,
+      601074,
+      605450,
+      605451,
+      605453,
+      605964,
+      609624,
+      609625,
+      609628,
+      653264,
+      653271,
+      655989,
+      655996,
+      677813
+    ],
+    "add_coordinates": [
+      [
+        301,
+        300,
+        86
+      ],
+      [
+        390,
+        751,
+        140
+      ],
+      [
+        274,
+        450,
+        204
+      ],
+      [
+        409,
+        688,
+        118
+      ],
+      [
+        250,
+        152,
+        180
+      ],
+      [
+        411,
+        729,
+        151
+      ],
+      [
+        216,
+        867,
+        186
+      ],
+      [
+        149,
+        766,
+        185
+      ],
+      [
+        254,
+        406,
+        71
+      ],
+      [
+        199,
+        404,
+        267
+      ],
+      [
+        212,
+        384,
+        190
+      ],
+      [
+        398,
+        698,
+        159
+      ],
+      [
+        247,
+        306,
+        152
+      ],
+      [
+        220,
+        476,
+        261
+      ]
+    ],
+    "rejected_sampled_edits": 0
+  },
+  "families": {
+    "single_prune": {
+      "menu_events": 512,
+      "menu_charge": 512,
+      "selected_events": 9,
+      "selected_voxel_charge": 9
+    },
+    "X1_prune": {
+      "menu_events": 512,
+      "menu_charge": 1846,
+      "selected_events": 9,
+      "selected_voxel_charge": 33
+    },
+    "X2_prune": {
+      "menu_events": 512,
+      "menu_charge": 6931,
+      "selected_events": 5,
+      "selected_voxel_charge": 72
+    },
+    "axial_add": {
+      "menu_events": 512,
+      "menu_charge": 512,
+      "selected_events": 14,
+      "selected_voxel_charge": 14
+    }
+  },
+  "before_counts": [
+    [
+      775745,
+      214535,
+      55880,
+      14196,
+      3531
+    ]
+  ],
+  "after_counts": [
+    [
+      775645,
+      214514,
+      55877,
+      14196,
+      3531
+    ]
+  ],
+  "hierarchy_delta": [
+    {
+      "added": 14,
+      "removed": 114,
+      "mask_changes": 0
+    },
+    {
+      "added": 5,
+      "removed": 26,
+      "mask_changes": 17
+    },
+    {
+      "added": 2,
+      "removed": 5,
+      "mask_changes": 13
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 7
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    }
+  ],
+  "Actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_policy_mix/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_policy_mix/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 38696,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "bits": 39280,
+    "decoded_path": null,
+    "decoded": false,
+    "CUDA_peak_torch_allocated_MiB": 465.7421875,
+    "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/family_actual/frame0_seed17_policy_mix/codec/native.npz"
+  },
+  "seconds": 9.432398196018767,
+  "diagnostic_oracle_only": true,
+  "acceptable_CD": true,
+  "improves_two_term_objective": false,
+  "context": {
+    "before_NLL": 35817.373516257496,
+    "after_NLL": 35856.05272079913,
+    "NLL_delta": 38.679204541636864,
+    "fixed_CDF_label_delta": 37.1067529903122,
+    "recomputed_context_delta": 1.572451551322858,
+    "unchanged_label_context_delta": 1.572451551322858,
+    "topology_delta": 0.0,
+    "changed_labels": 7,
+    "unchanged_labels_changed_CDF": 1408,
+    "new_symbols": 0,
+    "removed_symbols": 0,
+    "closure_error": 1.8034462812011043e-12,
+    "scope": "Integer-CDF NLL, not physical stream bits"
+  }
+}

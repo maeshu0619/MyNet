@@ -1,0 +1,5 @@
+{
+  "ordered_trajectory_log_probability": -91.98422484998456,
+  "Keep_probability": 0.1250582421072881,
+  "probability_scope": "Fixed diagnostic ordered trajectory, not unordered-plan marginal; no teacher use"
+}

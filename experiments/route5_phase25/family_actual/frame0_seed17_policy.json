@@ -1,0 +1,28 @@
+{
+  "frame": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "seed": 17,
+  "menu_events": 2048,
+  "budget": 128,
+  "budget_probabilities": [
+    0.12506149840686182,
+    0.12495889135899836,
+    0.12496297835459806,
+    0.12497182966391034,
+    0.12498475085888186,
+    0.12499833444366139,
+    0.12502003230288736,
+    0.1250416846102007
+  ],
+  "family_event_probability": {
+    "single_prune": 0.2522736437258247,
+    "X1_prune": 0.24907340569053305,
+    "X2_prune": 0.24747325853548457,
+    "axial_add": 0.2511796920481577
+  },
+  "family_expected_charge_mass": {
+    "single_prune": 0.2522736437258247,
+    "X1_prune": 0.8984031863547212,
+    "X2_prune": 3.3446225946198993,
+    "axial_add": 0.2511796920481577
+  }
+}

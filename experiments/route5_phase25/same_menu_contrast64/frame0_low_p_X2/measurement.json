@@ -1,0 +1,204 @@
+{
+  "name": "frame0_low_p_X2",
+  "family": "low_p_X2",
+  "menu_seed": 17,
+  "full_policy_log_probability": -220.5158529942727,
+  "generating_distribution": "uniform among predeclared Native p<.5 occupied X2; diagnostic Oracle, not on-policy training",
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1052.ply",
+  "GT_bits": 39256,
+  "MINE_bits": 39264,
+  "rate_percent": 0.020379050336249982,
+  "CD": 8.379042082127503e-05,
+  "max_edit_distance": 1.4142135623730951,
+  "objective": 0.0737057141319412,
+  "operations": {
+    "Add": 0,
+    "Prune": 64,
+    "Adjust": 0,
+    "requested_budget": 64,
+    "realized_charge": 64,
+    "selected_events": 29,
+    "menu_candidates": 2048,
+    "source_indices": [
+      418,
+      35543,
+      45311,
+      47682,
+      47687,
+      71856,
+      102111,
+      145027,
+      145031,
+      145032,
+      146956,
+      150438,
+      215588,
+      215592,
+      278207,
+      342164,
+      342171,
+      350046,
+      368155,
+      441516,
+      445132,
+      449749,
+      449753,
+      454349,
+      454353,
+      458963,
+      463890,
+      463893,
+      482226,
+      484386,
+      498851,
+      523504,
+      523505,
+      523506,
+      562471,
+      562472,
+      569464,
+      569477,
+      569478,
+      575838,
+      592426,
+      592427,
+      592428,
+      592429,
+      597626,
+      597627,
+      597628,
+      608547,
+      654460,
+      654463,
+      654466,
+      654469,
+      724227,
+      729245,
+      729901,
+      735489,
+      735490,
+      735491,
+      735492,
+      736083,
+      736084,
+      736085,
+      736086,
+      766109
+    ],
+    "add_coordinates": [],
+    "rejected_sampled_edits": 0
+  },
+  "families": {
+    "single_prune": {
+      "menu_events": 512,
+      "menu_charge": 512,
+      "selected_events": 0,
+      "selected_voxel_charge": 0
+    },
+    "X1_prune": {
+      "menu_events": 512,
+      "menu_charge": 1846,
+      "selected_events": 0,
+      "selected_voxel_charge": 0
+    },
+    "X2_prune": {
+      "menu_events": 512,
+      "menu_charge": 6931,
+      "selected_events": 29,
+      "selected_voxel_charge": 64
+    },
+    "axial_add": {
+      "menu_events": 512,
+      "menu_charge": 512,
+      "selected_events": 0,
+      "selected_voxel_charge": 0
+    }
+  },
+  "before_counts": [
+    [
+      775745,
+      214535,
+      55880,
+      14196,
+      3531
+    ]
+  ],
+  "after_counts": [
+    [
+      775681,
+      214501,
+      55851,
+      14196,
+      3531
+    ]
+  ],
+  "hierarchy_delta": [
+    {
+      "added": 0,
+      "removed": 64,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 34,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 29,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 29
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    }
+  ],
+  "Actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase25/same_menu_contrast64/frame0_low_p_X2/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route5_phase25/same_menu_contrast64/frame0_low_p_X2/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 38680,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "bits": 39264,
+    "decoded_path": null,
+    "decoded": false,
+    "CUDA_peak_torch_allocated_MiB": 464.66455078125,
+    "native_context": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/same_menu_contrast64/frame0_low_p_X2/codec/native.npz"
+  },
+  "seconds": 8.827809461974539,
+  "diagnostic_oracle_only": true,
+  "acceptable_CD": true,
+  "improves_two_term_objective": false,
+  "context": {
+    "before_NLL": 35817.373516257496,
+    "after_NLL": 35830.064022722065,
+    "NLL_delta": 12.690506464568898,
+    "fixed_CDF_label_delta": -34.03205373347126,
+    "recomputed_context_delta": 46.72256019803885,
+    "unchanged_label_context_delta": 46.722909878635775,
+    "topology_delta": 0.0,
+    "changed_labels": 29,
+    "unchanged_labels_changed_CDF": 9929,
+    "new_symbols": 0,
+    "removed_symbols": 0,
+    "closure_error": 1.3073986337985843e-12,
+    "scope": "Integer-CDF NLL, not physical stream bits"
+  }
+}

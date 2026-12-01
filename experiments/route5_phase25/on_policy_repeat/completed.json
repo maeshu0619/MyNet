@@ -1,0 +1,47 @@
+{
+  "new_encodes": 1,
+  "new_decodes": 1,
+  "PSNR_measurements": 2,
+  "original_bits": 39248,
+  "repeat_bits": 39248,
+  "stream_bytes_equal": [
+    false,
+    true
+  ],
+  "repeated_rate_percent": -0.020379050336249982,
+  "context": {
+    "before_NLL": 35817.373516257496,
+    "after_NLL": 35816.823861419856,
+    "NLL_delta": -0.5496548376395367,
+    "fixed_CDF_label_delta": -0.6293498241625397,
+    "recomputed_context_delta": 0.07969498651907846,
+    "unchanged_label_context_delta": 0.07969498651907846,
+    "topology_delta": 0.0,
+    "changed_labels": 1,
+    "unchanged_labels_changed_CDF": 101,
+    "new_symbols": 0,
+    "removed_symbols": 0,
+    "closure_error": 3.924541247535274e-12,
+    "scope": "Integer-CDF NLL, not physical stream bits"
+  },
+  "quality": {
+    "baseline": {
+      "sparsepcgc_decoded_d1_mse": 0.302673,
+      "sparsepcgc_decoded_d1_psnr": 70.159,
+      "sparsepcgc_decoded_d2_mse": 0.18274,
+      "sparsepcgc_decoded_d2_psnr": 72.3504,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/on_policy_repeat/normals/762453feac7a09fb5ae5e18edd43ed01065b4f252399d744f055f47308167677/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    },
+    "MINE": {
+      "sparsepcgc_decoded_d1_mse": 0.30265,
+      "sparsepcgc_decoded_d1_psnr": 70.1593,
+      "sparsepcgc_decoded_d2_mse": 0.182727,
+      "sparsepcgc_decoded_d2_psnr": 72.3507,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/on_policy_repeat/normals/762453feac7a09fb5ae5e18edd43ed01065b4f252399d744f055f47308167677/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    }
+  },
+  "performance_qualified": false,
+  "scope": "Repeatability of one tiny on-policy gain, not a BD-rate result"
+}

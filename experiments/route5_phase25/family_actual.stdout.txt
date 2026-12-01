@@ -1,0 +1,2 @@
+frame0_seed17_single_prune R 0.0 CD 0.0001650026748480493 charge 128
+frame0_seed17_X1_prune R 0.0 CD 0.00017660442542330275 charge 128

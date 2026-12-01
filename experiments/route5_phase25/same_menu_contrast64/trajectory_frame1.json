@@ -1,0 +1,20 @@
+{
+  "selected": [
+    1040,
+    1472,
+    1388,
+    1371,
+    1503,
+    1146,
+    1228,
+    1200,
+    1186,
+    1191,
+    1056,
+    1195
+  ],
+  "requested_budget": 64,
+  "menu_seed": 17,
+  "context_stratified": false,
+  "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply"
+}

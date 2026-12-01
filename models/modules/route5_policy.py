@@ -1,4 +1,5 @@
 """One shared Editing Policy for cardinality/Keep and legal Add/Prune events."""
+import math
 import torch
 from torch import nn
 
@@ -19,13 +20,18 @@ class Route5VoxelEditor(nn.Module):
         self.policy=nn.Sequential(nn.Linear(5*32*2+16,32),nn.GELU(),nn.Linear(32,1,bias=False))
         nn.init.normal_(self.policy[-1].weight,std=.01)
 
-    def distribution(self,encoded,menu):
+    def distribution(self,encoded,menu,amount_mode='fractional'):
         device=encoded.level_features[0].device
         global_features=encoded.global_features[0].flatten()
-        counts=amount_choices(menu.maximum_charge)
+        counts=amount_choices(menu.maximum_charge,amount_mode)
         desc=global_features.new_zeros((len(counts),16));desc[:,0]=1
         desc[:,15]=menu.maximum_charge/max(int(encoded.hierarchy.counts[0,0]),1)
-        desc[:,13]=torch.tensor(counts,device=device)/max(menu.maximum_charge,1);desc[:,14]=desc[:,13]==0
+        def amount_feature(values):
+            values=torch.as_tensor(values,device=device,dtype=global_features.dtype)
+            if amount_mode=='multiscale':return torch.log1p(values)/math.log1p(max(menu.maximum_charge,1))
+            return values/max(menu.maximum_charge,1)
+        desc[:,13]=amount_feature(counts)if amount_mode=='multiscale'else torch.tensor(counts,device=device)/max(menu.maximum_charge,1)
+        desc[:,14]=desc[:,13]==0
         local=global_features.new_zeros((len(counts),160))
         budget_logits=self.policy(torch.cat((local,global_features.expand(len(counts),-1),desc),1)).flatten()
         h=encoded.hierarchy;anchors=torch.tensor(menu.anchors,device=device)
@@ -51,11 +57,11 @@ class Route5VoxelEditor(nn.Module):
             if l<4:index=h.levels[l].parent_index[index]
         local=torch.cat(parts,1);base=menu.descriptors.to(device)
         def action_logits(budget):
-            desc=base.clone();desc[:,13]=budget/max(menu.maximum_charge,1)
+            desc=base.clone();desc[:,13]=amount_feature(budget)if amount_mode=='multiscale'else budget/max(menu.maximum_charge,1)
             return self.policy(torch.cat((local,global_features.expand(len(local),-1),desc),1)).flatten()
         return budget_logits,action_logits
 
-    def act(self,coordinates,menu,generator,native_context=None,hierarchy=None,observation=None,greedy=False):
+    def act(self,coordinates,menu,generator,native_context=None,hierarchy=None,observation=None,greedy=False,amount_mode='fractional'):
         encoded=self.encoder(coordinates,native_context=native_context,hierarchy=hierarchy,observation=observation)
-        bl,al=self.distribution(encoded,menu)
-        return sample_legal_plan(bl,al,menu,generator,greedy),encoded
+        bl,al=self.distribution(encoded,menu,amount_mode)
+        return sample_legal_plan(bl,al,menu,generator,greedy,amount_mode),encoded

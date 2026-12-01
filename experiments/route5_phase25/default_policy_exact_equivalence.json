@@ -1,0 +1,7 @@
+{
+  "default_policy_trajectory_equal": true,
+  "log_probability_equal": true,
+  "all_parameter_gradients_equal": true,
+  "Adam_updates_equal": true,
+  "new_parameters": 0
+}

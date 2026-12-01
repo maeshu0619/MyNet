@@ -1,0 +1,7 @@
+{
+  "ordered_trajectory_log_probability": -92.869120658943,
+  "configured_budget_support": true,
+  "amount_mode": "multiscale",
+  "Keep_probability": 0.052652576425176456,
+  "probability_scope": "Fixed diagnostic ordered trajectory, not unordered-plan marginal; no teacher use"
+}

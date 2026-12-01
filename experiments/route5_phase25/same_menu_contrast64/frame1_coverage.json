@@ -1,0 +1,14 @@
+{
+  "frame": "/data/maejima/data/ground/8i/loot/loot_vox10_1001.ply",
+  "context_stratified": false,
+  "prune_X2_Native_probability_histogram": [
+    4,
+    40,
+    76,
+    392
+  ],
+  "low_probability_prune_events": 44,
+  "low_probability_prune_voxel_charge": 267,
+  "initial_probability_mass": 0.021387067473746142,
+  "warning": "Before-edit p is proposal coverage only. Not an Actual gain label."
+}

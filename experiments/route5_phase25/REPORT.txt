@@ -1,0 +1,247 @@
+Route5 Phase2.5 最終診断・最小改善報告
+2026-12-02（開始12-01）。基準commit c581d290dcd97b81f96317282c2b1fd89a8b3100。
+
+結論
+負Actualの合法Planは存在する。ただし、旧固定menuの有限比較では見つからず、
+Native確率帯の被覆を広げた診断で初めて確認した。また、発見した32編集Planは
+旧Amount候補に含まれず、実訓練では選択確率が厳密に0だった。
+この2点を明示オプションで修正した。NNや損失・PGの増設はしていない。
+追加2 Stepで、通常のon-policyサンプルからAdd1+Prune3、Actual−0.020379%が出た。
+その行動のlog probabilityは実更新後に上がった。しかし固定Validationは全比較で
+Keepのまま。圧縮−10%、D1/D2 BD-rate−5%は未達、BD-rate未測定。
+Phase3の長期訓練は推奨せず、実施していない。
+
+1. 条件・評価回数・保護
+
+SparsePCGC、AE0/SR2/Voxel1、Nativeと同じ非負整数格子・原点・重複排除。
+train: longdress1052（775745点、39256 bits）、loot1001（783406点、38208 bits）。
+固定Validation: longdress1053。係数・提案設定の選択にValidation結果は使用しない。
+Native重みは既存dense / dense_slne / dense_1stage。SLNEはAE0なので0 bits。
+総bitsは実main+584bit wrapper。全比較で同じ形式、予算はX0の実編集数で課金。
+CDは元GT対編集集合の双方向二乗距離平均の和（既存ExactGeometryReference）。
+
+新規Actual encodeは31回: family比較10+lootのGT1、同menu対照4、拡張候補4、
+比較訓練8、標準CLI推論のGT1、多尺度予算の訓練2、微小勝者の再符号化1。
+うち候補/Planの再評価29、GT2。既存cacheは新規Actualとして数えていない。
+別途保存済みstreamのdecode-only2回。新規encodeに伴うdecodeは3回。
+実データoptimizer更新10 Step（4+4+2）。テスト用合成更新は訓練成果と数えない。
+数値全件はactual_cases.csv / training_steps.csv / gradients.csv / actual_ledger.csv。
+既存Route1～4、Codec本体、元checkpoint、旧ログ、実行中processは変更していない。
+
+2. 旧4 Familyを同じ128 Voxel予算で比較
+
+各Familyは512候補、合計2048イベント。各frame/seed17の同じmenuを使い、Family内
+一様抽出で完成Planを作った。Family限定抽出は診断用Oracle介入であり通常推論ではない。
+同じ128編集を満たす合法履歴だけを使う。イベント数と削除Voxel数を区別した。
+
+Frame       | Family       | 選択イベント/編集数 | ΔN0 / ΔN1 / ΔN2 | R[%]     | CD
+longdress   | 単点Prune    |128/128              |−128/−3/0        | 0        |.000165003
+longdress   | X1全Prune    | 36/128              |−128/−36/−3      | 0        |.000176604
+longdress   | X2全Prune    | 13/128              |−128/−39/−13     |+.203791  |.000264262
+longdress   | 6近傍Add     |128/128              |+128/+37/+10     |+.081516  |.000164975
+loot        | 単点Prune    |128/128              |−128/−8/−3       | 0        |.000163389
+loot        | X1全Prune    | 33/128              |−128/−33/0       | 0        |.000169771
+loot        | X2全Prune    |  8/128              |−128/−33/−8      |+.125628  |.000284654
+loot        | 6近傍Add     |128/128              |+128/+33/+7      |+.041876  |.000163362
+
+同じ予算に条件付けたPolicy混合Planはlongdress +.061137%、loot +.062814%。
+無条件のActor成果ではなく、予算を統制した診断である。
+longdressの混合ではX2は5イベントしかないが72編集を占め、Addは14編集。
+lootではX2が7イベント/71編集、Addが13編集だった。
+
+初回のFamily選択確率は各約25%。しかし期待chargeへの寄与はlongdressで
+単点.252 / X1 .898 / X2 3.345 / Add .251、lootで.252/.894/3.491/.251。
+均等イベント抽出は均等Voxel編集数ではなく、X2大bundleが実編集を支配する。
+これを「Prune報酬」などで矯正していない。偏りをログで区別できるようにした。
+
+N0/N1が変わってもX2が変わらなければ主streamは変わりにくい。
+一方、X2数を減らした上表のPlanでもbitsは増えている。Node削減を報酬にしない。
+N0/N1値はSR top-k復元を変え得るが、固定長uint64の保存長は変わらない。
+
+3. 編集後Contextが利益を打ち消す直接測定
+
+Nativeの全Stage、16bit整数CDFでNLLを再計算。物理bitsとは別の量として分解した。
+同じ旧menuでp<.5の占有X2を優先的に含める診断を行い、64編集の一様X2対照と比較。
+
+Frame | 選択           | 固定CDF label差 | 編集後Context差 | NLL合計差 | 物理Δbits
+long  | 一様X2         |+29.7348         |+.7455           |+30.4803   |+24
+long  | p<.5 X2        |−34.0321         |+46.7226         |+12.6905   | +8
+loot  | 一様X2         |+22.2820         |+3.0517          |+25.3337   |+24
+loot  | p<.5 X2        |−16.1328         |+25.0551         | +8.9223   | +8
+
+long p<.5 Planではlabel29個が変わり、未変更labelでCDFが変わったsymbolは9929個。
+lootでは12個/5431個。Context差には編集Node自身と未編集Nodeの両方を含む。
+「変更symbolだけ良くすればActualも良くなる」は、この比較では成立しなかった。
+全NLL分解は閉合誤差1e−6 bits以下。経験occupancy entropyをActualと呼んでいない。
+X1 Prune longdressではNLL +7.1987 bitsでも物理Δbits0。算術終端・byte丸め等により
+NLLと物理bitsは一致しない。実評価・方策教師には物理総bitsを使った。
+
+4. 最小の候補被覆改善と診断Oracle
+
+旧seed17の512 X2候補にp<.1はlongdress2個、loot4個しかなかった。
+旧longdressのp<.5全36候補を足しても103編集分しかなく、128予算の純粋な
+低確率帯Planは作れなかった。その不足で止まった試行はActual0回。
+
+新context-stratifiedは同じ4 Familyを維持し、X2候補をpの固定4帯
+[0,.1), [.1,.5), [.5,.9), [.9,1]から一様に抽出する。各帯は最大128候補。
+Addは最大16384 anchorから空6近傍を調べ、既存X2内のSR数調整と、空X2を作る
+各確率帯を被覆する。最終候補数はFamilyあたり上限512であり、Actual総当たりはしない。
+数・単一子・孤立性を最小化するルールやActual gainによる順位付けは追加していない。
+高確率/低確率の両方を残し、採択はPolicyに任せる。
+
+既存Action記述の未使用スロット14へ、対象X2のGT Native占有pを渡した。
+空Add対象のpも直接参照できる。未知は−1。Budget tokenは別の役割flagを持つ。
+これは編集後probabilityの予測ではない。NNの層・幅・パラメータ数は変わらない。
+
+以下は完成PlanをActual評価した診断Oracle。通常推論・学習成功ではない。
+候補良否を選んだのは訓練frameだけ。CDの暫定診断上限.001は事前に固定したが、
+ユーザー指定の品質合格値でも、論文で検証した知覚品質基準でもない。
+
+Frame | 32編集Plan        | total bits前→後 | R[%]       | 編集CD       | J=3R+150CD
+long  | p<.1 X2 Prune     |39256→39224      |−.081516    |.000046407   |負
+long  | p>.5 空X2 Add     |39256→39184      |−.183411    |.000041249   |負
+loot  | p<.1 X2 Prune     |38208→38200      |−.020938    |.000053612   |負
+loot  | p>.5 空X2 Add     |38208→38184      |−.062814    |.000040846   |負
+
+4件とも既存操作種別で実現できる。旧生成器の全乱数支持集合に法則的に存在しない
+新操作を作ったわけではなく、有限menuでの出現確率・位置の被覆を改善した。
+旧menuの有限14 Planでは負Actualを確認できなかったが、全候補空間の不可能性とはしない。
+
+品質について: 無編集GT対編集GTのCD=0に対し、非自明なAdd/PruneのCDは正。
+従って「CDを一切悪化させない編集」を発見したとは報告しない。
+Add Oracle2件を保存済みstreamから再encodeなしで実decodeしたところ、Original GT対
+D1/D2 PSNR差はlong −.0115/−.0152dB、loot −.0019/−.0011dBだった。
+小さい編集CDから復号品質非悪化やBD-rate改善は保証できない。Prune OracleのPSNRは未測定。
+法線は共通GT Open3D KNN16推定、MPEG pc_error v0.13.4、peak1023、dropdups2。
+PSNR差の丸めや許容幅による同値化は行わない。BD-rateは計算していない。
+
+5. Amount支持集合の欠落と最小改善
+
+旧amount_choicesは上限Cの5/10/20/35/50/75/100%の整数値と0だけ。
+longdressの短期上限C=1551では [0,77,155,310,542,775,1163,1551]。
+既定上限.006ではC=4654、最小正予算232。
+上記の32編集Planは、現在の固定予算を使う旧Policyでは選択確率が厳密に0。
+
+注意・診断訂正: paired_trainingのoracle_probability_before/afterは仮想cap=32へ
+条件付けた確率を測っていた。−92.0048→−91.9842という変化を、当時の実際の
+C=1551方策でその32編集Planが選べる証拠にしてはいけない。実支持集合では0。
+summary.jsonと本報告で区別し、再現コードでは実際のAmount支持集合を検査する。
+
+multiscale Amountを明示オプションで追加: 0と従来予算を保持し、1,2,4,8,...≤Cを追加。
+Budget入力はlog(1+K)/log(1+C)とし、小整数の特徴を0近傍へ潰さない。
+同じ共有Policyで選択し、Keep禁止、強制操作数、操作数報酬、経験的な最適割合はない。
+candidate softmaxの正確なlog probabilityはBudget候補数の変化も含めて計算する。
+従来Fractional/Uniformは既定のまま。新モードはcheckpoint設定へ保存し、推論で復元。
+
+6. 同初期状態の短期学習と固定Validation
+
+Phase2 step5 checkpointの重み・Adam・frame別EMAを各比較の同じ初期状態として使用。
+各4 Stepは同じ2frame順、上限.002、Family512、同step seed7000+i。
+入力配列や乱数履歴が異なる古い5 Stepとの因果比較にはしない。
+実験比較のstep独立共通乱数と通常trainerの継続generatorの違いはREADMEに記載。
+
+方式                        | 追加Step | 平均R[%]  | 平均CD     | 負RのStep | clip率
+旧uniform/fractional        |4         |+.747964   |.001585118  |0/4       |75%
+context-stratified/fractional|4         |+.567132   |.001386405  |0/4       |100%
+context-stratified/multiscale|2         |−.010190   |.000055552  |1/2       |50%
+
+最初の2方式は matched 4 Step比較。最後は予算支持集合が変わり、2 Stepだけなので
+平均値を同等の学習効果・収束比較とはしない。全追加学習10 Step、長期訓練0。
+全比較の固定Validationは前後ともKeep、Actual0%、CD0、Add/Prune0。
+Original GT対復号D1/D2はGT/MINEとも70.139/72.2999dB。汎化改善は未確認。
+標準CLIの独立推論でもcheckpointのcontextモードを復元し、同じKeepとなった。
+推論でReplay・最良Plan・診断Oracle結果は使用しない。
+
+multiscaleの第1 StepはPolicy自身の確率サンプル: K=4、Add1/単点Prune3。
+N0 775745→775743、N1 214535→214536、N2 55880→55881。
+総bits39256→39248、R=−.0203790503%、CD=.00000515634、J=−.0603637005。
+符号化Nodeが1個増えてもbitsが減った実例であり、Node数報酬を採らない根拠にもなる。
+この勝者は事前Oracle Planの再生ではなく、そのStepのon-policyサンプルである。
+ただし「学習済みの高度な探索能力を獲得した」とは断定しない。Amount支持集合の
+拡張で初めて得られた微小な探索成功で、当該モードでの更新前に選択された行動でもある。
+
+この4編集Planを新workerで1回だけ再符号化し、39248 bitsを再現。
+整数CDF NLL差は−.54965 bits、固定label差−.62935、Context差+.07969。
+物理−8 bitsは算術byte丸め等の影響も大きい。main全bytesは一致せず、差分は
+最粗座標の格納順序4 bytesだけ。全entropy level blockとsideは完全一致、
+最粗座標集合・原点も一致した（byte_differences.json）。Codecへ整列修正は加えない。
+再実行したMINEのD1/D2は70.1593/72.3507dB、保存済みGT baseline70.1590/72.3504。
+差は両方+.0003dBだが、1frame・1回・SR top-k順序/tie感度に近い微小差なので、
+安定した復号品質改善やBD-rate改善とは扱わない。
+
+7. 方策勾配・実更新・クリッピング
+
+目的J=3*R+150*CD、frame別過去EMA、正確なtrajectory score勾配、global clip1、
+Adam1e−4は変更していない。新Critic/Proxy/BCE/entropy lossなし。
+選択前の合法mask、正確な予算logπ、履歴付きlogπ、合成時の拒否errorを維持。
+
+勝者Stepの実勾配:
+役割   | Rate L2/RMS      | CD L2/RMS       | clip前L2→後L2 | update L2 | 相対更新
+Encoder|.716771/.00839147 |.067270/.00078755|.784041→.359375 |.00354940 |.000313375
+Policy |1.861247/.0178966 |.174680/.00167962|2.035928→.933193|.00400600 |.00122141
+
+score勾配は全15 parameter tensorへ有限に接続し、実更新を確認。
+勝者のlogπは−31.6830131→−31.6789155（条件付きtrajectory確率約+.4106%）。
+Rate/CD advantageは−.663811/−.062299で、確率を上げる正しい更新方向。
+全10 StepでAdam更新と負勾配のcosineは正。新多尺度Stepでは約.254/.081。
+全体clip率8/10。単にclip上限を引き上げたり勾配を均等化したりしていない。
+
+注意: 正のActualでも過去の悪いEMAよりcostが小さければadvantageは負になる。
+例えば被覆改善の第1 StepはR正だが、より悪い過去baselineとの差によってlogπが上がる。
+これはstate-only baselineによる通常の期待cost最小化で、符号バグではない。
+負Actualの経験が少ない状況では「悪化の少ない行動」を相対的に強化するため、
+それだけを圧縮改善学習の成功とは数えない。
+
+実Amount支持集合上で再検査した32編集Oracleのlogπは、多尺度2 Stepで
+−92.869121→−92.894197へ低下（約−2.48%）。4編集勝者の確率は上がっても、
+別の有利なPlan全般の確率が上がったとは言えない。これらは固定menu/順序付き
+trajectoryの条件付き確率で、未順序Plan集合の周辺確率や全改善行動の発見率ではない。
+完成Planのscalar returnしか使わないcredit assignmentと高分散が残る。
+
+8. 修正箇所・互換性・速度
+
+models/utils/pointcloud/route5_actions.py
+ amount_choices:103、多尺度予算（任意、旧分岐保持）。
+ build_context_menu:113、Native確率帯の疎な被覆と対象p入力。
+ sample_legal_plan:188、選択予算集合に整合したlogπ。
+ execute_plan:family_usage、イベントと実chargeの分離記録。
+models/modules/route5_policy.py
+ distribution:23 / act:64、同じMLPで任意の整数予算token、log amount特徴。
+models/utils/training/route5_training.py
+ run_plan:54、新モード明示時だけ分岐。CLIとcheckpoint/inferenceのmode整合。
+tests/test_route5_phase25.py、experiments/route5_phase25/の独立runner/計測。
+
+Encoder7296、Policy10816、合計18112 parametersは不変。学習モジュール追加0。
+旧Route1～4の全初期state/buffer・ゼロ編集、対象Where head勾配/Adam更新が一致。
+旧Route5 defaultも編集前ソースと候補・選択・座標・logπ・全parameter勾配・Adam更新が
+bitwise一致。Native Codec、train.py、args、旧checkpoint/logは保護hashで不変。
+開始時276対象のうち意図的変更は上記3ファイルのみ。既存166+新規6=172テスト合格。
+新モードの保存再開で次のtrajectory/logπと設定復元も一致。
+8 Step比較の各Stepは約14.7～15.4秒。診断用再forwardによる更新後logπ計測も含み、
+通常trainerの純粋なStep時間とは異なる。3秒化やGPUコスト削減の達成は主張しない。
+候補数上限は増やさないが、Addの予備anchor走査は512→16384でCPU仕事量は増える。
+疎な最大約98k近傍queryで、dense体積や候補ごとのActual再評価は作らない。
+
+9. 最終判断
+
+1) 負Actual Plan: 同じ操作Familyの被覆拡張で4診断例、通常サンプルでも1例を確認。
+2) CD非悪化: 無編集CD0と同値の非自明編集は確認していない。暫定CD上限内の微小
+   誤差は確認した。復号品質/BD-rateの安定改善は未確認。
+3) 主因: 良い確率帯の候補被覆不足と小Amountの支持集合欠落が直接確認された。
+   更新符号/optimizer切断が主要因という根拠はない。編集後ContextとPlan全体の
+   credit assignment、依然高いclip頻度、疎な成功教師は未解決。
+4) 最小修正: 確率帯被覆・対象Native p・整数予算解像度・Family charge記録を任意設定化。
+5) 短期Actual: 従来/被覆のみは平均正。多尺度では微小な負Actualが1/2 Step、再現した。
+6) Validation: 全方式でKeepのまま。実用的な学習・汎化改善を示していない。
+7) Phase3: 進まない。−10%/BD-rate−5%は未達。長期訓練は実施しない。
+
+次に必要なのは、同じ整数予算での被覆/特徴の寄与分離と、複数訓練frame/seedでの
+負Actual発見率・固定Validationの非自明な改善の確認。必要ならSR後品質も確認する。
+今回の一例から成功率・収束・大幅削減を保証したり、大型Networkを追加したりしない。
+
+成果物の注意
+最初のprogress.jsonは排他保存仕様と衝突して停止したが、成功済み2 encodeを再利用。
+128低p対照はsupport不足でActual0のまま停止し、64同予算対照へ分けた。既存物は上書きしない。
+比較runnerが元checkpointの単一frame metadataを継承した件は、実際の2frameを記録する
+別名multi_frame_* exportを新設して訂正。元のcheckpointは保存し重みを変えていない。
+最終多尺度runnerは訂正済みで、READMEのcheckpointを使用する。

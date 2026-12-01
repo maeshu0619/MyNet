@@ -1,0 +1,160 @@
+{
+  "step": 7,
+  "frame": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1053.ply",
+  "GT_points": 783559,
+  "input_voxels": 783559,
+  "output_voxels": 783559,
+  "GT_bits": 39960,
+  "MINE_bits": 39960,
+  "rate_percent": 0.0,
+  "CD": 0.0,
+  "max_edit_distance": 0.0,
+  "operations": {
+    "Add": 0,
+    "Prune": 0,
+    "Adjust": 0,
+    "requested_budget": 0,
+    "realized_charge": 0,
+    "selected_events": 0,
+    "menu_candidates": 2011,
+    "source_indices": [],
+    "add_coordinates": [],
+    "rejected_sampled_edits": 0,
+    "family_usage": {
+      "single_prune": {
+        "menu_events": 512,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "X1_prune": {
+        "menu_events": 512,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "X2_prune": {
+        "menu_events": 512,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      },
+      "axial_add": {
+        "menu_events": 475,
+        "selected_events": 0,
+        "selected_voxel_charge": 0
+      }
+    }
+  },
+  "budget_probabilities": [
+    0.05265518546143646,
+    0.05261115237890779,
+    0.05261315756038571,
+    0.052615682189751635,
+    0.052618584962516986,
+    0.05262172332836542,
+    0.05262499396545869,
+    0.05262833352335445,
+    0.05262929415662715,
+    0.05263170736004855,
+    0.0526326735449198,
+    0.05263509734460896,
+    0.052636081974647794,
+    0.0526384937734904,
+    0.052638826839642924,
+    0.05264057637848844,
+    0.05264189181879362,
+    0.052642566110210676,
+    0.0526439773283445
+  ],
+  "amount_choices": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    78,
+    128,
+    156,
+    256,
+    313,
+    512,
+    548,
+    783,
+    1024,
+    1175,
+    1567
+  ],
+  "support_exhausted": false,
+  "log_probability": -2.9439905559558657,
+  "hierarchy_delta": [
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    },
+    {
+      "added": 0,
+      "removed": 0,
+      "mask_changes": 0
+    }
+  ],
+  "before_counts": [
+    [
+      783559,
+      216396,
+      56562,
+      14333,
+      3553
+    ]
+  ],
+  "after_counts": [
+    [
+      783559,
+      216396,
+      56562,
+      14333,
+      3553
+    ]
+  ],
+  "policy_seconds": 1.3250880450359546,
+  "actual_seconds": 1.8320279195904732e-06,
+  "forward_and_encode_seconds": 2.7934963870211504,
+  "CUDA_peak_allocated_MiB": null,
+  "MINE_actual_encodes": 0,
+  "noop_stream_reused": true,
+  "decoded_quality": {
+    "baseline": {
+      "sparsepcgc_decoded_d1_mse": 0.30407,
+      "sparsepcgc_decoded_d1_psnr": 70.139,
+      "sparsepcgc_decoded_d2_mse": 0.184876,
+      "sparsepcgc_decoded_d2_psnr": 72.2999,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/multiscale_training/context-stratified/validation_after/normals/2d90ec59f9ed2d1f6c740b9f9143f87d33b284ba270b8ab1e2ae90b4b3aded51/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    },
+    "MINE": {
+      "sparsepcgc_decoded_d1_mse": 0.30407,
+      "sparsepcgc_decoded_d1_psnr": 70.139,
+      "sparsepcgc_decoded_d2_mse": 0.184876,
+      "sparsepcgc_decoded_d2_psnr": 72.2999,
+      "sparsepcgc_rd_normals": "/home/maejima/MasterEx/myNet/experiments/route5_phase25/multiscale_training/context-stratified/validation_after/normals/2d90ec59f9ed2d1f6c740b9f9143f87d33b284ba270b8ab1e2ae90b4b3aded51/normals.ply",
+      "sparsepcgc_rd_normal_convention": "GT Open3D KNN16; canonical float32; pc_error dropdups=2"
+    }
+  },
+  "normal_convention": "Original GT Open3D KNN16, shared; estimated, not CTC normals"
+}
