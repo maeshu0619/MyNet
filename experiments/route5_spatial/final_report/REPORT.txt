@@ -1,0 +1,125 @@
+Route5 配置条件付きBundle / Native SR 最終報告
+HEAD: b8cfccf1628c0449516d1e13a8be226868f39127
+
+1. 結論
+実装・配置識別・勾配・保存再開・Native SR一致は確認した。Actual圧縮性能の改善は確認できず、有効方式として採用しない。
+圧縮損失-10%、D1/D2 BD-rate-5%は未達。主学習0更新。固定Validationは転用初期重みで全Keep。未知Test/全域BD-rate/512更新へ進めない。
+
+2. 同一重み/2訓練frame/128実編集/Actual回数の比較
+ coverage       method  cases  mean_Rate  negative_Plans  mean_CD  mean_D1_delta  mean_D2_delta  mean_matched_D1  mean_matched_D2  clip_fraction  mean_Actual_seconds  mean_diagnostic_seconds
+    False       legacy      4   0.148486               0 0.000177      -0.026725      -0.035250         0.507376         0.616418           0.25            17.152213                36.861294
+    False mean-control      4   0.158560               0 0.000184      -0.027850      -0.036175         0.531375         0.637460           0.00            17.042137                41.615853
+    False      spatial      4   0.158560               0 0.000184      -0.027850      -0.036175         0.531375         0.637460           0.25            17.193302                41.269221
+     True       legacy      4   0.155896               0 0.000175      -0.024250      -0.033350         0.483712         0.600665           0.00            17.096261                38.246826
+     True mean-control      4   0.172882               0 0.000181      -0.025275      -0.031025         0.513778         0.591191           0.50            17.005133                40.921371
+     True      spatial      4   0.172882               0 0.000181      -0.025275      -0.031025         0.513778         0.591191           0.50            17.068536                41.463505
+各被覆設定で各方式4 Actual。共有GT曲線用4 Actualを追加。合計24 MINE+共有GT4=28 Actual。新旧は同じcheckpoint64重み。
+旧=元Bundle。spatial=新配置表現。mean-control=新しい同一候補でstem差分を外し平均してからMLPする対照（元旧方式そのものではない）。
+初期表現の評価であり、新表現を長期学習したモデルの比較ではない。全ケース負Rateは0。固定seed/4caseの有限結果を一般的不可能性とは扱わない。
+各caseは条件付き位置の一更新probe後に初期重み/Adamをリセット。主学習の継続更新として数えない。
+Budget/配分は外部で固定した比較条件なので、その未sampleのlogpは0。自由予算の実学習を検証したという主張はしない。
+
+3. 変更した入力・構成
+core: route5_spatial_bundles.py / route5_spatial_policy.py / route5_spatial_training.py。旧ファイルの変更はroute5_phase1.pyの明示dispatcherのみ。
+Encoder7296 + Policy10816 =18112 params、学習モジュール2、PyTorch子module18。旧Bundleと一致。
+入力X0整数座標からX0～X4のGT特徴を取得。候補ごとに全X0追加/削除座標、X1/X2/X3のbefore/after maskと26近傍、deltaNを保持する。
+X1 tokenごとにGT anchorの5階層特徴160次元を取り出す。共有Encoder.stemのbefore/after59入力による差分160次元を加算する。
+これは全編集後Encoder/SOPAを再計算した特徴ではない。Native8特徴と確率はGT参照のまま。編集後Actual確率と混同しない。
+Policy入力336=局所160+global160+descriptor16。MLP336->32 GELU->1は元の重みをそのまま使う。
+descriptorはX0変更の符号付き8 child bits、局所XYZ3、Rate/品質role、残予算、log予算、GT p、Add/Prune balance。
+score(B)=logsumexp_i MLP_theta([h_GT_i+delta_stem_i,g_GT,d_i])-log(number of tokens)。
+単純平均の前に消えていた配置を、局所構造差分と非線形処理後の集約で識別する。fixtureで同じanchor/編集数の別child位置が異なるscoreになることを確認。
+token数の特徴集約正規化と、trajectory勾配を選択回数で縮小する処理は別。後者は行っていない。
+
+4. 候補と方策勾配
+Rate候補はcoarse X2 Add/Prune/同一X3交換、品質候補はX2不変のSR Add/Prune。品質残予算をRate候補へ混ぜず、別候補として選択する。
+X0の実追加/削除数を課金する。全実測で128編集、重複/競合棄却0、Adjust0。候補間選択と次候補生成で更新済み整数maskを使う。
+候補生成の乱数Rはtheta非依存。pi_theta(B|S,R)の選択logpだけを加算し、未実行候補のlogpは足さない。
+Voxel vの編集確率=sum_B pi_theta(B|S,R)*1[v in B]。具体的な位置は候補配置の選択を介してthetaに依存する。
+各候補内部をVoxelごとの独立categoricalで選び直す方式ではない。この粒度の制約は残る。
+損失Cost=3*100*(B_MINE/B_GT-1)+150*CD_edit、CD_editは既存の両方向二乗距離平均の和。
+Actualと離散座標は非微分。Costをdetachしたscore-function推定、旧Bundleのaction非依存EMA/正しい2 Plan式/clip1/Adam3e-4を再利用。
+Native確率帯被覆は既存の候補生成機構だけを再利用した追加対照。gain教師/報酬/固定採択ではない。両設定で性能は未改善。
+
+5. SR直接評価の一致・速度
+ step  canonical_X2_equal  input_order_equal  decoded_set_equal  Native_decode_seconds  direct_SR_seconds  Native_GPU  direct_GPU
+   24                True              False               True               8.307580           2.185252 1561.506348 1540.092773
+   59                True              False               True               9.507752           3.642137 2406.438477 2373.721680
+AE0/SR2では復元=frozen_native_SR(X2,N1,N0)。同一X2・同一counts・同一Native並びならX0細部のWhereはSR入力に入らない。
+Canonical X2からの2例は復号集合一致だがNative入力順序と異なった。これだけで一般に同じ品質と保証しない。
+一度Actual復号したNative X2順序を保存し、同じ並び/同じSRモデル/同じtop-kで2例の完全一致を再確認した。補正3件もActualと集合一致。
+Native順序取得の初回entropy decodeは別途必要。その後の同一X2 count比較ではencode/decode 0回でSRだけを呼ぶ。
+新しいX2構造のNative並びを無償で得られるとは主張しない。通常訓練のActual品質を無条件に置換しない。周期Validationは既存の実復号/MPEGを維持。
+SR専用追加Actualは計3件。未Actualの候補bitsは空欄にし、Native SR直接診断とbitstream実復号を分離。
+
+6. SR品質補正の実測
+ step     experiment                    kind    bits  Actual_confirmed Rate_preserved_confirmed       CD      D1      D2  D1_recovery  D2_recovery  D1_vs_GT  D2_vs_GT  Actual_Rate  objective  correction_Add  correction_Prune  final_net_Add  final_net_Prune
+   24       N0_sweep         saved_Rate_Plan 38640.0              True                     True 0.001198 68.8347 70.7376       0.0000       0.0000   -0.0838   -0.0999    -0.185989  -0.378293             NaN               NaN            NaN              NaN
+   24       N0_sweep              N0_minus16     NaN             False                     None 0.001221 68.8347 70.7376       0.0000       0.0000   -0.0838   -0.0999          NaN        NaN             0.0              16.0          825.0             16.0
+   24       N0_sweep               N0_plus16     NaN             False                     None 0.001230 68.8341 70.7369      -0.0006      -0.0007   -0.0844   -0.1006          NaN        NaN            16.0               0.0          841.0              0.0
+   24       N0_sweep              N0_minus64 38640.0              True                     True 0.001291 68.8348 70.7377       0.0001       0.0001   -0.0837   -0.0998    -0.185989  -0.364321             0.0              64.0          825.0             64.0
+   24       N0_sweep               N0_plus64     NaN             False                     None 0.001308 68.8340 70.7367      -0.0007      -0.0009   -0.0845   -0.1008          NaN        NaN            64.0               0.0          889.0              0.0
+   59       N0_sweep         saved_Rate_Plan 58072.0              True                     True 0.000008 69.5680 71.7678       0.0000       0.0000   -0.0006   -0.0013    -0.013774  -0.040192             NaN               NaN            NaN              NaN
+   59       N0_sweep              N0_minus16     NaN             False                     None 0.000023 69.5679 71.7678      -0.0001       0.0000   -0.0007   -0.0013          NaN        NaN             0.0              16.0            1.0             23.0
+   59       N0_sweep               N0_plus16     NaN             False                     None 0.000027 69.5681 71.7677       0.0001      -0.0001   -0.0005   -0.0014          NaN        NaN            16.0               0.0           17.0              7.0
+   59       N0_sweep              N0_minus64     NaN             False                     None 0.000069 69.5675 71.7681      -0.0005       0.0003   -0.0011   -0.0010          NaN        NaN             0.0              64.0            1.0             71.0
+   59       N0_sweep               N0_plus64     NaN             False                     None 0.000083 69.5684 71.7674       0.0004      -0.0004   -0.0002   -0.0017          NaN        NaN            64.0               0.0           65.0              7.0
+   59       N0_sweep       restore_GT_counts     NaN             False                     None 0.000026 69.5680 71.7678       0.0000       0.0000   -0.0006   -0.0013          NaN        NaN             6.0               0.0            7.0              7.0
+   24 ordered_counts restore_counts_feasible 38640.0              True                     True 0.002399 68.8450 70.7501       0.0103       0.0125   -0.0735   -0.0874    -0.185989  -0.198188             0.0             825.0          821.0            821.0
+   59 ordered_counts restore_counts_feasible     NaN             False                     None 0.000049 69.5680 71.7678       0.0000       0.0000   -0.0006   -0.0013          NaN        NaN             6.0               0.0            7.0              7.0
+   24    N0_fixed_N1     N0_fixed_N1_minus16 38640.0              True                     True 0.001249 68.8356 70.7386       0.0009       0.0010   -0.0829   -0.0989    -0.185989  -0.370666            16.0              16.0          841.0             16.0
+   59    N0_fixed_N1     N0_fixed_N1_minus16     NaN             False                     None 0.000042 69.5678 71.7676      -0.0002      -0.0002   -0.0008   -0.0015          NaN        NaN            16.0              16.0           17.0             23.0
+step24の保存済みPlan: 825 Add、38640bits、ActualRate-0.185988841%。GT品質68.9185/70.8375dB。
+GT countsへの補正でbits維持、D1 68.8347->68.8450、D2 70.7376->70.7501 dB。まだGT品質まで回復していない。
+編集CD 0.0011978256->0.0023985243、現在Cost -0.3782926790->-0.1981878840。品質を改善する補正を現在目的関数が不利に評価する具体例。
+bits一定で編集CDが増えるため、正のloss係数の単純調整だけではこの2 Planの目的関数順位は逆転しない。
+SR品質への学習信号は監視だけでは追加されない。情報表現の改善だけでこの目的の不一致を解決したとは報告しない。
+補正操作数はRate Planからの追加差分、final_netはOriginal GTからの最終集合差分。相殺を重複課金していない。
+825補正は約0.12%だが少数16/64補正より大きい対照であり、最初の微小補正と別扱い。counts合わせは訓練frameの診断OracleでNN成果ではない。
+
+7. 計算量・学習・採否
+ method  parameters  encoder_parameters  policy_parameters  module_instances trainable_modules  CPU_only  mean_encoder_seconds  mean_policy_seconds
+ legacy       18112                7296              10816                18 [encoder, policy]      True              2.443177             0.071740
+spatial       18112                7296              10816                18 [encoder, policy]      True              1.352556             0.305085
+Encoderは同一コード/同一重み。測定したEncoder秒数差はcache/共有資源の変動で、設計高速化の証拠ではない。
+候補+Policyは旧約0.072秒、新約0.305秒。位置情報を保持する追加計算はある。Actual/MPEG/逆伝播は上記CPU推論測定に含めない。
+比較secondsはActual復号/MPEG/成分別逆伝播診断も含む。本訓練のStep時間として報告しない。主学習0のためその速度は未測定。
+配置識別は改善、Actualの価値識別は未実証。GT p/局所mask差分は編集後のSOPA確率モデル全体を表していない。
+候補空間全体/再学習後の有効性はこの4条件・初期転用重みの結果だけでは否定できない。自明なKeepを性能改善として採用しない。
+最も確実に確認できた問題は編集CDとSR復号品質の教師不一致。次は新Criticを増やすより、周期復号品質を方策の幾何教師へどう反映するかを別実験で検証する必要がある。
+今回は指定された2項目的を維持し、未検証の品質loss/代理gain/強制Prune/損失補正を入れていない。新経路は明示実験設定だけで、通常Routeの代替へ採用しない。
+
+8. 保護・テスト・再現
+既存646+新7=653テスト合格。新CLIの2更新+1再開と3連続更新はモデル/RNG完全一致。旧schema loaderは新schemaを拒否。
+保護SHA 12247ファイル。許可変更はroute5_phase1.pyのspatial-bundles dispatcherのみ。Route1-4/旧Route5/Native/旧checkpointとログは維持。
+新runnerの初回テストでNumPy整数のJSON保存不備を発見し、座標をPython整数listへ変換した。計算値/Native測定値は変更しない。
+SR診断ではprogress排他保存/decoded_pathメタ不備を修正し、既存の正しいNative結果を照合再利用。無意味なActual再実行はしない。
+初期N1対照のinfeasibleは一時的N0減少を許さない診断solverの制約だった。合法再配置を許すn1controlで修正再検証済み。不可解決の物理制約と扱わない。
+counts solverの小子数優先は所定countsへの予算適合だけの診断機構で、NN候補選択やActual gainのHeuristicには導入していない。
+全PSNRはOriginal GT対Native復元。MPEG pc_error v0.13.4、peak1023、dropdups2、共通GT Open3D KNN16推定法線。公式CTC法線ではない。
+同品質診断は3実測GT RD点へのPCHIP log10(bits)補間。外挿/PSNR丸め/不利な点の削除はしない。MINEの全曲線がなくBD-rateは未計測。
+再現CLIと出力先は../README.txt。グラフは診断であり学習曲線ではない。
+
+9. ソース根拠
+                                             file              symbol  line
+          models/modules/route5_spatial_policy.py SpatialBundlePolicy    10
+          models/modules/route5_spatial_policy.py    candidate_logits    11
+          models/modules/route5_spatial_policy.py                plan    38
+models/utils/pointcloud/route5_spatial_bundles.py       raw_structure    50
+models/utils/pointcloud/route5_spatial_bundles.py            describe    65
+models/utils/pointcloud/route5_spatial_bundles.py  spatial_candidates   133
+ models/utils/training/route5_spatial_training.py        save_spatial    29
+ models/utils/training/route5_spatial_training.py        load_spatial    37
+ models/utils/training/route5_spatial_training.py                main    47
+    models/modules/hierarchical_sparse_encoder.py             forward    35
+    models/modules/hierarchical_sparse_encoder.py             forward   102
+   models/utils/training/route5_bundle_runtime.py       factor_losses    43
+      ../compress/octree/SparsePCGC/test/coder.py           downscale   227
+      ../compress/octree/SparsePCGC/test/coder.py             upscale   233
+      ../compress/octree/SparsePCGC/test/coder.py           downscale   354
+      ../compress/octree/SparsePCGC/test/coder.py             upscale   373
+  ../compress/octree/SparsePCGC/models/decoder.py             forward    36
+  ../compress/octree/SparsePCGC/models/decoder.py             forward    60
+  ../compress/octree/SparsePCGC/models/decoder.py             forward    79
+  ../compress/octree/SparsePCGC/models/decoder.py            upsample    87
+  ../compress/octree/SparsePCGC/models/decoder.py             forward   218

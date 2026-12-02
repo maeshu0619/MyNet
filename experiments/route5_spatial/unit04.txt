@@ -1,0 +1,11 @@
+.SPATIAL_STEP 1 [0.0]
+SPATIAL_STEP 2 [0.0]
+SPATIAL_STEP 3 [0.0]
+SPATIAL_STEP 1 [0.0]
+SPATIAL_STEP 2 [0.0]
+SPATIAL_STEP 3 [0.0]
+......
+----------------------------------------------------------------------
+Ran 7 tests in 1.968s
+
+OK

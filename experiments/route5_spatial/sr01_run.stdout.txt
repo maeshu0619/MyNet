@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "experiments/route5_spatial/sr_diagnosis.py", line 143, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_spatial/sr_diagnosis.py", line 127, in main
+    rows.append(row);save_json(root/'progress.json',rows)
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 75, in save_json
+    with open(path, "x", encoding="utf-8") as handle:
+FileExistsError: [Errno 17] File exists: '/data/maejima/log/20261202/route5_spatial_sr01/progress.json'

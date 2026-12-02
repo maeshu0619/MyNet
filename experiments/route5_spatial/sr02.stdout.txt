@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "experiments/route5_spatial/sr_diagnosis.py", line 157, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_spatial/sr_diagnosis.py", line 147, in main
+    expected=read_vertices(folder/winner['kind']/'decoded.ply')[0];decoded=read_vertices(encoded['decoded_path'])[0]
+KeyError: 'decoded_path'

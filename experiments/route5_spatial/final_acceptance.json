@@ -1,0 +1,26 @@
+{
+  "Actual_case_streams_verified": 24,
+  "Actual_per_method_per_configuration": 4,
+  "tests_passed": 653,
+  "protected_files": 12247,
+  "permitted_source_changes": [
+    "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py"
+  ],
+  "report_manifest_files": 12,
+  "Excel_sheets": [
+    "summary",
+    "Actual_cases",
+    "gradients",
+    "GT_RD_3points",
+    "SR_corrections",
+    "SR_equivalence",
+    "CPU_benchmark",
+    "source_references",
+    "protection"
+  ],
+  "syntax_verified": true,
+  "main_training_steps": 0,
+  "performance_qualified": false,
+  "BD_rate_measured": false,
+  "Test_used": false
+}

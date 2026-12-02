@@ -68,6 +68,10 @@ def main(argv=None):
     if '--route5-design' in arguments or any(x.startswith('--route5-design=') for x in arguments):
         design=next((x.split('=',1)[1]for x in arguments if x.startswith('--route5-design=')),None)
         if design is None:design=arguments[arguments.index('--route5-design')+1]
+        if design=='spatial-bundles':
+            # 具体的編集配置を条件付ける実験経路。既存方式には適用しない。
+            from .route5_spatial_training import main as spatial_main
+            return spatial_main(arguments)
         if design=='bundles':
             # 構造Bundle方式は明示設定だけで有効にし、旧X2経路を保持する。
             from .route5_bundle_training import main as bundle_main

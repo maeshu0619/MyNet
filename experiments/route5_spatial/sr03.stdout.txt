@@ -1,0 +1,2 @@
+SR_CASE 24 {'step': 24, 'canonical_X2_equal': True, 'input_order_equal': False, 'decoded_set_equal': True, 'Native_decode_seconds': 8.307579611020628, 'direct_SR_seconds': 2.1852518260129727, 'Native_GPU': 1561.50634765625, 'direct_GPU': 1540.0927734375} quality_improving_corrections 1
+SR_CASE 59 {'step': 59, 'canonical_X2_equal': True, 'input_order_equal': False, 'decoded_set_equal': True, 'Native_decode_seconds': 9.507751597033348, 'direct_SR_seconds': 3.642136598995421, 'Native_GPU': 2406.4384765625, 'direct_GPU': 2373.7216796875} quality_improving_corrections 0
