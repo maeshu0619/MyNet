@@ -1,0 +1,13 @@
+STEP 1 Rate [0.0] CD [0.00491854] Add/Prune [(8, 8)] seconds 0.244
+STEP 2 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.141
+VALIDATION 2 0.0 0.0 0.0
+STEP 3 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.132
+VALIDATION 3 0.0 0.0 0.0
+STEP 1 Rate [0.0] CD [0.00491854] Add/Prune [(8, 8)] seconds 0.239
+STEP 2 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.151
+STEP 3 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.19
+VALIDATION 3 0.0 0.0 0.0
+----------------------------------------------------------------------
+Ran 6 tests in 4.011s
+
+OK

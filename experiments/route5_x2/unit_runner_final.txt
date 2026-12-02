@@ -1,0 +1,14 @@
+test_checkpoint_next_action_exact (tests.test_route5_x2.X2Tests) ... ok
+test_multiple_add_prune_state_and_charge (tests.test_route5_x2.X2Tests) ... ok
+test_policy_gradient_and_optimizer (tests.test_route5_x2.X2Tests) ... ok
+test_state_matches_recomputed_hierarchy (tests.test_route5_x2.X2Tests) ... ok
+test_two_independent_plan_baseline_is_unbiased (tests.test_route5_x2.X2Tests) ... ok
+test_two_step_runner_checkpoint_boundary (tests.test_route5_x2.X2Tests) ... STEP 1 Rate [0.0] CD [0.00491854] Add/Prune [(8, 8)] seconds 0.077
+STEP 2 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.048
+VALIDATION 2 0.0 0.0 0.0
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.779s
+
+OK

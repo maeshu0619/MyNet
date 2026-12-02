@@ -1,0 +1,15 @@
+[RUNNING] inference: 30s elapsed; stdout=/data/maejima/log/20261202/route5_x2_old_plans/00_v1.0/network/inference.stdout.txt, stderr=/data/maejima/log/20261202/route5_x2_old_plans/00_v1.0/network/inference.stderr.txt
+PREPARED longdress_vox10_1191 1.0
+PREPARED longdress_vox10_1191 1.5
+PREPARED longdress_vox10_1191 2.0
+[RUNNING] inference: 30s elapsed; stdout=/data/maejima/log/20261202/route5_x2_old_plans/01_v1.0/network/inference.stdout.txt, stderr=/data/maejima/log/20261202/route5_x2_old_plans/01_v1.0/network/inference.stderr.txt
+PREPARED loot_vox10_1140 1.0
+PREPARED loot_vox10_1140 1.5
+PREPARED loot_vox10_1140 2.0
+[RUNNING] inference: 30s elapsed; stdout=/data/maejima/log/20261202/route5_x2_old_plans/02_v1.0/network/inference.stdout.txt, stderr=/data/maejima/log/20261202/route5_x2_old_plans/02_v1.0/network/inference.stderr.txt
+PREPARED soldier_vox10_0676 1.0
+PREPARED soldier_vox10_0676 1.5
+PREPARED soldier_vox10_0676 2.0
+PREPARED redandblack_vox10_1590 1.0
+PREPARED redandblack_vox10_1590 1.5
+PREPARED redandblack_vox10_1590 2.0

@@ -1,0 +1,176 @@
+Route5 X2構造対応新方式：実装・128更新・凍結Actual評価（2026-12-02）
+開始HEAD: 13d3c04ca66cb2aae90e2020fa7bc6407939d972
+結論：実装と学習経路は動作したが、性能目標は未達。今回の方式を性能改善済みとして採用しない。
+128更新後も固定ValidationはKeep。512更新へ延長せず、9点BD-rateにも進まない。
+以下の代表3点RD評価をBD-rate値へ読み替えない。独立Testで再調整しない。
+
+1. 構成と旧経路の保護
+  整数X0 -> X0..X4 Hierarchical Sparse Encoder -> 単一共有Editing Policy
+    -> 予算K -> Add/Prune配分 -> X2/SR候補 -> 合法な小bundleの確率選択
+    -> 選択後X1..X4 mask/共有祖先/ΔNを更新 -> Add/Prune合成
+    -> 完成PlanのActual総bits + 編集CD -> score-function勾配 -> clip/Adam
+  Encoder7296 + Policy10816 = 18112 parameters。Adjust・Critic・Surrogate・BCEなし。
+  Encoderは共有MLPと親子/26近傍の疎なmean集約であり、新規のMinkowski CNNではない。
+  Encoder stem:59->32/GELU/LayerNorm, upward:64->32/GELU/LayerNorm, fusion:96->32/GELU/LayerNorm。
+  各階層[N_l,32]、global[1,5,32]。Policy入力は局所160+global160+記述16=336。
+  Policy: Linear336->32, GELU, Linear32->1(biasなし)。同じMLPを全選択に使う。
+  学習済みembeddingはStepごとに再計算。固定GTの整数階層・近傍index・Native観測だけ再利用。
+  旧Route1～4と旧Route5 Phase1～2.6を保持。既存ファイルの編集はdispatcherの4行分岐だけ。
+  新方式は --test_route 5 --route5-design x2 を明示したときのみ有効。
+
+2. 候補と実行の定義
+  X2空セルAdd：既存X3内の空X2へ、保持GT anchorの空6近傍X0を1個追加。
+  共有X4内では最大8セルのAdd bundleも用いる。X2 Pruneは必要な子X0全個を削除。
+  SR Addは既存X2内、SR PruneはX2を残す単点候補として少数維持する。
+  Native GT確率帯を候補被覆に利用するが、良否の順位を固定して採択しない。
+  未観測の新X3を生成するAddは新方式の既定候補から除外。全合法Voxel空間の探索ではない。
+  予算上限floor(0.006*N0)。既存multiscale予算にKeep=0を含む。
+  Add配分は0,1/8,1/4,1/2,3/4,1をKに掛けた整数の重複を除いて確率選択。Prune=K-Add。
+  Add後の状態をPruneへ渡す因果的な一つのPlan。別々にActual最適化して足す方式ではない。
+  実X0個数を課金。bbox保護、重複、anchor削除、操作競合をsampling前にmaskする。
+  実測：予算=実編集数は全128件でTrue、候補枯渇0、合成棄却0件。
+  decision数最大2106。旧256上限/stopによるAmount抑制はないが、列は依然長い。
+  更新するのは整数mask/ΔN等の16次元記述。GT Encoder埋込みとNative pは編集後pへ再計算しない。
+  完成Planの階層は全再計算して差分を保存。SOPAの編集後ContextはActualで評価する。
+
+3. 目的関数・勾配・比較学習
+  R = 100*(B_MINE/B_GT-1)。Bはmain+sideの実ファイル総bytes*8。
+  CD = mean_x min_y ||x-y||^2 + mean_y min_x ||y-x||^2（元GTと編集後MINE、整数格子）。
+  C = 3*R + 150*CD。符号量削減時R<0。復号PSNRはこのCDと異なる。
+  単一Plan：g=(C-b_frame)*grad_theta log pi_theta(a|GT)。bは現在action前のframe別EMA。
+  独立2 Plan：g=(C1-C2)/2*(grad log pi1-grad log pi2)。他方の独立actionをbaselineにする。
+  log piは予算・配分・履歴依存の合法候補softmaxの各正確な対数確率の和。
+  Actual/整数合成/CD値は非微分。通常の座標逆伝播やSTEと混同しない。
+  Encoder/Policy全parameterをAdamへ登録。lr=3e-4、global clip L2=1。勾配置換/二重加算なし。
+  予備比較4更新/方式：単一分散2956475.2、2 Plan分散79295.859。
+  Actual回数換算では2 Planが約18.642倍低分散。負Rate発見率は25%対12.5%（いずれも1件）。
+  事前条件の両方を満たさず1 Planを保持。4標本の結果で統計的な優劣は確定しない。
+  2 Planの分散低減は有望だが、Actor性能改善を確認したわけではない。
+
+4. 訓練条件と実績
+  AE0/SR2/voxel1、seed42新規初期化。CPU Network + CUDA Native。
+  Train: longdress1055/1056, loot1004/1005, soldier0539/0540, redandblack1455/1456。各16回。
+  Validation: longdress1081, loot1030, soldier0566, redandblack1480。
+  Test: longdress1191, loot1140, soldier0676, redandblack1590。入力hash重複なし。
+  1初回更新の厳密回復+127継続更新=128。予備8更新は本訓練に含めない。
+  Actual R平均 +2.637783173%、最良 -0.021204411%、負Rate 2/128、Keep5/128。
+  編集CD平均 0.0016785958561、clip率 92.96875%。
+  Keep確率 初回0.047635431 -> 最終0.047931935。
+  予算分布の正規化entropy 初回0.999999993 -> 最終0.999999608。
+  greedyはKeepでも、samplingがKeepへ確率1で崩壊したわけではない。収束成功とも判断しない。
+  平均Rは1～32/33～64/65～96/97～128で次の通り：
+    +3.324117485%, +3.082013883%, +2.027035154%, +2.117966172%
+  平均曲線の低下だけでは学習成功としない。Validationは全checkでRate/CD/PSNR差0（Keep）。
+  最良checkpointはValidation目的関数の最小値、同値なら最新を選ぶ。学習sample最小値では選ばない。
+  /data/maejima/log/20261202/route5_x2_run03/checkpoint_000128.pth
+
+5. 最良学習sampleの診断（通常推論・Testとは別の事後最良選択）
+  loot1004: GT37728 -> MINE37720 bits、再encode一致=True。
+  Add2/Prune2、CD=5.15180435508e-06。全N0～N4の個数は同じ。
+  X0/X1/X2は各2セル追加・2セル削除、X3の共通parent child maskが4個変化。
+  編集後SOPA整数CDF NLL差 -9.408683486 bits、物理総bits差−8。
+  Phase2.6の別の−8bit例と混同しない。今回はNLLも改善し、丸めだけでは説明できない。
+  D1 69.6296->69.6288 dB、D2 71.5060->71.5051 dB。
+  品質は微小に低下しており、大幅改善・品質維持の達成例とは扱わない。
+  同じGTでRate<=−10%には33952bits以下が必要。現状37720からさらに3768bits不足。
+
+6. 根本的な制約の実測
+  Step3（6370編集/2066選択）のPolicy勾配L2：予算3.35194、配分4.99756、位置列2828.82194。
+  Encoder：予算0.26760、位置列1205.33963。全体L2約3074.85、clip1。
+  位置列と全勾配のcosineは約0.999998。共有MLP更新が位置列に強く支配される。
+  正確なlog確率であっても、長列へ一つのActual信号を返す分散・credit assignmentは解消しない。
+  Amount勾配を単純増幅/均等化する解決は採用しない。components.jsonにRMS/clip後/方向を保存。
+  Step27はX2を447セル減らしてもR=+2.754821%。Node数削減を報酬にしない判断は妥当。
+  編集途中のNative確率は再計算しないため、GT pだけでは編集相互作用を予測できない。
+  編集CDはSRの最終復号品質を直接学習しない。今回の小CD・微小PSNR低下もその一例。
+  この有限候補/seed/128更新での未達であり、全合法空間で−10%が不可能という証明ではない。
+
+7. Actual代表3点RD（9点の全域BD-rateではない）
+  voxel1/1.5/2。各条件で別NN推論。Original GTがPSNR参照・bpp分母。
+  GT/MINEともNative unit gridでAE0/SR2、sideの64bit voxel fieldにvをserializeする。
+  decode世界座標=(q_hat+ref)*v。unit decodedにはrefを復元済み。二重量子化なし。
+  実際にはunit decodedへref復元済みなので評価runnerでvを1回掛けるだけ。
+  全点をNativeで実復号し尺度逆変換して評価。独立decoder二重対照は代表v1.5の1件。
+  この対照はmain/side/Codec重みだけで復号集合一致を確認（GT/Plan/NNなし）。全streamの独立再decodeは未実施。
+  mainは算術block+header+最粗座標、side584bits（AE0/SR2）。推定NLLと混同しない。
+  MPEG pc_error v0.13.4、peak/resolution1023、dropdups2、Original GT Open3D KNN16推定法線。
+  公式CTC normalsとは異なり、先行論文との同一評価条件の優劣を断定しない。
+  旧Route4=42.pth/全Add-Prune-Adjust/CPU推論。旧GPUログの完全再現を主張しない。
+  Test各点：source | voxel | GT bits | Route5 bits | Route4 bits | old D1差 | old D2差
+  longdress_vox10_1191 | 1.0 | 41864 | 41864 | 39712 | -0.5138 | -0.6266
+  longdress_vox10_1191 | 1.5 | 22160 | 22160 | 21152 | -0.3716 | -0.5112
+  longdress_vox10_1191 | 2.0 | 14176 | 14176 | 13624 | -0.1342 | -0.5022
+  loot_vox10_1140 | 1.0 | 39272 | 39272 | 37128 | -0.4442 | -0.5539
+  loot_vox10_1140 | 1.5 | 21112 | 21112 | 20208 | -0.3870 | -0.5392
+  loot_vox10_1140 | 2.0 | 13120 | 13120 | 12728 | -0.0751 | -0.5305
+  soldier_vox10_0676 | 1.0 | 57808 | 57808 | 55232 | -0.4651 | -0.6137
+  soldier_vox10_0676 | 1.5 | 30488 | 30488 | 29120 | -0.4387 | -0.5818
+  soldier_vox10_0676 | 2.0 | 19136 | 19136 | 18440 | -0.1249 | -0.4555
+  redandblack_vox10_1590 | 1.0 | 38296 | 38296 | 36360 | -0.5560 | -0.6780
+  redandblack_vox10_1590 | 1.5 | 20512 | 20512 | 19448 | -0.4580 | -0.6107
+  redandblack_vox10_1590 | 2.0 | 13448 | 13448 | 12912 | -0.1096 | -0.4583
+  Route5とGTの一致判定（bits/D1/D2）: True
+  GT一致は無編集性能であり、改善ではない。9点の実測BD-rateは未測定。
+  matched_quality_diagnostic.csvは3点PCHIPの点診断。外挿・PSNR丸め・RD点除外なし。
+  この診断値をBD-rateや先行論文超えの証拠として使用しない。
+
+8. 計算コスト・再現性・失敗と回復
+  平均Step内部 14.191393s、Actual部分平均7.505143s。
+  再開run全体2382.966s / 新規127更新 = 18.763508s/更新。
+  後者は固定GT読出し・初期/定期Validation・保存を含む。3秒を達成したとは報告しない。
+  CPU process HWM約9680.930MiB。Native GPU5秒サンプル最大3154MiB（瞬間最大保証なし）。
+  NetworkはCPU。軽量parameter数でも全Voxel特徴と最大2106選択の列が時間/メモリを使う。
+  共有A6000で他processが40902MiB（約39.94GiB）を使用。遅さを他利用者だけの責任とは判断しない。
+  初回runはSR復号GPU OOMで本訓練0更新停止。新workerは未使用CUDA予約領域だけ返却。
+  対照：総bits/NLL/復号集合一致。全算術blockも一致。差は最粗座標の格納順序だけ。
+  次のrunは保存判定の変数名衝突で初回更新後停止。ループ変数を修正しrunner/再開テスト追加。
+  初回更新は元checkpoint/RNGから、入力hash・選択確率・勾配/更新統計の完全一致を確認して再構成。
+  新規Actualなし。異なる方策への過去教師流用ではない。以後毎更新checkpointを保存。
+  checkpointにはmodel/Adam/乱数/条件/候補version/Native重みhash/データ分割を保存。
+  source_snapshotも保存。診断用trace_scoresは既定無効で、既存軌跡の完全一致を確認。
+
+9. 検証・既存保護
+  既存174（172本体+独立2）と新7テスト、合計181合格。
+  勾配全parameter有限・非ゼロのfixture、合法Add/Prune、多操作mask再計算、確率式、保存再開を検証。
+  2更新保存+1更新再開と3更新連続の全model Tensor/Generatorがbit一致。合成fixtureはActual性能へ数えない。
+  保存済み12GTでNative N0/N1保存数とX2座標集合が全一致。入力hash分割の交差0。
+  Route1～4の初期state/buffer・ゼロ編集・既存Where勾配/Adam更新を旧sourceと照合。
+  保護hash差分は意図したRoute5 dispatcherだけ。Native source/weightsと旧checkpointを保持。
+  旧RouteのFull Actual長期訓練を再実行して同じ曲線を確認したわけではない。
+
+10. 次に必要な最小修正案（今回は実装・追加長期訓練しない）
+  (a) 共有K/配分を条件とした独立2列を使い、共通予算の勾配と位置列の差分勾配を分離して低分散化する。
+      g=(mean(C1,C2)-b(GT))*grad log pi(K,A|GT)
+        +(C1-C2)/2*(grad log pi(e1|K,A,GT)-grad log pi(e2|K,A,GT))。
+      条件付き独立性と共通予算の補正項を維持する。単純な位置勾配/Tの縮小は目的を変えるため行わない。
+  (b) 今回実在したX2セル置換をAdd/Prune混合bundleとして被覆し、必要な選択列を短くする。
+      同予算・同Actual回数で有効Planの頻度とCD/復号品質を先に比較。固定NLL順位採択は避ける。
+  (c) 予算tokenの特徴感度と、編集後の局所mask/近傍特徴更新を検証。大型Attention/Criticを先に増設しない。
+  (d) Rate+編集CDだけで復号RDを保証できないため、最終採用には実復号Validation/RDの改善が必要。
+  上記は提案であり、性能改善が実証された修正として扱わない。
+
+11. 成果物・主要ソース
+  route5_x2_policy.py: 単一共有MLPで予算/配分/合法逐次選択。
+  route5_x2_actions.py: X2/SR候補、整数mask更新、既存execute_planへの合法合成。
+  route5_x2_runtime.py: 固定観測cache、Actual/CD評価、score-function更新、保存再開。
+  route5_x2_training.py: 明示CLI、固定分割、予備比較、訓練/Validation/checkpoint選定。
+  route5_x2_actual.py: 既存Native workerの再利用と未使用CUDA予約メモリ返却。
+  test_route5_x2.py: 合法性/階層更新/全parameter勾配/再開/尺度serializeの7テスト。
+  experiments/route5_x2/: 独立診断、旧推論比較、Actual RD、集計/Excel/図/報告生成。
+  本訓練: /data/maejima/log/20261202/route5_x2_run03
+  Actual代表3点/独立decoder/最良sample: /data/maejima/log/20261202/route5_x2_final
+  学習曲線 learning.png、代表RD図 test_RD_representative_points.png、全精度CSV/JSON、Excelを同梱。
+  results_with_matched_quality.xlsxは元Excelを変更しない追加sheet付きの新規コピー。
+  再現コマンドは親ディレクトリのREADME.txt。入力データ/Nativeモデルは既存環境が必要。
+  models/modules/route5_x2_policy.py:17 def act_x2
+  models/utils/pointcloud/route5_x2_actions.py:13 def prepare_universe
+  models/utils/pointcloud/route5_x2_actions.py:69 def candidates
+  models/utils/pointcloud/route5_x2_actions.py:116 class SparseEditState
+  models/utils/pointcloud/route5_x2_actions.py:166 def synthesize
+  models/utils/training/route5_x2_runtime.py:47 def evaluate_plan
+  models/utils/training/route5_x2_runtime.py:72 class X2Learner
+  models/utils/training/route5_x2_runtime.py:104 def save_state
+  models/utils/training/route5_x2_training.py:71 def main
+  utils/bdrate/route5_x2_actual.py:14 class X2ActualCodec
+  utils/bdrate/route5_x2_actual.py:38 def worker
+  experiments/route5_x2/evaluate_rd.py:26 def physical_stream

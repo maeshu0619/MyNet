@@ -1,0 +1,60 @@
+{
+  "optimizer_steps": 128,
+  "evaluated_plans": 128,
+  "negative_plan_fraction": 0.015625,
+  "rate_min": -0.021204410517383643,
+  "rate_mean": 2.6377831734856585,
+  "clip_fraction": 0.9296875,
+  "Keep_fraction": 0.0390625,
+  "mean_step_seconds": 14.191393130909091,
+  "mean_step_seconds_scope": "Encoder forward + Plan生成 + MINE Actual + backward/update。固定GT準備/読出し・Validation・checkpoint書出しは別。",
+  "resumed_run_wall_seconds": 2382.9655396938324,
+  "resumed_run_new_optimizer_updates": 127,
+  "resumed_run_wall_seconds_per_update": 18.76350818656561,
+  "validation": [
+    {
+      "check": "validation_000032",
+      "mean_rate": 0.0,
+      "mean_CD": 0.0,
+      "mean_objective": 0.0,
+      "mean_d1_delta": 0.0,
+      "mean_d2_delta": 0.0
+    },
+    {
+      "check": "validation_000064",
+      "mean_rate": 0.0,
+      "mean_CD": 0.0,
+      "mean_objective": 0.0,
+      "mean_d1_delta": 0.0,
+      "mean_d2_delta": 0.0
+    },
+    {
+      "check": "validation_000096",
+      "mean_rate": 0.0,
+      "mean_CD": 0.0,
+      "mean_objective": 0.0,
+      "mean_d1_delta": 0.0,
+      "mean_d2_delta": 0.0
+    },
+    {
+      "check": "validation_000128",
+      "mean_rate": 0.0,
+      "mean_CD": 0.0,
+      "mean_objective": 0.0,
+      "mean_d1_delta": 0.0,
+      "mean_d2_delta": 0.0
+    },
+    {
+      "check": "validation_initial",
+      "mean_rate": 0.0,
+      "mean_CD": 0.0,
+      "mean_objective": 0.0,
+      "mean_d1_delta": 0.0,
+      "mean_d2_delta": 0.0
+    }
+  ],
+  "protected_hash_changes": [
+    "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py"
+  ],
+  "performance_target": "Rate<=-10%, D1/D2 BD-rate<=-5%; 実測による判定のみ"
+}

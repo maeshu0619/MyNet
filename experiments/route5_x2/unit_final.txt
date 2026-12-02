@@ -1,0 +1,10 @@
+test_checkpoint_next_action_exact (tests.test_route5_x2.X2Tests) ... ok
+test_multiple_add_prune_state_and_charge (tests.test_route5_x2.X2Tests) ... ok
+test_policy_gradient_and_optimizer (tests.test_route5_x2.X2Tests) ... ok
+test_state_matches_recomputed_hierarchy (tests.test_route5_x2.X2Tests) ... ok
+test_two_independent_plan_baseline_is_unbiased (tests.test_route5_x2.X2Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.449s
+
+OK

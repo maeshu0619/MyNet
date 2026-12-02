@@ -1,0 +1,1 @@
+Exact first-update recovery verified; no Actual re-encode

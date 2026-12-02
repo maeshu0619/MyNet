@@ -1,0 +1,9 @@
+STEP 1 Rate [0.171854] CD [0.00038461] Add/Prune [(30, 211)] seconds 11.645
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route5_phase1_main()
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py", line 71, in main
+    return x2_main(arguments)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_x2_training.py", line 162, in main
+    if learner.step%32==0 or _==args.route5_steps-1:
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

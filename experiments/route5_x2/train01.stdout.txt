@@ -1,0 +1,60 @@
+PILOT 1 1 [0.17185411495130865]
+PILOT 1 2 [8.927056827820179]
+PILOT 1 3 [20.674931129476583]
+PILOT 1 4 [-0.020938023450589593]
+PILOT 2 1 [0.17185411495130865, 7.046018713003632]
+PILOT 2 2 [0.06361323155217313, -0.021204410517383643]
+PILOT 2 3 [0.26170798898070835, 0.8953168044077087]
+PILOT 2 4 [2.198492462311563, 0.0]
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route5_phase1_main()
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py", line 71, in main
+    return x2_main(arguments)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_x2_training.py", line 133, in main
+    np.savez_compressed(root/'pilot_gradients.npz',**vectors)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_x2_training.py", line 37, in validation
+    frame=store.get(source);folder=root/('frame_%02d'%i)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_x2_runtime.py", line 28, in get
+    frame=frame_observation(source,self.model,self.codec,self.root/'observations',self.known)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_training.py", line 42, in frame_observation
+    result=codec.encode(grid,folder/'codec',context=True)
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/route5_actual.py", line 55, in encode
+    if not result.get('ok'):raise RuntimeError(result.get('error','Missing Actual result'))
+RuntimeError: Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/route5_actual.py", line 98, in worker
+    result=sparsepcgc(dict(source=request['source'],folder=str(folder),point=dict(scale_ae=0,scale_sr=2,voxel_size=1.),settings=s),encoder,decode=request.get('decode',True))
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/learned_worker.py", line 211, in sparsepcgc
+    reconstructed = encoder.coder.upscale(decoded_low, ae_dec_bytes if ae_dec else None, counts_dec)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/autograd/grad_mode.py", line 28, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/test/coder.py", line 387, in upscale
+    x = self.model_SR.upsampler.upsample(x, num_points)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/autograd/grad_mode.py", line 28, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/models/decoder.py", line 88, in upsample
+    out = self.upsampler(x_low)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/models/decoder.py", line 39, in forward
+    out = self.block1(out)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/nn/modules/container.py", line 141, in forward
+    input = module(input)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/models/resnet.py", line 156, in forward
+    out = resnet(out)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/models/resnet.py", line 50, in forward
+    out0 = self.conv0_1(self.relu(self.conv0_0(x)))
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1102, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/MinkowskiEngine-0.5.4-py3.8-linux-x86_64.egg/MinkowskiEngine/MinkowskiConvolution.py", line 314, in forward
+    outfeat = self.conv.apply(
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/site-packages/MinkowskiEngine-0.5.4-py3.8-linux-x86_64.egg/MinkowskiEngine/MinkowskiConvolution.py", line 72, in forward
+    return fw_fn(
+MemoryError: std::bad_alloc: cudaErrorMemoryAllocation: out of memory
+

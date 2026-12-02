@@ -1,0 +1,48 @@
+{
+  "protected_files": 344,
+  "intentional_protected_changes": [
+    "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py"
+  ],
+  "legacy": [
+    {
+      "route": 1,
+      "all_initial_state_equal": true,
+      "zero_edit": true,
+      "Where_Adam_equal": true
+    },
+    {
+      "route": 2,
+      "all_initial_state_equal": true,
+      "zero_edit": true,
+      "Where_Adam_equal": true
+    },
+    {
+      "route": 3,
+      "all_initial_state_equal": true,
+      "zero_edit": true,
+      "Where_Adam_equal": null
+    },
+    {
+      "route": 4,
+      "all_initial_state_equal": true,
+      "zero_edit": true,
+      "Where_Adam_equal": true
+    }
+  ],
+  "optimizer_steps": 128,
+  "model_parameters": 18112,
+  "actual_RD_measurements": 60,
+  "Validation_RD_points": 24,
+  "Test_RD_points": 36,
+  "full_BD_rate_measured": false,
+  "full_test_count": 181,
+  "test_logs": [
+    "final_acceptance_tests.txt",
+    "final_helper_tests.txt",
+    "last_route5_tests.txt"
+  ],
+  "manifest_all_verified": true,
+  "performance_qualified": false,
+  "extension_to512": false,
+  "reason": "greedy Validation/Testは全てKeep。圧縮改善目標未達。"
+}

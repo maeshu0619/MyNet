@@ -65,6 +65,10 @@ def dry_run(coordinates, width=32, max_level=4, native_context=None, device='cpu
 def main(argv=None):
     import sys
     arguments=sys.argv[1:]if argv is None else argv
+    if '--route5-design' in arguments or any(x.startswith('--route5-design=') for x in arguments):
+        # 新方式は明示指定時だけ接続し、旧Phase1/2の分岐を保持する。
+        from .route5_x2_training import main as x2_main
+        return x2_main(arguments)
     if any(x=='--route5-mode'or x.startswith('--route5-mode=')for x in arguments):
         from .route5_training import main as phase2_main
         return phase2_main(arguments)
