@@ -1,0 +1,19 @@
+{
+  "architecture.png": "5a18d33e3f4f04b8efb88c8ef28b7ab7002ba0dac3874a78c6b9a5611f801781",
+  "operations.png": "cc0fa5d7a079700541b3930b4e0b9dbb3c1e26acefa52cad34bed8df53fa3ecb",
+  "conditional_validation.csv": "238ba335d19379853feaae104bc79122a55c63bf888029c1309a7c37226640bf",
+  "quality.png": "43e6a5efd782d73f420f00e4e35b6e5b322f5d376a39e209b89a1a917892b93b",
+  "facts.json": "f7780a51a37cfd17f38f798744cf225bfb84560127d8246e60589fb4642516eb",
+  "single_factor_grads.csv": "c74df902d61fb099bdfd22c5b3dc33144fe27d639a7e0b365734eec872873882",
+  "conditional_factor_grads.csv": "b05df65b9c98e22dd290ac985fe4bbf28021618ff468f865fc7194100c754ee0",
+  "single_validation.csv": "a4ce122d7f31bb08b6aa53f2d3fdc883c0a4aa913345f0d5428c3a8f4e128fe8",
+  "Actual_quality.csv": "0c24343d4b88e7d29928c81284e7a61f1a017cb31366c403bdaa2d4957b74fa0",
+  "single_plans.csv": "c749a9e2695693399dbd6c8de86f25f55e9fda34259ae6b04d494b70de25a56a",
+  "learning.png": "f11e14c2db2af394f285a6994cf5c5df6445121f48ab36765cf946273d81dd54",
+  "single_gradients.csv": "2ebaa88abf8136743981c011e9eb3373bb5d544ec3001c8c1fd46e79816cb657",
+  "conditional_gradients.csv": "3d2ffb0ed5817270f5eefe682538f31ef8c2a1b2a090fa1aa649de5d45ef68bf",
+  "architecture.svg": "ddf518442739652acb029093225ae32f3db33a143b4d9d8605ae1f09151d8242",
+  "conditional_plans.csv": "989f8def7adc5ed80e1a9c1e6026fb16fa9b0ee8a368cec703152e9ec84bf98b",
+  "REPORT.txt": "c7d69e91d4c07baea56d72c72d98a54f699d4ed73bcf46f46461fdb17d71f561",
+  "results.xlsx": "8d6117ecafacf2fd9f71fae0b15b72a0dc3abf99f6c10433071898c113cfb5d1"
+}

@@ -1,0 +1,86 @@
+STEP 1 [0.0] decisions [1] seconds 25.532
+STEP 2 [0.084818] decisions [2] seconds 13.602
+STEP 3 [0.082645] decisions [5] seconds 16.816
+STEP 4 [1.989112] decisions [8] seconds 24.601
+STEP 5 [0.0] decisions [0] seconds 5.349
+STEP 6 [0.084157] decisions [2] seconds 12.835
+STEP 7 [0.095956] decisions [4] seconds 15.265
+STEP 8 [3.554453] decisions [8] seconds 15.087
+STEP 9 [0.324613] decisions [8] seconds 26.747
+STEP 10 [1.887193] decisions [8] seconds 14.006
+STEP 11 [0.30303] decisions [8] seconds 17.099
+STEP 12 [0.0] decisions [1] seconds 12.54
+STEP 13 [2.507123] decisions [8] seconds 15.28
+STEP 14 [0.042079] decisions [1] seconds 13.087
+STEP 15 [0.013708] decisions [1] seconds 15.223
+STEP 16 [0.0] decisions [1] seconds 12.093
+STEP 17 [0.0] decisions [1] seconds 26.083
+STEP 18 [1.039016] decisions [8] seconds 13.971
+STEP 19 [1.280992] decisions [8] seconds 18.178
+STEP 20 [0.062814] decisions [1] seconds 12.768
+STEP 21 [0.0] decisions [1] seconds 13.443
+STEP 22 [0.0] decisions [1] seconds 13.334
+STEP 23 [0.164496] decisions [5] seconds 16.509
+STEP 24 [-0.185989] decisions [8] seconds 12.454
+STEP 25 [0.0] decisions [1] seconds 25.418
+STEP 26 [0.572519] decisions [8] seconds 14.152
+STEP 27 [0.165289] decisions [8] seconds 17.371
+STEP 28 [0.0] decisions [0] seconds 4.442
+STEP 29 [0.379867] decisions [8] seconds 14.223
+STEP 30 [0.673259] decisions [8] seconds 14.079
+STEP 31 [0.0] decisions [0] seconds 7.114
+STEP 32 [0.103327] decisions [2] seconds 11.787
+VALIDATION 32 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+STEP 33 [0.400993] decisions [8] seconds 27.105
+STEP 34 [0.487701] decisions [8] seconds 13.993
+STEP 35 [0.041322] decisions [4] seconds 17.46
+STEP 36 [0.0] decisions [1] seconds 12.669
+STEP 37 [0.094967] decisions [4] seconds 13.997
+STEP 38 [0.168315] decisions [4] seconds 13.123
+STEP 39 [0.0] decisions [1] seconds 15.558
+STEP 40 [0.22732] decisions [8] seconds 13.454
+STEP 41 [0.190949] decisions [4] seconds 27.022
+STEP 42 [0.381679] decisions [8] seconds 14.222
+STEP 43 [0.0] decisions [1] seconds 16.118
+STEP 44 [1.067839] decisions [8] seconds 13.532
+STEP 45 [1.462488] decisions [8] seconds 15.506
+STEP 46 [6.501157] decisions [8] seconds 15.88
+STEP 47 [1.535298] decisions [8] seconds 18.845
+STEP 48 [1.632569] decisions [8] seconds 13.13
+STEP 49 [0.0] decisions [0] seconds 16.541
+STEP 50 [0.614928] decisions [8] seconds 10.135
+STEP 51 [0.881543] decisions [8] seconds 16.484
+STEP 52 [0.0] decisions [1] seconds 12.31
+STEP 53 [0.094967] decisions [2] seconds 13.169
+STEP 54 [0.021039] decisions [1] seconds 12.658
+STEP 55 [0.191912] decisions [8] seconds 16.738
+STEP 56 [0.020665] decisions [1] seconds 13.359
+STEP 57 [0.019095] decisions [1] seconds 26.302
+STEP 58 [6.170483] decisions [8] seconds 16.091
+STEP 59 [-0.013774] decisions [1] seconds 16.016
+STEP 60 [1.025963] decisions [8] seconds 13.456
+STEP 61 [1.519468] decisions [8] seconds 15.17
+STEP 62 [0.547023] decisions [8] seconds 13.937
+STEP 63 [2.289239] decisions [8] seconds 18.624
+STEP 64 [0.309981] decisions [8] seconds 13.743
+VALIDATION 64 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route5_phase1_main()
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py", line 74, in main
+    return bundle_main(arguments)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_bundle_training.py", line 153, in main
+    save_json(root/'comparison.json',results)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_bundle_runtime.py", line 21, in get
+    frame=super().get(source);key=frame['identity']
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_x2_runtime.py", line 33, in get
+    frame=torch.load(self.disk[key],map_location='cpu')
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/serialization.py", line 712, in load
+    return _load(opened_zipfile, map_location, pickle_module, **pickle_load_args)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/serialization.py", line 1046, in _load
+    result = unpickler.load()
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/serialization.py", line 1016, in persistent_load
+    load_tensor(dtype, nbytes, key, _maybe_decode_ascii(location))
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/serialization.py", line 997, in load_tensor
+    storage = zip_file.get_storage_from_record(name, numel, torch._UntypedStorage).storage()._untyped()
+KeyboardInterrupt

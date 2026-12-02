@@ -1,0 +1,8 @@
+test_bounded_trajectory_exact_charge_and_pair (tests.test_route5_bundles.BundleTests) ... ok
+test_conditional_comparison_gradient_unbiased (tests.test_route5_bundles.BundleTests) ... ok
+test_saved_next_allocation_and_plan_exact (tests.test_route5_bundles.BundleTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.281s
+
+OK

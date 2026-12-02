@@ -1,0 +1,14 @@
+======================================================================
+ERROR: test_two_step_runner_and_resumption (tests.test_route5_bundles.BundleTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/tests/test_route5_bundles.py", line 108, in test_two_step_runner_and_resumption
+    runner.main(base+['--route5-output',str(root/'first'),'--route5-steps','2'])
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_bundle_training.py", line 129, in main
+    if config['native_weights']!=codec.fingerprint:raise ValueError('checkpointのNative重みと現在のCodecが不一致')
+AttributeError: 'FixtureCodec' object has no attribute 'fingerprint'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.412s
+
+FAILED (errors=1)

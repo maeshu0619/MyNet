@@ -1,0 +1,98 @@
+[
+  {
+    "step": 4,
+    "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1455.ply",
+    "method": "single",
+    "previous_frame_baseline": [
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "Actual_Rate": 1.9891122278056894,
+        "CD": 0.009149022978569591,
+        "objective": 7.3396901302025075,
+        "log_probability_before": -21.416760867054695,
+        "log_probability_after": -21.422043776579173,
+        "same_trajectory_likelihood_ratio": 0.9947310205008938,
+        "factor_log_probability_delta": {
+          "budget": -5.482450488258905e-06,
+          "composition": -2.8400808373740816e-05,
+          "selection": -0.005249026265616408
+        },
+        "Keep_before": 0.050025516299111734,
+        "Keep_after": 0.050026231611129124,
+        "operations": {
+          "Add": 1019,
+          "Prune": 3057,
+          "realized_charge": 4076
+        }
+      }
+    ],
+    "note": "\u540c\u3058\u5019\u88dc\u4e71\u6570\u3068\u9078\u629eindex\u3092\u56fa\u5b9a\u3057\u3001\u4fdd\u5b58\u6e08\u307f\u66f4\u65b0\u524d\u5f8c\u306e\u78ba\u7387\u3060\u3051\u518d\u8a08\u7b97\u3002\u65b0\u3057\u3044Actual\u6539\u5584\u3067\u306f\u306a\u3044\u3002"
+  },
+  {
+    "step": 24,
+    "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1456.ply",
+    "method": "single",
+    "previous_frame_baseline": [
+      0.31990080595164283,
+      0.0005372912357303293
+    ],
+    "views": [
+      {
+        "Actual_Rate": -0.18598884066955979,
+        "CD": 0.0011978256198203116,
+        "objective": -0.3782926790356326,
+        "log_probability_before": -21.469014357193615,
+        "log_probability_after": -21.464624082455167,
+        "same_trajectory_likelihood_ratio": 1.0043999261134813,
+        "factor_log_probability_delta": {
+          "budget": -1.0812490608635983e-05,
+          "composition": 1.5759051211983177e-05,
+          "selection": 0.004385328177843206
+        },
+        "Keep_before": 0.04767143836138206,
+        "Keep_after": 0.04767281062649299,
+        "operations": {
+          "Add": 825,
+          "Prune": 0,
+          "realized_charge": 825
+        }
+      }
+    ],
+    "note": "\u540c\u3058\u5019\u88dc\u4e71\u6570\u3068\u9078\u629eindex\u3092\u56fa\u5b9a\u3057\u3001\u4fdd\u5b58\u6e08\u307f\u66f4\u65b0\u524d\u5f8c\u306e\u78ba\u7387\u3060\u3051\u518d\u8a08\u7b97\u3002\u65b0\u3057\u3044Actual\u6539\u5584\u3067\u306f\u306a\u3044\u3002"
+  },
+  {
+    "step": 59,
+    "source": "/data/maejima/data/ground/8i/soldier/soldier_vox10_0539.ply",
+    "method": "single",
+    "previous_frame_baseline": [
+      0.20988254269972334,
+      0.0016084966827241138
+    ],
+    "views": [
+      {
+        "Actual_Rate": -0.013774104683195176,
+        "CD": 7.53501249519626e-06,
+        "objective": -0.04019206217530609,
+        "log_probability_before": -6.946288615546344,
+        "log_probability_after": -6.9442190003174575,
+        "same_trajectory_likelihood_ratio": 1.002071758360715,
+        "factor_log_probability_delta": {
+          "budget": 2.7631997590482626e-05,
+          "composition": 1.88635965834294e-05,
+          "selection": 0.002023119634713133
+        },
+        "Keep_before": 0.04770738890935236,
+        "Keep_after": 0.047707147100262776,
+        "operations": {
+          "Add": 1,
+          "Prune": 7,
+          "realized_charge": 8
+        }
+      }
+    ],
+    "note": "\u540c\u3058\u5019\u88dc\u4e71\u6570\u3068\u9078\u629eindex\u3092\u56fa\u5b9a\u3057\u3001\u4fdd\u5b58\u6e08\u307f\u66f4\u65b0\u524d\u5f8c\u306e\u78ba\u7387\u3060\u3051\u518d\u8a08\u7b97\u3002\u65b0\u3057\u3044Actual\u6539\u5584\u3067\u306f\u306a\u3044\u3002"
+  }
+]

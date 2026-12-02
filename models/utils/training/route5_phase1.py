@@ -66,6 +66,12 @@ def main(argv=None):
     import sys
     arguments=sys.argv[1:]if argv is None else argv
     if '--route5-design' in arguments or any(x.startswith('--route5-design=') for x in arguments):
+        design=next((x.split('=',1)[1]for x in arguments if x.startswith('--route5-design=')),None)
+        if design is None:design=arguments[arguments.index('--route5-design')+1]
+        if design=='bundles':
+            # 構造Bundle方式は明示設定だけで有効にし、旧X2経路を保持する。
+            from .route5_bundle_training import main as bundle_main
+            return bundle_main(arguments)
         # 新方式は明示指定時だけ接続し、旧Phase1/2の分岐を保持する。
         from .route5_x2_training import main as x2_main
         return x2_main(arguments)

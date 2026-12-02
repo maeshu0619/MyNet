@@ -1,0 +1,35 @@
+{
+  "protected_files": 281,
+  "permitted_changes": [
+    "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py"
+  ],
+  "tests_passed": 646,
+  "physical_Plan_audit": "experiments/route5_bundles/acceptance.json",
+  "manifest_verified": true,
+  "report_files": 17,
+  "Excel_sheets": [
+    "summary",
+    "single_plans",
+    "single_gradients",
+    "single_factor_grads",
+    "single_validation",
+    "conditional_plans",
+    "conditional_gradients",
+    "conditional_factor_grads",
+    "conditional_validation",
+    "Actual_quality",
+    "Encoder_candidates",
+    "matched_quality_diagnostic",
+    "prior_Route4_reference",
+    "trajectory_update",
+    "old_new_gradient_examples",
+    "pilot_comparisons",
+    "training_oracle_decode",
+    "X2_set_vs_Actual",
+    "protected_hashes",
+    "source_references"
+  ],
+  "main_updates": 96,
+  "performance_qualified": false,
+  "BD_rate_measured": false
+}

@@ -1,0 +1,91 @@
+{
+  "comparisons": {
+    "compare02": {
+      "single": {
+        "Actual_encodes": 16,
+        "updates": 16,
+        "negative_fraction": 0.0625,
+        "mean_rate": 0.32568750578614997,
+        "gradient_trace_variance": 14.392952919006348,
+        "mean_budget": 423.3125,
+        "clip_fraction": 0.1875,
+        "max_decisions": 8,
+        "max_budget": 2227,
+        "validation": {
+          "greedy": {
+            "mean_rate": 0.0,
+            "mean_CD": 0.0,
+            "mean_objective": 0.0,
+            "D1_delta": 0.0,
+            "D2_delta": 0.0
+          }
+        }
+      },
+      "conditional": {
+        "Actual_encodes": 16,
+        "updates": 8,
+        "negative_fraction": 0.0,
+        "mean_rate": 0.8655858329829278,
+        "gradient_trace_variance": 5.496870994567871,
+        "mean_budget": 544.25,
+        "clip_fraction": 0.25,
+        "max_decisions": 8,
+        "max_budget": 2329,
+        "validation": {
+          "greedy": {
+            "mean_rate": 0.0,
+            "mean_CD": 0.0,
+            "mean_objective": 0.0,
+            "D1_delta": 0.0,
+            "D2_delta": 0.0
+          }
+        }
+      }
+    },
+    "compare03": {
+      "single": {
+        "Actual_encodes": 8,
+        "updates": 8,
+        "negative_fraction": 0.125,
+        "mean_rate": 0.018691581610938424,
+        "gradient_trace_variance": 0.08957752585411072,
+        "mean_budget": 88.75,
+        "clip_fraction": 0.0,
+        "max_decisions": 4,
+        "max_budget": 256,
+        "validation": {
+          "greedy": {
+            "mean_rate": 0.0,
+            "mean_CD": 0.0,
+            "mean_objective": 0.0,
+            "D1_delta": 0.0,
+            "D2_delta": 0.0
+          }
+        }
+      },
+      "conditional": {
+        "Actual_encodes": 8,
+        "updates": 4,
+        "negative_fraction": 0.0,
+        "mean_rate": 1.1947299594732592,
+        "gradient_trace_variance": 4.499391555786133,
+        "mean_budget": 998.5,
+        "clip_fraction": 0.25,
+        "max_decisions": 8,
+        "max_budget": 2329,
+        "validation": {
+          "greedy": {
+            "mean_rate": 0.0,
+            "mean_CD": 0.0,
+            "mean_objective": 0.0,
+            "D1_delta": 0.0,
+            "D2_delta": 0.0
+          }
+        }
+      }
+    }
+  },
+  "chosen_training_method": "single",
+  "native_coverage": true,
+  "reason": "両方式greedy ValidationはKeep。負Rate発見率はsingleが上回る。分散だけでconditionalを採用しない。128更新は性能保証でなく検証。"
+}

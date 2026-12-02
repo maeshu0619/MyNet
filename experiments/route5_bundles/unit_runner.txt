@@ -1,0 +1,19 @@
+test_bounded_trajectory_exact_charge_and_pair (tests.test_route5_bundles.BundleTests) ... ok
+test_conditional_comparison_gradient_unbiased (tests.test_route5_bundles.BundleTests) ... ok
+test_family_structure_and_updated_masks (tests.test_route5_bundles.BundleTests) ... ok
+test_saved_next_allocation_and_plan_exact (tests.test_route5_bundles.BundleTests) ... ok
+test_two_step_runner_and_resumption (tests.test_route5_bundles.BundleTests) ... STEP 1 [0.0, 0.0] decisions [1, 1] seconds 0.111
+STEP 2 [0.0, 0.0] decisions [0, 0] seconds 0.072
+VALIDATION 2 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+STEP 3 [0.0, 0.0] decisions [1, 1] seconds 0.082
+VALIDATION 3 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+STEP 1 [0.0, 0.0] decisions [1, 1] seconds 0.127
+STEP 2 [0.0, 0.0] decisions [0, 0] seconds 0.075
+STEP 3 [0.0, 0.0] decisions [1, 1] seconds 0.08
+VALIDATION 3 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.515s
+
+OK

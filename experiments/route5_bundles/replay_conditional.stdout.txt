@@ -1,0 +1,106 @@
+[
+  {
+    "step": 2,
+    "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1004.ply",
+    "method": "conditional",
+    "previous_frame_baseline": [
+      0.0,
+      0.0
+    ],
+    "views": [
+      {
+        "Actual_Rate": 4.325699745547085,
+        "CD": 0.0029906671666093104,
+        "objective": 13.425699311632652,
+        "log_probability_before": -21.486559874034135,
+        "log_probability_after": -21.49504467148678,
+        "same_trajectory_likelihood_ratio": 0.9915510968508894,
+        "factor_log_probability_delta": {
+          "budget": -2.3635675388433697e-05,
+          "composition": -7.756350020282632e-05,
+          "selection": -0.008383598277056592
+        },
+        "Keep_before": 0.04762987055357383,
+        "Keep_after": 0.047638178628934255,
+        "operations": {
+          "Add": 2329,
+          "Prune": 0,
+          "realized_charge": 2329
+        }
+      },
+      {
+        "Actual_Rate": 2.650551314673444,
+        "CD": 0.0029906671666093104,
+        "objective": 8.400254019011728,
+        "log_probability_before": -21.46506786585364,
+        "log_probability_after": -21.45943330045742,
+        "same_trajectory_likelihood_ratio": 1.0056504694165398,
+        "factor_log_probability_delta": {
+          "budget": -2.3635675388433697e-05,
+          "composition": -7.756350020282632e-05,
+          "selection": 0.005735764571813462
+        },
+        "Keep_before": 0.04762987055357383,
+        "Keep_after": 0.047638178628934255,
+        "operations": {
+          "Add": 2329,
+          "Prune": 0,
+          "realized_charge": 2329
+        }
+      }
+    ],
+    "note": "\u540c\u3058\u5019\u88dc\u4e71\u6570\u3068\u9078\u629eindex\u3092\u56fa\u5b9a\u3057\u3001\u4fdd\u5b58\u6e08\u307f\u66f4\u65b0\u524d\u5f8c\u306e\u78ba\u7387\u3060\u3051\u518d\u8a08\u7b97\u3002\u65b0\u3057\u3044Actual\u6539\u5584\u3067\u306f\u306a\u3044\u3002"
+  },
+  {
+    "step": 16,
+    "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1456.ply",
+    "method": "conditional",
+    "previous_frame_baseline": [
+      0.0,
+      4.651467029093473e-06
+    ],
+    "views": [
+      {
+        "Actual_Rate": 0.2686505476338086,
+        "CD": 0.00042157612192885737,
+        "objective": 0.8691880611907543,
+        "log_probability_before": -13.129712936566001,
+        "log_probability_after": -13.1300563288808,
+        "same_trajectory_likelihood_ratio": 0.9996566666375944,
+        "factor_log_probability_delta": {
+          "budget": -9.263386839375443e-06,
+          "composition": 2.0590899490802173e-05,
+          "selection": -0.0003547198274507224
+        },
+        "Keep_before": 0.04773216186692721,
+        "Keep_after": 0.0477379198798449,
+        "operations": {
+          "Add": 64,
+          "Prune": 192,
+          "realized_charge": 256
+        }
+      },
+      {
+        "Actual_Rate": 0.20665426741062198,
+        "CD": 0.00047390756018575534,
+        "objective": 0.6910489362597293,
+        "log_probability_before": -13.15420242816862,
+        "log_probability_after": -13.155297842874576,
+        "same_trajectory_likelihood_ratio": 0.9989051850417222,
+        "factor_log_probability_delta": {
+          "budget": -9.263386839375443e-06,
+          "composition": 2.0590899490802173e-05,
+          "selection": -0.001106742218608403
+        },
+        "Keep_before": 0.04773216186692721,
+        "Keep_after": 0.0477379198798449,
+        "operations": {
+          "Add": 64,
+          "Prune": 192,
+          "realized_charge": 256
+        }
+      }
+    ],
+    "note": "\u540c\u3058\u5019\u88dc\u4e71\u6570\u3068\u9078\u629eindex\u3092\u56fa\u5b9a\u3057\u3001\u4fdd\u5b58\u6e08\u307f\u66f4\u65b0\u524d\u5f8c\u306e\u78ba\u7387\u3060\u3051\u518d\u8a08\u7b97\u3002\u65b0\u3057\u3044Actual\u6539\u5584\u3067\u306f\u306a\u3044\u3002"
+  }
+]

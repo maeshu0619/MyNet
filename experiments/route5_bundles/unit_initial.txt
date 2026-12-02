@@ -1,0 +1,24 @@
+test_bounded_trajectory_exact_charge_and_pair (tests.test_route5_bundles.BundleTests) ... ok
+test_conditional_comparison_gradient_unbiased (tests.test_route5_bundles.BundleTests) ... ok
+test_saved_next_allocation_and_plan_exact (tests.test_route5_bundles.BundleTests) ... ok
+test_checkpoint_next_action_exact (tests.test_route5_x2.X2Tests) ... ok
+test_multiple_add_prune_state_and_charge (tests.test_route5_x2.X2Tests) ... ok
+test_policy_gradient_and_optimizer (tests.test_route5_x2.X2Tests) ... ok
+test_serialized_physical_scale_and_original_stream_unchanged (tests.test_route5_x2.X2Tests) ... ok
+test_state_matches_recomputed_hierarchy (tests.test_route5_x2.X2Tests) ... ok
+test_two_independent_plan_baseline_is_unbiased (tests.test_route5_x2.X2Tests) ... ok
+test_two_step_runner_checkpoint_boundary (tests.test_route5_x2.X2Tests) ... STEP 1 Rate [0.0] CD [0.00491854] Add/Prune [(8, 8)] seconds 0.077
+STEP 2 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.057
+VALIDATION 2 0.0 0.0 0.0
+STEP 3 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.055
+VALIDATION 3 0.0 0.0 0.0
+STEP 1 Rate [0.0] CD [0.00491854] Add/Prune [(8, 8)] seconds 0.074
+STEP 2 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.047
+STEP 3 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.047
+VALIDATION 3 0.0 0.0 0.0
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.754s
+
+OK

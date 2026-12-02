@@ -1,0 +1,13 @@
+check,source,method,rate_percent,CD,D1_GT,D1_MINE,D2_GT,D2_MINE,charge,Keep_probability,normalized_budget_entropy
+validation_000032,/data/maejima/data/ground/8i/longdress/longdress_vox10_1081.ply,greedy,0.0,0.0,69.8442,69.8442,72.0966,72.0966,0,0.047682866993374144,0.9999999794411466
+validation_000032,/data/maejima/data/ground/8i/loot/loot_vox10_1030.ply,greedy,0.0,0.0,69.8251,69.8251,71.8139,71.8139,0,0.047680340288918634,0.9999999796781515
+validation_000032,/data/maejima/data/ground/8i/soldier/soldier_vox10_0566.ply,greedy,0.0,0.0,69.5792,69.5792,71.7741,71.7741,0,0.04768290024664122,0.9999999785236288
+validation_000032,/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1480.ply,greedy,0.0,0.0,69.6133,69.6133,71.8071,71.8071,0,0.04768450583409837,0.9999999781025447
+validation_000064,/data/maejima/data/ground/8i/longdress/longdress_vox10_1081.ply,greedy,0.0,0.0,69.8442,69.8442,72.0966,72.0966,0,0.04771531579660379,0.999999895409375
+validation_000064,/data/maejima/data/ground/8i/loot/loot_vox10_1030.ply,greedy,0.0,0.0,69.8251,69.8251,71.8139,71.8139,0,0.04771226975786301,0.9999998965674513
+validation_000064,/data/maejima/data/ground/8i/soldier/soldier_vox10_0566.ply,greedy,0.0,0.0,69.5792,69.5792,71.7741,71.7741,0,0.047715192009219615,0.9999998928802785
+validation_000064,/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1480.ply,greedy,0.0,0.0,69.6133,69.6133,71.8071,71.8071,0,0.04771773363074655,0.9999998909552439
+validation_initial,/data/maejima/data/ground/8i/longdress/longdress_vox10_1081.ply,greedy,0.0,0.0,69.8442,69.8442,72.0966,72.0966,0,0.04763841872432632,0.9999999920233932
+validation_initial,/data/maejima/data/ground/8i/loot/loot_vox10_1030.ply,greedy,0.0,0.0,69.8251,69.8251,71.8139,71.8139,0,0.04763540894019917,0.9999999936272124
+validation_initial,/data/maejima/data/ground/8i/soldier/soldier_vox10_0566.ply,greedy,0.0,0.0,69.5792,69.5792,71.7741,71.7741,0,0.04763964748112836,0.9999999928026861
+validation_initial,/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1480.ply,greedy,0.0,0.0,69.6133,69.6133,71.8071,71.8071,0,0.04764064553063619,0.9999999920123697

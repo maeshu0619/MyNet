@@ -1,0 +1,18 @@
+COMPARE single 1 [0.01909490166125405]
+COMPARE single 2 [0.1527592132900546]
+COMPARE single 3 [0.31806615776082126]
+COMPARE single 4 [0.0]
+COMPARE single 5 [0.12396694214875659]
+COMPARE single 6 [0.234159779614318]
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route5_phase1_main()
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_phase1.py", line 74, in main
+    return bundle_main(arguments)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_bundle_training.py", line 130, in main
+    row,raw=optimizer_step(store.get(source),m,l,g,codec,folder/('step_%03d'%(i+1)),config,method,True)
+  File "/home/maejima/MasterEx/myNet/models/utils/training/route5_bundle_runtime.py", line 22, in get
+    if key not in self.catalogues:self.catalogues[key]=BundleCatalogue(frame['universe'])
+  File "/home/maejima/MasterEx/myNet/models/utils/pointcloud/route5_bundles.py", line 29, in __init__
+    self.prune.setdefault(tuple(universe['prune_cells'][i]//2),[]).append(int(i))
+KeyboardInterrupt

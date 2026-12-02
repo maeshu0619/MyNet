@@ -1,0 +1,29 @@
+{
+  "main_Plans_verified": 128,
+  "nonKeep_physical_streams_verified": 122,
+  "source_protection_count": 281,
+  "tests_passed": 646,
+  "manifest_files_verified": 17,
+  "Excel_sheets": [
+    "summary",
+    "single_plans",
+    "single_gradients",
+    "single_factor_grads",
+    "single_validation",
+    "conditional_plans",
+    "conditional_gradients",
+    "conditional_factor_grads",
+    "conditional_validation",
+    "Actual_quality",
+    "Encoder_candidates",
+    "matched_quality_diagnostic",
+    "prior_Route4_reference",
+    "trajectory_update",
+    "training_oracle_decode",
+    "X2_set_vs_Actual",
+    "protected_hashes",
+    "source_references"
+  ],
+  "performance_qualified": false,
+  "full_BD_rate_measured": false
+}

@@ -1,0 +1,213 @@
+Route5 Bundle方式 最終実測報告
+
+1. 結論
+長い位置選択列と条件付き2 Plan推定式を修正した。学習モジュール・損失倍率・clip上限は追加変更しない。
+以下の実測をもとに性能は未合格と判断する。圧縮損失-10%、D1/D2 BD-rate-5%の達成は主張しない。
+
+2. 実施した学習（合計96更新、128更新上限内）
+single: 64 updates / 64 Plan、平均Rate +0.673587638%、最小 -0.185988841%、負2/64、CD 0.001966024828、clip 51.562%、最大選択8回、最大実編集6365。
+  平均内部Step 15.5756s / Actual1Plan 7.4417s、CPU HWM 8007.12MiB、Native GPU sample peak 2848MiB。
+conditional: 32 updates / 64 Plan、平均Rate +0.573134212%、最小 -0.021039344%、負2/64、CD 0.001983802141、clip 31.250%、最大選択8回、最大実編集4773。
+  平均内部Step 27.3756s / Actual1Plan 7.9556s、CPU HWM 7991.96MiB、Native GPU sample peak 2836MiB。
+
+3. 正しい比較型方策推定
+旧方式はlog p=log p(予算,配分)+sum_t log p(位置_t)へ共通の終端Costを掛けていた。長列の和が更新方向を支配し、global clipは全因子を一緒に縮める。
+旧step3: 2066選択、Policy L2は予算3.35194/配分4.99756/位置2828.82194。位置対全体cosine=0.999998。clip後予算L2は0.001090。
+新Single step4: 8選択、Policy L2は予算0.403529/配分0.193629/位置4.449201。clip後予算L2は0.080569。
+位置/予算比は旧例844、新例11。ただし異なるPlan・Cost・更新状態の例であり、同一trajectoryの厳密ablationではない。
+z=(予算,Add/Prune配分)、t1,t2は同じzから独立した位置列、C=3*Rate[%]+150*CD。
+g=((C1+C2)/2-b(GT))*grad log p(z|GT)+(C1-C2)/2*(grad log p(t1|z,GT)-grad log p(t2|z,GT))。
+bは現在action非依存の、同じframeの過去Cost EMA。共通因子を差分だけにすると予算/配分学習が消えるので分離。
+比較は条件付き位置列全体の差分であり、各Bundleの個別因果寄与を直接測定したものではない。
+生成器の乱数はtheta非依存。正確な条件付きcategorical log probabilityを保持。Actual/CD値は非微分のcost。
+有限分布の完全列挙で解析勾配と1e-12精度で一致。任意倍率や位置選択回数で勾配を割っていない。
+
+4. 候補と実行
+Encoder7296+共有MLP10816=18112 params。X0-X4、Native GT context、編集中mask差分、残予算を利用。
+X2 Add/Prune、同一X3内X2交換、X2保持SR countの候補。1 Plan最大8 learned choices。
+各Bundle内はtheta非依存の局所ランダム生成。実X0数で課金、全Planを既存合法合成/Actual/CDで評価。
+参照範囲は不足時に複数近傍親へ拡がる。厳密な単一X3だけにBundle全体を限定していない。交換の各pairは同一X3。
+x2_addは粗いAddとSR Prune、x2_pruneは粗いPruneとSR Add、交換は同一親pairとSR残予算調整。Family名と全原子操作の種類は区別する。
+Native確率帯の被覆はuniform候補を残す候補生成設定で、良い操作という固定順位や強制採択ではない。
+GT埋め込みとNative観測は編集後SOPA再計算値ではない。編集途中に更新するのは整数占有mask/カウント。
+
+4.1 残る制約の切り分け
+最大選択数は2106から8へ減少したが、Bundle内部の個々の位置は直接学習しない。複数親の効果が平均特徴と終端Costへ集約される制約が残る。
+X2集合が変化しないPlanは両主学習とも全件Rate=0だった。AE0/SR2では符号化座標が同じで、SR保存点数fieldの値が変わっても長さは固定。
+X2集合が変化したPlanでも負Rateは少数。Node数削減やGT高確率空Voxelの被覆だけではActual改善を保証しなかった。
+Single最小Cost sample: Add825/Prune0、deltaN2=+140、deltaN3=+0、bits差-72、Rate-0.185988841%。
+一方step2は128編集でdeltaN2=-6だがRate+0.084817642%。構造数だけの報酬は適切でない。
+ValidationのKeep確率は約0.0476で、予算分布の正規化entropyはほぼ1。Keepへ高確率に崩壊した状態ではなく、僅差argmaxがKeep。
+少数の有効sampleを強める更新は実測できたが、未知frameのgreedy改善へ一般化していない。候補/表現/終端creditの制約をclipだけで解決したとは扱わない。
+
+5. 推論評価
+学習済みgreedy単独と、Keep+greedy+3 sampleの有限Codec-in-loopを区別。選択基準はActual Rate+編集CD、PSNRではない。
+選択したmain/sideだけを送信し、NN/GT/候補番号はdecoderに不要。選択index追加bitsは0、通常wrapper584bitsは総bitsへ算入。
+未選択Planも今回decodeしているため探索時間にdecodeも含む。候補生成/符号化回数をExcelに保存。
+同じGT再利用時のKeep追加符号化は不要だが、等Actual比較のためSingle4件を別途identity encodeで照合。
+代表1件はmain/side/重みだけを渡す独立decoderで復号集合一致を照合。decode_check/verified.json参照。
+Validationの事前gate: 2系列以上でD1/D2同品質診断とも負、両平均-0.1%以下。gate結果=False。
+gate不成立時は9点へ拡張しない。単一点・3点診断をBD-rateと呼ばず、全域BD-rateは未計測。
+D1/D2はOriginal GT基準、MPEG pc_error v0.13.4、peak1023、dropdups2、GT Open3D KNN16推定法線。公式CTC法線との完全一致は未確認。
+
+学習中最良sampleの事後復号: Rate-0.185988841%、編集CD 0.00119782562、D1 68.9185->68.8347 dB、D2 70.8375->70.7376 dB。通常greedy/独立Test結果ではない。
+編集CDを抑えてもSR復号品質が維持されるとは限らない。Rate+編集CDの二項学習は、復号D1/D2やBD-rateを直接最適化する目的関数ではない。
+
+6. 保護と限界
+既存の変更はroute5_phase1.pyの明示bundles dispatcherだけ。Route1-4、旧X2、Native Codec、旧checkpoint/logをSHA照合。
+本体644テスト+独立helper2=646合格。旧Route1-4の全初期重み/buffer一致、ゼロ編集、Where単独gradient/Adam一致も確認。
+初回全テストで新fixtureのfingerprint属性不足1件が判明し、fixtureへ契約を追加して再実行した。実Codecの測定値は変更していない。
+Single64完了で比較予算を再配分する計画停止を行ったためfailure.jsonにはKeyboardInterruptが残る。数値エラーではない。旧記録は改変しない。
+初期prototype6 Actualは候補family分離修正前に停止。主比較に混ぜない。pilot比較は別表、主学習とは区別。
+同Actualでも予算サンプル分布とoptimizer更新数は異なる。単一seedの有限比較から方式の統計的優越は断定しない。
+raw勾配の分散低下だけでは採用しない。Adam保存momentからclip後勾配も近似再構成し、Actual当たり分散係数を別記した。
+rawの分散係数はSingle39.13/conditional3.38へ低下したが、clip後係数は約0.602/0.765で逆転した。効果を一つの分散値だけで評価しない。
+平均内部Step時間はEncoder+Plan+Actual+更新。GT cache読出し/Validation/MPEG/checkpoint書出しは別。CPU HWMは主processのみ。
+Codec-in-loop secondsはGT準備+推論+Actual符号化/復号の探索時間。追加のMPEG測定時間は含まない。未知入力のGT符号化は論理的に別途1回必要。
+旧X2対比の選択数/clip改善は確認できるが、同一候補・同一初期乱数trajectoryの因果ablationではない。
+新方式を既存最良圧縮モデルの代替として採用しない。Keep優位の候補分布と編集後context/SR品質予測不足が残る。
+512更新に延長しない。性能を改善せず、非ゼロ勾配/低clipだけを成功扱いにしない。
+
+7. 詳細数値
+method                                                                                                             single                                                               conditional
+updates                                                                                                                64                                                                        32
+evaluated_plans                                                                                                        64                                                                        64
+mean_Rate                                                                                                        0.673588                                                                  0.573134
+min_Rate                                                                                                        -0.185989                                                                 -0.021039
+negative_plans                                                                                                          2                                                                         2
+mean_CD                                                                                                          0.001966                                                                  0.001984
+mean_objective                                                                                                   2.315667                                                                  2.016973
+clip_fraction                                                                                                    0.515625                                                                    0.3125
+max_decisions                                                                                                           8                                                                         8
+mean_decisions                                                                                                       4.75                                                                   5.03125
+max_budget                                                                                                           6365                                                                      4773
+mean_budget                                                                                                   1185.328125                                                                1128.53125
+Keep_plans                                                                                                              4                                                                         2
+exhausted                                                                                                               0                                                                         0
+all_charges_exact                                                                                                    True                                                                      True
+Actual_training_encodes                                                                                                60                                                                        64
+mean_step_seconds                                                                                               15.575569                                                                 27.375564
+mean_Actual_seconds                                                                                               7.44168                                                                   7.95562
+CPU_HWM_MiB                                                                                                   8007.117188                                                               7991.957031
+distinct_budget_allocations                                                                                            52                                                                        31
+sampled_Native_GPU_peak_MiB                                                                                          2848                                                                      2836
+approx_raw_gradient_trace_variance                                                                              39.133236                                                                  1.690364
+reconstructed_clipped_gradient_trace_variance                                                                    0.602236                                                                  0.382359
+equal_Actual_raw_variance_coefficient                                                                           39.133236                                                                  3.380728
+equal_Actual_clipped_variance_coefficient                                                                        0.602236                                                                  0.764718
+max_gradient_norm_relative_reconstruction_error                                                                  0.000001                                                                  0.000033
+max_gradient_norm_absolute_reconstruction_error                                                                  0.000011                                                                  0.000002
+mean_actual_update_descent_cosine                                                                                0.155813                                                                  0.156767
+fraction_updates_aligned_with_current_gradient                                                                   0.936508                                                                    0.9375
+note                                             保存Adam momentのfloat丸め誤差を含む近似再構成。独立同分布でない学習trajectoryの記述統計であり性能優越の証明ではない。  保存Adam momentのfloat丸め誤差を含む近似再構成。独立同分布でない学習trajectoryの記述統計であり性能優越の証明ではない。
+      role                  cloud        method  bits  Actual_Rate      D1      D2  delta_D1  delta_D2  matched_quality_D1_diagnostic  matched_quality_D2_diagnostic
+validation   longdress_vox10_1081            GT 42360      0.00000 69.8442 72.0966    0.0000    0.0000                  -2.220446e-14                  -2.220446e-13
+validation   longdress_vox10_1081 Bundle_greedy 42360      0.00000 69.8442 72.0966    0.0000    0.0000                  -2.220446e-14                  -2.220446e-13
+validation   longdress_vox10_1081 Codec_in_loop 42360      0.00000 69.8442 72.0966    0.0000    0.0000                  -2.220446e-14                  -2.220446e-13
+validation        loot_vox10_1030            GT 38256      0.00000 69.8251 71.8139    0.0000    0.0000                  -2.886580e-13                  -2.886580e-13
+validation        loot_vox10_1030 Bundle_greedy 38256      0.00000 69.8251 71.8139    0.0000    0.0000                  -2.886580e-13                  -2.886580e-13
+validation        loot_vox10_1030 Codec_in_loop 38256      0.00000 69.8251 71.8139    0.0000    0.0000                  -2.886580e-13                  -2.886580e-13
+validation     soldier_vox10_0566            GT 58408      0.00000 69.5792 71.7741    0.0000    0.0000                  -2.886580e-13                  -2.886580e-13
+validation     soldier_vox10_0566 Bundle_greedy 58408      0.00000 69.5792 71.7741    0.0000    0.0000                  -2.886580e-13                  -2.886580e-13
+validation     soldier_vox10_0566 Codec_in_loop 58408      0.00000 69.5792 71.7741    0.0000    0.0000                  -2.886580e-13                  -2.886580e-13
+validation redandblack_vox10_1480            GT 39784      0.00000 69.6133 71.8071    0.0000    0.0000                   2.220446e-14                  -1.776357e-13
+validation redandblack_vox10_1480 Bundle_greedy 39784      0.00000 69.6133 71.8071    0.0000    0.0000                   2.220446e-14                  -1.776357e-13
+validation redandblack_vox10_1480 Codec_in_loop 39784      0.00000 69.6133 71.8071    0.0000    0.0000                   2.220446e-14                  -1.776357e-13
+      test   longdress_vox10_1191            GT 41864      0.00000 70.2200 72.4969    0.0000    0.0000                  -9.992007e-14                  -9.992007e-14
+      test   longdress_vox10_1191 Bundle_greedy 41864      0.00000 70.2200 72.4969    0.0000    0.0000                  -9.992007e-14                  -9.992007e-14
+      test   longdress_vox10_1191 Codec_in_loop 41864      0.00000 70.2200 72.4969    0.0000    0.0000                  -9.992007e-14                  -9.992007e-14
+      test        loot_vox10_1140            GT 39272      0.00000 70.0139 72.2409    0.0000    0.0000                   2.220446e-14                   2.220446e-14
+      test        loot_vox10_1140 Bundle_greedy 39272      0.00000 70.0139 72.2409    0.0000    0.0000                   2.220446e-14                   2.220446e-14
+      test        loot_vox10_1140 Codec_in_loop 39272      0.00000 70.0139 72.2409    0.0000    0.0000                   2.220446e-14                   2.220446e-14
+      test     soldier_vox10_0676            GT 57808      0.00000 69.4592 71.5910    0.0000    0.0000                   1.110223e-13                   1.110223e-13
+      test     soldier_vox10_0676 Bundle_greedy 57808      0.00000 69.4592 71.5910    0.0000    0.0000                   1.110223e-13                   1.110223e-13
+      test     soldier_vox10_0676 Codec_in_loop 57808      0.00000 69.4592 71.5910    0.0000    0.0000                   1.110223e-13                   1.110223e-13
+      test redandblack_vox10_1590            GT 38296      0.00000 69.2194 71.3018    0.0000    0.0000                   6.661338e-14                   2.664535e-13
+      test redandblack_vox10_1590 Bundle_greedy 38296      0.00000 69.2194 71.3018    0.0000    0.0000                   6.661338e-14                   2.664535e-13
+      test redandblack_vox10_1590 Codec_in_loop 38288     -0.02089 69.2170 71.2987   -0.0024   -0.0031                   1.174917e-02                   1.772808e-02
+
+旧Route4_42参考（同じTest・同条件の既存実測。今回のTest調整に使っていない）
+                                                             source  voxel_size          method  bits  Actual_Rate      D1      D2  delta_D1  delta_D2
+    /data/maejima/data/ground/8i/longdress/longdress_vox10_1191.ply         1.0 prior_Route4_42 39712    -5.140455 69.7062 71.8703   -0.5138   -0.6266
+              /data/maejima/data/ground/8i/loot/loot_vox10_1140.ply         1.0 prior_Route4_42 37128    -5.459360 69.5697 71.6870   -0.4442   -0.5539
+        /data/maejima/data/ground/8i/soldier/soldier_vox10_0676.ply         1.0 prior_Route4_42 55232    -4.456131 68.9941 70.9773   -0.4651   -0.6137
+/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1590.ply         1.0 prior_Route4_42 36360    -5.055358 68.6634 70.6238   -0.5560   -0.6780
+
+同一trajectoryの保存済み一更新前後の再評価（新規Actual/学習ではない）
+     method  step  view  Actual_Rate       CD  objective  log_probability_before  log_probability_after  same_trajectory_likelihood_ratio  Keep_before  Keep_after
+     single     4     0     1.989112 0.009149   7.339690              -21.416761             -21.422044                          0.994731     0.050026    0.050026
+     single    24     0    -0.185989 0.001198  -0.378293              -21.469014             -21.464624                          1.004400     0.047671    0.047673
+     single    59     0    -0.013774 0.000008  -0.040192               -6.946289              -6.944219                          1.002072     0.047707    0.047707
+conditional     2     0     4.325700 0.002991  13.425699              -21.486560             -21.495045                          0.991551     0.047630    0.047638
+conditional     2     1     2.650551 0.002991   8.400254              -21.465068             -21.459433                          1.005650     0.047630    0.047638
+conditional    16     0     0.268651 0.000422   0.869188              -13.129713             -13.130056                          0.999657     0.047732    0.047738
+conditional    16     1     0.206654 0.000474   0.691049              -13.154202             -13.155298                          0.998905     0.047732    0.047738
+
+旧/新の勾配例（異なるPlan、L2・RMS・clip後）
+           method      factor    role  decisions          l2       rms  after_joint_clip_l2  step  elements
+     old_X2_step3      budget encoder       2066    0.267599  0.003133             0.000087   NaN       NaN
+     old_X2_step3      budget  policy       2066    3.351940  0.032230             0.001090   NaN       NaN
+     old_X2_step3 composition encoder       2066    0.582830  0.006823             0.000190   NaN       NaN
+     old_X2_step3 composition  policy       2066    4.997556  0.048053             0.001625   NaN       NaN
+     old_X2_step3   selection encoder       2066 1205.339629 14.111300             0.392000   NaN       NaN
+     old_X2_step3   selection  policy       2066 2828.821941 27.200211             0.919988   NaN       NaN
+     single_step4      budget encoder          8    0.031523  0.000369             0.006294   4.0    7296.0
+     single_step4      budget  policy          8    0.403529  0.003880             0.080569   4.0   10816.0
+     single_step4 composition encoder          8    0.024144  0.000283             0.004821   4.0    7296.0
+     single_step4 composition  policy          8    0.193629  0.001862             0.038660   4.0   10816.0
+     single_step4   selection encoder          8    2.155792  0.025239             0.430427   4.0    7296.0
+     single_step4   selection  policy          8    4.449201  0.042781             0.888330   4.0   10816.0
+conditional_step2      budget encoder          8    0.037751  0.000442             0.008875   2.0    7296.0
+conditional_step2      budget  policy          8    0.469224  0.004512             0.110314   2.0   10816.0
+conditional_step2 composition encoder          8    0.101617  0.001190             0.023890   2.0    7296.0
+conditional_step2 composition  policy          8    0.898842  0.008643             0.211317   2.0   10816.0
+conditional_step2   selection encoder          8    1.152509  0.013493             0.270954   2.0    7296.0
+conditional_step2   selection  policy          8    4.049082  0.038933             0.951936   2.0   10816.0
+
+予備比較（主学習に混ぜない）
+experiment      method  Actual_encodes  updates  negative_fraction  mean_rate  gradient_trace_variance  mean_budget  clip_fraction  max_decisions  max_budget
+ compare02      single              16       16             0.0625   0.325688                14.392953     423.3125         0.1875              8        2227
+ compare02 conditional              16        8             0.0000   0.865586                 5.496871     544.2500         0.2500              8        2329
+ compare03      single               8        8             0.1250   0.018692                 0.089578      88.7500         0.0000              4         256
+ compare03 conditional               8        4             0.0000   1.194730                 4.499392     998.5000         0.2500              8        2329
+
+勾配L2/RMS、clip後、実更新、予算/配分/位置の分解はExcel/CSV参照。relative_updateは||delta_theta||2/||theta||2。
+同品質診断のKeepの1e-13%程度の非ゼロはlog/指数変換の浮動小数誤差であり、圧縮改善とは扱わない。元値も保存する。
+学習曲線: learning.png。単一条件Rateと復号品質差: quality.png。これらはRD曲線/BD-rateではない。
+
+8. ソースコード根拠と依存関係
+                                           file                    symbol  line
+  models/modules/hierarchical_sparse_encoder.py HierarchicalSparseEncoder    69
+  models/modules/hierarchical_sparse_encoder.py                   forward    35
+  models/modules/hierarchical_sparse_encoder.py                   forward   102
+         models/modules/route5_bundle_policy.py                allocation    18
+         models/modules/route5_bundle_policy.py                      plan    31
+      models/utils/pointcloud/route5_bundles.py           BundleCatalogue    21
+      models/utils/pointcloud/route5_bundles.py              build_bundle    69
+      models/utils/pointcloud/route5_bundles.py           propose_bundles   146
+ models/utils/training/route5_bundle_runtime.py           evaluate_action    27
+ models/utils/training/route5_bundle_runtime.py             factor_losses    43
+ models/utils/training/route5_bundle_runtime.py           save_checkpoint   100
+ models/utils/training/route5_bundle_runtime.py           load_checkpoint   108
+ models/utils/training/route5_bundle_runtime.py                    update    61
+models/utils/training/route5_bundle_training.py            optimizer_step    36
+models/utils/training/route5_bundle_training.py                validation    48
+models/utils/training/route5_bundle_training.py                      main    93
+     models/utils/training/route5_x2_runtime.py             evaluate_plan    47
+               utils/bdrate/route5_x2_actual.py             X2ActualCodec    14
+               utils/bdrate/route5_x2_actual.py                    worker    38
+  models/utils/loss/exact_geometry_reference.py    ExactGeometryReference    34
+  models/utils/loss/exact_geometry_reference.py                   measure    53
+    models/utils/loss/conditional_rd_metrics.py                   measure    16
+新規4 core fileとroute5_phase1.pyの明示分岐。Encoder/Actual/CD/合法合成/階層APIは既存を再利用。
+新規experiments内の比較管理・再計算・描画は訓練Networkへimportしない。
+CLIと実測出力先・再現手順は../README.txt。旧Routeは変更しない。
+
+9. 採否と次の最小範囲
+機構として保持するのは少数Bundleの正確なcategorical log probabilityと共通/条件付き因子の正しい推定。性能が改善した方式としては採用しない。
+Phase2.6の有限Oracle最良は別frame longdress1052で-0.611372%、CD .001587025、D1 -0.0884dB/D2 -0.1076dBだった。今回の最良sampleはその符号量改善を上回らない。
+Oracle/別frame/別予算の値を通常学習の同条件比較と扱わない。旧Route4_42の同じTestの実測比較は上記表を参照。
+今後はbuild_bundle内の広い親領域の一括ランダム配置と、plan内の平均埋め込み/16記述特徴での情報欠落を先に検証する。
+既存Encoderを再利用した候補局所差分表現なら学習モジュールを増やさず検討できるが、Actual/品質の改善は未確認。根拠なく実装・採用しない。
+BD-rateを目標とするには、編集CDとSR復号品質の不一致を解消する教師/評価の検証が必要。今回は二項損失を守り、この問題を追加Lossで隠していない。
+負Rate候補が稀なまま512更新へ延長せず終了。有限候補から大域的な不可能性を断定しない。

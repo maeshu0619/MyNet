@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "experiments/route5_bundles/make_report.py", line 343, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route5_bundles/make_report.py", line 300, in main
+    'Validationの事前gate: 2系列以上でD1/D2同品質診断とも負、両平均-0.1%以下。gate結果=%s。'%gate['expand_to_three'],
+ValueError: unsupported format character '?' (0x4ee5) at index 47
