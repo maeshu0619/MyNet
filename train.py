@@ -18,6 +18,12 @@ L_totalの表示値、Actual圧縮率、Surrogate予測は別の数値である�
 # Phase1 exits before legacy training imports, log creation, codec or optimizer.
 # For routes1-4 the following dispatch has no state/RNG/config side effects.
 if __name__ == '__main__':
+    from models.route7.entry import requested as _route7_requested
+    import sys as _route7_sys
+    if _route7_requested(_route7_sys.argv[1:]):
+        from models.route7.entry import main as _route7_main
+        _route7_main()
+        raise SystemExit(0)
     from models.route6.entry import requested as _route6_requested
     import sys as _route6_sys
     if _route6_requested(_route6_sys.argv[1:]):

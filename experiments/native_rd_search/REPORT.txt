@@ -1,0 +1,155 @@
+Native SR-count RDO 最終実測報告（2026-12-04）
+==============================================================
+結論
+独立フレーム4枚×全9点の主方式: D1 -3.6572746440%, D2 -3.8038829921%（Akima）。
+Prune100%を両指標で改善したが、D1/D2とも−5%以下という最終合格条件は未達。
+同一条件Actual圧縮率は平均-1.857119%、最良-3.206251%で、−10%も未達。
+結果はEncoder側の実装済みRDO方式の性能。新しいNetworkの学習結果、Network単独の性能、Oracle上限とは扱わない。
+従来全操作の約−5%Actual削減を維持した結果ではない。Pruneを基底に符号量削減の一部と引き換えに復号品質を改善した。
+新規訓練0、checkpoint更新0、旧Route/Codecのソース変更0。計測・自動成果物生成は12:32 JSTに完了。
+
+1. 同一条件の最終比較（4 frame算術平均、各frame全9点）
+方式                      D1 Akima     D2 Akima     D1 PCHIP     D2 PCHIP
+NoEdit                    0.000000     0.000000     0.000000     0.000000
+Prune100                 -1.000101    -0.763152    -1.028463    -0.768536
+Curve_RDO                -3.657275    -3.803883    -3.651405    -3.752868
+補助: 局所worst-Delta RDO D1 -3.6328056409%。主方式はTest前にCurve_RDOへ固定済み。
+補助: 局所worst-Delta RDO D2 -3.8037685908%。主方式はTest前にCurve_RDOへ固定済み。
+Prune100からの改善: D1 2.657174 pp、D2 3.040731 pp。
+先行研究の参考目標D1−2.135%、D2−2.498%は数値上上回るが、frame・RD条件・法線が一致しないため、同条件で先行研究を超えた証拠ではない。
+
+frame別の主方式（Akima）
+longdress_vox10_1308        D1 -3.13844973% / D2 -3.44094335%
+loot_vox10_1257             D1 -3.25246549% / D2 -3.47169564%
+redandblack_vox10_1707      D1 -4.21264658% / D2 -4.26727700%
+soldier_vox10_0793          D1 -4.02553677% / D2 -4.03561597%
+全frameで9点を維持。Test主方式のAkima警告はなし。ValのlootではAkima負傾き警告があり、全警告をBD_details.csvへ保存。
+
+2. 方法とデータフロー
+Original GT -> round(GT/v)・重複除去 -> 凍結42.pthの元全操作Plan -> 合法Prune100 subset
+ -> Native符号化・復号からordered X2 / N0 / N1を取得
+ -> N1を5通り変更しNative SRを実行、各最終classifierでN0を7通りNative top-k選択
+ -> Original GTとのMPEG D1/D2・GT9点曲線による同品質レート差で35候補をscreen
+ -> 上位2候補を実X0 Add/Pruneへ実現 -> Nativeで実符号化・復号 -> MPEG再測定
+ -> GT無編集/Prune100/Actual確認済み候補を比較 -> 全9点の候補を協調選択 -> 選択済みmain+side
+ -> Decoder: Native重み+main+sideだけ。GT/42.pth/Plan/Replay/候補IDは不要。
+Adjustは実行しない。42.pthの元全PlanからPruneを抽出する定義を維持し、Prune予算の再配分は行わない。
+N0倍率: 0.9/0.95/0.975/1/1.025/1.05/1.1。N1倍率: 0.85/0.9/0.95/1/1.05。各倍率はPrune入力countsに対する比。
+各候補は整数X0集合への合法Add/Pruneで実現し、X2不変と実N0/N1を検証する。sideのcountsを都合良く書き換えただけの結果ではない。
+候補内部のfine位置は再現可能な合法realizer（seed0）。同じNative入力タプルなら入力fine位置はdecoderへ渡らない。
+元NNは訓練時den6単独探索やlegacy_route=Trueとは別。元Network、legacy_route=False、fast_unorderedの監査済み42.pth推論を再利用。
+
+3. 評価条件・計算式
+AE=0 / SR=2。v=1/1.25/1.5/1.75/2/2.25/2.5/3/4。Baseline/MINEとも同じv・Native重み・CPU8thread。
+入力整数格子は一度だけ量子化する。Nativeへの入力voxel_sizeは1、復号座標はsideのv・原点を使ってOriginal GT座標単位へ戻す。
+main=Native packed occupancy stream（内部header・最粗座標も含む）、SLNE=0、既存MYSP0001 wrapper=584bit。総物理file長を課金。
+bpp = 物理総bits / Original GT点数。量子化後点数やMINE点数を分母にしない。
+MPEG pc_error v0.13.4、peak1023、双方向、dropdups2、GT Open3D KNN16+MSTのfloat32法線。公式CTC法線ではない。
+比較対象は必ずOriginal GTと最終復号点群。N0 screen時のSRもNativeと同じモデル・順序・top-k。最後は実streamで確認。
+局所RDO: min max_m log(B / B_GT,m(q_m))。B_GT,mは全9点のlog10(bits)をPCHIP補間。支持範囲外は不採用、外挿なし。
+35候補の直接SRでは同一X2の既存main bitsを参照する。新規Actual測定とは区別し、最終2候補の実符号量で再選択する。
+9点協調RDO: 実測済み候補のみ、v1/v4端点固定、最大3 sweep。D1/D2・Akima/PCHIPの悪いBDを最小化。内部7点のPlanを変更し、RD点は削除しない。
+BD_m = 100 * (10^Delta_m - 1), Delta_m = integral_common[log10(bpp_MINE)-log10(bpp_GT)]dq / common_PSNR_span。
+主指標Akima、補助PCHIP。PSNR許容幅・丸め・外挿・事後的RD点除外なし。表示以外の数値を丸めて計算しない。
+
+4. 実測に基づく改善仮説と採否（最大3巡の設計検証、全てValidation）
+第1巡 SR-count: 採用。同一X2の最終SR classifierはN0に依存しない。Nativeと同じtop-kを再利用し、N1変更時だけ再計算する。
+  longdress1151/v1.5でN0約−5%, N1約−2%: 既存Pruneからbits不変、D1+0.1675dB/D2+0.2277dBを実符号化で確認。
+  初期90+拡張96の直接SR候補を比較。GT countsが、学習済みSRモデルの最大PSNRを保証しないことを実測。
+第2巡 X2構造: 不採用。SR被覆寄与に基づくX2 Pruneと、GT SOPA高確率空X2 Addを計24 Actual比較。
+  longdress/v1.5のX2 1% PruneはC+1.8531%にもかかわらずD1+0.2810/D2+0.7334dB、3% PruneはC+7.5472%へ悪化。Node数減少はRate改善を意味しない。
+  高確率空X2 Addはbitsが少し下がってもSR品質が悪化。編集前Native確率を編集後Actual gainとみなせない。
+第3巡 協調最適化: Rate構造とSR品質を分け、coarse品質編集+counts、42 Add/Prune（Adjust0）+counts、N1下限0.65/0.75を検証。
+  coarse+countsは有限低レート点で同品質−7%程度に達した例があるが、全9点Valでは基本Prune-count RDOを上回る選択は0/18。
+  Add/Prune起点のlongdress/v1.5はC−3.6725%、補正後q=64.7559/66.4805dB、worst同品質−2.59995%。
+  Prune起点はC−2.52695%でもq=64.9875/66.8141dB、worst−5.12467%。符号量の多い削減だけではRDが勝てない。
+  全代表3条件×2frameでAdd/Prune起点は基本方式を上回らず不採用。N1を0.65/0.75まで減らすとD1被覆が悪化し不採用。
+  9点協調選択だけは採用。ValでD1−3.27873→−3.32140%、D2−3.66155→−3.50664%というトレードオフを確認し、悪い指標を改善する主方式としてTest前に固定。
+  Testでの追加効果は小さい: 局所RDO D1−3.63280564/D2−3.80376859%。大部分の改善はSR-count RDOによる。
+有限点の診断用最良値を全域BDやNN学習性能と扱わない。全候補・不採用結果はhypotheses.xlsx/CSVに保存。
+
+5. Validation・Testの分離
+Validation: longdress1151 / loot1100。Test: longdress1308 / loot1257 / redandblack1707 / soldier0793。
+Testは品質を参照せず各系列の後ろ43番目から既存小規模記録に未出現のframeを選び、42.pth訓練100frameとの非重複を確認。
+既に露出した1343/1292/1742/0828は新Testに使っていない。Test前にコード・規則・weights・Val根拠のhashを固定。
+同じ4系列内のframe holdoutであり未知系列ではない。全過去利用歴やNative/特徴encoder事前学習まで非露出を証明する監査ではない。
+EncoderがTestのOriginal GTを利用するのは、入力点群を評価する実装済みRDOの仕様。Test結果で候補集合や設定は再調整していない。
+
+6. Voxel Size別の主方式（各条件4frame平均。下表はBD-rateではない）
+v       Actual C[%]  D1差[dB]   D2差[dB]  同品質D1[%] 同品質D2[%]
+1.00     -3.054136   -0.111500   -0.121575     -1.882843     -1.499471
+1.25     -2.280567   -0.014275   -0.019125     -2.095230     -2.057274
+1.50     -2.278411    0.137875    0.198475     -4.419032     -4.596009
+1.75     -1.761699    0.092450    0.123000     -3.034156     -3.218439
+2.00     -1.811007    0.029825    0.053800     -2.327779     -2.542687
+2.25     -1.522624    0.204625    0.264250     -9.066755     -5.260020
+2.50     -1.573043    0.272775    0.311025     -4.753116     -5.378884
+3.00     -1.219077    0.334400    0.348575     -5.438219     -5.164425
+4.00     -1.213503    0.328250    0.355850     -3.989941     -4.370317
+各点の全bits/bpp/PSNR/MSE/counts/積分区間はresults.xlsxとRD_points.csv。高品質側では同一条件PSNRの小さな低下が残り、−5%全域の障害。
+
+7. 実操作量と計算量
+入力集合差分の編集率: 量子化GT基準平均5.272313%、最大10.669003%。
+Original GT点数基準平均1.755351%、最大5.427815%。元NNの約0.2%と同じ量だとは主張しない。
+反対操作の相殺を二重計上せず、実入力X0からN0/N1を計算してsideと照合済み。
+Test: 4×9×(GT1 + Prune1 + 最終候補2) = 144回の実符号化・復号。直接SR候補は35×36=1260件、MPEG計測1404回。
+全仮説・Val・Testを含む新規物理符号化は247回。既存GT/Prune/推論結果を再利用し、直接SRを新規Actualと数えていない。
+Native最終classifier再利用によりscreen用SR stage forwardは1frame当たり630→72回（約88.6%減）。MPEG等を含めた全体時間の88.6%短縮とは主張しない。
+選択記録のSR探索時間は平均240.1秒/点。CPU8thread、GPUなし。Nativeモデルはresident workerで再利用。
+1cloud全9点の実wallはlongdress47.35分/loot45.51分/redandblack40.43分/soldier61.56分。最後はworker初期化失敗・復旧を含む。0/1の法線は同一試験のIO事前処理から再利用し、その準備時間は当該run wall外。
+soldierのTiming.csv内new_encodes=26は再開後processだけの値。保存済みGT9+復旧Prune1も含め、Root内実stream/resultを再集計した正しい全回数は36。
+RDO workerの最大lifetime RSSは4328.45MiB。全process合計peakメモリの測定値ではない。
+EncoderのGT9点setup、NN推論、複数候補探索が必要で、Network単独より大幅に遅い。1step3秒の訓練速度改善として扱わない。
+
+8. 精度・保護・障害の確認
+・Testの直接SRと実符号化後座標集合は72/72候補で完全一致。
+・v1/v4の選択streamをGT/42/PlanなしのDecoder別processで復号し、保存済み座標集合と完全一致。
+・D1/D2×Akima/PCHIP×6frame=24曲線を別のquad適応積分で検算。最大差1.10e−13 pp。bits/bpp計算も一致。
+・単体5テスト合格、4TestのASCII→binary転送で順序付きXYZ完全一致、全9点の実N0/N1・bpp分母・stream長を監査。
+・既存保護対象14773ファイルは変更0。Route1〜6/Codec本体/42.pth/旧ログを上書きしない。既存全test suiteや訓練backwardは今回は再実行していない。
+・初回はASCII元PLYをbinary専用Codec readerへ渡して停止。成功符号化・PSNRとも0の時点で転送I/Oだけ修正し、規則hashに理由を保存。NN側元PLY byte hashは維持。
+・集計補助diagnostics.pyがNativeの同名moduleと衝突。hypothesis_tables.pyへ改名し、最後のframeは保存済みNN Planから復旧。先の3frameには影響なし。
+・探索条件・損失・評価式をTest結果で変更する修正は行っていない。失敗ログも保持。
+
+9. 未達原因と不足量
+現PSNRを保った全rates一様削減という仮定なら、−5%に追加でD1 1.393697% / D2 1.243415%の物理総bits削減が必要。実現済み値ではない。
+固定Prune X2ではcountsを変えても主streamの改善余地は基本的に増えず、改善の中心はSR品質回復。
+Rateをさらに下げたAdd/X2編集では、局所構造・SR contextが変化し、counts補正だけではD1/D2を取り戻せない。
+より強いN1削減はD1被覆を失い、品質重視X2 PruneはSOPA物理bitsを増やした。有限候補内のRate/品質frontierが主な制約。
+従って、今回の候補から−5%または−10%を達成したとは判断しない。他の全手法でも不可能と結論するものではない。
+
+10. 成果物と再現
+主Excel（仮説比較・操作量・Protocolを含む統合版）: /data/maejima/log/independent_experiments/native_rd_search_20261204_final_report/complete_results.xlsx
+基本集計: /data/maejima/log/independent_experiments/native_rd_search_20261204_final_report/results.xlsx
+全RD/BD/警告/範囲: /data/maejima/log/independent_experiments/native_rd_search_20261204_final_report/RD_points.csv / BD_details.csv / Average.csv
+RD画像: /data/maejima/log/independent_experiments/native_rd_search_20261204_final_report/test_*_RD.png
+実操作監査: /data/maejima/log/independent_experiments/native_rd_search_20261204_final_report/edit_audit/actual_edits.xlsx
+仮説比較: /data/maejima/log/independent_experiments/native_rd_search_20261204_diagnostics_report_v2/hypotheses.xlsx
+選択済み36 streamとdecoded/実入力/manifest/固定設定: /data/maejima/log/independent_experiments/native_rd_search_20261204_delivery
+既存model: /data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth
+新規コードは experiments/native_rd_search/ 以下のみ。README.txtに実行・再開・Decoderコマンド。frozen_rule_iofixed.jsonが実行用。
+コード役割: worker.py Native/SR cache; rdo.py 35候補→合法実現→Actual; curve_choice.py 端点固定9点選択; run_final.py 固定実行。
+pilot/refine/coarse/combined/rate_seed.pyはVal仮説検証、exposure.pyは分離監査、analyze/hypothesis_tables.pyは集計。
+verify_results/audit_selected/package/decode/test_rdo.pyは検算・実編集/stream保存・単独復号・テスト。新学習module/損失/Route選択は追加しない。
+
+再現（myNet cwd、同一Testの再現であり新しい未知Testとは呼ばない）:
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 \
+/home/maejima/miniconda3/envs/myOA/bin/python -B experiments/native_rd_search/run_final.py \
+  --rule experiments/native_rd_search/frozen_rule_iofixed.json --split test \
+  --exposure /data/maejima/log/independent_experiments/native_rd_search_20261204_exposure/audit.json \
+  --frame-index 0 --output /data/maejima/log/independent_experiments/native_rd_reproduction_$(date +%Y%m%d_%H%M%S)
+frame-indexを0/1/2/3にして各frameを実行。同一outputの再開は--resume。既存結果とcode/weights hashが違えば停止する。
+
+ソース根拠（現在のソースに対応）:
+  experiments/native_rd_search/rdo.py:65 stage_frame
+  experiments/native_rd_search/rdo.py:107 prune
+  experiments/native_rd_search/rdo.py:163 choose
+  experiments/native_rd_search/rdo.py:250 run
+  experiments/native_rd_search/worker.py:62 worker
+  experiments/native_rd_search/curve_choice.py:18 optimize
+  experiments/native_rd_search/curve_choice.py:48 finalize
+  ../compress/octree/SparsePCGC/test/coder.py:227 downscale
+  ../compress/octree/SparsePCGC/test/coder.py:233 upscale
+  ../compress/octree/SparsePCGC/test/coder.py:354 downscale
+  ../compress/octree/SparsePCGC/test/coder.py:373 upscale
+  ../compress/octree/SparsePCGC/models/decoder.py:87 upsample

@@ -1,0 +1,79 @@
+{
+  "name": "Prune100 + exact Native SR-count RDO",
+  "n0_ratios": [
+    0.9,
+    0.95,
+    0.975,
+    1.0,
+    1.025,
+    1.05,
+    1.1
+  ],
+  "n1_ratios": [
+    0.85,
+    0.9,
+    0.95,
+    1.0,
+    1.05
+  ],
+  "actual_finalists": 2,
+  "frozen_after_validation": true,
+  "objective": "min max_m log(B / BGT_PCHIP(PSNR_m)); outside GT support rejected",
+  "no_edit": true,
+  "Adjust": false,
+  "source42_frozen": true,
+  "curve_rdo": true,
+  "curve_rdo_sweeps": 3,
+  "primary": "実測候補の9点協調RDO。v1/v4端点固定、両D1/D2・Akima/PCHIPの悪いBDを最小化。",
+  "auxiliary": "局所worst-Delta RDOも事前宣言の補助比較として保存。Test結果で主方式を変更しない。",
+  "selected_JST": "2026-12-04T10:37:40.875091+09:00",
+  "validation_selection": "2frame全9点。Dataset4指標の悪い値がlocal -3.27872797%からcurve -3.32139939%へ改善。D2は-3.66155から-3.50664へトレードオフ。",
+  "rejected": [
+    "coarse X2 SR coverage: local全9点で追加採用0/18",
+    "42 AddPrune noAdjust + count RDO: 代表3点でPrune起点を上回らない",
+    "N1 .65/.75: v3/v4で基本探索より悪化"
+  ],
+  "test_exposure_sha256": "ef885b12fb70c7a004931ed9e8655d3eb3071cee4aefb1537a7b1d65fa9532ce",
+  "frozen_code_sha256": {
+    "experiments/native_rd_search/worker.py": "542961317850708e1c3bffb9f6a4a57d0a7befd2dd6ae69d8a563c57bacd7b0b",
+    "experiments/native_rd_search/pilot.py": "425065334fe5b40497d4a1c407b3a5d9e2f89d6b6a15d7bd41d905bd51b841b3",
+    "experiments/native_rd_search/rdo.py": "61ae75763eed19eeb530c3f9ffafbe1ca7845f3eeef6d51f747b838663d8938e",
+    "experiments/native_rd_search/run_final.py": "8c852e79b3c4513c76c5c72a0a0d68707aa71f1c3a9254beb26affa83b8a12bd",
+    "experiments/native_rd_search/curve_choice.py": "f6d1835ecb16adbe39f9272754c750a4c359d5d15fbc93efaaddd18b95904755",
+    "experiments/route5_spatial/sr_diagnosis.py": "dd27be6ec47b470b0a2f7f4c2dddc3435d2f654f725af3f0954d630325b4dfbf",
+    "experiments/route4_frozen_rd/common.py": "98c7ba97a3973720d7cd11d829f2628c645395f1e65303c146d786751a0e4dd6",
+    "models/route6/model.py": "058076811c6ce9fb859f42a903332dcee5f99b89bef0933eb03f42c7103a9bf7",
+    "models/route6/codec.py": "a453bc2034dfcb7fad9beb2394deee403494b725d9330dfed102ea988aa161ce",
+    "models/network.py": "d7a720ef987f71b980852c327aacdaf2eba65125480888f152d63cac17cba8a8",
+    "utils/bdrate/grid_route.py": "b5a6b358e5e1caa90511cfb86133a4da6fc15b1e47f22985fa4a86826d485e75",
+    "utils/bdrate/metrics.py": "cd8c1ff2c3c94a5fe19d704c694a071e2af3104da86946caa33aa9f04414497a",
+    "utils/bdrate/curves.py": "0b0cdebad4b4226de36759dce2266576ae16a8679accd555cab4cba9ca1df783",
+    "utils/bdrate/io.py": "97a10a3da961107ed1ba79bfa2ed0dfe50493389f29cf2471ca16036c5702a22",
+    "utils/bdrate/learned_worker.py": "a03a6c5108c60f27dd4d8d0d46f12fcee9739af789d03b92d583850d4aeb5f20",
+    "utils/bdrate/route5_actual.py": "409f00144593ce1c0a3377c9766487731ded8809589c427cd3b84988234f3344",
+    "../compress/octree/SparsePCGC/encoder_multiple.py": "e447f69ad1d549bfcc2d2bf7464b8ef63a74e08c6deefa8c1983399cd6a4b296",
+    "../compress/octree/SparsePCGC/test/coder.py": "5e40944a304737e74624a840904b195a659ba81bcb24c1551b423b8ebcfa166d",
+    "../compress/octree/SparsePCGC/models/decoder.py": "b8bd9a3c82eb0d660aab7d7cd8132d06ee61b8f9b59fd7d167e7ed73f5f9412d"
+  },
+  "validation_evidence_sha256": {
+    "/data/maejima/log/independent_experiments/native_rd_search_20261204_validation0/completed.json": "93cb0b3a5e351e47812ab813e94a4ac6874df1439cd082806774bc7ad36ce856",
+    "/data/maejima/log/independent_experiments/native_rd_search_20261204_validation0/final_completed.json": "caf886bf4756af667153143f620208d53febf75a4a7c7eaf21c2f332c3859adb",
+    "/data/maejima/log/independent_experiments/native_rd_search_20261204_validation1/completed.json": "d73fe3d2d0ecf646034b3325f23e91ac09425fcc30efc60ad087a8289d110601",
+    "/data/maejima/log/independent_experiments/native_rd_search_20261204_validation1/final_completed.json": "651929eb6b128132202f5beb51250d5a7020fe53f3e7d031d666fdda58b59223"
+  },
+  "source_checkpoint": "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth",
+  "checkpoint_sha256": {
+    "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+    "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense/epoch_last.pth": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_slne/epoch_last.pth": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_1stage/epoch_last.pth": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"
+  },
+  "io_amendment": {
+    "prior_rule_sha256": "f04c728e5a2a6467c5c47bdc61c275b1f583538125046845a0d40e1cbff4db9f",
+    "time_JST": "2026-12-04T10:41:57.437947+09:00",
+    "reason": "ASCII Original PLY was sent to binary-only codec-environment reader. Only binary transport bridge fixed; Network still uses Original byte hash.",
+    "successful_Test_encodes_before_fix": 0,
+    "Test_PSNR_before_fix": 0,
+    "search_parameters_unchanged": true
+  }
+}
