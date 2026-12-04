@@ -1,0 +1,12 @@
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+Traceback (most recent call last):
+  File "experiments/route6/evaluate_frozen.py", line 57, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route6/evaluate_frozen.py", line 44, in main
+    run.validate(old/'initial.pth','validation_reference_all')
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 179, in validate
+    row,_,_=self.plan(source,v,self.root/label/source.stem/str(v),False);mine.append(row)
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 158, in plan
+    raise RuntimeError('Adjust mask違反')
+RuntimeError: Adjust mask違反

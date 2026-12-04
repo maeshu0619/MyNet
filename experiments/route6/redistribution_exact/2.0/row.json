@@ -1,0 +1,17 @@
+{
+  "voxel": 2.0,
+  "counts": {
+    "Add": 618,
+    "Prune": 593,
+    "Adjust": 0
+  },
+  "requested": {
+    "Add": 618,
+    "Prune": 593,
+    "Adjust": 0
+  },
+  "bits": 13960,
+  "Actual_C": -2.7313266443701245,
+  "d1_psnr": 61.3425,
+  "d2_psnr": 62.4667
+}

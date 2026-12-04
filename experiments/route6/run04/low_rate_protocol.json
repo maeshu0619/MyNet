@@ -1,0 +1,7 @@
+{
+  "registered_before_Test": true,
+  "range_rule": "Per metric/frame: fixed GT quality interval [GT(v=4),GT(v=3)]",
+  "interpolation": "all 9 measured points, same Akima/PCHIP interpolants; no low-band point removal",
+  "outside_common_support": "invalid; no extrapolation or moving interval",
+  "primary_acceptance": "full-nine-point D1/D2 BD only; low band is auxiliary"
+}

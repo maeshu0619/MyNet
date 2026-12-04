@@ -1,0 +1,14 @@
+[
+  "/data/maejima/log/mynet_tools/pc_error_v0.13.4_release",
+  "--fileA=/home/maejima/MasterEx/myNet/experiments/route6/run04/validation_initial/loot_vox10_1100/2.0/metric/metric_gt.ply",
+  "--fileB=/home/maejima/MasterEx/myNet/experiments/route6/run03/validation_initial/loot_vox10_1100/2.0/codec/decoded.ply",
+  "--resolution=1023.0",
+  "--singlePass=0",
+  "--hausdorff=1",
+  "--color=0",
+  "--dropdups=2",
+  "--neighborsProc=1",
+  "--averageNormals=1",
+  "--nbThreads=1",
+  "--inputNorm=/home/maejima/MasterEx/myNet/experiments/route6/run04/validation_initial/loot_vox10_1100/2.0/metric/metric_normals.ply"
+]

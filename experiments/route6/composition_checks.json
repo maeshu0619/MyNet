@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "step": "000001",
+      "Add": 2571,
+      "Prune": 2614,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000002",
+      "Add": 0,
+      "Prune": 513,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000003",
+      "Add": 295,
+      "Prune": 711,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000004",
+      "Add": 329,
+      "Prune": 89,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000005",
+      "Add": 238,
+      "Prune": 237,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000006",
+      "Add": 411,
+      "Prune": 560,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000007",
+      "Add": 456,
+      "Prune": 157,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000008",
+      "Add": 104,
+      "Prune": 317,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000009",
+      "Add": 164,
+      "Prune": 62,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000010",
+      "Add": 808,
+      "Prune": 1727,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000011",
+      "Add": 547,
+      "Prune": 531,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000012",
+      "Add": 823,
+      "Prune": 754,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000013",
+      "Add": 526,
+      "Prune": 602,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000014",
+      "Add": 632,
+      "Prune": 441,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000015",
+      "Add": 168,
+      "Prune": 108,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000016",
+      "Add": 399,
+      "Prune": 138,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000017",
+      "Add": 106,
+      "Prune": 101,
+      "unique": true,
+      "counts_exact": true
+    },
+    {
+      "step": "000018",
+      "Add": 419,
+      "Prune": 52,
+      "unique": true,
+      "counts_exact": true
+    }
+  ],
+  "all18_checked": true
+}

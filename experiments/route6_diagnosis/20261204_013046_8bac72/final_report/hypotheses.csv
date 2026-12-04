@@ -1,0 +1,6 @@
+hypothesis,judgement,evidence
+A,方式レベルで支持、内部候補poolの到達性は未証明,固定Prune100が同条件Route6よりRD良好。Network単独が同一Prune集合を選べる確率/内部候補包含は未計測。
+B,今回の有限4方式集合で強く支持,各Val4^9全組合せで、各metric単独最良も約-1%。D1/D2-5%を満たす組合せなし。全合法Voxel編集の不可能性は証明していない。
+C,旧Adjustでは支持、現在Route6の主因という証拠なし,2実対照でstream/復号同一なのにCD変化。現Route6訓練18/Test36の完成Planは全てX2と実復号集合が変化。既存18更新で幾何項によるJ符号反転0。
+D,有限候補内で支持,Valの共同OracleはPrune主体だがv4は両frameで無編集、v2.5はframe/補間方式で選択が異なる。真の全行動最適性ではない。
+E,Fine clipの強い拘束は確認、停滞の主因は未確定,Fine Amount18/18clip、パラメータ更新は非ゼロ。異なるframe/条件/重みのnorm履歴だけで真の方策勾配分散やclipの因果効果とはしない。

@@ -1,0 +1,72 @@
+{
+  "test_Prune100": {
+    "plans": 36,
+    "X2_unchanged": 0,
+    "all_codec_representation_unchanged": 0,
+    "decoded_set_equal_GT": 0,
+    "SR_counts_only": 0,
+    "X0_toggles": 23722,
+    "toggles_in_retained_X2": 12239,
+    "fraction_in_retained_X2": 0.5159345754995363
+  },
+  "test_final": {
+    "plans": 36,
+    "X2_unchanged": 0,
+    "all_codec_representation_unchanged": 0,
+    "decoded_set_equal_GT": 0,
+    "SR_counts_only": 0,
+    "X0_toggles": 48104,
+    "toggles_in_retained_X2": 12707,
+    "fraction_in_retained_X2": 0.26415682687510394
+  },
+  "training_Route6": {
+    "plans": 18,
+    "X2_unchanged": 0,
+    "all_codec_representation_unchanged": 0,
+    "decoded_set_equal_GT": 0,
+    "SR_counts_only": 0,
+    "X0_toggles": 18710,
+    "toggles_in_retained_X2": 4825,
+    "fraction_in_retained_X2": 0.257883484767504
+  },
+  "validation_Prune100": {
+    "plans": 18,
+    "X2_unchanged": 0,
+    "all_codec_representation_unchanged": 0,
+    "decoded_set_equal_GT": 0,
+    "SR_counts_only": 0,
+    "X0_toggles": 11236,
+    "toggles_in_retained_X2": 5606,
+    "fraction_in_retained_X2": 0.4989320042719829
+  },
+  "validation_final": {
+    "plans": 18,
+    "X2_unchanged": 0,
+    "all_codec_representation_unchanged": 0,
+    "decoded_set_equal_GT": 0,
+    "SR_counts_only": 0,
+    "X0_toggles": 22899,
+    "toggles_in_retained_X2": 5819,
+    "fraction_in_retained_X2": 0.2541159002576532
+  },
+  "validation_initial": {
+    "plans": 18,
+    "X2_unchanged": 0,
+    "all_codec_representation_unchanged": 0,
+    "decoded_set_equal_GT": 0,
+    "SR_counts_only": 0,
+    "X0_toggles": 23392,
+    "toggles_in_retained_X2": 5606,
+    "fraction_in_retained_X2": 0.2396545827633379
+  },
+  "validation_reference_all": {
+    "plans": 18,
+    "X2_unchanged": 0,
+    "all_codec_representation_unchanged": 0,
+    "decoded_set_equal_GT": 0,
+    "SR_counts_only": 0,
+    "X0_toggles": 34114,
+    "toggles_in_retained_X2": 10965,
+    "fraction_in_retained_X2": 0.3214222899689277
+  }
+}

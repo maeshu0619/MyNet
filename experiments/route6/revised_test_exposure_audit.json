@@ -1,0 +1,12 @@
+{
+  "selection_rule": "8th last available frame of each sequence, chosen before any candidate Test measurement and not by performance",
+  "frames": [
+    "/data/maejima/data/ground/8i/longdress/longdress_vox10_1343.ply",
+    "/data/maejima/data/ground/8i/loot/loot_vox10_1292.ply",
+    "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1742.ply",
+    "/data/maejima/data/ground/8i/soldier/soldier_vox10_0828.ply"
+  ],
+  "scanned_records": 18868,
+  "hits": [],
+  "scope": "small text records only; not universal nonexposure proof"
+}

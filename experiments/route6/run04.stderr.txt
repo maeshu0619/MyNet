@@ -1,0 +1,34 @@
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route6_main()
+  File "/home/maejima/MasterEx/myNet/models/route6/entry.py", line 27, in main
+    run()
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 313, in main
+    chosen=json.loads(cli.frozen_selection.read_text())
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 227, in run
+    self.validate(self.root/'initial.pth','validation_reference_all')
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 178, in validate
+    row,_,_=self.plan(source,v,self.root/label/source.stem/str(v),False);mine.append(row)
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 140, in plan
+    coords, debug, _ = forward(self.model, baseline['grid'], baseline['path'], baseline['actual']['native_context'], voxel, training)
+  File "/home/maejima/MasterEx/myNet/models/route6/model.py", line 91, in forward
+    result = model(points, None, cache_key=str(Path(source).resolve()), return_attr_output=False,
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1110, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/myNet/models/route6/network.py", line 5599, in forward
+    node_voxel_input_state, node_voxel_debug = self._build_node_voxel_input(
+  File "/home/maejima/MasterEx/myNet/models/route6/network.py", line 4559, in _build_node_voxel_input
+    unique_result = unique_voxel_coords_batched(coords_b3n)
+  File "/home/maejima/MasterEx/myNet/models/utils/pointcloud/sparsepcgc_voxel.py", line 142, in unique_voxel_coords_batched
+    unique_b = torch.unique(coords_n3, dim=0, sorted=True)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/_jit_internal.py", line 422, in fn
+    return if_false(*args, **kwargs)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/_jit_internal.py", line 422, in fn
+    return if_false(*args, **kwargs)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/functional.py", line 946, in _return_output
+    output, _, _ = _unique_impl(input, sorted, return_inverse, return_counts, dim)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/functional.py", line 852, in _unique_impl
+    output, inverse_indices, counts = _VF.unique_dim(
+KeyboardInterrupt

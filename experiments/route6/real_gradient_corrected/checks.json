@@ -1,0 +1,111 @@
+{
+  "gradient": {
+    "gradient_raw": {
+      "l2": 2546.965576171875,
+      "rms": 14.890213966369629,
+      "count": 29258
+    },
+    "gradient_clipped": {
+      "l2": 1.7345223426818848,
+      "rms": 0.01014047022908926,
+      "count": 29258
+    },
+    "clipped": true,
+    "clip_roles": {
+      "train_grad_clip_max_norm": 2.0,
+      "train_grad_clip_parameter_count": 39,
+      "train_grad_clip_applied": true,
+      "train_grad_total_norm_before_clip": 2546.9666169104107,
+      "autonomous_gradient_groups": {
+        "where": {
+          "before": 0.0,
+          "after": 0.0,
+          "bound": 1.0
+        },
+        "actor_proposal": {
+          "before": 0.0,
+          "after": 0.0,
+          "bound": 1.0
+        },
+        "amount_fine": {
+          "before": 2546.858154296875,
+          "after": 0.9999999310412088,
+          "bound": 1.0
+        },
+        "amount_coarse": {
+          "before": 21.99629020690918,
+          "after": 1.0000000289785678,
+          "bound": 1.0
+        },
+        "gate": {
+          "before": 0.09243573248386383,
+          "after": 0.09243572428567502,
+          "bound": 1.0
+        },
+        "condition_where": {
+          "before": 0.0,
+          "after": 0.0,
+          "bound": 1.0
+        },
+        "condition_amount": {
+          "before": 8.310906410217285,
+          "after": 0.9999999123948866,
+          "bound": 1.0
+        },
+        "condition_features": {
+          "before": 0.005548704415559769,
+          "after": 0.0055487040401338535,
+          "bound": 1.0
+        }
+      },
+      "autonomous_exploration_clip": null
+    },
+    "gradient_roles": {
+      "Where": {
+        "l2": 0.0,
+        "rms": 0.0,
+        "count": 579
+      },
+      "Amount": {
+        "l2": 2546.9521484375,
+        "rms": 36.572113037109375,
+        "count": 4850
+      },
+      "Condition": {
+        "l2": 8.310907363891602,
+        "rms": 0.7345874905586243,
+        "count": 128
+      }
+    },
+    "component_gradients": {
+      "rate_term": {
+        "l2": 231.54229736328125,
+        "rms": 1.3536555767059326,
+        "count": 29258
+      },
+      "decoded_quality_term": {
+        "l2": 2315.423095703125,
+        "rms": 13.5365571975708,
+        "count": 29258
+      },
+      "edit_geometry_term": {
+        "l2": 463.0845947265625,
+        "rms": 2.7073111534118652,
+        "count": 29258
+      }
+    },
+    "update": {
+      "l2": 0.0006758469389751554,
+      "rms": 3.950838618038688e-06,
+      "count": 29263
+    },
+    "update_relative": 4.748335883346007e-05,
+    "log_probability": -1.5450019836425781,
+    "baseline_before": 0.0,
+    "baseline_role": "same frame/condition previous EMA; no current action dependence"
+  },
+  "trainable": 40,
+  "trainable_parameters": 29263,
+  "Actual_measured": false,
+  "scope": "gradient fixture only; codec labels are measured in main training"
+}

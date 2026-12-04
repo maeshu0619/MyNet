@@ -1,0 +1,41 @@
+{
+  "full": {
+    "d1_mse": 0.0024848891873740764,
+    "CD": 0.004524433885947669,
+    "max_distance": 1.7320508075688772,
+    "affected_GT": 1757,
+    "fallback_full": true,
+    "seconds": 0.8860932220122777,
+    "d2_mse": 0.0018253154283131715,
+    "D2_requires_native": false,
+    "d2_delta_method": "full normal transfer; no unsafe local approximation",
+    "full_seconds": 2.766874764987733
+  },
+  "delta": {
+    "d1_mse": 0.0024848891873740764,
+    "CD": 0.004524433885947669,
+    "max_distance": 1.7320508075688772,
+    "affected_GT": 1757,
+    "fallback_full": false,
+    "seconds": 0.4859415809623897
+  },
+  "native": {
+    "d1_psnr": 91.0157,
+    "d1_mse": 0.00248489,
+    "d2_psnr": 92.3553,
+    "d2_mse": 0.00182532,
+    "resolution": 1023.0,
+    "metric_binary_sha256": "97053ae93f910ae61778d1f930e95c799b18201053ed72c69d27754e9da42f41",
+    "normals_sha256": "d3bfc70915b3ee92edce929692c5786444798fac8848e2cae83ee5bb13f58583",
+    "metric_warnings": [],
+    "canonical_normals_dtype": "float32",
+    "canonical_normals_sha256": "d3bfc70915b3ee92edce929692c5786444798fac8848e2cae83ee5bb13f58583",
+    "peak_definition": "MPEG pc_error PSNR: 10*log10(3*resolution^2 / symmetric_MSE)",
+    "duplicate_policy": "pc_error dropdups=2; Original point count retained as bpp denominator",
+    "metric_precision": "Native tool textual precision; no further rounding"
+  },
+  "matched": {
+    "d1": true,
+    "d2": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "legacy": true,
+      "seconds": 1.695537419989705,
+      "counts": {
+        "Add": 121,
+        "Prune": 118,
+        "Adjust": 92
+      },
+      "shape": [
+        58235,
+        3
+      ]
+    },
+    {
+      "legacy": false,
+      "seconds": 1.07819438300794,
+      "counts": {
+        "Add": 121,
+        "Prune": 118,
+        "Adjust": 92
+      },
+      "shape": [
+        58235,
+        3
+      ]
+    }
+  ],
+  "full_forward_bitwise_equal": true,
+  "input": "real longdress1056 quantized v4, matching Native GT observation",
+  "scope": "CPU full-cloud forward, original42 checkpoint, Adjust enabled; not a CUDA claim"
+}

@@ -1,0 +1,30 @@
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route6_main()
+  File "/home/maejima/MasterEx/myNet/models/route6/entry.py", line 27, in main
+    run()
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 267, in main
+    try:run.run()
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 168, in run
+    initial = self.validate(self.root/'initial.pth','validation_initial')
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 155, in validate
+    row,_,_=self.plan(source,v,self.root/label/source.stem/str(v),False);mine.append(row)
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 117, in plan
+    coords, debug, _ = forward(self.model, baseline['grid'], baseline['path'], baseline['actual']['native_context'], voxel, training)
+  File "/home/maejima/MasterEx/myNet/models/route6/model.py", line 89, in forward
+    # frozen EncoderのBatchNorm/dropoutを微調整で変更しない。
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1110, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/myNet/models/route6/network.py", line 6073, in forward
+    structure = self.voxel_structure_extractor(
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1110, in _call_impl
+    return forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/myNet/models/modules/voxel_structure_features.py", line 2583, in forward
+    result["heuristic_guidance"] = build_heuristic_guidance(result, self.args)
+  File "/home/maejima/MasterEx/myNet/models/modules/heuristic_guidance.py", line 1025, in build_heuristic_guidance
+    return _build_reference_candidate_guidance(structure, args, like, exact)
+  File "/home/maejima/MasterEx/myNet/models/modules/heuristic_guidance.py", line 582, in _build_reference_candidate_guidance
+    _EXACT_GUIDANCE_CACHE.clear()
+KeyboardInterrupt

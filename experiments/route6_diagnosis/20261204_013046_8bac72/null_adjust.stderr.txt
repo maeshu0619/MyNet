@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "experiments/route6_diagnosis/null_control.py", line 48, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route6_diagnosis/null_control.py", line 26, in main
+    mine,proof=null_adjust_coordinates(q,plan['candidates'],32);folder=a.output/cloud;folder.mkdir();write_geometry(folder/'MINE_grid.ply',mine)
+  File "/home/maejima/MasterEx/myNet/experiments/route6_diagnosis/structure.py", line 90, in null_adjust_coordinates
+    if not chosen:raise ValueError('既存Adjust内にGTに対して同値の対照がない')
+ValueError: 既存Adjust内にGTに対して同値の対照がない

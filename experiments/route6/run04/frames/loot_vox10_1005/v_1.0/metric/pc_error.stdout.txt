@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/frames/loot_vox10_1005/v_1.0/metric/metric_gt.ply
+infile2:        /home/maejima/MasterEx/myNet/experiments/route6/run04/frames/loot_vox10_1005/v_1.0/codec/decoded.ply
+normal1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/frames/loot_vox10_1005/v_1.0/metric/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     1023
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 257 992 320
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 257 992 320
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 151 841 184
+Reading file 2 done.
+Imported intrinsic resoluiton: 1023
+Peak distance for PSNR: 1023
+Point cloud sizes for org version, dec version, and the scaling ratio: 774893, 774893, 1
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 0.322638
+   mse1,PSNR (p2point): 69.8816
+   mse1      (p2plane): 0.181279
+   mse1,PSNR (p2plane): 72.3852
+   h.       1(p2point): 10
+   h.,PSNR  1(p2point): 54.9687
+   h.       1(p2plane): 9
+   h.,PSNR  1(p2plane): 55.4263
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 0.329043
+   mse2,PSNR (p2point): 69.7962
+   mse2      (p2plane): 0.210245
+   mse2,PSNR (p2plane): 71.7415
+   h.       2(p2point): 10
+   h.,PSNR  2(p2point): 54.9687
+   h.       2(p2plane): 9.81672
+   h.,PSNR  2(p2plane): 55.0491
+3. Final (symmetric).
+   mseF      (p2point): 0.329043
+   mseF,PSNR (p2point): 69.7962
+   mseF      (p2plane): 0.210245
+   mseF,PSNR (p2plane): 71.7415
+   h.        (p2point): 10
+   h.,PSNR   (p2point): 54.9687
+   h.        (p2plane): 9.81672
+   h.,PSNR   (p2plane): 55.0491
+Job done! 1.624 seconds elapsed (excluding the time to load the point clouds).

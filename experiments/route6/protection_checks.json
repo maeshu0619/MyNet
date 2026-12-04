@@ -1,0 +1,15 @@
+{
+  "unchanged_or_train_dispatch_only": {
+    "train.py": true,
+    "test.py": true,
+    "test_BDrate.py": true,
+    "models/network.py": true,
+    "models/modules/voxel_edit_controller.py": true,
+    "models/utils/config/args.py": true,
+    "models/utils/config/training_route.py": true,
+    "models/utils/training/joint_voxel_policy.py": true,
+    "models/utils/training/train_runtime.py": true,
+    "utils/bdrate/runner.py": true
+  },
+  "source_checkpoint_sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667"
+}

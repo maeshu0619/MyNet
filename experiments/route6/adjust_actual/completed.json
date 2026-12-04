@@ -1,0 +1,168 @@
+{
+  "rows": [
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 2.0,
+      "method": "A_all",
+      "counts": {
+        "Add": 473,
+        "Prune": 454,
+        "Adjust": 284
+      },
+      "actual_operations": 1211,
+      "original_grid_points": 222908,
+      "baseline_bits": 14352,
+      "bits": 13928,
+      "Actual_C": -2.9542920847268728,
+      "d1_psnr": 61.3314,
+      "d2_psnr": 62.4347,
+      "d1_delta": -0.11809999999999832,
+      "d2_delta": -0.4784000000000006,
+      "codec_seconds": 16.46691864199238
+    },
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 2.0,
+      "method": "B_remove_Adjust",
+      "counts": {
+        "Add": 473,
+        "Prune": 454,
+        "Adjust": 0
+      },
+      "actual_operations": 927,
+      "original_grid_points": 222908,
+      "baseline_bits": 14352,
+      "bits": 14000,
+      "Actual_C": -2.4526198439241864,
+      "d1_psnr": 61.3791,
+      "d2_psnr": 62.6151,
+      "d1_delta": -0.07039999999999935,
+      "d2_delta": -0.2980000000000018,
+      "codec_seconds": 16.71715006203158
+    },
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 2.0,
+      "method": "C_Prune_only",
+      "counts": {
+        "Add": 0,
+        "Prune": 454,
+        "Adjust": 0
+      },
+      "actual_operations": 454,
+      "original_grid_points": 222908,
+      "baseline_bits": 14352,
+      "bits": 14136,
+      "Actual_C": -1.5050167224080258,
+      "d1_psnr": 61.4443,
+      "d2_psnr": 62.8952,
+      "d1_delta": -0.005200000000002092,
+      "d2_delta": -0.017899999999997362,
+      "codec_seconds": 16.445020095969085
+    },
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 2.0,
+      "method": "D_redistribute",
+      "counts": {
+        "Add": 618,
+        "Prune": 593,
+        "Adjust": 0
+      },
+      "actual_operations": 1211,
+      "original_grid_points": 222908,
+      "baseline_bits": 14352,
+      "bits": 13960,
+      "Actual_C": -2.7313266443701245,
+      "d1_psnr": 61.3425,
+      "d2_psnr": 62.4667,
+      "d1_delta": -0.10699999999999932,
+      "d2_delta": -0.446399999999997,
+      "codec_seconds": 16.905614940973464
+    },
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 4.0,
+      "method": "A_all",
+      "counts": {
+        "Add": 121,
+        "Prune": 118,
+        "Adjust": 92
+      },
+      "actual_operations": 331,
+      "original_grid_points": 58232,
+      "baseline_bits": 5872,
+      "bits": 5744,
+      "Actual_C": -2.1798365122615793,
+      "d1_psnr": 54.5425,
+      "d2_psnr": 54.8621,
+      "d1_delta": -0.4019000000000048,
+      "d2_delta": -0.4224000000000032,
+      "codec_seconds": 3.374425016983878
+    },
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 4.0,
+      "method": "B_remove_Adjust",
+      "counts": {
+        "Add": 121,
+        "Prune": 118,
+        "Adjust": 0
+      },
+      "actual_operations": 239,
+      "original_grid_points": 58232,
+      "baseline_bits": 5872,
+      "bits": 5784,
+      "Actual_C": -1.498637602179842,
+      "d1_psnr": 54.8213,
+      "d2_psnr": 55.1508,
+      "d1_delta": -0.12310000000000088,
+      "d2_delta": -0.1337000000000046,
+      "codec_seconds": 3.6461491299560294
+    },
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 4.0,
+      "method": "C_Prune_only",
+      "counts": {
+        "Add": 0,
+        "Prune": 118,
+        "Adjust": 0
+      },
+      "actual_operations": 118,
+      "original_grid_points": 58232,
+      "baseline_bits": 5872,
+      "bits": 5840,
+      "Actual_C": -0.544959128065392,
+      "d1_psnr": 54.9293,
+      "d2_psnr": 55.2633,
+      "d1_delta": -0.015100000000003888,
+      "d2_delta": -0.02120000000000033,
+      "codec_seconds": 3.397864635044243
+    },
+    {
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "voxel": 4.0,
+      "method": "D_redistribute",
+      "counts": {
+        "Add": 167,
+        "Prune": 163,
+        "Adjust": 0
+      },
+      "actual_operations": 330,
+      "original_grid_points": 58232,
+      "baseline_bits": 5872,
+      "bits": 5768,
+      "Actual_C": -1.7711171662125325,
+      "d1_psnr": 54.6379,
+      "d2_psnr": 54.9604,
+      "d1_delta": -0.3064999999999998,
+      "d2_delta": -0.3241000000000014,
+      "codec_seconds": 3.7687984089716338
+    }
+  ],
+  "checkpoint": "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth",
+  "AE": 0,
+  "SR": 2,
+  "scope": "training frame limited ablation; not a BD curve or Test tuning; actual edit budgets recorded"
+}

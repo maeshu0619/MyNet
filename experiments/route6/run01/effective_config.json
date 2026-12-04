@@ -1,0 +1,19 @@
+{
+  "test_route": 6,
+  "output": "/home/maejima/MasterEx/myNet/experiments/route6/run01",
+  "checkpoint": "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth",
+  "steps": 18,
+  "seed": 42,
+  "lr": 1e-05,
+  "clip": 2.0,
+  "geometry": "d1d2",
+  "geometry_weight": 0.5,
+  "exploration": 0.15,
+  "allow_adjust": false,
+  "redistribute_adjust": false,
+  "device": "cpu",
+  "codec_device": "cpu",
+  "sparse_python": "/home/maejima/miniconda3/envs/sparsepcgc/bin/python",
+  "resume": null,
+  "run_test": true
+}

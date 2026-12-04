@@ -1,0 +1,9 @@
+{
+  "python": "3.8.18",
+  "torch": "1.11.0+cu113",
+  "numpy": "1.23.5",
+  "scipy": "1.8.1",
+  "open3d": "0.17.0",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.17",
+  "GPU_hidden": true
+}

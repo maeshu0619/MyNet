@@ -1,0 +1,18 @@
+{
+  "voxel_size": 1.0,
+  "bits": 38024,
+  "bpp": 0.049070000632345366,
+  "d1_psnr": 69.7962,
+  "d1_mse": 0.329043,
+  "d2_psnr": 71.7415,
+  "d2_mse": 0.210245,
+  "resolution": 1023.0,
+  "metric_binary_sha256": "97053ae93f910ae61778d1f930e95c799b18201053ed72c69d27754e9da42f41",
+  "normals_sha256": "ea41bb9adceee2da881ae3130f6a807c696f30befaa6e77ab7610929af9483ff",
+  "metric_warnings": [],
+  "canonical_normals_dtype": "float32",
+  "canonical_normals_sha256": "ea41bb9adceee2da881ae3130f6a807c696f30befaa6e77ab7610929af9483ff",
+  "peak_definition": "MPEG pc_error PSNR: 10*log10(3*resolution^2 / symmetric_MSE)",
+  "duplicate_policy": "pc_error dropdups=2; Original point count retained as bpp denominator",
+  "metric_precision": "Native tool textual precision; no further rounding"
+}

@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/training/000015/metric/metric_gt.ply
+infile2:        /home/maejima/MasterEx/myNet/experiments/route6/run04/training/000015/codec/decoded.ply
+normal1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/training/000015/metric/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     1023
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 257 992 320
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 257 992 320
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 96.75 54 216
+Reading file 2 done.
+Imported intrinsic resoluiton: 1023
+Peak distance for PSNR: 1023
+Point cloud sizes for org version, dec version, and the scaling ratio: 774893, 170390, 0.219888
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 2.19778
+   mse1,PSNR (p2point): 61.5489
+   mse1      (p2plane): 0.96351
+   mse1,PSNR (p2plane): 65.1302
+   h.       1(p2point): 93.3125
+   h.,PSNR  1(p2point): 45.2693
+   h.       1(p2plane): 36.2754
+   h.,PSNR  1(p2plane): 49.3726
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 2.28216
+   mse2,PSNR (p2point): 61.3853
+   mse2      (p2plane): 1.91274
+   mse2,PSNR (p2plane): 62.1522
+   h.       2(p2point): 73.6875
+   h.,PSNR  2(p2point): 46.2948
+   h.       2(p2plane): 71.7392
+   h.,PSNR  2(p2plane): 46.4112
+3. Final (symmetric).
+   mseF      (p2point): 2.28216
+   mseF,PSNR (p2point): 61.3853
+   mseF      (p2plane): 1.91274
+   mseF,PSNR (p2plane): 62.1522
+   h.        (p2point): 93.3125
+   h.,PSNR   (p2point): 45.2693
+   h.        (p2plane): 71.7392
+   h.,PSNR   (p2plane): 46.4112
+Job done! 1.016 seconds elapsed (excluding the time to load the point clouds).

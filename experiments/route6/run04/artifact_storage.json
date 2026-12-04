@@ -1,0 +1,8 @@
+{
+  "reason": "workspace filesystem has only 11 GiB free; new artifacts only",
+  "paths": {
+    "validation_reference_all": "/data/maejima/log/independent_experiments/route6_run04_large_67c646c9db/validation_reference_all",
+    "test_final": "/data/maejima/log/independent_experiments/route6_run04_large_67c646c9db/test_final"
+  },
+  "existing_artifacts_moved": false
+}

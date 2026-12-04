@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route6_main()
+  File "/home/maejima/MasterEx/myNet/models/route6/entry.py", line 16, in main
+    run()
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 264, in main
+    try:run.run()
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 165, in run
+    initial = self.validate(self.root/'initial.pth','validation_initial')
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 151, in validate
+    base.append(self.baseline(source,v)['row'])
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 92, in baseline
+    result = self.native().encode(path, folder/'codec', voxel=voxel, context=True)
+  File "/home/maejima/MasterEx/myNet/models/route6/codec.py", line 49, in encode
+    if not r.get('ok'): raise RuntimeError(r.get('error'))
+RuntimeError: Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 23, in read_vertices
+    from plyfile import PlyData
+ModuleNotFoundError: No module named 'plyfile'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/models/route6/codec.py", line 106, in worker
+    coords = read_vertices(request['source'])[0]
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 28, in read_vertices
+    vertices = _ply_module().read_ply(str(path))
+  File "/home/maejima/MasterEx/myNet/models/utils/io/utils_ply.py", line 135, in read_ply
+    raise ValueError("The file is not binary")
+ValueError: The file is not binary
+

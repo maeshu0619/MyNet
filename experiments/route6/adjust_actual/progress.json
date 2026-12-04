@@ -1,0 +1,22 @@
+[
+  {
+    "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+    "voxel": 2.0,
+    "method": "A_all",
+    "counts": {
+      "Add": 473,
+      "Prune": 454,
+      "Adjust": 284
+    },
+    "actual_operations": 1211,
+    "original_grid_points": 222908,
+    "baseline_bits": 14352,
+    "bits": 13928,
+    "Actual_C": -2.9542920847268728,
+    "d1_psnr": 61.3314,
+    "d2_psnr": 62.4347,
+    "d1_delta": -0.11809999999999832,
+    "d2_delta": -0.4784000000000006,
+    "codec_seconds": 16.46691864199238
+  }
+]

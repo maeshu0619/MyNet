@@ -1,0 +1,57 @@
+{
+  "voxel_size": 1.0,
+  "bits": 42704,
+  "bpp": 0.04945866939686922,
+  "d1_mse": 0.366165,
+  "d2_mse": 0.227915,
+  "d1_psnr": 69.332,
+  "d2_psnr": 71.391,
+  "counts": {
+    "Add": 1780,
+    "Prune": 1811,
+    "Adjust": 0
+  },
+  "Actual_C": -4.678571428571432,
+  "D1_delta": -0.4246000000000123,
+  "D2_delta": -0.5377999999999901,
+  "inference_seconds": 13.599128696019761,
+  "actual": {
+    "streams": [
+      "/home/maejima/MasterEx/myNet/experiments/route6/run04/validation_final/longdress_vox10_1151/1.0/codec/occupancy.bin",
+      "/home/maejima/MasterEx/myNet/experiments/route6/run04/validation_final/longdress_vox10_1151/1.0/codec/geometry.side.bin"
+    ],
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+    "quantization_note": "integer input on requested voxel grid",
+    "native_integer_grid_bridge": false,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "sopa_main_bits": 42120,
+    "slne_side_bits": 0,
+    "wrapper_bits": 584,
+    "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+    "route": 4,
+    "codec_input_voxel_size": 1.0,
+    "serialized_output_voxel_size": 1.0,
+    "coordinate_note": "prequantized Route-4 grid; inverse scale read from the serialized side stream",
+    "decoded_path": "/home/maejima/MasterEx/myNet/experiments/route6/run04/validation_final/longdress_vox10_1151/1.0/codec/decoded.ply",
+    "bits": 42704,
+    "voxel_size": 1.0,
+    "native_context": null,
+    "seconds": 66.9529371340177,
+    "device": "cpu",
+    "peak_GPU_MiB": 0.0,
+    "decoder_inputs": "main + serialized scale/origin/counts + Native weights; no GT/Plan/Route6 model",
+    "native_weight_sha256": {
+      "sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"
+    },
+    "encode_count": 1,
+    "decode_count": 1,
+    "CPU_threads": 8
+  },
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1151.ply"
+}

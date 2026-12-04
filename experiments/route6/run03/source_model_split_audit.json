@@ -1,0 +1,8 @@
+{
+  "source_training_manifest": "/data/maejima/log/20261104/MyNetwork_train/SparsePCGC/174041_training_frames.json",
+  "source_training_frames": 100,
+  "Test_overlap": [],
+  "Validation_overlap": [],
+  "current_finetune_train_Test_overlap": [],
+  "unknown_sequences": false
+}

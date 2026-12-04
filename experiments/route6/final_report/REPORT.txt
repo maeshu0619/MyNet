@@ -1,0 +1,282 @@
+Route6 実装・実測報告 2026-12-03
+===================================
+最終判定: 未達（正常動作・勾配更新と性能合格は別）
+独立Test全9点 Akima: {'d1': 0.7856430302926725, 'd2': 1.5472128718094091}
+追加学習を実施したcheckpoint: /home/maejima/MasterEx/myNet/experiments/route6/run04/step_000018.pth
+評価成果物: /data/maejima/log/independent_experiments/route6_final_20261203_18updates_checked
+本報告とnumeric Excel/CSV/PNG: /home/maejima/MasterEx/myNet/experiments/route6/final_report
+
+1. 使用した方式と保護
+42.pth（20261104/174041、元hash 4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667）を使用。
+den6独立heuristic、legacy_route=True、学習済み42.pthは同じ方式ではない。
+本方式は42.pthのautonomous/fast_unordered系を独立複製して微調整した。
+元のNetwork/controller/args/loss/Route1～5/Codecは変更していない。
+共有既存ファイルの変更は train.py:21 の明示Route6 dispatch6行のみ。
+開始時hashとの一致（trainはその6行を除去して照合）: {'train.py': True, 'test.py': True, 'test_BDrate.py': True, 'models/network.py': True, 'models/modules/voxel_edit_controller.py': True, 'models/utils/config/args.py': True, 'models/utils/config/training_route.py': True, 'models/utils/training/joint_voxel_policy.py': True, 'models/utils/training/train_runtime.py': True, 'utils/bdrate/runner.py': True}
+元checkpoint・既存ログへの上書きなし。旧ルートを新方式へ置き換えていない。
+
+2. 構成・条件入力
+Original GT -> Route4規約の round(X/v)/重複除去 -> 整数X0
+ -> 固定Route1特徴/GT Native SOPA観測 + log(v)条件残差
+ -> 既存Amount/Where/Actor/Proposal/Gate -> 合法Add/Prune -> 整数MINE
+ -> Native実符号化 -> main + side -> Native実復号 -> 物理座標v*Q_hat
+ -> Original GT基準MPEG D1/D2
+Backward: 実測scalar目的J -> (J-過去EMA)*log p(action|GT,v) -> 既存操作Head/条件係数 -> Adam
+Native/離散集合/最近傍/pc_errorを通常微分してはいない。
+log(v)の係数は128個（feature56/Amount48/Fine3/Where21）をゼロ初期化。
+総パラメータ625,920、微調整登録29,263。
+既存Critic/Student/Encoderなどは固定。新Critic/Attention/Scaling Networkは追加していない。
+旧headのexploration_log_scales5要素は互換性のため残すが固定探索設定では経路未使用。
+実際に変化したTensorは39個、固定パラメータ/buffer変化は[]。
+v=1ではlog(v)=0なので条件残差自身の勾配はゼロであり、旧操作Headが更新を担う。
+既存Critic等の互換処理は残っているため、旧コード全体を軽量化したという主張はしない。
+
+3. 複製と依存関係
+models/route6/network.py:Network.forward（元Networkの独立複製、条件feature追加）
+models/route6/controller.py:VoxelEditController（独立複製、条件Where/AmountとAdjust mask）
+models/route6/sampling.py:sample_joint_amounts/where_prefix_log_prob/clip_joint_gradients（独立複製）
+models/route6/model.py:configuration/load_model/configure_finetuning/forward
+models/route6/learning.py:objective/rd_slopes/Learner.update/save/resume
+models/route6/geometry.py:GeometryReference.d1/full（固定GT KD-tree、全点D2）
+models/route6/codec.py:Codec/worker（resident Native Codec、既存adapterを再利用）
+models/route6/runtime.py:Experiment.run/validate/plan/export（専用訓練/9点評価）
+既存utils/bdrate/grid_route.py, learned_worker.py:sparsepcgc, metrics.py:evaluate, curves.py:bd_rateを再利用。
+既存モデル・データ・外部依存はbase_recipe.json/recipe_provenance.json/environment_*.jsonに記録。
+ロード時はキー・形状・値を検査し、元42.pthにない4条件Tensor以外の欠落/余剰を許さない。
+
+4. Adjust比較（訓練frame1056、同CPU/重み/Codec、診断2点。BD-rateではない）
+ voxel          method  bits  Actual_C  d1_psnr  d2_psnr  actual_operations  d1_matched_rate_percent  d2_matched_rate_percent
+   2.0           A_all 13928 -2.954292  61.3314  62.4347               1211                 0.574493                 4.268446
+   2.0 B_remove_Adjust 14000 -2.452620  61.3791  62.6151                927                -0.603983                 1.995217
+   2.0    C_Prune_only 14136 -1.505017  61.4443  62.8952                454                -1.398892                -1.244484
+   2.0  D_redistribute 13960 -2.731327  61.3425  62.4667               1211                 0.384686                 4.006168
+   4.0           A_all  5744 -2.179837  54.5425  54.8621                331                      NaN                      NaN
+   4.0 B_remove_Adjust  5784 -1.498638  54.8213  55.1508                239                      NaN                      NaN
+   4.0    C_Prune_only  5840 -0.544959  54.9293  55.2633                118                      NaN                      NaN
+   4.0  D_redistribute  5768 -1.771117  54.6383  54.9608                331                      NaN                      NaN
+A=元全操作、B=同じPlanからAdjust除外、C=同じPlanからAdd/Adjust除外、D=総操作予算をAdd/Pruneへ再配分。
+Dのceilによる1操作差を修正し、v2は1211、v4は331操作で比較した。
+Adjustは従来定義どおり1移動=1操作。occupancy反転数ではない。
+mask後に再合成するRoute6と、Aから単に操作を除去したBは厳密には別Plan。
+同品質rateは同じ訓練GTの9点PCHIP上で評価し、範囲外はNaN/N/A。外挿しない。
+Adjust除外による品質回復と、予算再配分による符号量回復は同じ効果ではない。
+Adjustは既定OFF。--allow-adjust/--redistribute-adjustは比較用。
+
+5. 幾何評価
+D1=max(mean_GT min_MINE ||x-y||², mean_MINE min_GT ||x-y||²)。CDは両平均の和。
+D2はGT法線を再構成点へ転送し、MPEGの双方向点対平面MSEの最大を使う。
+同距離点の法線/誤差を平均する。30近傍上限で曖昧ならNative全点評価へ戻す。
+Original GTのKNN16 float32法線+既存MST符号整合を固定。CTC指定法線ではない。
+D1差分では削除点を旧最近傍としたGTと、追加点で最近傍が変わる非編集GTも更新する。
+変化が広い場合は全点法。D2の局所近似は採用せず全点法を使った。
+保存済み実編集のMPEG照合（追加Codecなし）:
+[
+  {
+    "v": 2.0,
+    "matched": {
+      "d1": true,
+      "d2": true
+    },
+    "D1_full_seconds": 0.3465136890299618,
+    "D1_delta_seconds": 0.10416729899588972,
+    "D1_speedup": 3.3265112215651738
+  },
+  {
+    "v": 4.0,
+    "matched": {
+      "d1": true,
+      "d2": true
+    },
+    "D1_full_seconds": 0.20929504395462573,
+    "D1_delta_seconds": 0.03015846898779273,
+    "D1_speedup": 6.93984313458824
+  }
+]
+小規模plane/irregularと実v1/v2/v4でMPEGテキスト精度内の一致を確認。
+訓練18Stepでも差分D1と全点D1を照合した。訓練は現在、正確性診断のため両方を計算する。
+CD対照は--geometry cdで残した。今回はCD方式の別18Step学習までは実施していない。
+編集前MSEが小さくてもSR復号後MSEを保証しない。
+
+6. 学習目的・正確な勾配経路
+表示Actual圧縮損失: C=100*(B_MINE/B_GT-1) [%]（変更なし）。
+J=ln(B/B0) + mean_m[10*s_m*ln(Ddecoded_m/Ddecoded0_m)] + 0.5*Eedit。
+m=D1,D2。s_m=dlog10(B_GT)/dPSNRは訓練GTだけの9点PCHIP局所傾き。
+Eedit=mean_m max(Dedit_m-DquantizedGT_m,0)/v²。CD対照はCD差/v²。
+Jは局所RD接線で較正したペナルティであり、BD-rateや正確な同品質補間rateではない。
+GT支持範囲外でもMSEペナルティ自体は定義されるが、GT同品質rateを外挿した値ではない。
+方策目的は (J-b_previous_frame_condition)*log p。最初のbaseline0は無編集J=0。
+過去教師を現在のon-policy actionとして再利用しない。新Surrogate/偽のpathwise微分も追加していない。
+Amountはcategorical+Normalのlatent density、Whereは実際に訪問したPlackett-Luce prefix。
+rejectした訪問候補はtrajectoryへ含め、未訪問suffixは周辺化する。
+外生clean-Where coinで条件付けたlog probabilityを使い、その定数密度は勾配に影響しない。
+Actual Rateと復号品質と編集幾何は、それぞれscalarとして同じlogpへ寄与する。
+そのため成分勾配は符号に応じ同方向/逆方向であり、局所操作別の反実仮想creditを直接得る設計ではない。
+今回18/18でRate項と復号品質項の符号が逆。負Actualは11/18だが負Jは4/18。
+これは単純な勾配切断ではなく、多くの符号量削減が復号品質低下で相殺されていたことを示す。
+
+7. 短期学習・勾配・保存再開
+訓練: longdress1056/loot1005、各9条件、18更新、seed42、Adam lr1e-5。
+{
+  "steps": 18,
+  "negative_Actual_steps": 11,
+  "mean_Actual_C": 3.3653638575398617,
+  "mean_step_seconds": 42.26478262577439,
+  "median_step_seconds": 33.21175190250506,
+  "role_clip_step_fraction": 1.0,
+  "mean_update_relative": 2.9599707985918425e-05
+}
+役割別clip（Fineの巨大勾配で他groupの小勾配を縮小しない。任意のノルム均等化なし）:
+                    raw_L2_mean  after_L2_mean  raw_RMS_mean  after_RMS_mean  clipped_steps
+role                                                                                       
+actor_proposal         5.484229       0.618359      0.227917        0.025698             10
+amount_coarse         21.252029       0.914543      0.310389        0.013357             14
+amount_fine         1397.091887       1.000000    130.849644        0.093659             18
+condition_amount       1.444756       0.542579      0.202306        0.075976              8
+condition_features     0.001345       0.001345      0.000180        0.000180              0
+condition_where        4.243523       0.534978      0.926013        0.116742              8
+gate                   0.143946       0.100681      0.001609        0.001125              1
+where                  2.713709       0.612470      0.021626        0.004881             11
+Fine Amountは18/18でclipされ、高分散は未解決。Whereの6Stepゼロはclean-Where分岐。
+各StepのL2/RMS/成分勾配/clip前後/更新率はExcel Training/Gradient clip、raw update.jsonを参照。
+checkpointはNN、新Adam、RNG、圧縮条件、微調整対象名を保存。optimizer対象不一致は明示エラー。
+元NNと複製NNの実v4初期Forwardは座標/操作数bitwise一致（Adjust有効、CPUでの確認）。
+照合JSONのlegacy=Trueは元クラスを選ぶPython引数名であり、CLIのlegacy_route=Trueではない。両者ともlegacy_route=False。
+5つの旧Headは同一fixtureで出力・勾配・Adam更新が一致。
+最終回帰試験665件中660合格、5 skip（CPU環境でCUDA対象など）。
+GPUでの完全なForward/訓練数値一致や長期収束を確認したという主張はしない。
+
+8. 固定Validation（同じ2frame/同じ9点/同CPU）
+{
+  "validation_initial": {
+    "d1_akima": 0.7159795121114447,
+    "d1_pchip": 0.64939144908548,
+    "d2_akima": 1.4380809168439606,
+    "d2_pchip": 1.4428955468123195
+  },
+  "validation_final": {
+    "d1_akima": 0.700522071094665,
+    "d1_pchip": 0.6309479781904297,
+    "d2_akima": 1.3976958541139655,
+    "d2_pchip": 1.408907302446551
+  },
+  "validation_reference_all": {
+    "d1_akima": 2.2804159380426587,
+    "d1_pchip": 2.207810217390326,
+    "d2_akima": 3.139919555562938,
+    "d2_pchip": 3.126660260410801
+  },
+  "test_final": {
+    "d1_akima": 0.7856430302926725,
+    "d1_pchip": 0.7667903291046807,
+    "d2_akima": 1.5472128718094091,
+    "d2_pchip": 1.5414641474109567
+  }
+}
+大きな差はAdjust除外の効果。微調整による改善はD1約0.0155pp、D2約0.0404ppに留まる。
+source42/旧checkpointのrollback候補を残し、悪い方のD1/D2平均BDを最小にするcheckpointをValidationだけで選んだ。
+小幅・片frameでは悪化もあり、長期追加学習の確実な根拠とせず18更新で停止した。
+
+9. 独立Test・全9点
+各系列の利用可能な最後から8番目を事前固定。元42の訓練100frameと非重複。
+以前予定したredandblack1546/soldier0686は過去露出が見つかり、初回Test前に取り下げた。
+旧run04は18更新+Validation完了後に自分のrunnerだけ意図的に停止。旧予定Testは実行していない。
+使用履歴だけで全4系列の最後から8番目へ変更し、18,868件の小規模ログで該当なしを確認した。
+これは調べた範囲内の監査であり、全ファイル/Codecの事前学習歴まで未使用と証明するものではない。
+修正履歴とold protocolは削除/上書きせず保持。選定方式と重みはTest前に固定した。
+Testフレーム別BD（全9点・共通PSNR区間、外挿/不利点除外/追加丸めなし）:
+                 cloud metric interpolation  bd_rate_percent  psnr_low  psnr_high  anchor_points  mine_points                                            warnings
+  longdress_vox10_1343     d1         akima         1.022774   54.6501    69.6577              9            9 ["Curves cross; BD-rate averages gains and losses"]
+  longdress_vox10_1343     d1         pchip         0.954897   54.6501    69.6577              9            9 ["Curves cross; BD-rate averages gains and losses"]
+  longdress_vox10_1343     d2         akima         1.833471   54.9374    71.6739              9            9                                                  []
+  longdress_vox10_1343     d2         pchip         1.788880   54.9374    71.6739              9            9                                                  []
+       loot_vox10_1292     d1         akima         0.039263   55.6197    69.2469              9            9 ["Curves cross; BD-rate averages gains and losses"]
+       loot_vox10_1292     d1         pchip         0.022461   55.6197    69.2469              9            9 ["Curves cross; BD-rate averages gains and losses"]
+       loot_vox10_1292     d2         akima         0.711679   55.9536    71.2143              9            9 ["Curves cross; BD-rate averages gains and losses"]
+       loot_vox10_1292     d2         pchip         0.706529   55.9536    71.2143              9            9 ["Curves cross; BD-rate averages gains and losses"]
+redandblack_vox10_1742     d1         akima         0.813077   54.9163    69.0925              9            9 ["Curves cross; BD-rate averages gains and losses"]
+redandblack_vox10_1742     d1         pchip         0.819142   54.9163    69.0925              9            9 ["Curves cross; BD-rate averages gains and losses"]
+redandblack_vox10_1742     d2         akima         1.621640   55.2582    71.0876              9            9                                                  []
+redandblack_vox10_1742     d2         pchip         1.642941   55.2582    71.0876              9            9                                                  []
+    soldier_vox10_0828     d1         akima         1.267458   55.5532    69.1594              9            9 ["Curves cross; BD-rate averages gains and losses"]
+    soldier_vox10_0828     d1         pchip         1.270660   55.5532    69.1594              9            9 ["Curves cross; BD-rate averages gains and losses"]
+    soldier_vox10_0828     d2         akima         2.022062   55.8800    71.2490              9            9                                                  []
+    soldier_vox10_0828     d2         pchip         2.027507   55.8800    71.2490              9            9 ["Curves cross; BD-rate averages gains and losses"]
+Voxel Size別平均（同一条件のCと品質差。BD-rateではない）:
+            Actual_C  d1_PSNR_delta  d2_PSNR_delta  edit_percent_of_quantized_GT
+voxel_size                                                                      
+1.00       -4.763690      -0.409325      -0.508075                      0.418634
+1.25       -4.081976      -0.300175      -0.441075                      0.414953
+1.50       -3.925206      -0.361225      -0.490400                      0.412479
+1.75       -3.571327      -0.322475      -0.389375                      0.410703
+2.00       -3.069692      -0.072275      -0.399000                      0.409713
+2.25       -2.981137      -0.350400      -0.390350                      0.408623
+2.50       -2.650200      -0.332725      -0.375875                      0.407947
+3.00       -2.630363      -0.326250      -0.344625                      0.407246
+4.00       -1.987367      -0.380625      -0.392550                      0.405804
+元GT点数を両bppの分母に使用。D1/D2ともOriginal GT対最終復号点群。
+全域Akima/PCHIPを別記し、平均は4frameの算術平均。
+旧Route4全操作9点(+2.154/+3.039)、旧Prune-only9点(-0.983/-0.771)は別フレーム/一部GPUの参考値。
+今回の独立Testと同一条件での先行論文超えを主張しない。
+
+10. 低bitrate・目標不足量
+固定GT品質区間[GT(v4),GT(v3)]へ全9点補間関数を積分。範囲外ならinvalid。
+これはTest前に固定した補助評価であり、全域合格の代用ではない。
+     stage                  cloud metric method status  BD_percent     low    high error
+test_final   longdress_vox10_1343     d1  akima     ok    1.626206 54.6501 58.1450  None
+test_final   longdress_vox10_1343     d1  pchip     ok    1.486529 54.6501 58.1450  None
+test_final   longdress_vox10_1343     d2  akima     ok    1.566041 54.9374 58.5695  None
+test_final   longdress_vox10_1343     d2  pchip     ok    1.481756 54.9374 58.5695  None
+test_final        loot_vox10_1292     d1  akima     ok    0.638432 55.6197 58.3372  None
+test_final        loot_vox10_1292     d1  pchip     ok    0.592697 55.6197 58.3372  None
+test_final        loot_vox10_1292     d2  akima     ok    0.579161 55.9536 58.7946  None
+test_final        loot_vox10_1292     d2  pchip     ok    0.528704 55.9536 58.7946  None
+test_final redandblack_vox10_1742     d1  akima     ok    0.837262 54.9163 58.5001  None
+test_final redandblack_vox10_1742     d1  pchip     ok    0.915371 54.9163 58.5001  None
+test_final redandblack_vox10_1742     d2  akima     ok    0.806963 55.2582 59.0012  None
+test_final redandblack_vox10_1742     d2  pchip     ok    0.893172 55.2582 59.0012  None
+test_final     soldier_vox10_0828     d1  akima     ok    3.987734 55.5532 58.2406  None
+test_final     soldier_vox10_0828     d1  pchip     ok    3.931370 55.5532 58.2406  None
+test_final     soldier_vox10_0828     d2  akima     ok    3.970031 55.8800 58.6848  None
+test_final     soldier_vox10_0828     d2  pchip     ok    3.875676 55.8800 58.6848  None
+8/16/32bit減少のCは-100*k/B_GT。分母が小さいほど割合は大きいが、実際の削減bitが一定とは限らない。
+各点の物理bits/同品質rate/8-16-32bit換算/追加必要dBはExcelとRD_points.csvを参照。
+現在品質を固定したまま全rateを一律に掛ける理想診断で、BD=-5%へ必要な追加rate変化[%]: {'d1': -5.740542855447883, 'd2': -6.44745698739605}
+これは未実施の診断値であり、達成済みの符号量削減ではない。
+
+11. Codec・計算時間・メモリ
+AE0/SR2、整数Codec入力v=1、物理scale=vは既存MYSP0001へ保存。一度量子化、一度実復号。
+GTの18条件でNative X2集合とfloor(X0/4)、保存N0/N1が一致。Native X2座標は正規化座標。
+GT Native整数CDF特徴と編集後確率は別。MINEは毎回Codecで全Contextを再計算した。
+main + SLNE + wrapper の物理総bitsを計上。AE0 SLNE=0、wrapper584bit。
+GT・MINEとも同じ定義。元論文のlogical count課金と同一ではない。
+復号はdecoded X2とside保存N0/N1を用いる。GT/Plan/前処理NNはDecoderへ渡さない。
+別processで保存streamだけからv4を再復号し座標集合の完全一致を確認。
+今回は構造が変化する全PlanでActual実復号を使い、未検証のSR shortcutは採用していない。
+実験は共有GPUが46.8/49.1GiB・100%使用のためCPU8threadで実施。GPU時間/速度の実測値はない。
+CPU訓練Step平均42.265秒、中央値33.212秒。3秒ではない。
+親/NativeのLinux VmHWM・RSSはresource_samples.jsonlを参照。学習期親peak約10.53GiB、Native約3.1GiB。
+resident Codecでモデルを各点再ロードしない。GT Native観測とGT KD-treeは固定入力だけcache。
+同一AST/weights/device/thread/input byte hash/vの過去Actualだけread-only再利用し、cacheは新規測定と区別する。
+学習で変化する特徴/grad付きTensor/過去Planをキャッシュ再生しない。新TestのActualを過去結果へ差し替えていない。
+初期実装で重複していたentropy decodeを一回に削減し、v4のbits/座標一致を確認した。
+CPU2threads二回decode5.876秒->CPU8threads一回3.352秒だが、全差を単一修正の効果とは主張しない。
+初期失敗・中断・Adjust比較guard修正のログは残した。失敗を成功測定に数えない。
+
+12. 結論と残る制約
+条件入力・合法mask・復号MSE方策勾配・保存再開・9点評価の経路は実装/動作確認できた。
+ただし最終性能合格は未達（正常動作・勾配更新と性能合格は別）。源モデルの約-5%同一条件bits削減を、-5% BD-rateと読み替えていない。
+主な制約は、候補PlanのRate/復号品質tradeoff、単一完成Planからの位置creditの弱さ、高分散、短期/少数訓練。
+Codecは非微分で、編集MSEが小さくてもSR top-k/保存点数/周辺Contextで復号品質が変わる。
+18更新でNetwork/条件係数が更新したことを、最適なPlan発見や長期収束の証拠とはしない。
+未知Testでの事後設定変更は行わない。次の方式を設計するなら新しい独立Testを確保する必要がある。
+今後は訓練データで品質を保つ有効Planの被覆と位置creditの改善を検証すべきで、loss倍率や強制Pruneで目標値へ寄せない。
+
+13. 再現
+cd /home/maejima/MasterEx/myNet
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 /home/maejima/miniconda3/envs/myOA/bin/python -B train.py --test_route 6 --checkpoint /data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth --steps 18 --run-test --output /data/maejima/log/route6/NEW_UNIQUE_DIRECTORY
+出力先は新規必須。CPU既定。GPUは--device cuda --codec-device cuda（今回未検証）。
+微調整済み重みのValidation: python -B train.py --test_route 6 --mode evaluate --checkpoint /home/maejima/MasterEx/myNet/experiments/route6/run04/step_000018.pth --output /NEW_DIRECTORY
+保存再開: --resume /home/maejima/MasterEx/myNet/experiments/route6/run04/step_000018.pth（別の新規output）。
+今回の露出修正後評価再現: experiments/route6/evaluate_frozen.py --training-run /home/maejima/MasterEx/myNet/experiments/route6/run04 --output /NEW_EVALUATION_DIRECTORY
+再集計: python -B experiments/route6/summarize.py --run /data/maejima/log/independent_experiments/route6_final_20261203_18updates_checked --output /NEW_REPORT_DIRECTORY
+同じTestの再現は新しい未知Test実験とは呼ばない。

@@ -1,0 +1,14 @@
+Route6 evaluation longdress_vox10_1151 v=1.0 C=-4.696428571428568
+Route6 evaluation longdress_vox10_1151 v=1.25 C=-3.4358974358974392
+Route6 evaluation longdress_vox10_1151 v=1.5 C=-3.6725067385444787
+Route6 evaluation longdress_vox10_1151 v=1.75 C=-3.586862575626626
+Route6 evaluation longdress_vox10_1151 v=2.0 C=-2.927339257710404
+Route6 evaluation longdress_vox10_1151 v=2.25 C=-2.2842639593908642
+Route6 evaluation longdress_vox10_1151 v=2.5 C=-2.659956865564339
+Route6 evaluation longdress_vox10_1151 v=3.0 C=-2.680965147453085
+Route6 evaluation longdress_vox10_1151 v=4.0 C=-1.806451612903226
+Route6 evaluation loot_vox10_1100 v=1.0 C=-5.065153425809166
+Route6 evaluation loot_vox10_1100 v=1.25 C=-4.330254041570436
+Route6 evaluation loot_vox10_1100 v=1.5 C=-3.6053882725831987
+Route6 evaluation loot_vox10_1100 v=1.75 C=-3.3736153071500463
+Route6 evaluation loot_vox10_1100 v=2.0 C=-2.595797280593326

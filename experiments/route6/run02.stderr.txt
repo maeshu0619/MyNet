@@ -1,0 +1,22 @@
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+Traceback (most recent call last):
+  File "train.py", line 25, in <module>
+    _route6_main()
+  File "/home/maejima/MasterEx/myNet/models/route6/entry.py", line 27, in main
+    run()
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 267, in main
+    try:run.run()
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 168, in run
+    initial = self.validate(self.root/'initial.pth','validation_initial')
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 155, in validate
+    row,_,_=self.plan(source,v,self.root/label/source.stem/str(v),False);mine.append(row)
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 128, in plan
+    actual = self.native().encode(folder/'MINE_grid.ply', folder/'codec', voxel=voxel)
+  File "/home/maejima/MasterEx/myNet/models/route6/codec.py", line 48, in encode
+    r = self.responses.get(timeout=900)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/queue.py", line 179, in get
+    self.not_empty.wait(remaining)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/threading.py", line 306, in wait
+    gotit = waiter.acquire(True, timeout)
+KeyboardInterrupt

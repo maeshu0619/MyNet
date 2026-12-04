@@ -1,0 +1,59 @@
+Route6 最終要点（2026-12-03）
+=============================
+Route6の独立実装・18更新の微調整・固定Validation・独立4frame×9点Testを完了。
+性能合格条件「D1/D2 BD-rateともに-5%以下」は未達。
+
+                          D1 Akima    D2 Akima     D1 PCHIP    D2 PCHIP
+旧全操作/同一Validation   +2.280416%  +3.139920%
+Route6学習前/Validation   +0.715980%  +1.438081%
+Route6学習後/Validation   +0.700522%  +1.397696%
+Route6独立Test           +0.785643%  +1.547213%  +0.766790%  +1.541464%
+
+Test36点すべてで同一条件のbitsは削減。平均Actual C=-3.295662%、範囲-5.377721～-1.530612%。
+それでも19点ではD1/D2双方の同品質レート差が正だった。残りには片方のみ改善、最端点の支持範囲外N/Aも含む。
+無編集GTのBD-rate=0%を上回る性能は今回のRoute6では得られていない。
+改善の大半はAdjust除外によるもの。18更新の効果はValidationでD1約0.0155pp、D2約0.0404pp。
+Route5のようなKeep崩壊ではなく、今回のValidation18点は全て非ゼロ編集・負Cだった。
+
+実測例：longdress1343、v=1.5
+GT 23320bit -> MINE 22528bit、C=-3.396226%。
+D1 PSNR 64.8513->64.4951dB、D2 66.5718->66.0838dB。
+MINEの品質に対応するGTのPCHIP補間レートはD1 21986.874034bit、D2 22075.867176bit。
+したがって同品質ではD1 +2.461132%、D2 +2.048086%の悪化。
+1dB未満の品質差を同値扱いしていない。単一条件のCをBD-rateとは呼ばない。
+
+実装の状態
+- Route1のNetwork/controller/samplingを専用ディレクトリへ複製。元コードへ逆流なし。
+- train.pyの既存側変更はRoute6専用の入口6行だけ。
+- 42.pthを厳密ロード。den6単独heuristic/legacy_route=Trueとは別。
+- 128個のlog(v)条件係数をゼロ初期化。Adjustは抽選前maskで既定OFF。
+- 編集D1/D2型MSE、非編集GTの影響も含める差分D1、安全な全点D2を実装。
+- 実復号MPEG MSEとActual bitsを正しいscore-function勾配で操作Headへ反映。
+- 18更新で39Tensorが更新し、固定特徴/bufferは不変。
+- 2訓練frame×9条件でNative X2集合・保存N0/N1一致。編集数も集合差分と一致。
+- 保存streamだけの独立復号で座標集合一致（v4の確認ケース）。
+- Fine Amountのclip100%と位置creditの高分散は残る。長期収束は未検証。
+- CPU8threads実験、学習Step平均42.265秒。3秒/Stepは達成していない。
+- Akima/PCHIPの積分を独立quadで照合。最大BD差1.7e-13pp程度。
+
+低rate診断
+GT(v4)～GT(v3)の事前固定区間も、平均Akima D1 +1.772408%、D2 +1.730549%。全域の代用にはしない。
+現在品質を変えず全MINE rateを一律に改善する理想診断では、BD=-5%までさらにD1 5.740543%、D2 6.447457%の削減が必要。
+これは未実施の不足量診断であり、達成可能性や実測性能としては扱わない。
+
+最終データ・保護
+Testは各系列の最後から8番目（1343/1292/1742/0828）、9v固定。
+旧予定2frameの過去露出が見つかったため、Test開始前に性能を見ずに選び直した。
+元42.pthの訓練100frameとも非重複。露出監査は調べたログ範囲内であり、全ての事前学習履歴の証明ではない。
+旧checkpoint・ログ・Route1～5・Codecは保持。Test後の設定/重み調整なし。
+
+Route6内でValidation選定したcheckpoint:
+/data/maejima/log/independent_experiments/route6_final_20261203_18updates_checked/selected_route6_step000018.pth
+SHA256: 67be7f4d9e890a9010a12738e16a04173210f8895c8a010b6915e416765afecd
+
+起動例（myNet内）:
+python train.py --test_route 6 --steps 18 --output /data/maejima/log/route6/NEW_UNIQUE_DIRECTORY
+既定checkpoint=20261104/174041/42.pth、CPU。--run-testはValidation選定後のTestも実行する明示指定。
+
+詳細はREPORT.txt、数値はresults.xlsx/各CSV、RD曲線はtest_final_*.png。
+目標未達のため、今回のRoute6を成功方式として旧方式へ置き換えていない。

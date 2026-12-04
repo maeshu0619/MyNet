@@ -1,0 +1,402 @@
+[
+  {
+    "stage": "validation_initial",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 1.0934924794876146,
+    "stored_BD": 1.0934924794876013,
+    "absolute_error": 1.3322676295501878e-14,
+    "quad_error": 9.736387271035554e-16
+  },
+  {
+    "stage": "validation_initial",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 1.04666218775167,
+    "stored_BD": 1.0466621877516908,
+    "absolute_error": 2.0872192862952943e-14,
+    "quad_error": 9.741972044697526e-16
+  },
+  {
+    "stage": "validation_initial",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 1.7508241485832605,
+    "stored_BD": 1.750824148583309,
+    "absolute_error": 4.8405723873656825e-14,
+    "quad_error": 1.3449816536909608e-15
+  },
+  {
+    "stage": "validation_initial",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 1.7645251014234424,
+    "stored_BD": 1.76452510142339,
+    "absolute_error": 5.240252676230739e-14,
+    "quad_error": 1.3554151976382965e-15
+  },
+  {
+    "stage": "validation_initial",
+    "cloud": "loot_vox10_1100",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 0.3384665447353332,
+    "stored_BD": 0.3384665447352881,
+    "absolute_error": 4.5130565951012613e-14,
+    "quad_error": 1.1540650945561631e-15
+  },
+  {
+    "stage": "validation_initial",
+    "cloud": "loot_vox10_1100",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 0.2521207104192772,
+    "stored_BD": 0.25212071041926903,
+    "absolute_error": 8.1601392309949e-15,
+    "quad_error": 1.1897397617584036e-15
+  },
+  {
+    "stage": "validation_initial",
+    "cloud": "loot_vox10_1100",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 1.125337685104637,
+    "stored_BD": 1.1253376851046124,
+    "absolute_error": 2.4646951146678475e-14,
+    "quad_error": 1.0430595662769111e-15
+  },
+  {
+    "stage": "validation_initial",
+    "cloud": "loot_vox10_1100",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 1.1212659922012111,
+    "stored_BD": 1.1212659922012491,
+    "absolute_error": 3.7969627442180354e-14,
+    "quad_error": 1.0331958362263508e-15
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 1.1072829764007934,
+    "stored_BD": 1.107282976400787,
+    "absolute_error": 6.439293542825908e-15,
+    "quad_error": 9.81325040695874e-16
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 1.0583024639992136,
+    "stored_BD": 1.0583024639992826,
+    "absolute_error": 6.905587213168474e-14,
+    "quad_error": 9.790963545233027e-16
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 1.7397652788125741,
+    "stored_BD": 1.7397652788125415,
+    "absolute_error": 3.26405569239796e-14,
+    "quad_error": 1.3379978172171895e-15
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 1.7577274879810618,
+    "stored_BD": 1.757727487981131,
+    "absolute_error": 6.927791673660977e-14,
+    "quad_error": 1.351692317148146e-15
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "loot_vox10_1100",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 0.2937611657885104,
+    "stored_BD": 0.2937611657885431,
+    "absolute_error": 3.269606807521086e-14,
+    "quad_error": 1.107102579958786e-15
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "loot_vox10_1100",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 0.20359349238152388,
+    "stored_BD": 0.20359349238157684,
+    "absolute_error": 5.295763827461997e-14,
+    "quad_error": 1.1575590737655906e-15
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "loot_vox10_1100",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 1.0556264294154294,
+    "stored_BD": 1.0556264294153894,
+    "absolute_error": 3.9968028886505635e-14,
+    "quad_error": 9.982244425896216e-16
+  },
+  {
+    "stage": "validation_final",
+    "cloud": "loot_vox10_1100",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 1.0600871169118409,
+    "stored_BD": 1.0600871169119708,
+    "absolute_error": 1.2989609388114332e-13,
+    "quad_error": 9.947465463177656e-16
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 2.5059938937699324,
+    "stored_BD": 2.505993893769996,
+    "absolute_error": 6.350475700855895e-14,
+    "quad_error": 1.8625880572413204e-15
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 2.472795503298104,
+    "stored_BD": 2.4727955032981916,
+    "absolute_error": 8.748557434046234e-14,
+    "quad_error": 1.867901458532474e-15
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 3.273316452138421,
+    "stored_BD": 3.2733164521385314,
+    "absolute_error": 1.1057821325266559e-13,
+    "quad_error": 2.490691331355104e-15
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "longdress_vox10_1151",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 3.262345384650025,
+    "stored_BD": 3.2623453846500916,
+    "absolute_error": 6.661338147750939e-14,
+    "quad_error": 2.482475933840731e-15
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "loot_vox10_1100",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 2.054837982315368,
+    "stored_BD": 2.0548379823153216,
+    "absolute_error": 4.6629367034256575e-14,
+    "quad_error": 1.986029632453728e-15
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "loot_vox10_1100",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 1.9428249314824306,
+    "stored_BD": 1.9428249314824602,
+    "absolute_error": 2.9531932455029164e-14,
+    "quad_error": 1.930831358105887e-15
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "loot_vox10_1100",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 3.006522658987385,
+    "stored_BD": 3.0065226589873437,
+    "absolute_error": 4.1300296516055823e-14,
+    "quad_error": 2.28849251109974e-15
+  },
+  {
+    "stage": "validation_reference_all",
+    "cloud": "loot_vox10_1100",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 2.9909751361714596,
+    "stored_BD": 2.9909751361715107,
+    "absolute_error": 5.10702591327572e-14,
+    "quad_error": 2.247666611018856e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "longdress_vox10_1343",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 1.0227738679881482,
+    "stored_BD": 1.0227738679881426,
+    "absolute_error": 5.551115123125783e-15,
+    "quad_error": 1.0222695509674928e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "longdress_vox10_1343",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 0.9548974487248901,
+    "stored_BD": 0.9548974487249007,
+    "absolute_error": 1.0547118733938987e-14,
+    "quad_error": 1.0621051252716988e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "longdress_vox10_1343",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 1.833470650039207,
+    "stored_BD": 1.8334706500391353,
+    "absolute_error": 7.172040739078511e-14,
+    "quad_error": 1.4661617968861461e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "longdress_vox10_1343",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 1.7888800134498235,
+    "stored_BD": 1.7888800134496552,
+    "absolute_error": 1.6830981053317373e-13,
+    "quad_error": 1.4308184713117825e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "loot_vox10_1292",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 0.03926319804033205,
+    "stored_BD": 0.039263198040373454,
+    "absolute_error": 4.140437992461443e-14,
+    "quad_error": 7.377201829485148e-16
+  },
+  {
+    "stage": "test_final",
+    "cloud": "loot_vox10_1292",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 0.022461095689704894,
+    "stored_BD": 0.022461095689748665,
+    "absolute_error": 4.3770542745846797e-14,
+    "quad_error": 7.893640174231394e-16
+  },
+  {
+    "stage": "test_final",
+    "cloud": "loot_vox10_1292",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 0.711679008597623,
+    "stored_BD": 0.7116790085976898,
+    "absolute_error": 6.683542608243442e-14,
+    "quad_error": 6.312029555849204e-16
+  },
+  {
+    "stage": "test_final",
+    "cloud": "loot_vox10_1292",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 0.7065293182813098,
+    "stored_BD": 0.7065293182814105,
+    "absolute_error": 1.006972283335017e-13,
+    "quad_error": 6.074313352165528e-16
+  },
+  {
+    "stage": "test_final",
+    "cloud": "redandblack_vox10_1742",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 0.8130767748859923,
+    "stored_BD": 0.8130767748859146,
+    "absolute_error": 7.771561172376096e-14,
+    "quad_error": 1.032341788421259e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "redandblack_vox10_1742",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 0.8191424014131701,
+    "stored_BD": 0.8191424014130249,
+    "absolute_error": 1.4521717162097048e-13,
+    "quad_error": 1.0673276495943714e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "redandblack_vox10_1742",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 1.6216397332108878,
+    "stored_BD": 1.6216397332109087,
+    "absolute_error": 2.0872192862952943e-14,
+    "quad_error": 1.2277659642976682e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "redandblack_vox10_1742",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 1.6429406214576836,
+    "stored_BD": 1.6429406214577038,
+    "absolute_error": 2.020605904817785e-14,
+    "quad_error": 1.2437624653214122e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "soldier_vox10_0828",
+    "metric": "d1",
+    "method": "akima",
+    "quadrature_BD": 1.2674582802563137,
+    "stored_BD": 1.267458280256259,
+    "absolute_error": 5.46229728115577e-14,
+    "quad_error": 1.2929054437943127e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "soldier_vox10_0828",
+    "metric": "d1",
+    "method": "pchip",
+    "quadrature_BD": 1.2706603705910307,
+    "stored_BD": 1.2706603705910486,
+    "absolute_error": 1.7985612998927536e-14,
+    "quad_error": 1.2736247370885525e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "soldier_vox10_0828",
+    "metric": "d2",
+    "method": "akima",
+    "quadrature_BD": 2.0220620953899937,
+    "stored_BD": 2.0220620953899027,
+    "absolute_error": 9.103828801926284e-14,
+    "quad_error": 1.4834753670885817e-15
+  },
+  {
+    "stage": "test_final",
+    "cloud": "soldier_vox10_0828",
+    "metric": "d2",
+    "method": "pchip",
+    "quadrature_BD": 2.0275066364551524,
+    "stored_BD": 2.027506636455057,
+    "absolute_error": 9.547918011776346e-14,
+    "quad_error": 1.4898817073529095e-15
+  }
+]

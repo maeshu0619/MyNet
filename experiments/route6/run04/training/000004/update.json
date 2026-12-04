@@ -1,0 +1,196 @@
+{
+  "step": 4,
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+  "voxel": 1.75,
+  "measurement": {
+    "voxel_size": 1.75,
+    "bits": 19816,
+    "bpp": 0.024589451949064,
+    "d1_mse": 1.41106,
+    "d2_mse": 1.08092,
+    "d1_psnr": 63.4733,
+    "d2_psnr": 64.6308,
+    "counts": {
+      "Add": 329,
+      "Prune": 89,
+      "Adjust": 0
+    },
+    "Actual_C": 10.284951024042744,
+    "D1_delta": 0.17800000000000438,
+    "D2_delta": 0.21749999999998693,
+    "inference_seconds": 6.978534019028302,
+    "actual": {
+      "streams": [
+        "/home/maejima/MasterEx/myNet/experiments/route6/run04/training/000004/codec/occupancy.bin",
+        "/home/maejima/MasterEx/myNet/experiments/route6/run04/training/000004/codec/geometry.side.bin"
+      ],
+      "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "sr_checkpoint_sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+      "ae_checkpoint_sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "rate_definition": "physical basic stream + serialized stage counts/AE bytes/coordinate side record",
+      "quantization_note": "integer input on requested voxel grid",
+      "native_integer_grid_bridge": false,
+      "scale_ae": 0,
+      "scale_sr": 2,
+      "sopa_main_bits": 19232,
+      "slne_side_bits": 0,
+      "wrapper_bits": 584,
+      "compatibility_note": "MYSP0001 evaluation wrapper; overhead differs from paper logical-count convention",
+      "route": 4,
+      "codec_input_voxel_size": 1.0,
+      "serialized_output_voxel_size": 1.75,
+      "coordinate_note": "prequantized Route-4 grid; inverse scale read from the serialized side stream",
+      "decoded_path": "/home/maejima/MasterEx/myNet/experiments/route6/run04/training/000004/codec/decoded.ply",
+      "bits": 19816,
+      "voxel_size": 1.75,
+      "native_context": null,
+      "seconds": 20.509645455982536,
+      "device": "cpu",
+      "peak_GPU_MiB": 0.0,
+      "decoder_inputs": "main + serialized scale/origin/counts + Native weights; no GT/Plan/Route6 model",
+      "native_weight_sha256": {
+        "sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+        "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+        "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"
+      },
+      "encode_count": 1,
+      "decode_count": 1,
+      "CPU_threads": 8
+    },
+    "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply"
+  },
+  "cost": {
+    "Actual_C": 10.284951024042744,
+    "rate_term": 0.09789729419097107,
+    "decoded_quality_term": -0.026374766071884333,
+    "edit_geometry_term": 8.952126156550906e-06,
+    "total": 0.07153148024524329,
+    "interpretation": "training-GT local RD tangent, not BD-rate; no quality extrapolation"
+  },
+  "geometry": {
+    "d1_mse": 0.7493382960611709,
+    "CD": 1.2288981907983791,
+    "max_distance": 3.4641016151377544,
+    "affected_GT": 136,
+    "fallback_full": true,
+    "seconds": 0.4017772040097043,
+    "d2_mse": 0.2467026204674895,
+    "D2_requires_native": false,
+    "d2_delta_method": "full normal transfer; no unsafe local approximation",
+    "full_seconds": 1.8429083270020783
+  },
+  "incremental_D1": {
+    "d1_mse": 0.7493382960611709,
+    "CD": 1.2288981907983791,
+    "max_distance": 3.4641016151377544,
+    "affected_GT": 176,
+    "fallback_full": false,
+    "seconds": 0.13112192903645337
+  },
+  "learning": {
+    "gradient_raw": {
+      "l2": 1093.5030517578125,
+      "rms": 6.392898082733154,
+      "count": 29258
+    },
+    "gradient_clipped": {
+      "l2": 2.3362162113189697,
+      "rms": 0.013658145442605019,
+      "count": 29258
+    },
+    "clipped": true,
+    "clip_roles": {
+      "train_grad_clip_max_norm": 2.0,
+      "train_grad_clip_parameter_count": 39,
+      "train_grad_clip_applied": true,
+      "train_grad_total_norm_before_clip": 1093.5032278735914,
+      "autonomous_gradient_groups": {
+        "where": {
+          "before": 3.8958890438079834,
+          "after": 0.9999997394887226,
+          "bound": 1.0
+        },
+        "actor_proposal": {
+          "before": 9.707242012023926,
+          "after": 0.9999999529222813,
+          "bound": 1.0
+        },
+        "amount_fine": {
+          "before": 1092.8699951171875,
+          "after": 1.0000000792106927,
+          "bound": 1.0
+        },
+        "amount_coarse": {
+          "before": 35.452476501464844,
+          "after": 1.0000002581377279,
+          "bound": 1.0
+        },
+        "gate": {
+          "before": 0.08803603798151016,
+          "after": 0.08803603772377522,
+          "bound": 1.0
+        },
+        "condition_where": {
+          "before": 4.18740701675415,
+          "after": 0.9999997723555968,
+          "bound": 1.0
+        },
+        "condition_amount": {
+          "before": 0.6709557175636292,
+          "after": 0.6709557104337807,
+          "bound": 1.0
+        },
+        "condition_features": {
+          "before": 0.0005433830665424466,
+          "after": 0.0005433830961181554,
+          "bound": 1.0
+        }
+      },
+      "autonomous_exploration_clip": null
+    },
+    "gradient_roles": {
+      "Where": {
+        "l2": 9.707242012023926,
+        "rms": 0.40341925621032715,
+        "count": 579
+      },
+      "Amount": {
+        "l2": 1093.44482421875,
+        "rms": 15.700955390930176,
+        "count": 4850
+      },
+      "Condition": {
+        "l2": 4.240820407867432,
+        "rms": 0.37483909726142883,
+        "count": 128
+      }
+    },
+    "component_gradients": {
+      "rate_term": {
+        "l2": 1496.557861328125,
+        "rms": 8.74925708770752,
+        "count": 29258
+      },
+      "decoded_quality_term": {
+        "l2": 403.1915588378906,
+        "rms": 2.3571605682373047,
+        "count": 29258
+      },
+      "edit_geometry_term": {
+        "l2": 0.13685129582881927,
+        "rms": 0.0008000675588846207,
+        "count": 29258
+      }
+    },
+    "update": {
+      "l2": 0.00047040116623975337,
+      "rms": 2.7498413146531675e-06,
+      "count": 29263
+    },
+    "update_relative": 3.304921738672881e-05,
+    "log_probability": -1942.65576171875,
+    "baseline_before": 0.0,
+    "baseline_role": "same frame/condition previous EMA; no current action dependence"
+  },
+  "seconds": 38.534256238956004
+}

@@ -1,0 +1,65 @@
+{
+  "gradient": {
+    "gradient_raw": {
+      "l2": 22.435041427612305,
+      "rms": 0.13141724467277527,
+      "count": 29144
+    },
+    "gradient_clipped": {
+      "l2": 1.9999996423721313,
+      "rms": 0.011715354397892952,
+      "count": 29144
+    },
+    "clipped": true,
+    "gradient_roles": {
+      "Where": {
+        "l2": 0.0,
+        "rms": 0.0,
+        "count": 579
+      },
+      "Amount": {
+        "l2": 21.51386070251465,
+        "rms": 0.3126169443130493,
+        "count": 4736
+      },
+      "Condition": {
+        "l2": 6.3913254737854,
+        "rms": 0.5649187564849854,
+        "count": 128
+      }
+    },
+    "component_gradients": {
+      "rate_term": {
+        "l2": 2.039547920227051,
+        "rms": 0.011947021819651127,
+        "count": 29144
+      },
+      "decoded_quality_term": {
+        "l2": 20.395483016967773,
+        "rms": 0.11947023868560791,
+        "count": 29144
+      },
+      "edit_geometry_term": {
+        "l2": 4.079095840454102,
+        "rms": 0.023894043639302254,
+        "count": 29144
+      }
+    },
+    "update": {
+      "l2": 0.0006260414374992251,
+      "rms": 3.2171799375646515e-06,
+      "count": 37867
+    },
+    "update_relative": 3.9957690227246984e-05,
+    "log_probability": -0.06863665580749512,
+    "baseline_before": 0.0,
+    "baseline_role": "same frame/condition previous EMA; no current action dependence"
+  },
+  "counts": {
+    "Add": 195,
+    "Prune": 122,
+    "Adjust": 0
+  },
+  "Actual_measured": false,
+  "label_scope": "gradient-only finite fixture, NOT codec performance"
+}

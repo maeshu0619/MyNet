@@ -1,0 +1,3 @@
+metric,current_BD_percent,target_BD_percent,additional_uniform_bit_reduction_percent,reference_BD_percent,reference_difference_percentage_points,scope
+d1,-0.9830406032000423,-5.0,4.056839779034638,-2.135,1.1519593967999575,"Fixed-PSNR uniform scaling diagnostic, not achieved performance"
+d2,-0.7710734016901574,-5.0,4.26178811288469,-2.4975,1.7264265983098426,"Fixed-PSNR uniform scaling diagnostic, not achieved performance"

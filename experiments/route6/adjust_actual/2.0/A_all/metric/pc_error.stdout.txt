@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        /home/maejima/MasterEx/myNet/experiments/route6/adjust_actual/2.0/A_all/metric/metric_gt.ply
+infile2:        /home/maejima/MasterEx/myNet/experiments/route6/adjust_actual/2.0/A_all/actual/decoded.ply
+normal1:        /home/maejima/MasterEx/myNet/experiments/route6/adjust_actual/2.0/A_all/metric/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     1023
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 384 768 149
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 384 768 149
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 286 216 236
+Reading file 2 done.
+Imported intrinsic resoluiton: 1023
+Peak distance for PSNR: 1023
+Point cloud sizes for org version, dec version, and the scaling ratio: 805874, 222927, 0.276628
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 2.31066
+   mse1,PSNR (p2point): 61.3314
+   mse1      (p2plane): 0.929584
+   mse1,PSNR (p2plane): 65.2858
+   h.       1(p2point): 61
+   h.,PSNR  1(p2point): 47.1154
+   h.       1(p2plane): 34.2339
+   h.,PSNR  1(p2plane): 49.6242
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 2.11907
+   mse2,PSNR (p2point): 61.7073
+   mse2      (p2plane): 1.79228
+   mse2,PSNR (p2plane): 62.4347
+   h.       2(p2point): 73
+   h.,PSNR  2(p2point): 46.3355
+   h.       2(p2plane): 66.3043
+   h.,PSNR  2(p2plane): 46.7533
+3. Final (symmetric).
+   mseF      (p2point): 2.31066
+   mseF,PSNR (p2point): 61.3314
+   mseF      (p2plane): 1.79228
+   mseF,PSNR (p2plane): 62.4347
+   h.        (p2point): 73
+   h.,PSNR   (p2point): 46.3355
+   h.        (p2plane): 66.3043
+   h.,PSNR   (p2plane): 46.7533
+Job done! 1.188 seconds elapsed (excluding the time to load the point clouds).

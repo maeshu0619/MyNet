@@ -1,0 +1,5 @@
+{
+  "source": "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/inference/02fdd43d0ce5796be2ece9ef/network/effective_args.json",
+  "sha256": "57277a586868e96950d656b525ca644f8768850dd5e2d0e2098f302e899ed61e",
+  "role": "42.pth frozen Route4 inference recipe; no archived Plan/Teacher loaded"
+}

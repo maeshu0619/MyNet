@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "experiments/route6_diagnosis/null_control.py", line 45, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route6_diagnosis/null_control.py", line 25, in main
+    mine,proof=null_pairs(q,old,32);folder=a.output/str(step);folder.mkdir();write_geometry(folder/'MINE_grid.ply',mine)
+  File "/home/maejima/MasterEx/myNet/experiments/route6_diagnosis/structure.py", line 66, in null_pairs
+    if not chosen:raise ValueError('保存済みPlanに同X1のAdd/Prune対がない')
+ValueError: 保存済みPlanに同X1のAdd/Prune対がない

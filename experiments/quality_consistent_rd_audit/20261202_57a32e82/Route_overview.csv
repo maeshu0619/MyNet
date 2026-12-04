@@ -1,0 +1,10 @@
+route,result,RD_status
+den6 standalone,loot1000 AE0SR2 historical best C -3.647611%; 22 measured/3 not_run,"Not a 9-point BD curve, no Network checkpoint"
+1 / trained 42.pth,AE0SR2 voxel1 about -5% C on measured frames,Frozen Route4 9pt gives positive BD; not exact den6 algorithm
+2,"24-step conditional checkpoint: longdress1201 D1 +3.837006%, D2 +3.358222%","6 AE/SR conditions, 1 frame, different checkpoint/normals; not same comparison"
+3,"60-update single-frame comparison: Validation mean D1/D2 BD rate_aux +3.799504%, matched_rd +4.350660%",Not final convergence or four-frame frozen-model test
+4,All edits 9pt +2.153758% D1 / +3.038717% D2,Historical four-Test-frame reanalysis
+5 Phase2.6,"Finite diagnostic Oracle best C -0.611372%, both decoded D1/D2 worse","No full BD curve, not learned policy performance"
+5 X2,"128 updates mean C +2.6378%, negative2/128; fixed Validation/Test Keep",No new successful 9pt BD
+5 Bundle,Single64 mean C +0.67359%; conditional32x2 +0.57313%; fixed Validation/Test Keep,No successful learned RD improvement
+5 Spatial,4-case mean C +0.158560/+0.172882%; main training0; transferred Validation Keep,"No independent Test or BD, direct SR equivalence conditional"

@@ -1,0 +1,11 @@
+{
+  "coordinate_set_exact": true,
+  "seconds": 3.2827533379895613,
+  "total_bits": 5776,
+  "stream_sha256": {
+    "/home/maejima/MasterEx/myNet/experiments/route6/run04/training/000009/codec/occupancy.bin": "1b2a43d7aebd94df95c8b775e422eda61ddcc95728b3548c42a402d4f751ed26",
+    "/home/maejima/MasterEx/myNet/experiments/route6/run04/training/000009/codec/geometry.side.bin": "78d96f5d0b1c498b07641867796b493923d110dea7aa7ae389e6edc95de13524"
+  },
+  "decoder_inputs": "physical streams + Native weights only; no GT/Plan/42.pth/Route6 model",
+  "comparison_reference_read_only_after_decoding": true
+}

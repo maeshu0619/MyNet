@@ -1,0 +1,38 @@
+usage: train.py [-h] [--test_route {6}] [--output OUTPUT]
+                [--checkpoint CHECKPOINT] [--steps STEPS] [--seed SEED]
+                [--lr LR] [--clip CLIP] [--geometry {d1d2,cd}]
+                [--geometry-weight GEOMETRY_WEIGHT]
+                [--exploration EXPLORATION] [--allow-adjust]
+                [--redistribute-adjust] [--device {cpu,cuda}]
+                [--codec-device {cpu,cuda}] [--sparse-python SPARSE_PYTHON]
+                [--resume RESUME]
+                [--reuse-actual [REUSE_ACTUAL [REUSE_ACTUAL ...]]]
+                [--run-test] [--mode {train,evaluate}]
+                [--split {validation,test}]
+                [--frozen-selection FROZEN_SELECTION]
+
+Route6の明示起動、Actual微調整、Validation固定後の9点Test。
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --test_route {6}
+  --output OUTPUT
+  --checkpoint CHECKPOINT
+  --steps STEPS
+  --seed SEED
+  --lr LR
+  --clip CLIP
+  --geometry {d1d2,cd}
+  --geometry-weight GEOMETRY_WEIGHT
+  --exploration EXPLORATION
+  --allow-adjust
+  --redistribute-adjust
+  --device {cpu,cuda}
+  --codec-device {cpu,cuda}
+  --sparse-python SPARSE_PYTHON
+  --resume RESUME
+  --reuse-actual [REUSE_ACTUAL [REUSE_ACTUAL ...]]
+  --run-test
+  --mode {train,evaluate}
+  --split {validation,test}
+  --frozen-selection FROZEN_SELECTION

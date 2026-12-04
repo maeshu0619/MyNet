@@ -1,0 +1,16 @@
+{
+  "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1100.ply",
+  "sha256": "3501494bf6e604802efbbb945ac6ad99001a1b33bd50b4c1d490455b46a56b8a",
+  "normals_sha256": "b34711958844dedc703e7c1b40c9b0e0413568b6c655c9f82ed8918801e02c11",
+  "normals": {
+    "knn": 16,
+    "graph_edges": 11710485,
+    "components": 1,
+    "flipped_normals": 393878,
+    "sampled_negative_neighbor_fraction_before": 0.06669830485896026,
+    "sampled_negative_neighbor_fraction_after": 0.00024144936224065007,
+    "unchanged_planes": true,
+    "method": "GT kNN minimum spanning forest, cost=1-abs(dot)+1e-6, sign propagation only; no RD optimization"
+  },
+  "point_count": 780699
+}

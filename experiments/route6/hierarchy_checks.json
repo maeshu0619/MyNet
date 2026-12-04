@@ -1,0 +1,295 @@
+{
+  "cases": [
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 1.75,
+      "N0_N1_N2": [
+        287231,
+        75439,
+        19084
+      ],
+      "Native_saved_counts": [
+        287231,
+        75439
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 10387.743810284677,
+      "GT_physical_bits": 17968
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 2.5,
+      "N0_N1_N2": [
+        145392,
+        37503,
+        9403
+      ],
+      "Native_saved_counts": [
+        145392,
+        37503
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 5671.2546240452975,
+      "GT_physical_bits": 10544
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 2.0,
+      "N0_N1_N2": [
+        222908,
+        58163,
+        14729
+      ],
+      "Native_saved_counts": [
+        222908,
+        58163
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 8299.683453108428,
+      "GT_physical_bits": 14352
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 1.0,
+      "N0_N1_N2": [
+        805874,
+        222897,
+        58202
+      ],
+      "Native_saved_counts": [
+        805874,
+        222897
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 27436.65309687773,
+      "GT_physical_bits": 42112
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 1.25,
+      "N0_N1_N2": [
+        538010,
+        145188,
+        37522
+      ],
+      "Native_saved_counts": [
+        538010,
+        145188
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 18982.37019394588,
+      "GT_physical_bits": 29848
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 3.0,
+      "N0_N1_N2": [
+        102153,
+        26146,
+        6503
+      ],
+      "Native_saved_counts": [
+        102153,
+        26146
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 3959.904706132183,
+      "GT_physical_bits": 8552
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 2.25,
+      "N0_N1_N2": [
+        177914,
+        46126,
+        11591
+      ],
+      "Native_saved_counts": [
+        177914,
+        46126
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 6677.449471123613,
+      "GT_physical_bits": 12104
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 4.0,
+      "N0_N1_N2": [
+        58232,
+        14723,
+        3599
+      ],
+      "Native_saved_counts": [
+        58232,
+        14723
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 2294.6270165555047,
+      "GT_physical_bits": 5872
+    },
+    {
+      "frame": "longdress_vox10_1056",
+      "voxel": 1.5,
+      "N0_N1_N2": [
+        383362,
+        102151,
+        26251
+      ],
+      "Native_saved_counts": [
+        383362,
+        102151
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 13988.716685058582,
+      "GT_physical_bits": 22856
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 1.75,
+      "N0_N1_N2": [
+        275213,
+        72417,
+        18463
+      ],
+      "Native_saved_counts": [
+        275213,
+        72417
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 9023.421498195074,
+      "GT_physical_bits": 16200
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 2.5,
+      "N0_N1_N2": [
+        139124,
+        35876,
+        9065
+      ],
+      "Native_saved_counts": [
+        139124,
+        35876
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 4635.362633077842,
+      "GT_physical_bits": 9632
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 2.0,
+      "N0_N1_N2": [
+        213443,
+        55730,
+        14079
+      ],
+      "Native_saved_counts": [
+        213443,
+        55730
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 6992.295714450187,
+      "GT_physical_bits": 13128
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 1.0,
+      "N0_N1_N2": [
+        774893,
+        213708,
+        55756
+      ],
+      "Native_saved_counts": [
+        774893,
+        213708
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 24625.994748533616,
+      "GT_physical_bits": 38024
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 1.25,
+      "N0_N1_N2": [
+        516212,
+        139109,
+        35938
+      ],
+      "Native_saved_counts": [
+        516212,
+        139109
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 16318.675174297861,
+      "GT_physical_bits": 26328
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 3.0,
+      "N0_N1_N2": [
+        97759,
+        24999,
+        6309
+      ],
+      "Native_saved_counts": [
+        97759,
+        24999
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 3444.4300057314395,
+      "GT_physical_bits": 8136
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 2.25,
+      "N0_N1_N2": [
+        170330,
+        44269,
+        11185
+      ],
+      "Native_saved_counts": [
+        170330,
+        44269
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 5532.714452305737,
+      "GT_physical_bits": 11240
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 4.0,
+      "N0_N1_N2": [
+        55794,
+        14123,
+        3543
+      ],
+      "Native_saved_counts": [
+        55794,
+        14123
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 2080.68068253507,
+      "GT_physical_bits": 5864
+    },
+    {
+      "frame": "loot_vox10_1005",
+      "voxel": 1.5,
+      "N0_N1_N2": [
+        367923,
+        97733,
+        25020
+      ],
+      "Native_saved_counts": [
+        367923,
+        97733
+      ],
+      "Native_X2_exact": true,
+      "finest_level_GT_integer_CDF_NLL": 11869.184184448644,
+      "GT_physical_bits": 20296
+    }
+  ],
+  "all18_checked": true,
+  "coordinate_rule": "Native downscale normalizes coordinates: X2=floor(X0/4), not4*floor(X0/4)",
+  "scope": "X2 sets from actual Native observations; N0/N1 from serialized actual counts; finest-level NLL is not total physical bits"
+}

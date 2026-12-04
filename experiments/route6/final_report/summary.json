@@ -1,0 +1,76 @@
+{
+  "means": {
+    "validation_initial": {
+      "d1_akima": 0.7159795121114447,
+      "d1_pchip": 0.64939144908548,
+      "d2_akima": 1.4380809168439606,
+      "d2_pchip": 1.4428955468123195
+    },
+    "validation_final": {
+      "d1_akima": 0.700522071094665,
+      "d1_pchip": 0.6309479781904297,
+      "d2_akima": 1.3976958541139655,
+      "d2_pchip": 1.408907302446551
+    },
+    "validation_reference_all": {
+      "d1_akima": 2.2804159380426587,
+      "d1_pchip": 2.207810217390326,
+      "d2_akima": 3.139919555562938,
+      "d2_pchip": 3.126660260410801
+    },
+    "test_final": {
+      "d1_akima": 0.7856430302926725,
+      "d1_pchip": 0.7667903291046807,
+      "d2_akima": 1.5472128718094091,
+      "d2_pchip": 1.5414641474109567
+    }
+  },
+  "training": {
+    "steps": 18,
+    "negative_Actual_steps": 11,
+    "mean_Actual_C": 3.3653638575398617,
+    "mean_step_seconds": 42.26478262577439,
+    "median_step_seconds": 33.21175190250506,
+    "role_clip_step_fraction": 1.0,
+    "mean_update_relative": 2.9599707985918425e-05
+  },
+  "acceptance": {
+    "D1_D2_BD_minus5": false,
+    "BD": {
+      "d1": 0.7856430302926725,
+      "d2": 1.5472128718094091
+    },
+    "checkpoint": "/home/maejima/MasterEx/myNet/experiments/route6/run04/step_000018.pth",
+    "all_nine_points_required": true
+  },
+  "selection": {
+    "checkpoint": "/home/maejima/MasterEx/myNet/experiments/route6/run04/step_000018.pth",
+    "initial": {
+      "d1": 0.7159795121114447,
+      "d2": 1.4380809168439606
+    },
+    "final": {
+      "d1": 0.700522071094665,
+      "d2": 1.3976958541139655
+    },
+    "selection": "Validation only; lower worst D1/D2 mean BD; no Test measurements used",
+    "performance_target_met_on_Validation": false
+  },
+  "source_protection": {
+    "train.py": true,
+    "test.py": true,
+    "test_BDrate.py": true,
+    "models/network.py": true,
+    "models/modules/voxel_edit_controller.py": true,
+    "models/utils/config/args.py": true,
+    "models/utils/config/training_route.py": true,
+    "models/utils/training/joint_voxel_policy.py": true,
+    "models/utils/training/train_runtime.py": true,
+    "utils/bdrate/runner.py": true
+  },
+  "additional_uniform_rate_change_required_for_BD_minus5": {
+    "d1": -5.740542855447883,
+    "d2": -6.44745698739605
+  },
+  "gap_interpretation": "diagnostic only; uniform rate multiplier at unchanged measured qualities, not achieved performance"
+}

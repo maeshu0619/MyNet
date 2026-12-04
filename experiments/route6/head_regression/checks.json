@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "module": "add_amount_head",
+      "forward_exact": true,
+      "gradient_exact": true,
+      "Adam_update_exact": true
+    },
+    {
+      "module": "drop_amount_head",
+      "forward_exact": true,
+      "gradient_exact": true,
+      "Adam_update_exact": true
+    },
+    {
+      "module": "add_head",
+      "forward_exact": true,
+      "gradient_exact": true,
+      "Adam_update_exact": true
+    },
+    {
+      "module": "drop_head",
+      "forward_exact": true,
+      "gradient_exact": true,
+      "Adam_update_exact": true
+    },
+    {
+      "module": "algorithmic_amount_selector_head",
+      "forward_exact": true,
+      "gradient_exact": true,
+      "Adam_update_exact": true
+    }
+  ],
+  "scope": "isolated original and copied heads, identical fixture tensor; not full end-to-end training equivalence",
+  "trainable": 29263,
+  "total": 625920,
+  "groups": {
+    "amount": 4850,
+    "route6_": 128,
+    "candidate": 584,
+    "head": 28551
+  }
+}

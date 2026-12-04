@@ -1,0 +1,16 @@
+{
+  "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+  "sha256": "949699d83b92fcaa4e9fe469a3a1c33ac6997ac393872cb95af7079660a3dae4",
+  "normals_sha256": "5516c5534710c4392fe6cd02aee82c35eed2ee5576c6c8a95129396da1fa6308",
+  "normals": {
+    "knn": 16,
+    "graph_edges": 12088110,
+    "components": 1,
+    "flipped_normals": 408276,
+    "sampled_negative_neighbor_fraction_before": 0.07039618015227771,
+    "sampled_negative_neighbor_fraction_after": 0.00041940895599432187,
+    "unchanged_planes": true,
+    "method": "GT kNN minimum spanning forest, cost=1-abs(dot)+1e-6, sign propagation only; no RD optimization"
+  },
+  "point_count": 805874
+}

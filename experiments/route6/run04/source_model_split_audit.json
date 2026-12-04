@@ -1,0 +1,7 @@
+{
+  "manifest": "/data/maejima/log/20261104/MyNetwork_train/SparsePCGC/174041_training_frames.json",
+  "manifest_sha256": "e3df09a99a730a0d83e53a1342ef0e3542caa65ae96aa97244f2ad9acb48a900",
+  "training_frames": 100,
+  "validation_overlap": [],
+  "test_overlap": []
+}

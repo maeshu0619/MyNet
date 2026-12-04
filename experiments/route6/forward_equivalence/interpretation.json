@@ -1,0 +1,6 @@
+{
+  "legacy_field_meaning": "load_model(legacy=True) selects original models.network.Network class for regression ONLY",
+  "legacy_route_argument": false,
+  "both_models_use": "learned42.pth autonomous fast_unordered, not standalone den6 and not --legacy_route True",
+  "scope": "saved regression flags must not be confused with CLI route naming"
+}

@@ -1,0 +1,14 @@
+[
+  "/data/maejima/log/mynet_tools/pc_error_v0.13.4_release",
+  "--fileA=experiments/route6/geometry_verification/irregular/metric/metric_gt.ply",
+  "--fileB=experiments/route6/geometry_verification/irregular/MINE.ply",
+  "--resolution=1023.0",
+  "--singlePass=0",
+  "--hausdorff=1",
+  "--color=0",
+  "--dropdups=2",
+  "--neighborsProc=1",
+  "--averageNormals=1",
+  "--nbThreads=1",
+  "--inputNorm=experiments/route6/geometry_verification/irregular/metric/metric_normals.ply"
+]

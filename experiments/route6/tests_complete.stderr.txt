@@ -1,0 +1,9 @@
+................................................................................................sss........................................................................................../home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+..............................................ss.................................................................................................................................................................................................................................................................................................................................................................................../home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+........................................................
+----------------------------------------------------------------------
+Ran 664 tests in 13.919s
+
+OK (skipped=5)

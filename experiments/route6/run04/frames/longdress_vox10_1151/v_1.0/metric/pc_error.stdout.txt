@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/frames/longdress_vox10_1151/v_1.0/metric/metric_gt.ply
+infile2:        /home/maejima/MasterEx/myNet/experiments/route6/run03/frames/longdress_vox10_1151/v_1.0/codec/decoded.ply
+normal1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/frames/longdress_vox10_1151/v_1.0/metric/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     1023
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 112 672 512
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 112 672 512
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 346 723 262
+Reading file 2 done.
+Imported intrinsic resoluiton: 1023
+Peak distance for PSNR: 1023
+Point cloud sizes for org version, dec version, and the scaling ratio: 863428, 863428, 1
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 0.318486
+   mse1,PSNR (p2point): 69.9378
+   mse1      (p2plane): 0.162593
+   mse1,PSNR (p2plane): 72.8577
+   h.       1(p2point): 11
+   h.,PSNR  1(p2point): 54.5548
+   h.       1(p2plane): 8.93343
+   h.,PSNR  1(p2plane): 55.4585
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 0.332054
+   mse2,PSNR (p2point): 69.7566
+   mse2      (p2plane): 0.201368
+   mse2,PSNR (p2plane): 71.9288
+   h.       2(p2point): 17
+   h.,PSNR  2(p2point): 52.6642
+   h.       2(p2plane): 16.2215
+   h.,PSNR  2(p2plane): 52.8678
+3. Final (symmetric).
+   mseF      (p2point): 0.332054
+   mseF,PSNR (p2point): 69.7566
+   mseF      (p2plane): 0.201368
+   mseF,PSNR (p2plane): 71.9288
+   h.        (p2point): 17
+   h.,PSNR   (p2point): 52.6642
+   h.        (p2plane): 16.2215
+   h.,PSNR   (p2plane): 52.8678
+Job done! 1.874 seconds elapsed (excluding the time to load the point clouds).

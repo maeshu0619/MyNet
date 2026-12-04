@@ -1,0 +1,2 @@
+longdress_vox10_1151 decoded equal True C -4.8214285714285765 edit penalty 0.0012474499804172676
+loot_vox10_1100 decoded equal True C -4.981084489281207 edit penalty 0.0014909255638429978

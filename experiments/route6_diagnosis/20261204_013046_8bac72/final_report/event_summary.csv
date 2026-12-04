@@ -1,0 +1,4 @@
+operation,events,immediate_invariant,inverse_legal,final_invariant,final_invariant_fraction
+Add,12156,0,12156,0,0.0
+Adjust,5361,2406,5361,3442,0.6420443947024809
+Prune,11236,0,11236,0,0.0

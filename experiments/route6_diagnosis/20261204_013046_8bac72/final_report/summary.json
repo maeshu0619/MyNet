@@ -1,0 +1,69 @@
+{
+  "Test_Akima": {
+    "NoEdit": {
+      "d1": 0.0,
+      "d2": 0.0
+    },
+    "Prune100": {
+      "d1": -0.9939189432933394,
+      "d2": -0.717295592536705
+    },
+    "Route6": {
+      "d1": 0.7856430302926725,
+      "d2": 1.5472128718094091
+    }
+  },
+  "Validation_Akima": {
+    "All42": {
+      "d1": 2.2804159380426587,
+      "d2": 3.139919555562938
+    },
+    "NoEdit": {
+      "d1": 0.0,
+      "d2": 0.0
+    },
+    "Prune100": {
+      "d1": -0.9640843462076903,
+      "d2": -0.7442976180139138
+    },
+    "Route6": {
+      "d1": 0.700522071094665,
+      "d2": 1.3976958541139657
+    }
+  },
+  "Oracle_joint_standard_Akima": {
+    "D1_standard": -1.0099655421513383,
+    "D2_standard": -0.7844443620810433
+  },
+  "hypotheses": [
+    {
+      "hypothesis": "A",
+      "judgement": "方式レベルで支持、内部候補poolの到達性は未証明",
+      "evidence": "固定Prune100が同条件Route6よりRD良好。Network単独が同一Prune集合を選べる確率/内部候補包含は未計測。"
+    },
+    {
+      "hypothesis": "B",
+      "judgement": "今回の有限4方式集合で強く支持",
+      "evidence": "各Val4^9全組合せで、各metric単独最良も約-1%。D1/D2-5%を満たす組合せなし。全合法Voxel編集の不可能性は証明していない。"
+    },
+    {
+      "hypothesis": "C",
+      "judgement": "旧Adjustでは支持、現在Route6の主因という証拠なし",
+      "evidence": "2実対照でstream/復号同一なのにCD変化。現Route6訓練18/Test36の完成Planは全てX2と実復号集合が変化。既存18更新で幾何項によるJ符号反転0。"
+    },
+    {
+      "hypothesis": "D",
+      "judgement": "有限候補内で支持",
+      "evidence": "Valの共同OracleはPrune主体だがv4は両frameで無編集、v2.5はframe/補間方式で選択が異なる。真の全行動最適性ではない。"
+    },
+    {
+      "hypothesis": "E",
+      "judgement": "Fine clipの強い拘束は確認、停滞の主因は未確定",
+      "evidence": "Fine Amount18/18clip、パラメータ更新は非ゼロ。異なるframe/条件/重みのnorm履歴だけで真の方策勾配分散やclipの因果効果とはしない。"
+    }
+  ],
+  "fresh_prune_encodes": 54,
+  "fresh_null_encodes": 2,
+  "new_training": false,
+  "next_one_design": "Native復号入力タプル(ordered X2,N0,N1)を単位とするSR品質付き局所RDOの実現可能性検証。新NN/長期訓練は行わない。"
+}

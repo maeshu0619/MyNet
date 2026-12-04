@@ -1,0 +1,44 @@
+{
+  "route": 6,
+  "voxels": [
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0,
+    2.25,
+    2.5,
+    3.0,
+    4.0
+  ],
+  "AE": 0,
+  "SR": 2,
+  "split": {
+    "train": [
+      "/data/maejima/data/ground/8i/longdress/longdress_vox10_1056.ply",
+      "/data/maejima/data/ground/8i/loot/loot_vox10_1005.ply"
+    ],
+    "validation": [
+      "/data/maejima/data/ground/8i/longdress/longdress_vox10_1151.ply",
+      "/data/maejima/data/ground/8i/loot/loot_vox10_1100.ply"
+    ],
+    "test": [
+      "/data/maejima/data/ground/8i/longdress/longdress_vox10_1296.ply",
+      "/data/maejima/data/ground/8i/loot/loot_vox10_1196.ply",
+      "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1546.ply",
+      "/data/maejima/data/ground/8i/soldier/soldier_vox10_0686.ply"
+    ]
+  },
+  "checkpoint": "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth",
+  "checkpoint_sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+  "seed": 42,
+  "geometry": "d1d2",
+  "geometry_weight": 0.5,
+  "model_device": "cpu",
+  "codec_device": "cpu",
+  "validation_selection": "min max(mean D1 BD, mean D2 BD), initial and trained checkpoints; Test never selects",
+  "training_objective": "Actual log-rate + training-GT local RD slope * decoded log-MSE ratio + edit geometry",
+  "new_Test_role": "predeclared held-out frames; not unknown sequences; prior exposure must be audited separately",
+  "official_CTC": false,
+  "normals": "Original GT Open3D KNN16 float32 + existing MST sign orientation"
+}

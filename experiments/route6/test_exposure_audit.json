@@ -1,0 +1,474 @@
+{
+  "scanned_small_text_records": 18868,
+  "hits": [
+    {
+      "path": "/data/maejima/log/independent_experiments/20261128_route1_d2_audit_pwbr9qw0/manifest.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261128_route1_d2_audit_pwbr9qw0/measurements.jsonl",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261128_route1_d2_audit_pwbr9qw0/summary.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/summary.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/05_MINE/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/02_Baseline/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/04_MINE/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/05_Baseline/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/02_MINE/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/03_Baseline/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/04_Baseline/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_scales_six_points_3pm_zgqf/03_MINE/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261031_autonomous_collapse_9x96rlck/final_context_s21/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261031_autonomous_collapse_9x96rlck/final_context_s22/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261031_autonomous_collapse_9x96rlck/shared_context_s22/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261031_autonomous_collapse_9x96rlck/shared_s21_late_phase/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261031_autonomous_collapse_9x96rlck/shared_context_s21/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261031_autonomous_collapse_9x96rlck/initial_context_s22_v2/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261102_learned_exploration_2hxw8h2m/before_mature_v2/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261102_learned_exploration_2hxw8h2m/after_mature/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261102_learned_exploration_2hxw8h2m/after_initial/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261102_learned_exploration_2hxw8h2m/after_mature_s21/post_validation.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261116_fixed_voxel_audit_f1kid4tp/native_trace.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261116_fixed_voxel_audit_f1kid4tp/native_trace.stdout.txt",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261116_fixed_voxel_audit_f1kid4tp/request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261116_fixed_voxel_audit_f1kid4tp/analysis/analysis.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261116_fixed_voxel_audit_f1kid4tp/analysis/summary.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_bdrate_training_gap_v1/gap_details.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_bdrate_training_gap_v1/summary.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_records.jsonl",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/manifest.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/bd_independent.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/pointwise.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/crossing_integral_contributions.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop.stdout.txt",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/recompute.stdout.txt",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/coordinate_audit.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/report.txt",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_detailed_audit.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/recalculation_summary.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_2_3/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_2_4/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_3/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_3/identity_route4/route4_provenance.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_1_1/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_0_5/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_0_1/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_0/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_0/identity_route4/route4_provenance.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_0_4/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_1_2/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_2_5/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_1_5/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_0_0/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_1_0/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_1_3/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_0_3/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_4/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_4/identity_route4/route4_provenance.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_1_4/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_5/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_5/identity_route4/route4_provenance.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_2_0/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_2/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_2/identity_route4/route4_provenance.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_1/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_3_1/identity_route4/route4_provenance.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_2_1/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_0_2/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261129_route4_rd_audit_k6nhmcut/noop_2_2/encode/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_ae_sr_voxel_ihk0vehb/MINE/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_fixed_ae_sr_voxel_ihk0vehb/Baseline/codec_request.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261120_conditional_joint_of3k3wwp/joint_seed1_episode/log/20261120/MyNetwork_train/SparsePCGC/050352.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261120_conditional_joint_of3k3wwp/joint_context_seed1_episode/log/20261120/MyNetwork_train/SparsePCGC/054713.txt",
+      "frames": [
+        "redandblack_vox10_1546"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_bdrate_training_gap_final/finite_measured_plan_oracle.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_bdrate_training_gap_final/gap_details.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/20261115_bdrate_training_gap_final/summary.json",
+      "frames": [
+        "soldier_vox10_0686"
+      ]
+    }
+  ],
+  "frames": [
+    "longdress_vox10_1296",
+    "loot_vox10_1196",
+    "redandblack_vox10_1546",
+    "soldier_vox10_0686"
+  ],
+  "scope": "local experiments and independent_experiments; skipped inference/cache/codec trees and records over4MiB; not proof of universal nonexposure"
+}

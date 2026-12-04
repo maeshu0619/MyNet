@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "experiments/route6_diagnosis/analyze.py", line 93, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route6_diagnosis/analyze.py", line 48, in main
+    bd.append(dict(split=split,cloud=source.stem,method=name,metric=metric,interpolation=interpolation,**value))
+TypeError: type object got multiple values for keyword argument 'method'

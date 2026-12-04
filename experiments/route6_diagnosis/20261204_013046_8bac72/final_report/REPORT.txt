@@ -1,0 +1,262 @@
+Route6 最終切り分け・固定方式比較監査（2026-12-04）
+==================================================
+結論
+同条件Prune100はRoute6より良いRDを示したが、既存4方式の理想選択でも-5%は確認できなかった。
+次の開発は一案だけ：Native復号入力タプル(ordered X2,N0,N1)を編集単位とした、SR品質付き局所RDOの実現可能性検証。
+現在の候補のselector追加や、学習率/幾何係数の調整、根拠のない長期訓練は優先しない。
+今回のコード追加は独立実験だけ。Route1～6/Native Codec/既存checkpoint/logは変更しない。
+
+1. 同一条件の比較
+Testは既存Route6と同じ1343/1292/1742/0828、v=1/1.25/1.5/1.75/2/2.25/2.5/3/4。
+今回は既に露出したTestの固定方式比較監査。新しい未知Testや汎化検証とは呼ばない。
+AE0/SR2、CPU8thread、同じNative重み、MPEG 0.13.4、peak1023、GT KNN16+MST法線。
+main+sideの物理総bits。AE0のSLNE0、既存wrapper584bit。両bpp分母はOriginal GT点数。
+Test Akima（4frame算術平均、全9点）:
+metric          d1        d2
+method                      
+NoEdit    0.000000  0.000000
+Prune100 -0.993919 -0.717296
+Route6    0.785643  1.547213
+Validation Akima（2frame、全9点）:
+metric          d1        d2
+method                      
+All42     2.280416  3.139920
+NoEdit    0.000000  0.000000
+Prune100 -0.964084 -0.744298
+Route6    0.700522  1.397696
+Akima/PCHIP別・frame別・積分範囲・警告・全RD点はExcel/CSV参照。
+別frameにおける過去のPrune約-1%を今回のTest数値に流用していない。
+Prune100は凍結42.pthの元Networkで全操作Planを生成し、元の優先順位/合法依存を保つcomposeでPruneのみ抽出。
+量を再配分したり、Add/Adjustを切って別Prune Whereを再推論したりする方式ではない。
+Validation18点の全操作出力は既存CPU対照の座標集合と完全一致。元クラスを使い、legacy_route=False。
+全54Prune測定後に元NNの全state Tensorが不変であることも確認した。新規訓練/optimizer更新なし。
+
+2. Nativeへ反映される構造
+AE0/SR2ではX0からpooling2回でX2=floor(X0/4)。保存countsはN0=|X0|,N1=|floor(X0/2)|。
+lossless streamはX2を表し、SRは実復号したordered X2と保存N1/N0から復元する。
+N2の増減が0でもX2セル交換なら集合は違う。N2だけで同値判定しない。
+また、X2不変でも単一Add/PruneはN0を変えるのでdecoder不可視と決めつけない。
+集合/保存点数が同じという論理同値候補と、実装上の座標順序を含む実復号の一致は区別する。
+全Planの構造・実復号集合監査:
+{
+  "groups": {
+    "test_Prune100": {
+      "plans": 36,
+      "X2_unchanged": 0,
+      "all_codec_representation_unchanged": 0,
+      "decoded_set_equal_GT": 0,
+      "SR_counts_only": 0,
+      "X0_toggles": 23722,
+      "toggles_in_retained_X2": 12239,
+      "fraction_in_retained_X2": 0.5159345754995363
+    },
+    "test_final": {
+      "plans": 36,
+      "X2_unchanged": 0,
+      "all_codec_representation_unchanged": 0,
+      "decoded_set_equal_GT": 0,
+      "SR_counts_only": 0,
+      "X0_toggles": 48104,
+      "toggles_in_retained_X2": 12707,
+      "fraction_in_retained_X2": 0.26415682687510394
+    },
+    "training_Route6": {
+      "plans": 18,
+      "X2_unchanged": 0,
+      "all_codec_representation_unchanged": 0,
+      "decoded_set_equal_GT": 0,
+      "SR_counts_only": 0,
+      "X0_toggles": 18710,
+      "toggles_in_retained_X2": 4825,
+      "fraction_in_retained_X2": 0.257883484767504
+    },
+    "validation_Prune100": {
+      "plans": 18,
+      "X2_unchanged": 0,
+      "all_codec_representation_unchanged": 0,
+      "decoded_set_equal_GT": 0,
+      "SR_counts_only": 0,
+      "X0_toggles": 11236,
+      "toggles_in_retained_X2": 5606,
+      "fraction_in_retained_X2": 0.4989320042719829
+    },
+    "validation_final": {
+      "plans": 18,
+      "X2_unchanged": 0,
+      "all_codec_representation_unchanged": 0,
+      "decoded_set_equal_GT": 0,
+      "SR_counts_only": 0,
+      "X0_toggles": 22899,
+      "toggles_in_retained_X2": 5819,
+      "fraction_in_retained_X2": 0.2541159002576532
+    },
+    "validation_initial": {
+      "plans": 18,
+      "X2_unchanged": 0,
+      "all_codec_representation_unchanged": 0,
+      "decoded_set_equal_GT": 0,
+      "SR_counts_only": 0,
+      "X0_toggles": 23392,
+      "toggles_in_retained_X2": 5606,
+      "fraction_in_retained_X2": 0.2396545827633379
+    },
+    "validation_reference_all": {
+      "plans": 18,
+      "X2_unchanged": 0,
+      "all_codec_representation_unchanged": 0,
+      "decoded_set_equal_GT": 0,
+      "SR_counts_only": 0,
+      "X0_toggles": 34114,
+      "toggles_in_retained_X2": 10965,
+      "fraction_in_retained_X2": 0.3214222899689277
+    }
+  },
+  "training_edit_geometry_sign_flips": 0,
+  "events": 28753,
+  "definition": "X2 SET, N0 and N1, fixed scale/origin/AE/SR; not merely delta_N2=0",
+  "caution": "X2-preserving Add/Prune changes N0; a single such operation is not decoder-invisible"
+}
+X0_togglesは最終集合対称差の実Voxel数。Adjustイベント数と混同しない。
+retained_X2内の編集もN0/N1へ影響しうるため、表の割合を「全て無駄」とは解釈しない。
+旧全操作のイベント監査（即時状態と、完成Planから1操作を戻す反実仮想を区別）:
+           events  immediate_invariant  inverse_legal  final_invariant  final_invariant_fraction
+operation                                                                                       
+Add         12156                    0          12156                0                  0.000000
+Adjust       5361                 2406           5361             3442                  0.642044
+Prune       11236                    0          11236                0                  0.000000
+反実仮想が合法な操作だけを分母にする。将来依存で逆操作できない場合はNone/未判定。
+旧Adjustには最終Plan内で同値のものが多いが、Route6は既にAdjustを無効化している。
+
+3. 復号不可視編集と幾何損失
+全操作Planから同値Adjust32個を取り消す対照をValidation2frameでActual測定した。
+座標は既存Planのものだけ。逆操作を合法Add/Pruneへ展開し、新しい位置の性能探索はしていない。
+X2/N0/N1を保つことだけで対照を選び、bits/PSNRで有利な対を選んでいない。
+               cloud  removed_Adjust  X2_N0_N1_unchanged  old_bits  new_bits  main_stream_identical  decoded_set_equal   old_CD   new_CD  old_D1  new_D1  old_D2  new_D2
+longdress_vox10_1151              32                True     42640     42640                   True               True 0.005371 0.005293 69.2887 69.2887 71.3403 71.3403
+     loot_vox10_1100              32                True     36168     36168                   True               True 0.006470 0.006382 69.4785 69.4785 71.4702 71.4702
+両方とも物理main/sideと復号点集合・D1/D2が同じなのに、Original GT対編集CDは変化した。
+したがって入力幾何損失の順位は最終復号品質の順位と一致しない場合がある。
+ただし既存Route6の訓練18Planは全てX2と実復号集合が変わり、入力幾何項を除いてもJ符号反転は0件。
+この対照だけから現在の停滞の主因をCと結論しない。構造同値群の存在と学習阻害の因果を分ける。
+最初の同X1 Add/Prune対抽出は既存訓練Plan内に候補がなく、Actual前に停止した。失敗ログを残した。
+以後は既存全操作のleave-one-out同値Adjustを使い、対照2件だけを実測した。未実行値を成果と数えない。
+
+4. 既存候補のRD可能性
+同条件ValidationでNoEdit/Prune100/Route6微調整後/凍結42全操作の4方式を比較。
+den6は別方式。過去監査でAE0/SR2実測22行はloot1000で、今回Val1151/1100とは異なる。
+同じframe/物理stream/Codec条件のden6保存曲線を確認できないため混ぜない。新den6探索は行わない。
+各候補のD1/D2 PSNRに対応するGT log10(bits)曲線をAkima/PCHIPで補間。
+支持範囲外はN/A、外挿/PSNR同値許容幅/追加丸めは使わない。
+同品質レート差[%]=100*(B_candidate/B_GT(q_candidate)-1)。D1/D2を別々に記録する。
+                     points  both_good  D1_matched_mean  D2_matched_mean
+method   voxel_size                                                     
+All42    1.00             2          1        -1.334545         0.640310
+         1.25             2          0         0.772087         2.267547
+         1.50             2          0         3.842303         3.405577
+         1.75             2          0         0.321601         2.059898
+         2.00             2          0         3.250872         5.094930
+         2.25             2          0         2.540917         2.412412
+         2.50             2          0         3.666455         3.504723
+         3.00             2          0         4.957415         4.698591
+         4.00             2          0              NaN              NaN
+Prune100 1.00             2          2        -2.178735        -1.376371
+         1.25             2          2        -1.193099        -0.690874
+         1.50             2          2        -0.822045        -0.753759
+         1.75             2          2        -1.414877        -0.914574
+         2.00             2          2        -1.578766        -1.408045
+         2.25             2          2        -0.902497        -1.054429
+         2.50             2          1        -0.314073        -0.287265
+         3.00             2          2        -0.675402        -0.684490
+         4.00             2          0              NaN              NaN
+Route6   1.00             2          1        -1.709330         0.092506
+         1.25             2          0         0.207599         1.545083
+         1.50             2          0         1.520585         1.373243
+         1.75             2          0        -0.407302         0.854265
+         2.00             2          0         0.469629         2.858019
+         2.25             2          1         0.817780         0.450156
+         2.50             2          1         1.154703         1.141089
+         3.00             2          0         1.823361         1.655984
+         4.00             2          0              NaN              NaN
+端点のN/Aを「悪化」や「無編集が最適」と決めつけない。以下の全9点曲線で別に確認する。
+
+5. 有限Oracleの全列挙
+4方式×9層、1frameにつき4^9=262144通り、2frameで524288通りを全列挙した。
+各曲線は各vから1つずつ必ず9点を使用。rate/D1/D2非単調なら組合せ全体をinvalidとし、点を消さない。
+今回の組合せは全て単調だった。全組合せのbest値はSciPy由来のbatch cubic積分で計算し、選定曲線を既存bd_rateで再照合。
+曲線ごとの標準共通範囲と、全候補に共通する事前算出固定範囲を両方記録した。Akima/PCHIP別に列挙。
+各frameでD1/D2の悪い方を最小にした曲線の標準Akima平均: D1 -1.009965542%, D2 -0.784444362%。
+metric単独を理想選択した場合も含む平均:
+                                D1_standard  D2_standard
+interpolation criterion                                 
+akima         D1_only_standard    -1.019628    -0.750542
+              D2_only_standard    -1.009966    -0.784444
+              joint_standard      -1.009966    -0.784444
+pchip         D1_only_standard    -1.001386    -0.761833
+              D2_only_standard    -1.001386    -0.761833
+              joint_standard      -1.001386    -0.761833
+metric単独最小のframe平均が-5%へ届かないため、この有限集合のどの組合せにも平均D1/D2同時-5%の根拠はない。
+これは計測した4方式の有限集合の結論。全候補poolの全部分集合/全合法Voxel編集/将来の学習結果の不可能性ではない。
+各frame最小maxを選んだ平均を、frame間tradeoffも含むdataset全体の厳密minimax最適値とは呼ばない。
+無編集を選んだvでも9点は残る。不利なRD点の削除ではなく、明示的な候補選択である。
+例えば共同最良はPrune主体だがv4は両frameで無編集。v2.5はframe/補間によりNoEdit/Prune/Route6が異なる。
+OracleはValidation上の診断値。学習済みNetwork単独の性能、実装したEncoder RDO、Testの成果として報告しない。
+Testにはこの選択規則を持ち込まず、既定Prune100の比較だけを行った。
+
+6. 仮説A～E
+hypothesis                      judgement                                                                             evidence
+         A      方式レベルで支持、内部候補poolの到達性は未証明                     固定Prune100が同条件Route6よりRD良好。Network単独が同一Prune集合を選べる確率/内部候補包含は未計測。
+         B                今回の有限4方式集合で強く支持             各Val4^9全組合せで、各metric単独最良も約-1%。D1/D2-5%を満たす組合せなし。全合法Voxel編集の不可能性は証明していない。
+         C 旧Adjustでは支持、現在Route6の主因という証拠なし 2実対照でstream/復号同一なのにCD変化。現Route6訓練18/Test36の完成Planは全てX2と実復号集合が変化。既存18更新で幾何項によるJ符号反転0。
+         D                       有限候補内で支持             Valの共同OracleはPrune主体だがv4は両frameで無編集、v2.5はframe/補間方式で選択が異なる。真の全行動最適性ではない。
+         E    Fine clipの強い拘束は確認、停滞の主因は未確定    Fine Amount18/18clip、パラメータ更新は非ゼロ。異なるframe/条件/重みのnorm履歴だけで真の方策勾配分散やclipの因果効果とはしない。
+旧18更新の役割別勾配再集計:
+                    raw_L2_mean  after_L2_mean  clipped_fraction
+role                                                            
+actor_proposal         5.484229       0.618359          0.555556
+amount_coarse         21.252029       0.914543          0.777778
+amount_fine         1397.091887       1.000000          1.000000
+condition_amount       1.444756       0.542579          0.444444
+condition_features     0.001345       0.001345          0.000000
+condition_where        4.243523       0.534978          0.444444
+gate                   0.143946       0.100681          0.055556
+where                  2.713709       0.612470          0.611111
+Fineは18/18 clipだが、元の報告どおり39Tensorが更新し、固定重み/bufferは不変だった。
+ここでのstep間norm分布はframe/条件/重みが異なる。固定条件で反復した方策勾配分散の実測ではない。
+clip無しの対照訓練は実施していないため、clipを原因と断定したり、上限を上げれば改善すると主張しない。
+
+7. 次に実装する変更は一案
+「Native復号入力タプル(ordered X2,N0,N1)の同値類を編集単位にするSR品質付き局所RDO」。
+現在の4候補のselectorを高度化してもOracle上限の差は小さく、-5%狙いの優先順位は低い。
+既存Rate改善Planを出発点に、隣接少数X2のoccupancy交換/追加削除と、実現可能なN0/N1を一体で提案する。
+同じNative復号入力へ写るX0微小配置は一つの同値類として扱い、無意味なWhereの違いで探索を増やさない。
+各タプルを合法X0 Add/Pruneへ実現し、実X0編集数を課金。保存点数を架空に書換える方式ではない。
+良否はNative再計算の総bitsとOriginal GT対SR復号D1/D2の両方で判定する。Node数/固定GT CDFをgainとしない。
+同一ordered X2/同一モデル/同一top-kの検証済み条件だけSR直接評価を再利用し、変化したX2で必要なActualを省略しない。
+これはRoute5で既に失敗した「X2 BundleをNNで選ぶ」方式の再提案ではない。Decoder入力同値類の縮約と、実SR品質での選別が変更点。
+N0だけ±16/64やGT countsへ戻す補正は過去Route5で回復が小さかったため、それだけを新案として繰り返さない。
+最初は訓練/Validationの少数タプルでRD改善余地を確認する。改善がなければ新Network/長期訓練へ進まない。
+現在の結果はこの新単位で-5%を達成できる証明でもない。検証すべき次の一点として絞った。
+今回のコードはその新RDO/新Networkを実装せず、比較監査・切り分けだけで終了する。
+
+8. 再現・費用・保護
+新規ActualはPrune 54件 + 同値対照 2件。GTは既存同条件を再利用。
+NNは凍結一個、Nativeはresident worker。共有GPUが使用中のためCPU8threadで計測し、既存processは停止しない。
+新規単体検査8件（整数構造/同値/文脈依存/積分/既知Oracle/外挿拒否）の合格と、実18点Forward再現を確認した。
+Source/Codec/重み/旧report/logの保護hashと旧成果物listingを開始時に記録。最終保護結果はprotection.json参照。
+新規追加: experiments/route6_diagnosis/配下だけ。既存Routeやargsを編集しない。
+再現:
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 /home/maejima/miniconda3/envs/myOA/bin/python -B experiments/route6_diagnosis/run.py --output /data/maejima/log/independent_experiments/NEW_DIRECTORY
+python -B experiments/route6_diagnosis/audit_saved.py --actual /ACTUAL_ROOT --output /NEW_STRUCTURE_ROOT
+python -B experiments/route6_diagnosis/analyze.py --actual /ACTUAL_ROOT --output /NEW_ANALYSIS_ROOT
+python -B experiments/route6_diagnosis/null_control.py --actual /ACTUAL_ROOT --output /NEW_NULL_ROOT
+今回の保存場所: /data/maejima/log/independent_experiments/route6_diagnosis_20261204_013046_8bac72
+保護記録とstdout/stderr: experiments/route6_diagnosis/20261204_013046_8bac72/
+引用コード（現行ファイルを読み取り）:
+                                       file                                function  line
+../compress/octree/SparsePCGC/test/coder.py               LossyCoderDense.downscale   354
+../compress/octree/SparsePCGC/test/coder.py                 LossyCoderDense.upscale   373
+             utils/bdrate/learned_worker.py sparsepcgc: side保存/decoded X2からのupscale   138
+                  models/route6/learning.py              objective / Learner.update    10
+     experiments/route4_frozen_rd/common.py                                 compose    25
+     experiments/route6_diagnosis/oracle.py                        enumerate_oracle    35
+experiments/route6_diagnosis/audit_saved.py                                  events    18

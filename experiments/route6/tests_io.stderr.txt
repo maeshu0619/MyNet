@@ -1,0 +1,15 @@
+..E..........
+======================================================================
+ERROR: test_evaluation_export_preserves_numeric_bd_and_inference_rows (tests.test_route6.Route6Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/tests/test_route6.py", line 146, in test_evaluation_export_preserves_numeric_bd_and_inference_rows
+    run.export();book=load_workbook(root/'results.xlsx',read_only=True,data_only=True)
+  File "/home/maejima/MasterEx/myNet/models/route6/runtime.py", line 258, in export
+    for method,val in case['BD'][m].items():summaries.append(dict(stage=name,cloud=Path(case['source']).stem,metric=m,interpolation=method,**val))
+KeyError: 'd2'
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.447s
+
+FAILED (errors=1)

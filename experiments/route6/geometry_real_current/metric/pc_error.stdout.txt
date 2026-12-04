@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        experiments/route6/geometry_real_current/metric/metric_gt.ply
+infile2:        experiments/route6/run03/validation_initial/longdress_vox10_1151/1.0/MINE_physical.ply
+normal1:        experiments/route6/geometry_real_current/metric/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     1023
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 112 672 512
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 112 672 512
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 380 695 211
+Reading file 2 done.
+Imported intrinsic resoluiton: 1023
+Peak distance for PSNR: 1023
+Point cloud sizes for org version, dec version, and the scaling ratio: 863428, 863620, 1.00022
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 0.00203954
+   mse1,PSNR (p2point): 91.8734
+   mse1      (p2plane): 0.000588801
+   mse1,PSNR (p2plane): 97.269
+   h.       1(p2point): 3
+   h.,PSNR  1(p2point): 60.1975
+   h.       1(p2plane): 0.99984
+   h.,PSNR  1(p2plane): 64.9694
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 0.00248489
+   mse2,PSNR (p2point): 91.0157
+   mse2      (p2plane): 0.00182532
+   mse2,PSNR (p2plane): 92.3553
+   h.       2(p2point): 3
+   h.,PSNR  2(p2point): 60.1975
+   h.       2(p2plane): 2.84039
+   h.,PSNR  2(p2plane): 60.435
+3. Final (symmetric).
+   mseF      (p2point): 0.00248489
+   mseF,PSNR (p2point): 91.0157
+   mseF      (p2plane): 0.00182532
+   mseF,PSNR (p2plane): 92.3553
+   h.        (p2point): 3
+   h.,PSNR   (p2point): 60.1975
+   h.        (p2plane): 2.84039
+   h.,PSNR   (p2plane): 60.435
+Job done! 1.823 seconds elapsed (excluding the time to load the point clouds).

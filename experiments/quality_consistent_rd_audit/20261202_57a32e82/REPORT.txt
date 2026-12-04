@@ -1,0 +1,139 @@
+品質整合型・可変量子化前処理：既存Actual結果の最終監査・独立再計算
+2026-12-02 JST / HEAD b2cfac13969f9f8c96bce3fc3bc575996f6af672
+
+結論
+既存の固定方式を同じ4点群・9点で比較した範囲では、42.pth Prune100%が最良：D1 -0.9830406032%、D2 -0.7710734017%。
+既存の品質参照Encoder RDOは6点でD1 -1.0058898856%、D2 -0.6709949678%。9点RDOの最終評価ではない。
+圧縮損失-10%・D1/D2 BD-rate -5%はいずれも未達。den6全操作を再び強く適用するだけで解決する根拠はない。
+
+0. 今回の実施範囲
+依頼冒頭の「コード編集を行わない」を優先した。新しいrunner、Network、設定、重み、選択規則の実装変更は行っていない。
+新規訓練0、Actual encode0、decode0、PSNR測定0。既存Actual streamとMPEG結果を再利用し、独立したBD再計算・物理bits監査・新規Excel/図/報告のみ保存した。
+保存済みのTestを今回もう一度未知Testとして使用したとは報告しない。新規未使用Validation/Testへの適用は未実施。
+依頼後半の独立実装・新規9点RDO Testまで完了したものではない。変更禁止下で実施できた範囲と残件を以下で分ける。
+
+1. den6、Route1、42.pthは同一ではない
+1.1 den6はSparsePCGC/ana_den6.pyの候補pool・事前調査heuristic・操作順・割合に基づく解析/編集系。myNetの学習済み42.pthそのものではない。
+根拠：../compress/octree/SparsePCGC/ana_den6.py:_operation_priority:965、_build_mixed_plan:1114、_prepare_operation_pools:1168。
+再現toolはtools/ana_den6_reproduce.py:REFERENCE_PROFILES:30、main:363、pool生成:502、優先順:514、Plan合成:528、座標反映:559。
+8i/m8参照は総操作率0.25%、Add/Prune/Adjust構成0.40/0.40/0.20。これは学習済み42.pthが必ず実行する割合ではない。
+既存den6_8i/state/run_rows.jsonは50行：47 evaluated、3 not_run。AE0/SR2の実測22行はいずれもloot1000。
+この22行の最良は37504→36136 legacy decoder_complete_bits、C=-3.6476109215%、総操作率0.2500823%、D1/D2低下0.2809/0.3019 dB。
+これは全8iの最良や現行MYSP0001の9点BDではない。旧値はNative coder.testのfile_size由来で、現行physical wrapper定義と無条件に混ぜない。
+1.2 --legacy_route Trueは移行前den6固定priorの再現用。現行Route1の別名ではない。args.py:3658,8216-8225とvoxel_candidate_guidance.py:1037-1078。
+legacy=Falseではautonomous searchが有効になり、fast_unordered reservoir・独立Amount探索に分岐する。legacy=Trueではexact teacher経路を利用する。
+したがって「Route1」「den6」「全操作42.pth」「Prune-only」の名称だけで同一方式と扱わず、保存済みrequest・実行Plan・checkpoint SHAで識別する。
+対象モデル：/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth
+checkpoint SHA256：4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667
+Route4はこの固定Route1モデルを量子化後の格子へ適用するadapter。新たに学習した可変量子化Networkではない。
+根拠：utils/bdrate/grid_route.py:network_output:84。各条件の実行Planをcapture_worker.pyで観測し、100%再合成が元のRoute4出力と一致した既存検査を再利用した。
+
+2. Route1〜5と実験の整理
+ExcelのRoute overviewに方式・評価条件・検証限界を整理した。異なるframe/条件/法線/学習更新数の数値を直接の優劣表に混ぜない。
+Route2の24更新/longdress1201/6 AE-SR点はD1 +3.837006%、D2 +3.358222%。reports/20261120_conditional_joint_learning.md:352。
+Route3の60更新はrate_aux/ matched_rdのValidation D1/D2平均BDが+3.799504/+4.350660%。単一frame短期検証で、最終4系列評価ではない。reports/20261128_route3_actual_repair.txt。
+Route5 Phase2.6の有限Oracle最良C=-0.611372%は学習済みPolicyの性能ではなく、実復号D1/D2は悪化した。
+Route5 X2は128更新平均C +2.6378%、負Rate2/128。Bundleはclip改善後も平均C正。Spatialも有限比較で負Rate0。Keepを有効な圧縮改善と扱わない。
+現在のRoute5はAE0/SR2/voxel1の整数格子に固定。階層X0〜X4を持つことは可変Voxel Size条件の学習を意味しない。
+根拠：models/utils/config/training_route.py:configure_hierarchical_route:39-46、models/utils/training/route5_phase1.py:99-101。
+Route5の最終報告はexperiments/route5_phase26/REPORT.txt、route5_x2/final_report、route5_bundles/final_report、route5_spatial/final_report。
+
+3. 既存可変量子化前処理の構成と座標監査
+Original GT X -- Q=unique_first(rint((X-o)/v)) --> 固定42.pth --> 整数Add/Prune/Adjust Plan --> 合法合成
+  --> SparsePCGC AE0/SR2, codec入力voxel1 --> main+side --> 独立Native復号 --> Xhat=v*(Qhat+serialized_grid_origin)
+  --> Original GT基準MPEG D1/D2 --> Encoder側候補選択（既存RDOのみ）
+原点0ではutils/bdrate/grid_route.py:quantize_original:34、codec_grid:49、network_output:84。位相原点はexperiments/route4_frozen_rd/common.py:grid:6。
+QはNumPyのtie-to-even丸め、重複除去はfirst-seen順。v=1で恒等なら元PLY byteをsymlink保持する。座標集合が同じでもPLY hashで候補が変わる可能性があるため、順序/容器を無断で変えない。
+Codecの入力格子はvoxel1として渡すため、物理出力をint32切捨てして再量子化しない。X1=floor(X0/2)、X2=floor(X0/4)は同じ整数X0基準。
+物理scaleはMYSP0001のfloat64、原点3float64=192bits。AE0/SR2ではwrapper全体584bits（保存N0/N1等を含む）を両方式に課金。
+選択したcheckpoint/強度/候補番号は復号に不要。編集後occupancyそのものがbitstreamに入る。追加index0bitsはwrapper無課金を意味しない。
+根拠：experiments/route4_frozen_rd/codec_worker.py:75-100、experiments/sparsepcgc_grid_phase_actual.py:decode_saved:31-50。
+今回は276保存レコードについてstreamファイルの現在サイズから総bitsを再集計し、serialized vも照合。全件一致。Physical streamsシートに実ファイルhashとN0/N1を保存。
+既存standalone_decoder*/checks.jsonはGT・Network・Planなしの独立復号集合一致を確認している。今回新たにGPU復号したという意味ではない。
+
+4. SR復号品質と編集幾何の不一致
+AE0/SR2の直接SR評価は、Nativeと同じordered X2・N0/N1・SR重みを渡す条件で検証済み。単なるcanonical X2順からの一般的一致は保証していない。
+保存済みNative復号X2順を再利用した限定候補で座標一致。Rate編集でX2/順序が変わる任意Planに、entropy decodeなしで無条件に転用できるという検証ではない。
+根拠：experiments/route5_spatial/sr_worker.py:worker、sr_diagnosis.py、およびfinal_report/REPORT.txt。
+保存済み比較ではNative full decode8.31/9.51sに対し直接SR2.19/3.64s。GPU条件・当時の測定値であり、今回の全RDO所要時間ではない。
+同じordered X2とN0/N1ならSR入力が同じになるため、X0の細部Where変更だけでは復号結果が変わらない場合がある。X2/保存点数が変わる操作はtop-k復元も変える。
+Route5のRate改善PlanではN0復元補正でbits38640を維持しD1 +0.0103/D2 +0.0125dB回復したが、CDは増えた。全域BDの改善実証ではなく、den6への転用も未検証。
+毎StepのActual Rate+編集CDはSR復号品質そのものの教師ではない。周期的な品質監視だけではこの目的の差は解消しない。
+
+5. 品質一致Voxel Size実験の再利用（再実行なし）
+2 Validation frame × GT nominal1.5/2/3 × MINE0.9/0.95/1.0倍。GTにも同じ候補集合を許した対称包絡線を使用。
+両D1/D2目標を満たす最小MINE bitsは、longdressで+3.470/+3.816/+13.137%、lootで+4.794/+6.115/+13.829%。
+これは有限の品質目標・測定候補に対する診断であり、全域BDではない。未測定GT候補を追加してGTの最小bitsを下げても、この正の差が改善へ逆転することはない。
+1.95追加：longdressはGT2の15304bitsに対してMINE15200bits(-0.6796%)、D1+0.4334dBだがD2-0.2085dB。
+  同品質比較はD1 -1.8712%、D2 +1.2397%。D1回復だけを成功と扱えない。
+lootはGT2の12952bitsに対してMINE13256bits(+2.3471%)。両品質目標を満たすが、同品質D2差+0.1830%。
+  同条件GT1.95は13720bitsなのでC=-3.3819%。比較するGT条件を変えると意味が変わる例である。
+全件はExcelのQuality targets / Voxel 1p95。保存元：20261130_quality_match_lhp3aqbo。
+
+6. Validationと既存Encoder RDOの監査
+旧Validation：longdress1151/loot1100。9点Prune100%の平均BDはD1 -0.950939%、D2 -0.734847%。
+5 checkpoint (25/42/100/136/177)とPrune位置変更を比較した保存実験では、42が基準となり、両指標を同時に上回る新しい位置規則は得られなかった。
+geometry_drop25はD1 -0.945562/D2 -0.772567でD2のみ改善。parent2_replace25は-0.775732/-0.659526。無条件採用しない。
+全操作からAdd.right/Adjustを除いた方式は9点Val D1 -0.134841/D2 +0.328111%。局所改善が全域両指標改善にならなかった。
+既存RDO：候補は無編集、42全操作100/50%、25 Prune100%、原点000/101。v=2では1.75/2/2.25も許す。
+候補集合・手順はValidation後に固定された。Baselineにも同じ量子化/原点候補を許し、無編集もMINE候補に入る。
+通常quality-target選択は両PSNR>=GT target-0.25dBの中で最小bits。0.25dBはEncoderの品質要求であり、BD計算のPSNR同値許容ではない。
+既存matched-RD選択はmean_m[log10(B)-PCHIP_GT,m(q_m)]を最小化し、範囲外を不適合とする。
+根拠：experiments/route4_frozen_rd/stages.py:test:245-295、rd_pool_oracle.py:cost:22、main:34。
+選択点24/24は今回の再計算では両D1/D2の同品質レート差が負だった。ただし平均コストの規則自体には、未知候補でも両指標を個別に非悪化にする保証はない。
+通常点はMINE候補8/GT候補2、v2はMINE候補24/GT候補6。単一Network推論ではなく複数Actualを使うEncoder処理である。
+既存RDOのnominalは6点のみ。9点密測は固定全操作/Prune方式に対するもの。9点RDOが既に完成しているとは扱わない。
+
+7. 保存済みTestの独立再計算（新Testではない）
+Test：longdress1298 / loot1198 / redandblack1548 / soldier0688。同じ既知4系列の当時のheld-out frame。
+9 voxel：1/1.25/1.5/1.75/2/2.25/2.5/3/4。AE0/SR2、original GT point countでbpp正規化。
+方式                            点数   D1 Akima       D2 Akima       D1 PCHIP      D2 PCHIP
+全操作42.pth                    9      +2.153758      +3.038717      +2.088177     +3.031892
+Prune50%                        9      -0.934358      -0.717412      -0.949426     -0.714563
+Prune100%                       9      -0.983041      -0.771073      -0.998925     -0.768859
+既存matched-RD Encoder探索      6      -1.005890      -0.670995      -1.012564     -0.666026
+6点と9点は同じ補間精度ではないため、上のRDOをPrune100%より優れた9点方式とは判断しない。
+原点101の固定方式はD1が4曲線とも非単調で無効。無効点を消した都合のよい平均は作らない。
+BD=100*(10^mean_integral(log10 R_MINE-log10 R_GT)-1)、共通PSNR範囲のみ、Akima/PCHIP、外挿なし。
+全方式44曲線/176 BDレコードを再計算。区分点で分割した独立quad積分との最大差 1.5365486660812167e-13 percentage points。保存済みBDとの差0。
+各積分区間・非単調・曲線交差警告をBD per cloudシートに保存。D1/D2を混ぜて1個のBDにはしない。
+PSNRはMPEG出力の元精度を使用し、追加の丸め・許容一致・不利なRD点除外なし。GT法線はKNN16+MST符号統一、peak1023、dropdups2。公式CTC法線ではない。
+
+8. なぜ同条件-5%がBDへ移らないか
+longdress1298/v1：全操作42080bits、C=-4.4505%、D1 -0.4566dB/D2 -0.5566dB。
+  同品質差はD1 -0.3484%、D2 +1.7800%。D2では品質低下が符号量削減を相殺する。
+同frame/v2：全操作14608bits、C=-2.7171%、D1 -0.1300dB/D2 -0.6245dB。
+  同品質差はD1 +1.0039%、D2 +6.8589%。小さい編集CDだけではSR品質を保証しない。
+Prune100%/v2は14824bits、C=-1.2786%、D1 -0.0006/D2 -0.0645dB、同品質D1 -1.2682%/D2 -0.4332%。
+この例では大きい同条件C削減を一部失っても、復号品質の保持によりRDは改善した。
+ExcelのCDはOriginal GT対物理編集点群で、v>1では量子化歪みも含む。same-condition Baselineとの差CDを別列とした。単なる編集点だけの局所CDと混同しない。
+
+9. 目標への不足量と採否
+既存固定9点の最良Prune100%から、同じPSNRを維持して全MINE bitsを一様に下げる仮定なら、BD-5%にさらにD1 4.056840%、D2 4.261788%の削減が必要。
+式：k=0.95/(1+BD_current/100)。これは必要な改善の診断で、実装済みの効果でも一般的下限でもない。
+先行論文arXiv版Table Iの8i4系列平均はD1 -2.135%、D2 -2.4975%。現在値との差は約1.152/1.726 percentage points。
+実験フレーム・法線・Codec設定・wrapperの条件が揃っていないため、先行研究超えとは主張できない。
+MaらTIP2026 DOI:10.1109/TIP.2026.3655187の公開要旨はglobal scaling、pruning、point editingを確認できる。
+arXiv:2508.01633v1 III-Bでは量子化stepでscale後に占有編集、IV-AではSparsePCGC用共同最適化を記載している。
+固定42.pthをscale済み点群へ適用することだけで、論文の学習済み可変量子化対応と同じ性能になるとは言えない。
+公開arXiv版と出版版の完全同一性は未確認。G-PCCの38.84%をSparsePCGC目標へ転用しない。
+出典：https://arxiv.org/html/2508.01633v1#S3.SS2 / https://arxiv.org/html/2508.01633v1#S4.SS1 / https://doi.org/10.1109/TIP.2026.3655187
+
+今回の採否：既存固定方式の実測結果としてPrune100%を基準に残す。新しい量子化Networkの訓練、新方式の性能採用、新Testの成功は宣言しない。
+追加実装する場合の最小差分（今回は未実装）：9点すべてに既存RDO候補を用意し、各D1/D2の同品質rate差を個別記録する。
+  D1/D2双方非悪化の適格集合から固定規則で選ぶ。無編集fallback、Baseline同条件候補、範囲外拒否、Native metadata全課金を維持する。
+  既存平均選択との差をValidationだけで確認後、未使用frameを登録してTestを1回実施する。既存Testでの再調整は避ける。
+  これも有限候補でのEncoder探索であり、Networkが追加学習した性能ではない。SR補正はden6への有効性が未実証なので既定候補へ追加しない。
+
+10. 実行コスト・成果物・再現
+今回の再計算はCPU上の保存データ解析のみ。追加GPU使用/実符号化/訓練なし。RDOの追加Actual時間を0と報告する意味ではない。
+既存主Test全体は132推論/288 fresh encode/360 metric、4159.84s。RDOだけの独立cold wall-timeは分離されていないため捏造しない。
+RDO choicesシートの保存codec秒の合計はcacheの0や共有測定を含み、Network推論・MPEG・起動を含むcold RDO総時間ではない。
+既存584bit wrapper以外の新規side情報は追加していない。送信不要な選択indexを仮に課金して良く見せたり省略したりしていない。
+成果物：results.xlsx、各シートCSV、d1_RD_9points.png、d2_RD_9points.png、audit_status.json、source_locations.json。
+既存計算の再現runner（今回は再実行なし、同じframeの再現であり新独立Testではない。既知の失敗探索も含み数時間かかり得る）：
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 /home/maejima/miniconda3/envs/myOA/bin/python -B experiments/route4_frozen_rd/reproduce.py --output /home/maejima/MasterEx/myNet/experiments/quality_consistent_rd_audit/20261202_57a32e82/reproduce_new_run --protocol-source /data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2
+このrunnerは固定方式9点とRDO6点を再現する。今回要件の新9点RDOを実装するコマンドではない。
+保護：解析前後で対象source14件+42.pth、読込archiveのSHA不変。旧凍結実験source13件も全て現在hash一致。既存資料/log/codec/checkpointを書き換えていない。
+通常訓練の新たなforward/backward回帰実行は行っていない。コードを変更していないことと、新たに訓練数値の一致を測ったことは区別する。
+最終到達状況：C-10%未達、D1/D2 BD-5%未達、新9点RDO未実装、新独立Test未実施。既存最良の正確な再確認を完了した。

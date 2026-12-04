@@ -1,0 +1,10 @@
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/autocast_mode.py:162: UserWarning: User provided device_type of 'cuda', but CUDA is not available. Disabling
+  warnings.warn('User provided device_type of \'cuda\', but CUDA is not available. Disabling')
+Traceback (most recent call last):
+  File "experiments/route6/adjust_comparison.py", line 64, in <module>
+    if __name__=='__main__':main()
+  File "experiments/route6/adjust_comparison.py", line 58, in main
+    rows.append(row);save_json(out/'progress.json',rows);print(row,flush=True)
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 75, in save_json
+    with open(path, "x", encoding="utf-8") as handle:
+FileExistsError: [Errno 17] File exists: '/home/maejima/MasterEx/myNet/experiments/route6/adjust_actual/progress.json'

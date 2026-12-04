@@ -1,0 +1,15 @@
+{
+  "head": "b2cfac13969f9f8c96bce3fc3bc575996f6af672",
+  "source_sha256": {
+    "train.py": "b00d1d44dc4a9f93cced57f6a470b724353626ae9e3db87a516d915d1f5a6b6b",
+    "test.py": "cb41f11f182607cd73d96b354e52dbaf2e259ef2e322776730c4b2359f69ea66",
+    "test_BDrate.py": "71e3cc9a4b5427769cdba7b2843efced98cca9e7d337c5cb61b9cca78266ba61",
+    "models/network.py": "d7a720ef987f71b980852c327aacdaf2eba65125480888f152d63cac17cba8a8",
+    "models/modules/voxel_edit_controller.py": "69e0580f21033858eb44c144c19e452eff08826c397c12b03a6d0f6b59871b8d",
+    "models/utils/config/args.py": "c76729b1d23b17a6305221cc167ecee8d536f2e327472d435e503857b04f7490",
+    "models/utils/config/training_route.py": "895418211002582eccfae777d4703950f131c48bd09d38e5a0c70205e1aca468",
+    "models/utils/training/joint_voxel_policy.py": "d236095b860f4e43745f6630e3f3bdf4b88767d2b1fec8c7106ada8a97b0f28c",
+    "models/utils/training/train_runtime.py": "f051e25077679259408af82ccf53d9e0da5b70b82b22bd2336146306dfb5175c",
+    "utils/bdrate/runner.py": "83a9d96a63103d67dcd26e0072d2e2bc0877a15023cb34a78d8404e32ff06e9f"
+  }
+}

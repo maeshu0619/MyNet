@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/encoder_multiple.py", line 384, in _load_runtime
+    from models.model import PCCModel
+ModuleNotFoundError: No module named 'models.model'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/runpy.py", line 194, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/maejima/miniconda3/envs/sparsepcgc/lib/python3.8/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/home/maejima/MasterEx/myNet/models/route6/codec.py", line 129, in <module>
+    if __name__ == '__main__': worker(sys.argv[1])
+  File "/home/maejima/MasterEx/myNet/models/route6/codec.py", line 77, in worker
+    encoder = module.SparsePCGCEncoder(SimpleNamespace(device=settings['codec_device'], mode='dense_lossy',
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/encoder_multiple.py", line 407, in __init__
+    ) = _load_runtime()
+  File "/home/maejima/MasterEx/compress/octree/SparsePCGC/encoder_multiple.py", line 388, in _load_runtime
+    raise RuntimeError(
+RuntimeError: SparsePCGC runtime dependencies are not available. Activate the SparsePCGC environment with PyTorch and MinkowskiEngine installed.

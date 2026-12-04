@@ -1,0 +1,14 @@
+test_actual_quality_gradient_and_resume (tests.test_route6.Route6Tests) ... ok
+test_entry (tests.test_route6.Route6Tests) ... ok
+test_incremental_d1_includes_unedited_neighbours (tests.test_route6.Route6Tests) ... ok
+test_no_adjust_draw_or_gradient (tests.test_route6.Route6Tests) ... ok
+test_nonmonotonic_training_rd_rejected (tests.test_route6.Route6Tests) ... ok
+test_normal_transfer_zero_and_plane_error (tests.test_route6.Route6Tests) ... ok
+test_original_route_aliases_unchanged (tests.test_route6.Route6Tests) ... ok
+test_prefix_probability_exact_and_unused_suffix (tests.test_route6.Route6Tests) ... ok
+test_quality_worsening_can_cancel_bits_gain (tests.test_route6.Route6Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.039s
+
+OK

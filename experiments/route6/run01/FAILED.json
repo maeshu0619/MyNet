@@ -1,0 +1,5 @@
+{
+  "type": "RuntimeError",
+  "message": "Traceback (most recent call last):\n  File \"/home/maejima/MasterEx/myNet/utils/bdrate/io.py\", line 23, in read_vertices\n    from plyfile import PlyData\nModuleNotFoundError: No module named 'plyfile'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/maejima/MasterEx/myNet/models/route6/codec.py\", line 106, in worker\n    coords = read_vertices(request['source'])[0]\n  File \"/home/maejima/MasterEx/myNet/utils/bdrate/io.py\", line 28, in read_vertices\n    vertices = _ply_module().read_ply(str(path))\n  File \"/home/maejima/MasterEx/myNet/models/utils/io/utils_ply.py\", line 135, in read_ply\n    raise ValueError(\"The file is not binary\")\nValueError: The file is not binary\n",
+  "success": false
+}

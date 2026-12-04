@@ -1,0 +1,8 @@
+{
+  "python": "3.8.20",
+  "torch": "1.10.0+cu113",
+  "numpy": "1.23.5",
+  "MinkowskiEngine": "0.5.4",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.17",
+  "GPU_hidden": true
+}

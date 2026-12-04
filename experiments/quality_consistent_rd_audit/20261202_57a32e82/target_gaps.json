@@ -1,0 +1,20 @@
+[
+  {
+    "metric": "d1",
+    "current_BD_percent": -0.9830406032000423,
+    "target_BD_percent": -5.0,
+    "additional_uniform_bit_reduction_percent": 4.056839779034638,
+    "reference_BD_percent": -2.135,
+    "reference_difference_percentage_points": 1.1519593967999575,
+    "scope": "Fixed-PSNR uniform scaling diagnostic, not achieved performance"
+  },
+  {
+    "metric": "d2",
+    "current_BD_percent": -0.7710734016901574,
+    "target_BD_percent": -5.0,
+    "additional_uniform_bit_reduction_percent": 4.26178811288469,
+    "reference_BD_percent": -2.4975,
+    "reference_difference_percentage_points": 1.7264265983098426,
+    "scope": "Fixed-PSNR uniform scaling diagnostic, not achieved performance"
+  }
+]

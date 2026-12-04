@@ -1,0 +1,39 @@
+{
+  "rows": [
+    {
+      "voxel": 2.0,
+      "counts": {
+        "Add": 618,
+        "Prune": 593,
+        "Adjust": 0
+      },
+      "requested": {
+        "Add": 618,
+        "Prune": 593,
+        "Adjust": 0
+      },
+      "bits": 13960,
+      "Actual_C": -2.7313266443701245,
+      "d1_psnr": 61.3425,
+      "d2_psnr": 62.4667
+    },
+    {
+      "voxel": 4.0,
+      "counts": {
+        "Add": 167,
+        "Prune": 164,
+        "Adjust": 0
+      },
+      "requested": {
+        "Add": 167,
+        "Prune": 164,
+        "Adjust": 0
+      },
+      "bits": 5768,
+      "Actual_C": -1.7711171662125325,
+      "d1_psnr": 54.6383,
+      "d2_psnr": 54.9608
+    }
+  ],
+  "scope": "exact integer budget redistribution, training-frame diagnostic only"
+}

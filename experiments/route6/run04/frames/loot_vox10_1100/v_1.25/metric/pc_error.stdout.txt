@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/frames/loot_vox10_1100/v_1.25/metric/metric_gt.ply
+infile2:        /home/maejima/MasterEx/myNet/experiments/route6/run03/frames/loot_vox10_1100/v_1.25/codec/decoded.ply
+normal1:        /home/maejima/MasterEx/myNet/experiments/route6/run04/frames/loot_vox10_1100/v_1.25/metric/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     1023
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 291 816 128
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 291 816 128
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 103.75 331.25 125
+Reading file 2 done.
+Imported intrinsic resoluiton: 1023
+Peak distance for PSNR: 1023
+Point cloud sizes for org version, dec version, and the scaling ratio: 780699, 520365, 0.666537
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 0.648159
+   mse1,PSNR (p2point): 66.8519
+   mse1      (p2plane): 0.28658
+   mse1,PSNR (p2plane): 70.3963
+   h.       1(p2point): 16.3125
+   h.,PSNR  1(p2point): 52.8435
+   h.       1(p2plane): 14.0625
+   h.,PSNR  1(p2plane): 53.4881
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 0.653073
+   mse2,PSNR (p2point): 66.8191
+   mse2      (p2plane): 0.392491
+   mse2,PSNR (p2plane): 69.0304
+   h.       2(p2point): 21.6875
+   h.,PSNR  2(p2point): 51.6066
+   h.       2(p2plane): 20.5897
+   h.,PSNR  2(p2plane): 51.8322
+3. Final (symmetric).
+   mseF      (p2point): 0.653073
+   mseF,PSNR (p2point): 66.8191
+   mseF      (p2plane): 0.392491
+   mseF,PSNR (p2plane): 69.0304
+   h.        (p2point): 21.6875
+   h.,PSNR   (p2point): 51.6066
+   h.        (p2plane): 20.5897
+   h.,PSNR   (p2plane): 51.8322
+Job done! 1.41 seconds elapsed (excluding the time to load the point clouds).

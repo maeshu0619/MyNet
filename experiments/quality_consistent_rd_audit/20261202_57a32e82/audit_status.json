@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-02 Asia/Tokyo",
+  "git_commit": "b2cfac13969f9f8c96bce3fc3bc575996f6af672",
+  "new_training_steps": 0,
+  "new_actual_encodes": 0,
+  "new_actual_decodes": 0,
+  "new_PSNR_measurements": 0,
+  "new_method_implemented": false,
+  "new_independent_Test": false,
+  "reanalysis_of_saved_Actual": true,
+  "recalculated_curves": 44,
+  "recalculated_BD_records": 176,
+  "physical_records_checked": 276,
+  "max_quad_difference_percentage_points": 1.5365486660812167e-13,
+  "max_stored_BD_difference_percentage_points": 0.0,
+  "existing_RDO_both_metric_improvements": 24,
+  "RDO_selected_points": 24,
+  "frozen_13_experiment_sources_unchanged": true,
+  "protected_source_checkpoint_hashes": {
+    "/home/maejima/MasterEx/myNet/train.py": "b00d1d44dc4a9f93cced57f6a470b724353626ae9e3db87a516d915d1f5a6b6b",
+    "/home/maejima/MasterEx/myNet/test.py": "cb41f11f182607cd73d96b354e52dbaf2e259ef2e322776730c4b2359f69ea66",
+    "/home/maejima/MasterEx/myNet/test_BDrate.py": "71e3cc9a4b5427769cdba7b2843efced98cca9e7d337c5cb61b9cca78266ba61",
+    "/home/maejima/MasterEx/myNet/models/network.py": "d7a720ef987f71b980852c327aacdaf2eba65125480888f152d63cac17cba8a8",
+    "/home/maejima/MasterEx/myNet/models/utils/config/args.py": "c76729b1d23b17a6305221cc167ecee8d536f2e327472d435e503857b04f7490",
+    "/home/maejima/MasterEx/myNet/models/utils/config/training_route.py": "895418211002582eccfae777d4703950f131c48bd09d38e5a0c70205e1aca468",
+    "/home/maejima/MasterEx/myNet/utils/bdrate/grid_route.py": "b5a6b358e5e1caa90511cfb86133a4da6fc15b1e47f22985fa4a86826d485e75",
+    "/home/maejima/MasterEx/myNet/utils/bdrate/curves.py": "0b0cdebad4b4226de36759dce2266576ae16a8679accd555cab4cba9ca1df783",
+    "/home/maejima/MasterEx/myNet/experiments/route4_frozen_rd/runner.py": "8db1c248cccc0fe7cce1b2baaadc80c5fb1ac82719ac8d1e08bd77ca53cb4aad",
+    "/home/maejima/MasterEx/myNet/experiments/route4_frozen_rd/common.py": "98c7ba97a3973720d7cd11d829f2628c645395f1e65303c146d786751a0e4dd6",
+    "/home/maejima/MasterEx/myNet/experiments/route4_frozen_rd/stages.py": "4e68eadce1d9f7be7626ec630d415a8900d63878051162b7eb35a296b861ca81",
+    "/home/maejima/MasterEx/myNet/experiments/route4_frozen_rd/rd_pool_oracle.py": "06ac0c3c6300c2082381b714c353745f518d08b2a3ab8ad20726b3e9db051766",
+    "/home/maejima/MasterEx/myNet/models/modules/hierarchical_sparse_encoder.py": "b76b54ec8758294d4fc63d1479a5d0179613394c6942d219043ee0f786cb814b",
+    "/home/maejima/MasterEx/myNet/models/utils/training/route5_spatial_training.py": "92629bc59110ca97f1073bb5b9c9879fa055a34c71ecd50ef920198a9fdc0a04",
+    "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667"
+  },
+  "inputs_sha256": {
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/final_results.json": "d6ceafb94b191c483b28e9d0f18e4d3a9781b2f68f9e1501bb9516056a125620",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/test_outcomes.json": "6924d48bb3862e8ffaf302f301c92260892b1324b682d0bd587976fcf61d206f",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/density_sensitivity/outcomes.json": "410901c56bef87052b47d54ae2015acecad2e4fa1c6c874219704994d6541507",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/rd_pool_oracle/outcomes.json": "b8873935ac1bdecb56cafb668361bac90de7a0db1af0d0373a17305080339e10",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/selection.json": "d696bf8adb6ad2e8e407e59e830181bc4f723e7191ba2774ef63d5f3ac4249b5",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/protocol.json": "64273ba01785b78e475d8742d4d9f6e6d49a3c153c54304b188ef8e4a8e6ec22",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/rd_pool_oracle/choices.json": "2883ecc929e10dd830943e7a42212e9dcb1482f3d77aabf02e8795ce5795b0cf",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/rd_oracle_preregistration.json": "8687183f678cf78ee979fef2746a6f771a44bfe248f90178090e4f1a4a8a7d95",
+    "/data/maejima/log/independent_experiments/20261129_route4_frozen_rd_d7dsungc/study_v2/frozen_experiment_sources.json": "d69591699bec8f356cd284c74a0c7835e25a043a4aed1f71ac0e69f488d948f6"
+  },
+  "protected_inputs_unchanged": true,
+  "full_nine_point_RDO_not_available": true,
+  "scope": "No code edits; only new audit artifacts. Historical Test curves are not newly independent Test evidence.",
+  "original_gt_point_count_header_checks": {
+    "/data/maejima/data/ground/8i/longdress/longdress_vox10_1298.ply": 857465,
+    "/data/maejima/data/ground/8i/loot/loot_vox10_1198.ply": 800770,
+    "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1548.ply": 741949,
+    "/data/maejima/data/ground/8i/soldier/soldier_vox10_0688.ply": 1089533
+  },
+  "GT_hashes_verified": {
+    "/data/maejima/data/ground/8i/longdress/longdress_vox10_1298.ply": "2a175d7115ff574977fe599a0924b253d55854264a5033c6406b4239f7c8063f",
+    "/data/maejima/data/ground/8i/loot/loot_vox10_1198.ply": "3a35133509c3c6146c8f07f157e34ec24efdfb96128701995fdf7d32e4a673f3",
+    "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1548.ply": "3864f6453b6e18c2af204927bf950c9ccefeada0db43fe292807f4cdbf5bc054",
+    "/data/maejima/data/ground/8i/soldier/soldier_vox10_0688.ply": "7cf747989e995855334c6d02a945b03125a7becadfbd6a5b5e872ea1a58f7c55"
+  },
+  "bpp_checks": 600,
+  "each_GT_has_one_normal_hash": true,
+  "native_weight_hashes_match": {
+    "sp_checkpoint": true,
+    "sp_sr_checkpoint": true,
+    "sp_ae_checkpoint": true
+  },
+  "Excel_sheets_verified": {
+    "BD averages": [
+      44,
+      6
+    ],
+    "BD per cloud": [
+      176,
+      17
+    ],
+    "Actual RD points": [
+      600,
+      43
+    ],
+    "Validation": [
+      24,
+      7
+    ],
+    "RDO choices": [
+      24,
+      12
+    ],
+    "Physical streams": [
+      276,
+      16
+    ],
+    "Target gaps": [
+      2,
+      7
+    ],
+    "den6 history": [
+      50,
+      28
+    ],
+    "Quality targets": [
+      6,
+      12
+    ],
+    "Voxel 1p95": [
+      2,
+      18
+    ],
+    "Prune validation 9pt": [
+      12,
+      7
+    ],
+    "Route overview": [
+      9,
+      3
+    ]
+  },
+  "tracked_diff_empty": true,
+  "staged_diff_empty": true
+}

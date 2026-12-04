@@ -1,0 +1,17 @@
+     split   method metric interpolation  bd_rate_percent
+validation    All42     d1         akima         2.280416
+validation    All42     d1         pchip         2.207810
+validation    All42     d2         akima         3.139920
+validation    All42     d2         pchip         3.126660
+validation   NoEdit     d1         akima         0.000000
+validation   NoEdit     d1         pchip         0.000000
+validation   NoEdit     d2         akima         0.000000
+validation   NoEdit     d2         pchip         0.000000
+validation Prune100     d1         akima        -0.964084
+validation Prune100     d1         pchip        -0.952324
+validation Prune100     d2         akima        -0.744298
+validation Prune100     d2         pchip        -0.716612
+validation   Route6     d1         akima         0.700522
+validation   Route6     d1         pchip         0.630948
+validation   Route6     d2         akima         1.397696
+validation   Route6     d2         pchip         1.408907

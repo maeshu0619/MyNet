@@ -1,0 +1,15 @@
+{
+  "source_manifest.json": true,
+  "base_recipe.json": true,
+  "network.py": true,
+  "learning.py": true,
+  "recipe_provenance.json": true,
+  "model.py": true,
+  "controller.py": true,
+  "sampling.py": true,
+  "geometry.py": true,
+  "entry.py": true,
+  "runtime.py": true,
+  "__init__.py": true,
+  "codec.py": true
+}

@@ -1,0 +1,54 @@
+PCC quality measurement software, version 0.13.4
+
+infile1:        experiments/route6/geometry_verification/irregular/metric/metric_gt.ply
+infile2:        experiments/route6/geometry_verification/irregular/MINE.ply
+normal1:        experiments/route6/geometry_verification/irregular/metric/metric_normals.ply
+singlePass:     0
+hausdorff:      1
+color:          0
+lidar:          0
+resolution:     1023
+dropDuplicates: 2
+neighborsProc:  1
+averageNormals: 1
+nbThreads:      1
+
+Verifying if the data is loaded correctly.. The last point is: 1.72657 4.98312 0.68278
+Reading file 1 done.
+Verifying if the data is loaded correctly.. The last point is: 1.72657 4.98312 0.68278
+Reading normal 1 done.
+Verifying if the data is loaded correctly.. The last point is: 1.72657 4.98312 0.68278
+Reading file 2 done.
+Imported intrinsic resoluiton: 1023
+Peak distance for PSNR: 1023
+Point cloud sizes for org version, dec version, and the scaling ratio: 100, 99, 0.99
+Normals prepared.
+
+1. Use infile1 (A) as reference, loop over A, use normals on B. (A->B).
+   mse1      (p2point): 0.0272987
+   mse1,PSNR (p2point): 80.6073
+   mse1      (p2plane): 0.00877009
+   mse1,PSNR (p2plane): 85.5387
+   h.       1(p2point): 2.22237
+   h.,PSNR  1(p2point): 61.5006
+   h.       1(p2plane): 0.743237
+   h.,PSNR  1(p2plane): 66.2575
+2. Use infile2 (B) as reference, loop over B, use normals on A. (B->A).
+   mse2      (p2point): 0.00512626
+   mse2,PSNR (p2point): 87.8707
+   mse2      (p2plane): 0.00135123
+   mse2,PSNR (p2plane): 93.6614
+   h.       2(p2point): 0.0725001
+   h.,PSNR  2(p2point): 76.3653
+   h.       2(p2plane): 0.0562024
+   h.,PSNR  2(p2plane): 77.4712
+3. Final (symmetric).
+   mseF      (p2point): 0.0272987
+   mseF,PSNR (p2point): 80.6073
+   mseF      (p2plane): 0.00877009
+   mseF,PSNR (p2plane): 85.5387
+   h.        (p2point): 2.22237
+   h.,PSNR   (p2point): 61.5006
+   h.        (p2plane): 0.743237
+   h.,PSNR   (p2plane): 66.2575
+Job done! 0.001 seconds elapsed (excluding the time to load the point clouds).

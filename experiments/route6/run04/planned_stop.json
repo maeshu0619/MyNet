@@ -1,0 +1,6 @@
+{
+  "reason": "Exposure audit found2 previously used planned Test frames; stop own run before Test; preserve completed training and Validation",
+  "pid": 2236598,
+  "Test_started": false,
+  "command": "/home/maejima/miniconda3/envs/myOA/bin/python -B train.py --test_route 6 --output /home/maejima/MasterEx/myNet/experiments/route6/run04 --steps 18 --run-test --reuse-actual /home/maejima/MasterEx/myNet/experiments/route6/run03 "
+}

@@ -1,0 +1,24 @@
+STEP 1 [0.0, 0.0] decisions [1, 1] seconds 0.139
+STEP 2 [0.0, 0.0] decisions [0, 0] seconds 0.081
+VALIDATION 2 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+STEP 3 [0.0, 0.0] decisions [1, 1] seconds 0.081
+VALIDATION 3 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+STEP 1 [0.0, 0.0] decisions [1, 1] seconds 0.139
+STEP 2 [0.0, 0.0] decisions [0, 0] seconds 0.078
+STEP 3 [0.0, 0.0] decisions [1, 1] seconds 0.087
+VALIDATION 3 {'greedy': {'mean_rate': 0.0, 'mean_CD': 0.0, 'mean_objective': 0.0, 'D1_delta': 0.0, 'D2_delta': 0.0}}
+SPATIAL_STEP 1 [0.0]
+SPATIAL_STEP 2 [0.0]
+SPATIAL_STEP 3 [0.0]
+SPATIAL_STEP 1 [0.0]
+SPATIAL_STEP 2 [0.0]
+SPATIAL_STEP 3 [0.0]
+STEP 1 Rate [0.0] CD [0.00491854] Add/Prune [(8, 8)] seconds 0.092
+STEP 2 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.06
+VALIDATION 2 0.0 0.0 0.0
+STEP 3 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.051
+VALIDATION 3 0.0 0.0 0.0
+STEP 1 Rate [0.0] CD [0.00491854] Add/Prune [(8, 8)] seconds 0.081
+STEP 2 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.057
+STEP 3 Rate [0.0] CD [0.00122907] Add/Prune [(3, 1)] seconds 0.059
+VALIDATION 3 0.0 0.0 0.0
