@@ -9,13 +9,14 @@ def requested(argv):
 def main():
     import os,sys
     os.environ.setdefault('CUDA_VISIBLE_DEVICES','')
-    mode='self';args=sys.argv[1:];clean=[];i=0
+    mode='v2';args=sys.argv[1:];clean=[];i=0
     while i<len(args):
         if args[i]=='--route8-mode':mode=args[i+1];i+=2;continue
         if args[i].startswith('--route8-mode='):mode=args[i].split('=',1)[1];i+=1;continue
         clean.append(args[i]);i+=1
-    if mode not in ('self','legacy'):raise ValueError('--route8-mode は self / legacy')
+    if mode not in ('v2','self','self-v1','legacy'):raise ValueError('--route8-mode は v2 / self / self-v1 / legacy')
     sys.argv=[sys.argv[0]]+clean
     if mode=='legacy':from experiments.route8.run import main as run
-    else:from experiments.route8.selfplay.run import main as run
+    elif mode in ('self','self-v1'):from experiments.route8.selfplay.run import main as run
+    else:from experiments.route8.selfplay_v2.run import main as run
     run()
