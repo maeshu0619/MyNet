@@ -36,10 +36,11 @@ def distribution(model, inputs, rows, config):
     scores,labels,groups,family,mix=model.distribution(*inputs,[r['family'] for r in rows],
         config.get('temperature',2.),config.get('epsilon',.1))
     joint=torch.zeros_like(scores);prior=torch.zeros_like(scores)
-    entropy=family.entropy()
+    conditional_entropies=[]
     for k,g in enumerate(groups):
         conditional=mix(scores[g]);joint=joint.index_copy(0,g,family.probs[k]*conditional.probs)
-        prior[g]=1./(len(groups)*len(g));entropy=entropy+family.probs[k]*conditional.entropy()
+        prior[g]=1./(len(groups)*len(g));conditional_entropies.append(family.probs[k]*conditional.entropy())
+    entropy=family.entropy()+sum(conditional_entropies)
     kl=(joint*(joint.log()-prior.log())).sum()
     return scores,labels,groups,family,mix,joint,entropy,kl
 

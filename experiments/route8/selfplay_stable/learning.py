@@ -47,6 +47,9 @@ def mean_kl(old,new):
 
 class Learner:
     def __init__(self,initial,config,probes=()):
+        if (config.get('lr',1e-4)<=0 or config.get('temperature',2.)<=0
+            or not 0<config.get('epsilon',.1)<1 or config.get('beta',1e-4)<0):
+            raise ValueError('lr/temperatureは正、epsilonは0と1の間、betaは非負')
         torch.set_num_threads(2);self.model,cp=restore_v1(initial);self.model.train()
         self.config=copy.deepcopy(config);self.probes=probes
         self.params=[p for p in self.model.parameters() if p.requires_grad]
@@ -64,17 +67,22 @@ class Learner:
             return [distribution(self.model,x,rows,self.config)[5].detach().clone() for x,rows in self.probes]
 
     def update(self,runs):
-        roots=[];follows=[];regularizers=[];terms=[]
+        roots=[];follows=[];regularizers=[];root_regs=[];follow_regs=[];terms=[]
         for trajectory,record in runs:
             root=trajectory[0];roots.append(-(record['final_reward']-root['prefix'])*root['logp'])
             follows.append(sum((-(record['final_reward']-t['prefix'])*t['logp'] for t in trajectory[1:]),root['logp']*0))
             terms.extend(-(record['final_reward']-t['prefix'])*t['logp'] for t in trajectory)
-            regularizers.extend((-t['entropy'] if self.config['regularizer']=='entropy' else t['kl']) for t in trajectory)
+            local_regs=[(-t['entropy'] if self.config['regularizer']=='entropy' else t['kl']) for t in trajectory]
+            regularizers.extend(local_regs);root_regs.append(local_regs[0])
+            follow_regs.append(sum(local_regs[1:],local_regs[0]*0))
         rloss=torch.stack(roots).mean();floss=torch.stack(follows).mean();pg=torch.stack(terms).sum()/len(runs)
         reg=self.config.get('beta',1e-4)*torch.stack(regularizers).sum()/len(runs)
         gr,gf,gp,gk=[flat_grad(x,self.params) for x in (rloss,floss,pg,reg)]
+        # Rootの大きな勾配で、後続における正則化の相対的な影響を隠さない。
+        gkr=flat_grad(self.config.get('beta',1e-4)*torch.stack(root_regs).mean(),self.params)
+        gkf=flat_grad(self.config.get('beta',1e-4)*torch.stack(follow_regs).mean(),self.params)
         old=[p.detach().clone() for p in self.params];moments=copy.deepcopy(self.optimizer.state_dict())
-        previous=self.probabilities() if self.config.get('guard') else []
+        previous=self.probabilities()
         self.optimizer.zero_grad(set_to_none=True);(pg+reg).backward()
         norm=float(torch.nn.utils.clip_grad_norm_(self.params,5.,error_if_nonfinite=True));self.optimizer.step()
         proposed=[p.detach().clone() for p in self.params];alpha=1.;accepted=True;local=(0.,0.);anchor=(0.,0.)
@@ -85,12 +93,21 @@ class Learner:
                 with torch.no_grad():
                     for p,a,b in zip(self.params,old,proposed):p.copy_(a+alpha*(b-a))
                 current=self.probabilities();local=mean_kl(previous,current);anchor=mean_kl(self.anchor,current)
-                if local[0]<=self.config.get('root_step_kl',1e-4) and local[1]<=self.config.get('root_step_max_kl',5e-4) and anchor[0]<=self.config.get('root_anchor_kl',.002):
+                anchor_limit=self.config.get('root_anchor_kl',.002)
+                # 初期方策からの恒久的な距離制限と、一更新の制限は別々に比較する。
+                anchor_ok=anchor_limit is None or (anchor[0]<=anchor_limit and anchor[1]<=self.config.get('root_anchor_max_kl',.01))
+                if (local[0]<=self.config.get('root_step_kl',1e-4) and local[1]<=self.config.get('root_step_max_kl',5e-4)
+                    and anchor_ok):
                     accepted=True;break
             if not accepted:
                 with torch.no_grad():
                     for p,a in zip(self.params,old):p.copy_(a)
-                self.optimizer.load_state_dict(moments);alpha=0.;local=(0.,0.)
+                self.optimizer.load_state_dict(moments);alpha=0.
+                actual=self.probabilities();local=mean_kl(previous,actual);anchor=mean_kl(self.anchor,actual)
+        else:
+            # 制約なしの対照でもRoot変化を計測する。ゼロを未計測の意味で記録しない。
+            actual=self.probabilities()
+            if actual:local=mean_kl(previous,actual);anchor=mean_kl(self.anchor,actual)
         self.step+=1;self.accepted+=int(accepted)
         delta=torch.cat([(p.detach()-a).flatten() for p,a in zip(self.params,old)])
         cos=lambda a,b:float(torch.dot(a,b)/(a.norm()*b.norm()+1e-30))
@@ -98,9 +115,12 @@ class Learner:
             Actor_loss=float(pg.detach()),Root_loss=float(rloss.detach()),Follow_loss=float(floss.detach()),
             Regularizer_loss=float(reg.detach()),PG_l2=float(gp.norm()),Root_l2=float(gr.norm()),Follow_l2=float(gf.norm()),
             Regularizer_l2=float(gk.norm()),PG_Regularizer_cosine=cos(gp,gk),Root_Follow_cosine=cos(gr,gf),
+            Root_regularizer_l2=float(gkr.norm()),Follow_regularizer_l2=float(gkf.norm()),
+            Root_PG_Regularizer_cosine=cos(gr,gkr),Follow_PG_Regularizer_cosine=cos(gf,gkf),
             gradient_l2=norm,gradient_rms=norm/np.sqrt(sum(p.numel() for p in self.params)),
             clipped=norm>5.,parameter_update_l2=float(delta.norm()),root_step_KL=local[0],root_step_max_KL=local[1],
-            root_anchor_KL=anchor[0],reward=float(np.mean([r['final_reward'] for _,r in runs])),
+            root_anchor_KL=anchor[0],root_anchor_max_KL=anchor[1],reward=float(np.mean([r['final_reward'] for _,r in runs])),
+            root_KL_measured=bool(self.probes),
             root_reward=float(np.mean([r['root_reward'] for _,r in runs])),
             follow_gain=float(np.mean([r['final_reward']-r['root_reward'] for _,r in runs])),
             Actual_compression_percent=float(np.mean([r['actions'][-1]['Actual_compression_percent'] for _,r in runs])),

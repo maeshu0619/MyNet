@@ -98,11 +98,16 @@ def prepare_one(root, record):
 
 def main():
     p = argparse.ArgumentParser();p.add_argument('--run-root', type=Path, required=True)
-    p.add_argument('--stage', choices=['setup', 'prepare', 'prepare-one', 'train', 'eval-one', 'report', 'status', 'all'], default='all')
+    p.add_argument('--stage', choices=['setup', 'prepare', 'prepare-one', 'train', 'local-compare', 'extend', 'eval-one', 'report', 'status', 'all'], default='all')
     p.add_argument('--jobs', type=int, default=3);p.add_argument('--index', type=int)
     p.add_argument('--checkpoint', type=Path);p.add_argument('--group');p.add_argument('--updates', type=int, default=6)
     p.add_argument('--actual-budget', type=int, default=36);p.add_argument('--hours', type=float, default=3.)
+    for key in ('lr','temperature','epsilon','beta','root-step-kl','root-anchor-kl'):
+        p.add_argument('--'+key,type=float)
     a = p.parse_args();root = a.run_root
+    if (root/'manifest.json').exists() or ((root/'protocol.json').exists()
+        and json.loads((root/'protocol.json').read_text()).get('schema')!='route8_self_stable'):
+        raise ValueError('旧run-rootへの書き込みは禁止')
     (root/'tmp').mkdir(parents=True, exist_ok=True);os.environ['TMPDIR'] = str(root/'tmp')
     os.environ.setdefault('CUDA_VISIBLE_DEVICES', '');protocol = setup(root)
     if a.stage=='setup':
@@ -134,8 +139,20 @@ def main():
         from .experiment import evaluate_one
         evaluate_one(root, a.checkpoint, protocol['validation'][a.index], a.group);return
     if a.stage in ('train', 'all'):
+        if not (root/'tests_passed.json').exists():
+            with (root/'automatic_unit_tests.txt').open('a') as log:
+                result=subprocess.run([sys.executable,'-B','-m','unittest','-v',__package__+'.tests'],stdout=log,stderr=log)
+            if result.returncode:raise RuntimeError('単体テスト不合格。学習しない')
+            save_json(root/'tests_passed.json',dict(passed=True,log=str(root/'automatic_unit_tests.txt')))
         from .experiment import compare
-        compare(root, protocol, a.jobs, a.updates, a.actual_budget, a.hours)
+        hyper={key:getattr(a,key) for key in ('lr','temperature','epsilon','beta','root_step_kl','root_anchor_kl')}
+        compare(root, protocol, a.jobs, a.updates, a.actual_budget, a.hours,hyper)
+    if a.stage=='extend':
+        from .experiment import extend
+        extend(root,protocol,a.jobs,a.updates,a.actual_budget)
+    if a.stage=='local-compare':
+        from .experiment import local_guard_comparison
+        local_guard_comparison(root,protocol,a.jobs,a.updates,a.actual_budget)
     if a.stage in ('report', 'all'):
         from .report import report
         report(root)

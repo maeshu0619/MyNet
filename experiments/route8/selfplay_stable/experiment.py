@@ -96,7 +96,10 @@ def vector(summary,method='Network'):
 def train_to(root,protocol,name,config,target,budget,bank):
     folder=root/'training'/name;folder.mkdir(parents=True,exist_ok=True)
     learner=Learner(protocol['initial'],config,bank)
-    if (folder/'last.pth').exists():learner.resume(folder/'last.pth')
+    if (folder/'last.pth').exists():
+        if torch.load(folder/'last.pth',map_location='cpu')['config']!=config:
+            raise ValueError('保存済み設定と異なる再開は禁止。新しいrun-rootを使用する')
+        learner.resume(folder/'last.pth')
     envs={};worker=None;history=folder/'history.jsonl'
     spent=sum(json.loads(s)['metric']['new_Actual_encodes'] for s in history.read_text().splitlines()) if history.exists() else 0
     try:
@@ -123,17 +126,20 @@ def train_to(root,protocol,name,config,target,budget,bank):
     return folder/'last.pth'
 
 
-def compare(root,protocol,jobs,updates,budget,hours):
+def compare(root,protocol,jobs,updates,budget,hours,hyper=None):
     if (root/'comparison_done.json').exists():return
     if not (root/'prepared.json').exists():raise ValueError('全入力を先にprepareする')
     if not (root/'tests_passed.json').exists():raise ValueError('新規単体テストの合格が必要')
     started=time.perf_counter();initial=evaluate(root,Path(protocol['initial']),protocol,'v1_initial',jobs)
+    reproduction(root,protocol)
     bank=probes(protocol)
     config=dict(lr=1e-4,seed=938,temperature=2.,epsilon=.1,max_actions=3,beta=1e-4,
         regularizer='entropy',proposal='v1',guard=False,resume_moments=True,
         root_step_kl=1e-4,root_step_max_kl=5e-4,root_anchor_kl=.002)
+    config.update({k:v for k,v in (hyper or {}).items() if v is not None})
+    config['root_step_max_kl']=5*config['root_step_kl'];config['root_anchor_max_kl']=5*config['root_anchor_kl']
     variants=[('control',{}),('root_guard',{'guard':True}),
-        ('guard_KL',{'guard':True,'regularizer':'kl'}),('guard_cover',{'guard':True,'proposal':'rotating'})]
+        ('guard_cover',{'guard':True,'proposal':'rotating'}),('guard_KL',{'guard':True,'regularizer':'kl'})]
     outcomes=[]
     for name,changes in variants:
         cfg=dict(config,**changes)
@@ -150,6 +156,13 @@ def compare(root,protocol,jobs,updates,budget,hours):
             if step<target:break
         if time.perf_counter()-started>hours*3600:
             print('STABLE_BUDGET_STOP',name,flush=True);break
+    # 中断再開でも途中の良いcheckpointを選定から落とさない。
+    for p in (root/'evaluations').glob('*/summary.json'):
+        cp=root/(p.parent.name+'.pth')
+        if cp.exists() and not any(r['group']==p.parent.name for r in outcomes):
+            payload=torch.load(cp,map_location='cpu')
+            outcomes.append(dict(name=p.parent.name.rsplit('_',1)[0],group=p.parent.name,
+                checkpoint=str(cp),step=payload['step'],config=payload['config'],summary=json.loads(p.read_text())))
     baseline=vector(initial);qualified=[]
     for candidate in outcomes:
         after=vector(candidate['summary']);rootv=vector(candidate['summary'],'Root_only')
@@ -173,3 +186,77 @@ def compare(root,protocol,jobs,updates,budget,hours):
     if selection:
         # これは長期移行の適格判定。予算を超える自動の長期学習は開始しない。
         print('STABLE_QUALIFIED',selection['checkpoint'],flush=True)
+
+
+def reproduction(root,protocol):
+    path=root/'initial_reproduction.json'
+    if path.exists():return
+    from experiments.route8.selfplay.learning import rollout as old_rollout,restore as old_restore
+    record=protocol['validation'][0];voxel=record['entry']['voxels'][4]
+    model,cp=old_restore(protocol['initial']);env=Environment(root/'actual'/record['entry']['id'],record)
+    try:
+        with torch.no_grad():_,old=old_rollout(model,env,voxel,3,True)
+        current=json.loads((root/'evaluations/v1_initial'/record['entry']['id']/('point_'+str(voxel)+'.json')).read_text())
+        a,b=old['actions'],current['actions']
+        if [x['action'] for x in a]!=[x['action'] for x in b] or any(x['family_prob']!=y['family_prob'] for x,y in zip(a,b)):
+            raise RuntimeError('v1の実行Planまたは確率を再現できない')
+        for key in ('bits','d1_psnr','d2_psnr'):
+            if old['final'][key]!=current['final'][key]:raise RuntimeError('v1のActual値が不一致')
+        if env.actual_calls:raise RuntimeError('互換確認で重複したActualを実施した')
+        save_json(path,dict(action_exact=True,family_probability_exact=True,Actual_bits_exact=True,
+            decoded_D1_D2_exact=True,new_Actual_encodes=env.actual_calls,source=record['entry']['source'],voxel=voxel))
+    finally:env.close()
+
+
+def extend(root,protocol,jobs,additional_updates,budget):
+    path=root/'combined_comparison.json' if (root/'combined_comparison.json').exists() else root/'comparison_done.json'
+    decision=json.loads(path.read_text())
+    if not decision['eligible_for_long_training']:
+        raise ValueError('短期Actual/全9点Validationの移行条件を満たしていないため、長期学習を拒否する')
+    selection=decision['selected'];name='extended_'+selection['name'];folder=root/'training'/name
+    folder.mkdir(parents=True,exist_ok=True)
+    if not (folder/'last.pth').exists():
+        import shutil
+        shutil.copy2(selection['checkpoint'],folder/'last.pth')
+    before=torch.load(folder/'last.pth',map_location='cpu')
+    cp=train_to(root,protocol,name,before['config'],before['step']+additional_updates,budget,probes(protocol))
+    payload=torch.load(cp,map_location='cpu');fixed=root/(name+'_%06d.pth'%payload['step'])
+    if not fixed.exists():
+        import shutil
+        shutil.copy2(cp,fixed)
+    summary=evaluate(root,fixed,protocol,fixed.stem,jobs)
+    save_json(root/('extension_%06d.json'%payload['step']),dict(checkpoint=str(fixed),summary=summary,
+        earlier_best_preserved=selection['checkpoint']))
+
+
+def local_guard_comparison(root,protocol,jobs,updates=8,budget=48):
+    """実測で飽和した初期anchorだけを外し、一更新KLを維持する独立対照。"""
+    if not (root/'comparison_done.json').exists():raise ValueError('最初の固定比較が完了していない')
+    output=root/'combined_comparison.json'
+    if output.exists():return
+    started=time.perf_counter();decision=json.loads((root/'comparison_done.json').read_text())
+    source=next(r for r in decision['outcomes'] if r['name']=='root_guard')
+    cfg=dict(source['config'],root_anchor_kl=None,root_anchor_max_kl=None)
+    name='guard_local';bank=probes(protocol);baseline=vector(decision['initial']);outcomes=list(decision['outcomes'])
+    for target in sorted(set([max(1,updates//2),updates])):
+        cp=train_to(root,protocol,name,cfg,target,budget,bank)
+        state=torch.load(cp,map_location='cpu');fixed=root/(name+'_%06d.pth'%state['step'])
+        if not fixed.exists():
+            import shutil
+            shutil.copy2(cp,fixed)
+        summary=evaluate(root,fixed,protocol,fixed.stem,jobs)
+        after=vector(summary);rootv=vector(summary,'Root_only');useful=0
+        for p in (root/'evaluations'/fixed.stem).glob('*/completed.json'):
+            for run in json.loads(p.read_text())['rollouts']:
+                useful+=sum(a['action']['family'] in ('Add','Prune','Swap') and a['immediate_gain']>0 and a['delta_bits']<0
+                    for a in run['actions'][1:])
+        outcomes.append(dict(name=name,group=fixed.stem,checkpoint=str(fixed),step=state['step'],config=cfg,summary=summary,
+            beats_v1=baseline is not None and after is not None and all(after[m]<baseline[m] for m in baseline),
+            meaningful_follow_BD=after is not None and rootv is not None and all(after[m]<rootv[m]-.02 for m in after),
+            condition_B=after is not None and all(after[m]<=-5 for m in after),useful_X2_actions=useful))
+        if state['step']<target:break
+    eligible=[r for r in outcomes if r['beats_v1'] and r['meaningful_follow_BD'] and r['useful_X2_actions']]
+    selected=min(eligible,key=lambda r:max(vector(r['summary']).values())) if eligible else None
+    save_json(output,dict(decision,outcomes=outcomes,eligible_for_long_training=bool(selected),selected=selected,
+        supplemental_reason='initial-anchor saturation observed in Train; local per-update trust retained; same new Validation only',
+        supplemental_seconds=time.perf_counter()-started,initial_comparison_preserved=str(root/'comparison_done.json')))
