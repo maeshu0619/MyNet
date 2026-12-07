@@ -11,31 +11,29 @@ cd /home/maejima/MasterEx/myNet
 python train.py --test_route 9
 ```
 
-通常実行は**8 Episode × 16 optimizer Step = 最大128更新**です。1 Stepは1点群・1量子化条件からの1軌跡、1軌跡はRootを含め最大4判断です。Episodeはログ上の区切りで、従来の100 Step Episodeとは意味が異なります。1 Stepで全候補の実圧縮は行いません。実行した状態だけを実符号化・復号します。
+既定は **32 Episode × 128 optimizer Step**（最大4096更新、24時間上限）です。`fast`でも1 Stepは完成した1軌跡と1回のoptimizer更新で、最大4判断を含みます。途中の行動時間をStep時間と取り違えないよう、両方を表示・保存します。`--episodes 8 --steps-per-episode 16`は従来どおり最大128更新です。
 
 ```bash
 python train.py --test_route 9 \
-  --run-root /data/maejima/log/independent_experiments/route9_my_long_run \
+  --run-root /data/maejima/log/independent_experiments/route9_fast_new \
   --episodes 8 --steps-per-episode 16 \
-  --validation-every 32 --actual-budget 512 --hours 24
+  --native-backend auto
 ```
 
-既定値は [models/route9/args.py](../../models/route9/args.py) の `Settings` にあります。CLIで上書きできます。`--max-updates 128` はEpisode設定より優先します。
+`--max-updates`はEpisode設定より優先します。`--validation-every 256`は256更新ごとの正式全9点Validationです。開始時の全4フレームValidationは既定で延期し、最初の検証時に初期checkpointと現在checkpointをともに評価します。初期性能を省略して改善を演出しません。終了時にも検証します。
 
-128更新は収束を保証する量ではなく、長期化の可否を判定する最初の区間です。24訓練フレーム・3データセット・各9量子化条件を含むため、128更新でも全組合せを一巡しません。32更新ごとに固定Validation全4フレーム×9点を測定します。64更新以降、3回連続で全9点Validationの最良値を更新できなければ停止します。停止を「収束」とは表示しません。
+新しいrun-rootでは`--execution fast`が既定です。旧settingsにexecutionがなければ旧CPU経路のまま再開します。既存runの設定を黙って変更しません。新しい高速経路へ旧重みを移す場合は、新規run-rootに`--checkpoint <旧checkpoint>`を指定します。この場合は**重みだけを継承し、optimizerは新規**です。同じ高速run-rootの再開ではoptimizer・乱数・探索管理・未完了軌跡を復元します。
 
-同じ固定Validationで両指標の改善と後続編集の寄与が認められた場合に限り、同じrun-rootで上限を延長してください。
+`--execution streaming`は一行動を表示上のStepとする比較用設定です。optimizer更新時間を短縮したという意味ではなく、今回の10秒目標の判定には用いません。通常は`fast`を使用してください。
 
 ```bash
-# optimizer・乱数状態・探索段階を保存済みの状態から再開する。
+# 既存の高速runを同じ設定で延長する。
 python train.py --test_route 9 \
-  --run-root /data/maejima/log/independent_experiments/route9_my_long_run \
+  --run-root /data/maejima/log/independent_experiments/route9_fast_new \
   --max-updates 512 --actual-budget 2048 --hours 24
 ```
 
-既存runの学習率・候補生成・基本設定を黙って変更して再開することはできません。比較実験は新しいrun-rootと `--checkpoint <初期重み>` を指定します。その場合は重みのみを初期値にして、新しいoptimizer・探索管理から開始します。Route9 checkpointも初期値にできます。
-
-512更新は推奨初期設定ではありません。短期で後続編集が改善せずKeepへ偏る場合、長期化だけでは候補空間の不足を解消できません。Teacherより良い結果への到達は実測で判定します。
+4096更新は収束・教師超えを保証しません。長期化は固定Validationの両指標と後続編集の寄与で判断します。改善しない場合、更新数だけを増やしません。
 
 ## 構成
 
@@ -132,17 +130,37 @@ python train.py --test_route 9 --stage infer \
   --input /data/.../unknown.ply --output /data/.../new_inference \
   --voxel-size 2 --peak 1023
 
+# 高速runの同じNative条件でValidationだけを実行する。
+python train.py --test_route 9 --stage validate --run-root /data/.../route9_my_long_run
+
 # 測定済み結果から表と図を更新する。Actualは実行しない。
 python train.py --test_route 9 --stage report --run-root /data/.../route9_my_long_run
 
-python -B -m unittest experiments.route9.tests
+python -B -m unittest experiments.route9.tests experiments.route9.tests_speed
 ```
 
 推論にも次の判断のNative状態観測が必要なため、中間の実符号化・復号を利用します。35候補RDOを行わないNN選択方式ですが、NNのforward時間だけを「全推論時間」とは表示しません。
 
 ## 計算時間の考え方
 
-再利用した独立Native workerはCPU固定です。当環境ではGPUも他の訓練で使用中でした。`CUDA_VISIBLE_DEVICES` を設定するだけでこのworkerがGPUへ切り替わるわけではありません。測定のcold/cache差、点数、選んだCount・構造編集によってStep時間は大きく変わります。3秒/Stepは達成していません。`proposal_seconds` と `codec_seconds` を分離して確認してください。
+高速経路ではCPUのSOPAとGPUのSRを常駐workerで実行します。`--native-backend auto`は利用可能なGPUメモリを確認します。GPUが不足する場合は、黙って数十秒のCPU経路へ変更せずエラーを表示します。CPU比較は`--native-backend cpu`で明示できます。`--native-backend cuda`はSOPAもGPUへ移しますが、今回の測定ではhybridより遅い結果でした。
+
+Native本体や重みを編集せず、Route9専用worker内で次を実行します。
+
+- 同一条件のSOPA encoder/decoderが重複するCNNを共有し、実際の算術streamを復号・照合する。
+- X2占有集合・特徴・strideと、行順を含む最粗headerが一致するSOPA観測を再利用する。GTのCDFを編集後のCDFと偽って使い回さない。
+- 終了したSparse coordinate managerを解放し、SRへ持ち越さない。
+- frozen SRの同じ演算を省メモリ化し、Native自己検証を通してから利用する。
+- 整数階層index、固定Native観測、GT/法線のMPEG入力を再利用する。復号PLYの全byteと品質条件が同じ場合だけMPEGの関数値も再利用する。学習特徴・計算グラフはcacheしない。
+- MPEGは2 threadが既定。比較した入力では1 threadとD1/D2 MSE・PSNRが一致した。`--metric-threads 1`で対照実行できる。
+
+初回のモデルロード、各GTの全9点Baseline、凍結Prune観測は別の前処理です。初回の全待ち時間は10秒未満ではなく、進捗と時間を表示します。各入力・各条件のActual結果は新経路専用の内容hash cacheへ保存します。CPU/GPUの数値差を無視せず、同じNative backendでGTとMINEを再測定します。新checkpointの推論も保存されたNative実行条件を照合します。
+
+`auto`にはGPU空き6 GiB以上が必要です。Route9のGPU workerはファイルlockで直列化し、GPU待ちとworker起動を表示します。他の利用者のprocessを停止したり、占有を解除したりしません。共有GPUの負荷で所要時間は変動します。
+
+GPUメモリ上限は`--native-memory-mib`で指定できます。低メモリのhybrid SR分割処理は実験的な比較経路です。小入力で復号座標は一致しましたが、内部logitに最大約9.54e-7の差があり、全入力でbitexactとは主張しません。既定では十分なメモリを確保した非分割処理を使用します。
+
+**10秒未満の合格判定は完成軌跡＋optimizer更新で行います。** 行動単体、cache hit、Stopの時間だけで達成とは報告しません。現在の実測結果と未達条件は `/data/maejima/log/independent_experiments/route9_speed_20261207/` に保存しています。
 
 合法Swapの境界検査を4096セルずつvector化し、巨大な全Voxel×全候補Tensorは作りません。実データで候補集合・順序・選択・log probability・勾配が逐次版と一致することを検証しています。編集後の構造は再計算します。最終的な速度・精度・収束は長期ログと固定Validationで確認してください。
 

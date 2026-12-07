@@ -43,7 +43,10 @@ def location(model,state,family,settings,remaining,greedy=False):
     selected=np.arange(n);logp=None;regs=[];path=[];scored=0
     prior_prob=np.asarray([state.env.native.get(tuple(c),.5) for c in leaves])
     for level in range(height,0,-1):
-        children,inverse=np.unique(leaves[selected]//(2**(level-1)),axis=0,return_inverse=True)
+        if getattr(state.env,'fast_index',False):
+            from .array_ops import unique_rows
+            children,inverse=unique_rows(leaves[selected]//(2**(level-1)),return_inverse=True)
+        else:children,inverse=np.unique(leaves[selected]//(2**(level-1)),axis=0,return_inverse=True)
         groups=[selected[inverse==i] for i in range(len(children))]
         reps=[];descriptors=[]
         for ids in groups:

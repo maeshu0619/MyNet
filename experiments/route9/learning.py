@@ -22,8 +22,9 @@ class StateBaseline:
         n,old=self.values.get(key,(0,0.));self.values[key]=(n+1,value if not n else .9*old+.1*value)
 
 
-def rollout(model,env,voxel,config,settings,baseline=None,greedy=False):
-    env.prepare(voxel);prefix=0.;used=0;trajectory=[];audits=[];root=None;root_probe=None
+def action_rollout(model,env,voxel,config,settings,baseline=None,greedy=False,prepared=False):
+    if not prepared:env.prepare(voxel)
+    prefix=0.;used=0;trajectory=[];audits=[];root=None;root_probe=None
     for phase in range(config['max_decisions']):
         before=env.current;key=baseline.key(env,phase) if baseline else '';b=baseline.predict(key) if baseline else 0.
         if phase==0:root_probe=(env.inp,env.entry,copy.deepcopy(settings))
@@ -44,9 +45,18 @@ def rollout(model,env,voxel,config,settings,baseline=None,greedy=False):
             codec_seconds=time.perf_counter()-started)
         audits.append(a);prefix=r
         if phase==0:root=row
+        yield dict(token=t,audit=a,finished=done or phase+1==config['max_decisions'])
         if done:break
     return trajectory,dict(final_reward=prefix,root_reward=audits[0]['reward'],root_result=root,final=row,
         actions=audits,source=env.entry['source'],dataset=env.entry['dataset'],voxel=voxel),root_probe
+
+
+def rollout(model,env,voxel,config,settings,baseline=None,greedy=False):
+    # 旧呼出しは従来どおり完成軌跡を返す。新driverだけが一行動ずつ進める。
+    stream=action_rollout(model,env,voxel,config,settings,baseline,greedy)
+    while True:
+        try:next(stream)
+        except StopIteration as done:return done.value
 
 
 def gradient(loss,params):
@@ -122,12 +132,16 @@ class Learner:
             parameter_update_l2=float(delta.norm()),accepted=accepted,step_fraction=alpha,root_coarse_KL=root_kl,
             lr=self.optimizer.param_groups[0]['lr'],curriculum=curriculum)
     def payload(self,protocol):
-        return dict(schema='route9_actual_hierarchy',model=self.model.state_dict(),optimizer=self.optimizer.state_dict(),
+        value=dict(schema='route9_actual_hierarchy',model=self.model.state_dict(),optimizer=self.optimizer.state_dict(),
             config=self.config,protocol=protocol,step=self.step,baseline=self.baseline.values,curriculum=self.curriculum.state(),
             torch_rng=torch.get_rng_state(),numpy_rng=np.random.get_state(),python_rng=random.getstate())
+        if hasattr(self,'action_step'):value['action_step']=self.action_step
+        if hasattr(self,'native_contract'):value['native_contract']=self.native_contract
+        return value
     def resume(self,p):
         self.model.load_state_dict(p['model']);self.optimizer.load_state_dict(p['optimizer']);self.step=p['step']
         self.baseline.values=p['baseline'];self.curriculum.load(p['curriculum'])
+        if 'action_step' in p:self.action_step=p['action_step']
         torch.set_rng_state(p['torch_rng']);np.random.set_state(p['numpy_rng']);random.setstate(p['python_rng'])
 
 

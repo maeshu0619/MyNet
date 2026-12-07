@@ -10,12 +10,16 @@ from models.route8.features import context_extra,encode_extra
 class SparseState:
     def __init__(self,env,budget):
         self.env=env;self.x=np.asarray(env.points,np.int64);self.budget=budget
+        if getattr(env,'fast_index',False):
+            from .array_ops import unique_rows
+            unique=unique_rows
+        else:unique=np.unique
         self.n0,self.n1,self.n2=env.inp['n0'],env.inp['n1'],env.inp['n2']
-        self.cells,self.inv,self.size=np.unique(self.x//4,axis=0,return_inverse=True,return_counts=True)
+        self.cells,self.inv,self.size=unique(self.x//4,axis=0,return_inverse=True,return_counts=True)
         self.occupied=set(map(tuple,self.cells));self.cell_count=dict(zip(map(tuple,self.cells),map(int,self.size)))
         self.order=np.argsort(self.inv,kind='stable');self.offset=np.r_[0,np.cumsum(self.size)]
         self.lower=self.x.min(0);self.upper=self.x.max(0);self.extent=np.maximum(np.ptp(self.cells,0),1);self.cell_min=self.cells.min(0)
-        self.parent,self.pc=np.unique(self.x//2,axis=0,return_counts=True)
+        self.parent,self.pc=unique(self.x//2,axis=0,return_counts=True)
         self.parents=dict(zip(map(tuple,self.parent),map(int,self.pc)))
         boundary=np.column_stack([self.x[:,j]==edge[j] for j in range(3) for edge in (self.lower,self.upper)])
         self.boundary_totals=boundary.sum(0);bc=np.zeros((len(self.cells),6),np.int64)
@@ -24,7 +28,7 @@ class SparseState:
         self.essential=np.any(boundary&(self.boundary_totals==1),axis=1)
         fine_safe=np.bincount(self.inv,weights=(~self.essential).astype(int),minlength=len(self.cells))>0
         capacity=np.prod(np.maximum(0,np.minimum(self.cells*4+3,self.upper)-np.maximum(self.cells*4,self.lower)+1),axis=1)
-        parents=canonical(self.cells//2);empty=(parents[:,None,:]*2+SLOTS).reshape(-1,3)
+        parents=unique(self.cells//2,axis=0);empty=(parents[:,None,:]*2+SLOTS).reshape(-1,3)
         good=np.array([tuple(v) not in self.occupied for v in empty])
         good &= np.all(empty*4<=self.upper,1)&np.all(empty*4+3>=self.lower,1)
         self.empty=empty[good];self.empty_set=set(map(tuple,self.empty));self.destinations={}
@@ -45,7 +49,10 @@ class SparseState:
             'FineAdd':self.cells[capacity>self.size] if budget else np.empty((0,3),int),
             'FinePrune':self.cells[(self.size>1)&fine_safe] if budget else np.empty((0,3),int)}
         self.indices={tuple(c):i for i,c in enumerate(self.cells)};self.nearest=None
-        self.context,self.quantiles=context_extra(env.inp,env.entry)
+        if getattr(env,'fast_index',False):
+            from .feature_cache import context_extra as observe
+        else:observe=context_extra
+        self.context,self.quantiles=observe(env.inp,env.entry)
 
     def group(self,c):
         i=self.indices[tuple(c)];return self.x[self.order[self.offset[i]:self.offset[i+1]]]

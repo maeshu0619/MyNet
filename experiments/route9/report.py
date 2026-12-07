@@ -47,7 +47,13 @@ def report(root):
                 ax.set_xlabel('Physical bits / Original GT points');ax.set_ylabel(metric.upper()+' PSNR');ax.grid(alpha=.2)
             axes[0].legend();fig.suptitle(c['entry']['id']+' / '+c['evaluation_class']);fig.tight_layout()
             fig.savefig(out/('RD_'+path.parent.name+'_'+c['entry']['id']+'.png'),dpi=120);plt.close(fig)
-    tables=[('Training',metrics),('Actions',actions),('Family_probability',probabilities),('Validation',bd),('RD_points',rd)]
+    timings=[]
+    for path in sorted((root/'actions').glob('*.json')):
+        d=json.loads(path.read_text());a=d['audit']
+        timings.append(dict(action_step=d['action_step'],optimizer_step=d['optimizer_step'],seconds=d['seconds'],
+            frame_preparation_seconds=d['frame_preparation_seconds'],new_Actual_encodes=d['new_Actual_encodes'],
+            family=a['action']['family'],proposal_seconds=a['proposal_seconds'],codec_seconds=a['codec_seconds']))
+    tables=[('Training',metrics),('Actions',actions),('Action_timing',timings),('Family_probability',probabilities),('Validation',bd),('RD_points',rd)]
     for name,rows in tables:pd.DataFrame(rows).to_csv(out/(name+'.csv'),index=False)
     with pd.ExcelWriter(out/'results.xlsx',engine='openpyxl') as writer:
         for name,rows in tables:pd.DataFrame(rows).to_excel(writer,sheet_name=name,index=False)
@@ -57,6 +63,14 @@ def report(root):
             ax.plot(f['update'],f[name],alpha=.4,label='raw');ax.plot(f['update'],f[name].rolling(8,min_periods=1).mean(),label='SMA8')
             ax.set_title(name);ax.grid(alpha=.2)
         axes.flat[0].legend();fig.tight_layout();fig.savefig(out/'training.png',dpi=150);plt.close(fig)
+    if timings:
+        f=pd.DataFrame(timings);fig,axes=plt.subplots(1,2,figsize=(10,4))
+        axes[0].plot(f.action_step,f.seconds,'.-');axes[0].set_title('One action (not an optimizer Step)')
+        if metrics:
+            m=pd.DataFrame(metrics);axes[1].plot(m['update'],m.seconds,'.-')
+        axes[1].set_title('Completed trajectory + optimizer update')
+        for ax in axes:ax.axhline(10,color='r',linestyle='--');ax.set_ylabel('Seconds');ax.grid(alpha=.2)
+        fig.tight_layout();fig.savefig(out/'timing.png',dpi=150);plt.close(fig)
     if probabilities:
         f=pd.DataFrame(probabilities);f=f[f.decision>0]
         if len(f):
@@ -95,7 +109,8 @@ def report(root):
         '探索はepsilon混合で維持し、正則化betaは既定0。Rootには一更新KLだけを任意に制限し、初期方策への恒久的な距離上限は設けない。',
         'Countは全体SR保存数を変えるMacro。構造編集のX0予算とは別にcount範囲を制約し、両者の実Add/Prune数をログへ保存する。Adjustなし。',
         '同一入力・設定のActual関数値は旧cacheから読み取り再利用するが、行動は毎回現在Policyでsampleする。旧cacheも既存v1/v2も変更しない。',
-        '通常設定は8 Episode×16更新＝128更新。32更新ごとに固定Validation全9点。改善なしが続く場合はearly stopし、収束とは呼ばない。',
+        '設定とStep単位はsettings.json/training_status.jsonを参照。fast/legacyは完成軌跡＋optimizer更新。streamingだけが一行動単位であり、optimizer時間を別記する。',
+        '初回のGT九点、Prune観測、worker起動は前処理時間として別記する。Cold総待ち時間から隠さない。',
         'diagnosticモードは少数RD点の動作検証で、BD-rateや教師超えの証拠ではない。旧Test結果を方式の調整に使わない。',
         '結果: '+json.dumps(result,ensure_ascii=False),'',
         'raw/SMA8は表示のみ。実測値を補正しない。モデル選択はstrict-validな全九点・全固定Validationのworst D1/D2 Akima。PCHIPも保存する。',

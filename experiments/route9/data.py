@@ -23,9 +23,9 @@ class FrozenFrame:
         else:
             folder=self.root/'frames'/self.entry['id'];self.base=json.loads((folder/'baseline_curve.json').read_text())
         if not (folder/'GT.ply').exists() or (self.quality and not (folder/'normals.ply').exists()):raise FileNotFoundError('準備済みGT/法線が必要: '+str(folder))
-        # 保存済み観測を信頼する前に、元GTと座標・順序まで照合する。
-        if not np.array_equal(read_vertices(folder/'GT.ply')[0],read_vertices(self.entry['source'])[0]):
-            raise ValueError('保存済みGTが元sourceの座標/順序と不一致')
+        # 内容hashが変われば必ず再照合し、巨大ASCIIの同じparseを各起動で繰り返さない。
+        from .input_integrity import verify
+        verify(self.entry['source'],folder/'GT.ply',self.entry['source_sha256'])
         self.ref=Reference(self.entry,folder)
     def inputs(self,v):
         if v in self.points:return self.points[v]
@@ -38,12 +38,17 @@ class FrozenFrame:
             folder=self.root/'results'/self.entry['id']/str(v);p=folder/'prune'
             row=json.loads((p/'row.json').read_text());actual=row['actual'];h=header(actual['streams'][1])
             grid=self.ref.folder/('v_'+str(v))/'grid.ply';low=actual['low'];logits=actual['logits']
-            context=context_features(np.load(low),*h['counts'],v,read_vertices(grid)[0],np.load(logits)['logits'])
+            context=context_features(np.load(low),*h['counts'],v,read_vertices(self.grid_path(grid))[0],np.load(logits)['logits'])
             inp=dict(context=context,low=low,logits=logits,n0=h['counts'][0],n1=h['counts'][1],n2=len(np.load(low)),
                 frame=str(self.ref.folder),folder=str(folder),prune=row,baseline=next(x for x in self.base if x['voxel_size']==v),
                 grid=str(grid),prune_path=str(p/'MINE_grid.ply'))
         inp['context']=inp['context'].copy();inp['context'][0]=np.log(v/self.entry['nearest_median']);self.points[v]=inp
         return inp
+    def grid_path(self,path):
+        path=Path(path)
+        # 恒等量子化のsymlinkだけを、照合済みで同じ座標順のbinary GTへ置き換える。
+        if path.is_symlink() and path.resolve()==Path(self.entry['source']).resolve():return self.ref.folder/'GT.ply'
+        return path
     def close(self):pass
 
 
