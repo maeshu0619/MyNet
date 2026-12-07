@@ -1,0 +1,262 @@
+"""Route9の分割固定・訓練・全九点検証・保存再開・推論を実行する。"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone,timedelta
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+import numpy as np
+import torch
+from models.route9.args import Settings,validate
+from utils.bdrate.io import save_json,sha256
+from experiments.route8.rd import curves
+from experiments.route8.selfplay_stable.experiment import aggregate,vector
+from .data import FrozenFrame,Environment
+from .learning import Learner,restore,rollout
+
+BASE=Path('/data/maejima/log/independent_experiments')
+STABLE=BASE/'route8_stable_20261207_0220'
+SELF=BASE/'route8_self_20261205_2120'
+INITIAL=STABLE/'best_verified_control_000008.pth'
+
+
+def atomic_json(path,value):
+    path=Path(path);tmp=path.with_name(path.name+'.tmp_'+str(time.time_ns()));save_json(tmp,value);tmp.replace(path)
+
+
+def setup(root,checkpoint,manifest=None):
+    path=root/'protocol.json'
+    if path.exists():
+        p=json.loads(path.read_text())
+        if p['schema']!='route9_actual_hierarchy':raise ValueError('旧経路のrun-rootへ追記しない')
+        if sha256(p['initial'])!=p['initial_sha256']:raise ValueError('初期checkpointが変化')
+        return p
+    root.mkdir(parents=True,exist_ok=True)
+    if any(root.iterdir()):raise FileExistsError('新規run-rootを指定する')
+    old=json.loads((STABLE/'protocol.json').read_text());more=json.loads((SELF/'protocol.json').read_text())
+    val=old['validation'];records=old['train']+more['train']
+    if manifest:
+        declared=json.loads(Path(manifest).read_text());records=declared['train'];val=declared['validation']
+    held={r['entry']['source_sha256'] for r in val};train=[];excluded=[];seen=set()
+    for record in records:
+        e=record['entry']
+        if e['source_sha256'] in held:raise ValueError('Train/Validation重複')
+        if e['source_sha256'] in seen:continue
+        seen.add(e['source_sha256'])
+        if 'test' in e.get('role','').lower():raise ValueError('Testを訓練登録しない')
+        if sha256(e['source'])!=e['source_sha256']:raise ValueError('入力hash不一致')
+        try:
+            f=FrozenFrame(record);values=curves(f.base,f.base)
+            if any(v['status']!='ok' or v.get('strict_status','ok')!='ok' for m in values.values() for v in m.values()):
+                raise ValueError('GT全九点のRD曲線がstrict-invalid')
+            train.append(record)
+        except (FileNotFoundError,ValueError,KeyError) as err:
+            excluded.append(dict(source=e['source'],reason=str(err)))
+    if not train or not val:raise ValueError('準備済みの有効なTrain/Validationが不足')
+    for r in val:
+        if sha256(r['entry']['source'])!=r['entry']['source_sha256']:raise ValueError('Validation入力変更')
+        f=FrozenFrame(r)
+        if len(f.base)!=9:raise ValueError('全九点が必要')
+    p=dict(schema='route9_actual_hierarchy',initial=str(checkpoint),initial_sha256=sha256(checkpoint),
+        train=train,validation=val,test=[],excluded_training=excluded,
+        reused_actual_roots=[str(STABLE/'actual'),str(SELF/'actual')],
+        split='only declared previous Train and fixed Validation; no previous Test use; known sequences, not new-object generalization',
+        codec='AE0 SR2; physical main+side; Original GT MPEG D1/D2; original GT bpp denominator',
+        created_JST=datetime.now(timezone(timedelta(hours=9))).isoformat())
+    # 旧ファイルは全て読み取り専用。train.pyの追加dispatchだけを別途検算する。
+    protected=json.loads((STABLE/'protected.json').read_text());expected=protected.pop('train.py')
+    source=Path('train.py').read_text();start=source.index('    from models.route9.entry import requested')
+    end=source.index('    from models.route8.entry import requested',start)
+    previous=source[:start]+source[end:]
+    if hashlib.sha256(previous.encode()).hexdigest()!=expected:raise RuntimeError('旧train.pyが追加dispatch以外にも変化')
+    protected.update({str(p):sha256(p) for d in ['experiments/route8/selfplay_stable','experiments/route8/selfplay_v2'] for p in Path(d).glob('*.py')})
+    protected[str(checkpoint)]=sha256(checkpoint);save_json(root/'protected.json',protected)
+    save_json(root/'train_dispatch_audit.json',dict(old_body_exact=True,old_sha256=expected,new_sha256=sha256('train.py')))
+    save_json(path,p)
+    return p
+
+
+def sample_record(protocol,step,seed):
+    groups={}
+    for r in protocol['train']:groups.setdefault(r['entry']['dataset'],[]).append(r)
+    labels=sorted(groups);ds=step%len(labels);records=groups[labels[ds]]
+    choices=[(r,v) for r in records for v in r['entry']['voxels']];index=step//len(labels)
+    permutation=np.random.RandomState(seed+1009*(index//len(choices))+ds).permutation(len(choices))
+    return choices[int(permutation[index%len(choices)])]
+
+
+def evaluate_one(root,checkpoint,protocol,index,tag,diagnostic=False,voxels=(2.,3.)):
+    record=protocol['validation'][index];folder=root/'validation'/tag/record['entry']['id'];folder.mkdir(parents=True,exist_ok=True)
+    result=folder/'completed.json'
+    if result.exists():
+        d=json.loads(result.read_text())
+        if d['checkpoint_sha256']!=sha256(checkpoint):raise ValueError('Validation checkpoint hash不一致')
+        return d
+    model,p=restore(checkpoint);env=Environment(root/'actual'/record['entry']['id'],record,protocol['reused_actual_roots'])
+    settings=dict(temperature=2.,epsilon=.1,count_width=.02,phase=0);runs=[];started=time.perf_counter()
+    chosen=list(voxels) if diagnostic else record['entry']['voxels']
+    try:
+        for v in chosen:
+            path=folder/('point_'+str(v)+'.json')
+            if path.exists():row=json.loads(path.read_text())
+            else:
+                with torch.no_grad():_,row,_=rollout(model,env,v,p['config'],settings,greedy=True)
+                save_json(path,row)
+            runs.append(row)
+        methods=dict(Network=[r['final'] for r in runs],Root_only=[r['root_result'] for r in runs])
+        d=dict(entry=record['entry'],checkpoint=str(checkpoint),checkpoint_sha256=sha256(checkpoint),
+            baseline=env.frame.base,methods=methods,rollouts=runs,
+            BD=None if diagnostic else {name:curves(env.frame.base,rows) for name,rows in methods.items()},
+            evaluation_class='diagnostic RD points; not BD-rate' if diagnostic else 'all-nine strict BD',
+            new_Actual_encodes=env.actual_calls,reused_states=env.reused_calls,seconds=time.perf_counter()-started)
+        save_json(result,d);return d
+    finally:env.close()
+
+
+def evaluate(root,checkpoint,protocol,jobs,diagnostic=False,voxels=(2.,3.),frames=None):
+    tag=evaluation_tag(checkpoint,diagnostic,voxels)
+    count=min(frames or len(protocol['validation']),len(protocol['validation']))
+    def invoke(i):
+        folder=root/'jobs';folder.mkdir(exist_ok=True)
+        cmd=[sys.executable,'-B','-m','experiments.route9.run','--run-root',str(root),'--stage','eval-one',
+            '--checkpoint',str(checkpoint),'--eval-index',str(i),'--eval-tag',tag]
+        if diagnostic:cmd+=['--validation-mode','diagnostic','--diagnostic-voxels']+list(map(str,voxels))
+        with (folder/(tag+'_'+str(i)+'.txt')).open('a') as log:
+            r=subprocess.run(cmd,stdout=log,stderr=log,env=dict(os.environ,OMP_NUM_THREADS='8',MKL_NUM_THREADS='8',CUDA_VISIBLE_DEVICES=''))
+        if r.returncode:raise RuntimeError('Validation失敗。jobsログ参照')
+        return json.loads((root/'validation'/tag/protocol['validation'][i]['entry']['id']/'completed.json').read_text())
+    with ThreadPoolExecutor(max_workers=jobs) as pool:cases=list(pool.map(invoke,range(count)))
+    summary=dict(tag=tag,checkpoint=str(checkpoint),evaluation_class='diagnostic; not BD-rate' if diagnostic else 'formal all-nine',
+        summary=None if diagnostic else aggregate(cases),new_Actual_encodes=sum(c['new_Actual_encodes'] for c in cases))
+    atomic_json(root/'validation'/tag/'summary.json',summary);return summary
+
+
+def evaluation_tag(checkpoint,diagnostic,voxels):
+    stem=checkpoint.parent.name if checkpoint.parent.name.isdigit() else checkpoint.stem
+    return stem+('_diagnostic_'+hashlib.sha256(str(list(voxels)).encode()).hexdigest()[:8] if diagnostic else '_full')
+
+
+def save_step(root,learner,protocol,record=None):
+    folder=root/'steps'/('%06d'%learner.step)
+    if folder.exists():
+        # 中断途中の新規成果物だけを退避し、既存のstepを黙って上書きしない。
+        folder.rename(folder.with_name(folder.name+'_incomplete_'+str(time.time_ns())))
+    folder.mkdir(parents=True)
+    path=folder/'checkpoint.pth';temp=folder/'checkpoint.tmp';torch.save(learner.payload(protocol),temp);temp.replace(path)
+    if record is not None:save_json(folder/'measurement.json',record)
+    atomic_json(root/'last.json',dict(step=learner.step,checkpoint=str(path),sha256=sha256(path)))
+    return path
+
+
+def acceptable_validation(score,reference,previous):
+    # 片方の改善で他方の初期性能悪化を隠してcheckpointを採用しない。
+    return score is not None and all(score[k]<=reference[k] for k in ('d1','d2')) and (
+        previous is None or max(score.values())<max(previous.values()))
+
+
+def train(root,protocol,config,a):
+    learner=Learner(protocol['initial'],config);last=root/'last.json'
+    if last.exists():
+        pointer=json.loads(last.read_text());p=torch.load(pointer['checkpoint'],map_location='cpu')
+        if sha256(pointer['checkpoint'])!=pointer['sha256']:raise ValueError('再開checkpoint hash不一致')
+        if p['config']!=config:raise ValueError('学習設定を変えた再開は禁止。新規run-rootを使用する')
+        learner.resume(p);checkpoint=Path(pointer['checkpoint'])
+    else:checkpoint=save_step(root,learner,protocol)
+    target=a.max_updates if a.max_updates is not None else config['episodes']*config['steps_per_episode']
+    if target<learner.step:raise ValueError('終了済みstepより小さい上限')
+    diagnostic=a.validation_mode=='diagnostic';envs={};worker=None;started=time.perf_counter()
+    control=root/'validation_control.json';stale=json.loads(control.read_text())['stale'] if control.exists() else 0
+    used=sum(json.loads(p.read_text())['metric']['new_Actual_encodes'] for p in (root/'steps').glob('*/measurement.json') if p.parent.name.isdigit())
+    def validation(cp):
+        nonlocal stale
+        v=evaluate(root,cp,protocol,a.jobs,diagnostic,a.diagnostic_voxels,a.validation_frames)
+        if diagnostic:return
+        if a.validation_frames and a.validation_frames!=len(protocol['validation']):return
+        score=vector(v['summary']);best_path=root/'best_validation.json';previous=None
+        if best_path.exists():previous=json.loads(best_path.read_text())
+        ref_path=root/'reference_validation.json'
+        if score is not None and not ref_path.exists():
+            atomic_json(ref_path,dict(score=score,step=learner.step,checkpoint=str(cp)))
+        reference=json.loads(ref_path.read_text())['score'] if ref_path.exists() else None
+        if reference is not None and acceptable_validation(score,reference,previous['score'] if previous else None):
+            atomic_json(best_path,dict(checkpoint=str(cp),score=score,step=learner.step,
+                trained=learner.step>0,selection='strict full-validation worst Akima; neither metric worse than reference',Test_used=False));stale=0
+        else:stale+=1
+        atomic_json(control,dict(stale=stale,step=learner.step,checkpoint=str(cp)))
+    try:
+        if not a.skip_initial_validation and learner.step==0:validation(checkpoint)
+        while learner.step<target and used<a.actual_budget and time.perf_counter()-started<a.hours*3600:
+            record,v=sample_record(protocol,learner.step,config['seed']);key=record['entry']['id']
+            if key not in envs:envs[key]=Environment(root/'actual'/key,record,protocol['reused_actual_roots'])
+            env=envs[key]
+            if worker is not None:env.worker=worker
+            before=env.actual_calls;t0=time.perf_counter()
+            run=rollout(learner.model,env,v,config,learner.curriculum.settings(),learner.baseline)
+            t1=time.perf_counter();metric=learner.update(run);metric.update(rollout_seconds=t1-t0,update_seconds=time.perf_counter()-t1,
+                seconds=time.perf_counter()-t0,new_Actual_encodes=env.actual_calls-before,reused_states=env.reused_calls,
+                sampled_decisions=len(run[1]['actions']))
+            used+=metric['new_Actual_encodes']
+            if worker is None and env.worker is not None:worker=env.worker
+            checkpoint=save_step(root,learner,protocol,dict(metric=metric,rollout=run[1]))
+            print('ROUTE9_UPDATE',json.dumps(metric),flush=True)
+            if learner.step%config['validation_every']==0:validation(checkpoint)
+            if not diagnostic and learner.step>=64 and stale>=config['patience']:
+                print('ROUTE9_EARLY_STOP: 全九点Validation改善なし',flush=True);break
+        if not (root/'validation'/evaluation_tag(checkpoint,diagnostic,a.diagnostic_voxels)/'summary.json').exists():validation(checkpoint)
+        atomic_json(root/'training_status.json',dict(updates=learner.step,requested_updates=target,training_new_Actual_encodes=used,
+            stopped_by_budget=learner.step<target,seconds=time.perf_counter()-started,convergence_claimed=False,
+            diagnostic_only=diagnostic,Test_used=False))
+    finally:
+        for env in envs.values():env.frame.close()
+        if worker is not None:worker.close()
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser();defaults=Settings().dictionary()
+    p.add_argument('--run-root',type=Path);p.add_argument('--stage',choices=['setup','train','eval-one','report','infer'],default='train')
+    p.add_argument('--checkpoint',type=Path);p.add_argument('--manifest',type=Path);p.add_argument('--max-updates',type=int)
+    p.add_argument('--jobs',type=int,default=3);p.add_argument('--actual-budget',type=int,default=512);p.add_argument('--hours',type=float,default=24.)
+    for name,value in defaults.items():
+        if name in ('actual_budget','hours'):continue
+        if name=='scopes':p.add_argument('--scopes',type=int,nargs='+',default=None)
+        else:p.add_argument('--'+name.replace('_','-'),type=type(value),default=None)
+    p.add_argument('--validation-mode',choices=['full','diagnostic'],default='full');p.add_argument('--diagnostic-voxels',type=float,nargs='+',default=[2.,3.])
+    p.add_argument('--validation-frames',type=int);p.add_argument('--skip-initial-validation',action='store_true')
+    p.add_argument('--eval-index',type=int);p.add_argument('--eval-tag');p.add_argument('--input',type=Path)
+    p.add_argument('--output',type=Path);p.add_argument('--voxel-size',type=float,default=2.);p.add_argument('--peak',type=float,default=1023.)
+    a=p.parse_args(argv)
+    if a.jobs<1 or a.hours<=0 or a.actual_budget<0:raise ValueError('jobs/hoursは正、actual-budgetは0以上')
+    if a.max_updates is not None and a.max_updates<0:raise ValueError('max-updatesは0以上')
+    if a.validation_frames is not None and a.validation_frames<1:raise ValueError('validation-framesは1以上')
+    root=(a.run_root or BASE/('route9_'+datetime.now(timezone(timedelta(hours=9))).strftime('%Y%m%d_%H%M%S'))).resolve()
+    if a.stage=='infer':
+        from .inference import infer
+        infer(a);return
+    if BASE not in root.parents:
+        raise ValueError('run-rootは空き容量のある /data/maejima/log/independent_experiments 配下を指定する')
+    protocol=setup(root,a.checkpoint if a.stage!='eval-one' and a.checkpoint else INITIAL,a.manifest)
+    (root/'tmp').mkdir(exist_ok=True);os.environ['TMPDIR']=str(root/'tmp');os.environ.setdefault('CUDA_VISIBLE_DEVICES','')
+    config={k:v for k,v in defaults.items() if k not in ('actual_budget','hours')}
+    if (root/'settings.json').exists():config=json.loads((root/'settings.json').read_text())
+    config=dict(config)
+    for name in defaults:
+        if name in ('actual_budget','hours'):continue
+        value=getattr(a,name)
+        if value is not None:config[name]=value
+    config['scopes']=list(config['scopes']);validate(config)
+    if (root/'settings.json').exists() and json.loads((root/'settings.json').read_text())!=config:
+        raise ValueError('設定変更は新規run-rootを使う。上限変更は--max-updatesで指定する')
+    if not (root/'settings.json').exists():save_json(root/'settings.json',config)
+    if a.stage=='setup':print(json.dumps(dict(train=len(protocol['train']),validation=len(protocol['validation']),excluded=protocol['excluded_training'])));return
+    if a.stage=='eval-one':
+        evaluate_one(root,a.checkpoint,protocol,a.eval_index,a.eval_tag,a.validation_mode=='diagnostic',a.diagnostic_voxels);return
+    if a.stage=='train':train(root,protocol,config,a)
+    from .report import report
+    report(root)
+
+
+if __name__=='__main__':main()
