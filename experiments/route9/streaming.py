@@ -52,7 +52,7 @@ def evaluate(root,checkpoint,protocol,config,args,worker):
         torch.set_rng_state(rng[0]);np.random.set_state(rng[1]);random.setstate(rng[2])
 
 
-def train(root,protocol,config,args):
+def train(root,protocol,config,args,monitor=None):
     from .run import atomic_json,save_step,sample_record,acceptable_validation
     learner=Learner(protocol['initial'],config);learner.action_step=0
     last=root/'last.json'
@@ -74,7 +74,9 @@ def train(root,protocol,config,args):
     (root/'actions').mkdir(exist_ok=True);journal=root/'pending.json'
     def validate(cp):
         nonlocal stale,last_validation
+        if monitor is not None:monitor.status('validation',checkpoint=str(cp))
         value=evaluate(root,cp,protocol,config,args,worker);last_validation=progress()
+        if monitor is not None:monitor.record_validation(value)
         if value['summary'] is None or (args.validation_frames and args.validation_frames!=len(protocol['validation'])):return
         score=vector(value['summary']);ref=root/'reference_validation.json';best=root/'best_validation.json';step=int(cp.parent.name)
         if score is not None and not ref.exists():atomic_json(ref,dict(score=score,step=step,checkpoint=str(cp)))
@@ -101,6 +103,7 @@ def train(root,protocol,config,args):
         if config.get('initial_validation')=='before' and not args.skip_initial_validation and learner.action_step==0:validate(initial)
         while progress()<target and used<args.actual_budget and time.perf_counter()-started<args.hours*3600:
             record,v=sample_record(protocol,learner.step,config['seed']);key=record['entry']['id'];prep=time.perf_counter()
+            if monitor is not None:monitor.status('preparing_frame',next_optimizer_update=learner.step+1,source=key,voxel=v)
             if key not in envs:envs[key]=FastEnvironment(root/'fast_actual'/key,record,worker,metric_threads=config.get('metric_threads',2))
             env=envs[key];env.prepare(v)
             if any(x['status']!='ok' or x.get('strict_status','ok')!='ok' for m in curves(env.frame.base,env.frame.base).values() for x in m.values()):
@@ -126,6 +129,7 @@ def train(root,protocol,config,args):
             for phase in range(config['max_decisions']):
                 if action_units and learner.action_step>=target:break
                 n=learner.action_step+1;t=time.perf_counter();calls=env.actual_calls
+                if monitor is not None:monitor.status('evaluating_action',next_optimizer_update=learner.step+1,decision=phase+1)
                 print('ROUTE9_ACTION_START action='+str(n)+' step='+str(learner.step+1)+' decision='+str(phase+1)+'/'+str(config['max_decisions']),flush=True)
                 item=next(stream);seconds=time.perf_counter()-t;learner.action_step=n
                 result=dict(action_step=n,optimizer_step=learner.step,source=record['entry']['source'],voxel=v,
@@ -151,8 +155,12 @@ def train(root,protocol,config,args):
                         seconds=sum(json.loads((root/'actions'/('%06d.json'%i)).read_text())['seconds'] for i in range(base_step+1,n+1)),
                         new_Actual_encodes=env.actual_calls-before_calls,reused_states=env.reused_calls)
                     metric['action_seconds']=metric['seconds'];metric['seconds']+=metric['update_seconds']
+                    metric['sampling']=run[2][2]
+                    metric['frame_preparation_seconds']=json.loads((root/'actions'/('%06d.json'%(base_step+1))).read_text())['frame_preparation_seconds']
                     checkpoint=save_step(root,learner,protocol,dict(metric=metric,rollout=run[1]));journal.unlink();completed=True
-                    print('ROUTE9_OPTIMIZER_UPDATE '+json.dumps(metric),flush=True);break
+                    if monitor is not None:monitor.record_step(dict(metric=metric,rollout=run[1]))
+                    else:print('ROUTE9_OPTIMIZER_UPDATE '+json.dumps(metric),flush=True)
+                    break
             if not completed:break
             if progress()//config['validation_every']>base_progress//config['validation_every']:validation_pair()
             if progress()>=2*config['validation_every'] and stale>=config['patience']:break

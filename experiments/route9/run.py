@@ -173,7 +173,7 @@ def acceptable_validation(score,reference,previous):
         previous is None or max(score.values())<max(previous.values()))
 
 
-def train(root,protocol,config,a):
+def train(root,protocol,config,a,monitor=None):
     learner=Learner(protocol['initial'],config);last=root/'last.json'
     if last.exists():
         pointer=json.loads(last.read_text());p=torch.load(pointer['checkpoint'],map_location='cpu')
@@ -188,7 +188,9 @@ def train(root,protocol,config,a):
     used=sum(json.loads(p.read_text())['metric']['new_Actual_encodes'] for p in (root/'steps').glob('*/measurement.json') if p.parent.name.isdigit())
     def validation(cp):
         nonlocal stale
+        if monitor is not None:monitor.status('validation',checkpoint=str(cp))
         v=evaluate(root,cp,protocol,a.jobs,diagnostic,a.diagnostic_voxels,a.validation_frames)
+        if monitor is not None:monitor.record_validation(v)
         if diagnostic:return
         if a.validation_frames and a.validation_frames!=len(protocol['validation']):return
         score=vector(v['summary']);best_path=root/'best_validation.json';previous=None
@@ -207,6 +209,7 @@ def train(root,protocol,config,a):
         if not a.skip_initial_validation and learner.step==0:validation(checkpoint)
         while learner.step<target and used<a.actual_budget and time.perf_counter()-started<a.hours*3600:
             record,v=sample_record(protocol,learner.step,config['seed']);key=record['entry']['id']
+            if monitor is not None:monitor.status('preparing_frame',next_optimizer_update=learner.step+1,source=key,voxel=v)
             print('ROUTE9_STEP_START '+str(learner.step+1)+'/'+str(target)+' '+key+' voxel='+str(v),flush=True)
             if key not in envs:envs[key]=Environment(root/'actual'/key,record,protocol['reused_actual_roots'])
             env=envs[key]
@@ -216,10 +219,12 @@ def train(root,protocol,config,a):
             t1=time.perf_counter();metric=learner.update(run);metric.update(rollout_seconds=t1-t0,update_seconds=time.perf_counter()-t1,
                 seconds=time.perf_counter()-t0,new_Actual_encodes=env.actual_calls-before,reused_states=env.reused_calls,
                 sampled_decisions=len(run[1]['actions']))
+            metric['sampling']=run[2][2]
             used+=metric['new_Actual_encodes']
             if worker is None and env.worker is not None:worker=env.worker
             checkpoint=save_step(root,learner,protocol,dict(metric=metric,rollout=run[1]))
-            print('ROUTE9_UPDATE',json.dumps(metric),flush=True)
+            if monitor is not None:monitor.record_step(dict(metric=metric,rollout=run[1]))
+            else:print('ROUTE9_UPDATE',json.dumps(metric),flush=True)
             if learner.step%config['validation_every']==0:validation(checkpoint)
             if not diagnostic and learner.step>=64 and stale>=config['patience']:
                 print('ROUTE9_EARLY_STOP: 全九点Validation改善なし',flush=True);break
@@ -234,7 +239,8 @@ def train(root,protocol,config,a):
 
 def main(argv=None):
     p=argparse.ArgumentParser();defaults=Settings().dictionary()
-    p.add_argument('--run-root',type=Path);p.add_argument('--stage',choices=['setup','train','eval-one','validate','report','infer'],default='train')
+    p.add_argument('--run-root',type=Path);p.add_argument('--stage',choices=['setup','train','eval-one','validate','report','monitor','infer'],default='train')
+    p.add_argument('--plot-every',type=int,default=16);p.add_argument('--no-live-plots',action='store_true')
     p.add_argument('--checkpoint',type=Path);p.add_argument('--manifest',type=Path);p.add_argument('--max-updates',type=int)
     p.add_argument('--jobs',type=int,default=3);p.add_argument('--actual-budget',type=int,default=4096);p.add_argument('--hours',type=float,default=24.)
     for name,value in defaults.items():
@@ -247,6 +253,7 @@ def main(argv=None):
     p.add_argument('--output',type=Path);p.add_argument('--voxel-size',type=float,default=2.);p.add_argument('--peak',type=float,default=1023.)
     a=p.parse_args(argv)
     if a.jobs<1 or a.hours<=0 or a.actual_budget<0:raise ValueError('jobs/hoursは正、actual-budgetは0以上')
+    if a.plot_every<1:raise ValueError('plot-everyは1以上')
     if a.native_memory_mib is not None and a.native_memory_mib<1:raise ValueError('native-memory-mibは正')
     if a.max_updates is not None and a.max_updates<0:raise ValueError('max-updatesは0以上')
     if a.validation_frames is not None and a.validation_frames<1:raise ValueError('validation-framesは1以上')
@@ -254,6 +261,10 @@ def main(argv=None):
     if a.stage=='infer':
         from .inference import infer
         infer(a);return
+    if a.stage=='monitor':
+        if a.run_root is None:raise ValueError('--stage monitorには--run-rootを指定する')
+        from .monitor import TrainingMonitor
+        TrainingMonitor(root,a.plot_every,not a.no_live_plots).backfill();return
     if BASE not in root.parents:
         raise ValueError('run-rootは空き容量のある /data/maejima/log/independent_experiments 配下を指定する')
     protocol=setup(root,a.checkpoint if a.stage!='eval-one' and a.checkpoint else INITIAL,a.manifest)
@@ -287,10 +298,20 @@ def main(argv=None):
     if a.stage=='eval-one':
         evaluate_one(root,a.checkpoint,protocol,a.eval_index,a.eval_tag,a.validation_mode=='diagnostic',a.diagnostic_voxels);return
     if a.stage=='train':
-        if config.get('execution','legacy') in ('fast','streaming'):
-            from .streaming import train as train_actions
-            train_actions(root,protocol,config,a)
-        else:train(root,protocol,config,a)
+        from .monitor import TrainingMonitor,console_log
+        with console_log(root):
+            monitor=TrainingMonitor(root,a.plot_every,not a.no_live_plots)
+            monitor.status('initializing')
+            print('Route9 log: '+str(root/'monitor/console.log')+' | plots: '+str(root/'monitor'),flush=True)
+            try:
+                if config.get('execution','legacy') in ('fast','streaming'):
+                    from .streaming import train as train_actions
+                    train_actions(root,protocol,config,a,monitor=monitor)
+                else:train(root,protocol,config,a,monitor=monitor)
+            except BaseException as error:
+                monitor.status('interrupted' if isinstance(error,KeyboardInterrupt) else 'failed',error=str(error))
+                raise
+            else:monitor.finish()
     from .report import report
     report(root)
 

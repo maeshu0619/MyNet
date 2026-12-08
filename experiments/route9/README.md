@@ -119,6 +119,39 @@ Root/Family/Where/AmountのPGノルム、正則化ノルムと方向、clip前�
 
 ## 短時間確認・推論
 
+### 訓練中のログ・プロット
+
+通常の `python train.py --test_route 9 --episodes 8 --steps-per-episode 16` で、
+`Epi1/Step1 [Update 1]` の形式で所要時間、Actual圧縮損失、RD損失、Actor損失、
+D1/D2 PSNR、Root/最終報酬、後続寄与、Add/Prune数、勾配、実更新量を表示します。
+`NextPhase/T/eps` は更新後の「次の標本に使う探索設定」です。
+
+各runの `monitor/` に次を保存します。元の `steps/`、checkpoint、既存 `report/` は変更しません。
+
+|ファイル|内容|
+|---|---|
+|`console.log`|起動・GPU待ち・前処理・全Step・Validation・例外の端末出力|
+|`training.log` / `training.csv`|更新ごとの読めるログ／生の数値。Rootと後続のFamily確率、使用した探索設定も保存|
+|`episodes.csv`|Episode平均。途中のEpisodeはcomplete=false|
+|`losses.png`|Actual圧縮損失・RD/Actor損失・報酬・後続寄与のraw/SMA8|
+|`operations.png`|実X0操作数、Family実行数、後続Family確率|
+|`gradients.png`|Root/Family/Where/Amount勾配、clip前後、実パラメータ更新、Root KL|
+|`validation.png` / `validation.csv`|測定済み全9点・全固定ValidationのD1/D2。部分評価は正式曲線へ描かない|
+|`timing.png` / `quality_exploration.png`|Step/準備時間・Actual回数／訓練PSNR・探索制御|
+|`status.json`|現在の処理段階、完了更新数、非ゼロ勾配・実更新回数、両Validation指標の改善判定|
+
+CSV/テキストは各更新、PNGは最初・16更新ごと・Validation後・終了時に更新します。
+`--plot-every 1` なら各更新に描画できますが、描画時間が追加されます。
+`--no-live-plots` はPNGの自動更新だけを止め、数値ログは保存します。
+描画は方策の乱数状態を保存・復元し、損失・勾配・optimizerを変更しません。
+正のパラメータ更新量だけでRD性能改善とは判定しません。
+
+既存runから図だけを生成する場合は次を使います。訓練・Native Codec・MPEGは実行しません。
+
+```bash
+python train.py --test_route 9 --stage monitor --run-root /data/.../route9_existing_run
+```
+
 ```bash
 # 小規模動作検証。2点診断はBD-rateではなく、最良モデルの選定に使わない。
 python train.py --test_route 9 --max-updates 3 --actual-budget 16 \
