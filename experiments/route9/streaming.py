@@ -104,6 +104,7 @@ def train(root,protocol,config,args,monitor=None):
         while progress()<target and used<args.actual_budget and time.perf_counter()-started<args.hours*3600:
             record,v=sample_record(protocol,learner.step,config['seed']);key=record['entry']['id'];prep=time.perf_counter()
             if monitor is not None:monitor.status('preparing_frame',next_optimizer_update=learner.step+1,source=key,voxel=v)
+            if monitor is not None and not action_units:monitor.step_start(learner.step+1,target,v)
             if key not in envs:envs[key]=FastEnvironment(root/'fast_actual'/key,record,worker,metric_threads=config.get('metric_threads',2))
             env=envs[key];env.prepare(v)
             if any(x['status']!='ok' or x.get('strict_status','ok')!='ok' for m in curves(env.frame.base,env.frame.base).values() for x in m.values()):
@@ -157,6 +158,8 @@ def train(root,protocol,config,args,monitor=None):
                     metric['action_seconds']=metric['seconds'];metric['seconds']+=metric['update_seconds']
                     metric['sampling']=run[2][2]
                     metric['frame_preparation_seconds']=json.loads((root/'actions'/('%06d.json'%(base_step+1))).read_text())['frame_preparation_seconds']
+                    # Route1のStep表示と同様、データ準備を含む実経過時間も別に保持する。
+                    metric['wall_seconds']=time.perf_counter()-prep
                     checkpoint=save_step(root,learner,protocol,dict(metric=metric,rollout=run[1]));journal.unlink();completed=True
                     if monitor is not None:monitor.record_step(dict(metric=metric,rollout=run[1]))
                     else:print('ROUTE9_OPTIMIZER_UPDATE '+json.dumps(metric),flush=True)

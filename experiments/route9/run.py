@@ -17,6 +17,7 @@ from experiments.route8.rd import curves
 from experiments.route8.selfplay_stable.experiment import aggregate,vector
 from .data import FrozenFrame,Environment
 from .learning import Learner,restore,rollout
+from .log_paths import LOG_ROOT,default_run_root,allowed_root,publish
 
 BASE=Path('/data/maejima/log/independent_experiments')
 STABLE=BASE/'route8_stable_20261207_0220'
@@ -208,8 +209,10 @@ def train(root,protocol,config,a,monitor=None):
         print('ROUTE9_TRAIN_START updates='+str(learner.step)+'/'+str(target)+' 初期Validation='+str(not a.skip_initial_validation and learner.step==0),flush=True)
         if not a.skip_initial_validation and learner.step==0:validation(checkpoint)
         while learner.step<target and used<a.actual_budget and time.perf_counter()-started<a.hours*3600:
+            step_started=time.perf_counter()
             record,v=sample_record(protocol,learner.step,config['seed']);key=record['entry']['id']
             if monitor is not None:monitor.status('preparing_frame',next_optimizer_update=learner.step+1,source=key,voxel=v)
+            if monitor is not None:monitor.step_start(learner.step+1,target,v)
             print('ROUTE9_STEP_START '+str(learner.step+1)+'/'+str(target)+' '+key+' voxel='+str(v),flush=True)
             if key not in envs:envs[key]=Environment(root/'actual'/key,record,protocol['reused_actual_roots'])
             env=envs[key]
@@ -220,6 +223,7 @@ def train(root,protocol,config,a,monitor=None):
                 seconds=time.perf_counter()-t0,new_Actual_encodes=env.actual_calls-before,reused_states=env.reused_calls,
                 sampled_decisions=len(run[1]['actions']))
             metric['sampling']=run[2][2]
+            metric['wall_seconds']=time.perf_counter()-step_started
             used+=metric['new_Actual_encodes']
             if worker is None and env.worker is not None:worker=env.worker
             checkpoint=save_step(root,learner,protocol,dict(metric=metric,rollout=run[1]))
@@ -240,6 +244,7 @@ def train(root,protocol,config,a,monitor=None):
 def main(argv=None):
     p=argparse.ArgumentParser();defaults=Settings().dictionary()
     p.add_argument('--run-root',type=Path);p.add_argument('--stage',choices=['setup','train','eval-one','validate','report','monitor','infer'],default='train')
+    p.add_argument('--log-root','--log_root',dest='log_root',type=Path,default=LOG_ROOT)
     p.add_argument('--plot-every',type=int,default=16);p.add_argument('--no-live-plots',action='store_true')
     p.add_argument('--checkpoint',type=Path);p.add_argument('--manifest',type=Path);p.add_argument('--max-updates',type=int)
     p.add_argument('--jobs',type=int,default=3);p.add_argument('--actual-budget',type=int,default=4096);p.add_argument('--hours',type=float,default=24.)
@@ -257,7 +262,7 @@ def main(argv=None):
     if a.native_memory_mib is not None and a.native_memory_mib<1:raise ValueError('native-memory-mibは正')
     if a.max_updates is not None and a.max_updates<0:raise ValueError('max-updatesは0以上')
     if a.validation_frames is not None and a.validation_frames<1:raise ValueError('validation-framesは1以上')
-    root=(a.run_root or BASE/('route9_'+datetime.now(timezone(timedelta(hours=9))).strftime('%Y%m%d_%H%M%S'))).resolve()
+    root=(a.run_root or default_run_root(a.log_root)).resolve()
     if a.stage=='infer':
         from .inference import infer
         infer(a);return
@@ -265,8 +270,8 @@ def main(argv=None):
         if a.run_root is None:raise ValueError('--stage monitorには--run-rootを指定する')
         from .monitor import TrainingMonitor
         TrainingMonitor(root,a.plot_every,not a.no_live_plots).backfill();return
-    if BASE not in root.parents:
-        raise ValueError('run-rootは空き容量のある /data/maejima/log/independent_experiments 配下を指定する')
+    if not allowed_root(root,a.log_root):
+        raise ValueError('run-rootはlog-root/YYYYMMDD/MyNetwork_train/SparsePCGC配下、または従来のindependent_experiments配下を指定する')
     protocol=setup(root,a.checkpoint if a.stage!='eval-one' and a.checkpoint else INITIAL,a.manifest)
     (root/'tmp').mkdir(exist_ok=True);os.environ['TMPDIR']=str(root/'tmp');os.environ.setdefault('CUDA_VISIBLE_DEVICES','')
     config={k:v for k,v in defaults.items() if k not in ('actual_budget','hours','native_memory_mib')}
@@ -299,10 +304,12 @@ def main(argv=None):
         evaluate_one(root,a.checkpoint,protocol,a.eval_index,a.eval_tag,a.validation_mode=='diagnostic',a.diagnostic_voxels);return
     if a.stage=='train':
         from .monitor import TrainingMonitor,console_log
+        paths=publish(root,a.log_root)
         with console_log(root):
             monitor=TrainingMonitor(root,a.plot_every,not a.no_live_plots)
             monitor.status('initializing')
             print('Route9 log: '+str(root/'monitor/console.log')+' | plots: '+str(root/'monitor'),flush=True)
+            print('Route1形式の保存先: '+paths['console']+' | Episode図: '+paths['episode_plot'],flush=True)
             try:
                 if config.get('execution','legacy') in ('fast','streaming'):
                     from .streaming import train as train_actions

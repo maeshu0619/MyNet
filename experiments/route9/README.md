@@ -11,6 +11,14 @@ cd /home/maejima/MasterEx/myNet
 python train.py --test_route 9
 ```
 
+既定の保存先はRoute1と同じ日付別の
+`/data/maejima/log/YYYYMMDD/MyNetwork_train/SparsePCGC/` です（日本時間）。
+`HHMMSS_route9.txt` に端末ログ、`HHMMSS_route9_epi_loss.png` にEpisode平均損失図を公開します。
+run全体は同じ場所の `HHMMSS_route9/` に保存し、既存Route1と名前が衝突しないようにします。
+`--log-root`（`--log_root`も可）で日付フォルダの親を指定できます。
+従来の `--run-root /data/maejima/log/independent_experiments/...` も利用できます。
+その場合も日付フォルダからsymlinkでログ・図を参照でき、再開先の実体は移動しません。
+
 既定は **32 Episode × 128 optimizer Step**（最大4096更新、24時間上限）です。`fast`でも1 Stepは完成した1軌跡と1回のoptimizer更新で、最大4判断を含みます。途中の行動時間をStep時間と取り違えないよう、両方を表示・保存します。`--episodes 8 --steps-per-episode 16`は従来どおり最大128更新です。
 
 ```bash
@@ -107,7 +115,7 @@ Root/Family/Where/AmountのPGノルム、正則化ノルムと方向、clip前�
 
 通常Validationは全4フレーム×9点でRootのみと後続編集後を比較し、Akima主・PCHIP補助を記録します。全固定Validationの両指標がstrict-validで、両指標とも開始時の基準平均を悪化させない場合だけ、worst D1/D2 Akimaの最良checkpointを選びます。`reference_validation.json` に基準を保存します。各フレームの改善を保証する規則ではありません。無効曲線を改善として扱いません。MVUB/UVGの未知データ汎化と独立Test性能は別途確認が必要です。
 
-出力は `/data/maejima/log/independent_experiments/route9_<日時>/` へ新規作成します。
+通常出力は `/data/maejima/log/YYYYMMDD/MyNetwork_train/SparsePCGC/HHMMSS_route9/` へ新規作成します。
 
 - `steps/000001/checkpoint.pth`：Network、optimizer、乱数、探索段階、baseline、設定、分割。
 - `steps/000001/measurement.json`：生の報酬・勾配・操作座標・Family確率・所要時間。
@@ -122,8 +130,11 @@ Root/Family/Where/AmountのPGノルム、正則化ノルムと方向、clip前�
 ### 訓練中のログ・プロット
 
 通常の `python train.py --test_route 9 --episodes 8 --steps-per-episode 16` で、
-`Epi1/Step1 [Update 1]` の形式で所要時間、Actual圧縮損失、RD損失、Actor損失、
+`Epi1/Step1:所要秒数s [Update 1]` の形式で所要時間、Actual圧縮損失、RD損失、Actor損失、
 D1/D2 PSNR、Root/最終報酬、後続寄与、Add/Prune数、勾配、実更新量を表示します。
+Step開始時にもEpisode・Stepを表示します。新しいログの先頭の秒数はデータ準備を含む経過時間で、
+`Compute` は軌跡とoptimizerの計算時間、`Prepare` はデータ準備時間です。
+描画・ログ保存時間は別です。旧記録に実経過時間がなければ保存済みの計算時間を使用します。
 `NextPhase/T/eps` は更新後の「次の標本に使う探索設定」です。
 
 各runの `monitor/` に次を保存します。元の `steps/`、checkpoint、既存 `report/` は変更しません。
@@ -133,6 +144,7 @@ D1/D2 PSNR、Root/最終報酬、後続寄与、Add/Prune数、勾配、実更�
 |`console.log`|起動・GPU待ち・前処理・全Step・Validation・例外の端末出力|
 |`training.log` / `training.csv`|更新ごとの読めるログ／生の数値。Rootと後続のFamily確率、使用した探索設定も保存|
 |`episodes.csv`|Episode平均。途中のEpisodeはcomplete=false|
+|`episode_losses.png`|横軸Episode、縦軸は各EpisodeのActual圧縮損失・RD損失・Actor損失の平均。完了Episodeだけを描画|
 |`losses.png`|Actual圧縮損失・RD/Actor損失・報酬・後続寄与のraw/SMA8|
 |`operations.png`|実X0操作数、Family実行数、後続Family確率|
 |`gradients.png`|Root/Family/Where/Amount勾配、clip前後、実パラメータ更新、Root KL|
@@ -140,9 +152,12 @@ D1/D2 PSNR、Root/最終報酬、後続寄与、Add/Prune数、勾配、実更�
 |`timing.png` / `quality_exploration.png`|Step/準備時間・Actual回数／訓練PSNR・探索制御|
 |`status.json`|現在の処理段階、完了更新数、非ゼロ勾配・実更新回数、両Validation指標の改善判定|
 
-CSV/テキストは各更新、PNGは最初・16更新ごと・Validation後・終了時に更新します。
+CSV/テキストは各更新、PNGは**毎Episode終了時**に必ず更新します。
+EpisodeのStep数を変えても、その終了タイミングに追従します。平均損失のEpisode完了ログも表示・保存します。
+最初・16更新ごと・Validation後・訓練終了時にも更新します。
 `--plot-every 1` なら各更新に描画できますが、描画時間が追加されます。
 `--no-live-plots` はPNGの自動更新だけを止め、数値ログは保存します。
+各図の項目は縦1列に配置し、Episode・Stepの横軸幅を確保します。
 描画は方策の乱数状態を保存・復元し、損失・勾配・optimizerを変更しません。
 正のパラメータ更新量だけでRD性能改善とは判定しません。
 
@@ -150,6 +165,14 @@ CSV/テキストは各更新、PNGは最初・16更新ごと・Validation後・�
 
 ```bash
 python train.py --test_route 9 --stage monitor --run-root /data/.../route9_existing_run
+```
+
+保存済み全9点Validationと学習済みActorの対応確認は、次の読み取り再生でも行えます。
+`audit_saved` はcheckpointからgreedy行動を再生成し、保存されたActual関数値・物理stream bits・BD-rateを照合します。
+cacheが不足した場合は停止し、Native符号化やMPEG測定を自動実行しません。独立Testの代わりではありません。
+
+```bash
+python -B -m experiments.route9.audit_saved --run-root /data/.../route9_existing_run --output /data/.../new_audit
 ```
 
 ```bash

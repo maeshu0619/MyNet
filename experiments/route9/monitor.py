@@ -132,31 +132,44 @@ class TrainingMonitor:
             full_validation_measured=any(v['full_validation'] and v['BD_rate'] is not None for v in self.validation),
             plotting_seconds=self.plot_seconds,reference_validation=reference,latest_validation=latest,
             both_validation_metrics_improved=improved,
-            step_definition='one completed trajectory and optimizer update; preparation logged separately',**extra))
+            step_definition='one completed trajectory and optimizer update; wall_seconds includes preparation; seconds is compute-only',**extra))
 
     def tables(self):
         rows=[self.rows[k] for k in sorted(self.rows)];atomic_csv(self.out/'training.csv',rows)
         atomic_csv(self.out/'validation.csv',self.validation)
+        atomic_csv(self.out/'episodes.csv',self.episode_rows())
+
+    def episode_rows(self):
+        """全Stepが揃ったEpisodeだけを完了とし、実測Step値の平均を返す。"""
+        rows=list(self.rows.values());steps=self.settings['steps_per_episode']
         episodes=[]
         for ep in sorted(set(r['episode'] for r in rows)):
             part=[r for r in rows if r['episode']==ep]
-            value=dict(episode=ep,updates=len(part),complete=len(part)==self.settings['steps_per_episode'])
-            for key in ('Actual_compression_percent','Actual_RD_loss','Actor_loss','reward','follow_gain','seconds'):
+            complete=len(part)==steps and {r['step_in_episode'] for r in part}==set(range(1,steps+1))
+            value=dict(episode=ep,updates=len(part),complete=complete)
+            for key in ('Actual_compression_percent','Actual_RD_loss','Actor_loss','regularizer_loss',
+                    'reward','root_reward','follow_gain','seconds','wall_seconds'):
                 values=[r[key] for r in part if r.get(key) is not None]
                 value['mean_'+key]=float(np.mean(values)) if values else None
             value['new_Actual_encodes']=sum(r.get('new_Actual_encodes',0) for r in part);episodes.append(value)
-        atomic_csv(self.out/'episodes.csv',episodes)
+        return episodes
 
     def text(self,row):
         stamp=str(row.get('recorded_at_JST',''))[:19].replace('T',' ')
-        return ('Epi%d/Step%d [Update %d] %.3fs | %s JST | Actual=%s%% RD=%s Actor=%s | '
+        return ('Epi%d/Step%d:%.4fs [Update %d] | %s JST | Actual=%s%% RD=%s Actor=%s | '
             'D1=%s D2=%s | RootR=%s FinalR=%s Follow=%s | Add=%d Prune=%d | '
-            'PG=%s UpdateL2=%s Clip=%s | NextPhase=%s T=%s eps=%s' % (
-            row['episode'],row['step_in_episode'],row['update'],row.get('seconds',0),stamp,
+            'PG=%s UpdateL2=%s Clip=%s | NextPhase=%s T=%s eps=%s | Compute=%.4fs Prepare=%s s' % (
+            row['episode'],row['step_in_episode'],row.get('wall_seconds',row.get('seconds',0)),row['update'],stamp,
             fmt(row.get('Actual_compression_percent')),fmt(row.get('Actual_RD_loss')),fmt(row.get('Actor_loss')),
             fmt(row['D1_PSNR']),fmt(row['D2_PSNR']),fmt(row.get('root_reward')),fmt(row.get('reward')),fmt(row.get('follow_gain')),
             row['Add'],row['Prune'],fmt(row.get('PG_l2')),fmt(row.get('parameter_update_l2')),row.get('clipped'),
-            row.get('next_phase'),fmt(row.get('next_temperature')),fmt(row.get('next_epsilon'))))
+            row.get('next_phase'),fmt(row.get('next_temperature')),fmt(row.get('next_epsilon')),
+            row.get('seconds',0),fmt(row.get('frame_preparation_seconds'))))
+
+    def step_start(self,update,total,voxel):
+        """前処理に時間がかかるStepも、開始時点でEpisodeと位置を表示する。"""
+        steps=self.settings['steps_per_episode'];ep=(update-1)//steps+1;pos=(update-1)%steps+1
+        print('Epi%d/Step%d: 開始 [Update %d/%d, voxel=%s]' % (ep,pos,update,total,voxel),flush=True)
 
     def record_step(self,record):
         started=time.perf_counter()
@@ -164,7 +177,15 @@ class TrainingMonitor:
         line=self.text(row);print(line,flush=True)
         with (self.out/'training.log').open('a') as stream:stream.write(row['recorded_at_JST']+' '+line+'\n')
         self.tables();self.status('training')
-        if row['update']==1 or row['update']%self.plot_every==0:self.render()
+        episode_end=row['step_in_episode']==self.settings['steps_per_episode']
+        completed=next((ep for ep in self.episode_rows() if ep['episode']==row['episode'] and ep['complete']),None)
+        if episode_end and completed:
+            summary='Episode%d 完了: %d Step | 平均Actual=%s%% RD=%s Actor=%s' % (
+                row['episode'],completed['updates'],fmt(completed['mean_Actual_compression_percent']),
+                fmt(completed['mean_Actual_RD_loss']),fmt(completed['mean_Actor_loss']))
+            print(summary,flush=True)
+            with (self.out/'training.log').open('a') as stream:stream.write(row['recorded_at_JST']+' '+summary+'\n')
+        if row['update']==1 or row['update']%self.plot_every==0 or (episode_end and completed):self.render()
         self.status('training',last_monitor_seconds=time.perf_counter()-started)
 
     def record_validation(self,value):
@@ -191,29 +212,39 @@ class TrainingMonitor:
                 if not rows or key not in frame:return
                 y=pd.to_numeric(frame[key],errors='coerce');ax.plot(x,y,label=label or key,alpha=.45 if smooth else .85)
                 if smooth:ax.plot(x,y.rolling(8,min_periods=1).mean(),label=(label or key)+' SMA8')
-            def save(fig,axes,name):
+            def save(fig,axes,name,xlabel='Optimizer update'):
                 for ax in np.asarray(axes).flat:
-                    ax.set_xlabel('Optimizer update');ax.grid(alpha=.2)
+                    ax.set_xlabel(xlabel);ax.grid(alpha=.2)
                     if ax.get_legend_handles_labels()[0]:ax.legend(fontsize=7)
                 fig.tight_layout();temp=self.out/(name+'.tmp.png');fig.savefig(temp,dpi=120);plt.close(fig);temp.replace(self.out/(name+'.png'))
-            fig,axes=plt.subplots(2,3,figsize=(13,7))
+            fig,axes=plt.subplots(6,1,figsize=(12,24))
             for ax,key in zip(axes.flat,('Actual_compression_percent','Actual_RD_loss','Actor_loss','reward','follow_gain','regularizer_loss')):
                 plot(ax,key,smooth=True);ax.set_title(key)
             save(fig,axes,'losses')
-            fig,axes=plt.subplots(1,3,figsize=(14,4))
+            # 未完了Episodeを平均曲線に混ぜず、横軸をEpisode番号にする。
+            episodes=[ep for ep in self.episode_rows() if ep['complete']]
+            fig,axes=plt.subplots(3,1,figsize=(12,12))
+            for ax,key,title in zip(axes,('Actual_compression_percent','Actual_RD_loss','Actor_loss'),
+                    ('Actual compression loss (%)','Actual RD loss','Actor loss')):
+                if episodes:ax.plot([ep['episode'] for ep in episodes],[ep['mean_'+key] for ep in episodes],'o-',label='Episode mean')
+                else:ax.text(.5,.5,'No completed episodes',ha='center',transform=ax.transAxes)
+                from matplotlib.ticker import MaxNLocator
+                ax.xaxis.set_major_locator(MaxNLocator(integer=True));ax.set_title(title);ax.set_ylabel('Mean loss')
+            save(fig,axes,'episode_losses',xlabel='Episode')
+            fig,axes=plt.subplots(3,1,figsize=(12,12))
             for key in ('Add','Prune'):plot(axes[0],key)
             axes[0].set_title('Executed X0 operations / trajectory (Count included)')
             for family in ('Stop','Count','Add','Prune','Swap','FineAdd','FinePrune'):
                 plot(axes[1],'executed_'+family,family);plot(axes[2],'probability_'+family,family)
             axes[1].set_title('Executed actions');axes[2].set_title('Follow Family probability (Root excluded)');save(fig,axes,'operations')
-            fig,axes=plt.subplots(2,2,figsize=(11,7))
-            for key in ('Root','Family','Where','Amount'):plot(axes[0,0],key+'_PG_l2',key)
-            axes[0,0].set_title('Policy gradient by decision')
-            for key in ('gradient_before_clip','gradient_after_clip'):plot(axes[0,1],key)
-            axes[0,1].axhline(self.settings.get('clip',5),linestyle='--',color='r',label='clip limit');axes[0,1].set_title('Gradient L2')
-            plot(axes[1,0],'parameter_update_l2');axes[1,0].set_title('Actual parameter change L2')
-            plot(axes[1,1],'root_coarse_KL');axes[1,1].set_title('Root KL after update');save(fig,axes,'gradients')
-            fig,axes=plt.subplots(1,2,figsize=(11,4))
+            fig,axes=plt.subplots(4,1,figsize=(12,16))
+            for key in ('Root','Family','Where','Amount'):plot(axes[0],key+'_PG_l2',key)
+            axes[0].set_title('Policy gradient by decision')
+            for key in ('gradient_before_clip','gradient_after_clip'):plot(axes[1],key)
+            axes[1].axhline(self.settings.get('clip',5),linestyle='--',color='r',label='clip limit');axes[1].set_title('Gradient L2')
+            plot(axes[2],'parameter_update_l2');axes[2].set_title('Actual parameter change L2')
+            plot(axes[3],'root_coarse_KL');axes[3].set_title('Root KL after update');save(fig,axes,'gradients')
+            fig,axes=plt.subplots(2,1,figsize=(12,8))
             for ax,metric in zip(axes,('d1','d2')):
                 for method in ('Network','Root_only'):
                     for interp,style in (('akima','o-'),('pchip','.--')):
@@ -223,12 +254,12 @@ class TrainingMonitor:
                 ax.set_title(metric.upper()+' full 9-point Validation');ax.set_ylabel('BD-rate (%)')
                 if not ax.lines:ax.text(.5,.5,'Not measured',ha='center',transform=ax.transAxes)
             save(fig,axes,'validation')
-            fig,axes=plt.subplots(1,2,figsize=(11,4))
+            fig,axes=plt.subplots(2,1,figsize=(12,8))
             for key in ('seconds','frame_preparation_seconds','proposal_seconds','codec_seconds'):plot(axes[0],key)
             axes[0].set_title('Update and preparation time (separate)');axes[0].set_ylabel('Seconds')
             for key in ('decisions','new_Actual_encodes'):plot(axes[1],key)
             axes[1].set_title('Decisions and fresh Actual evaluations');save(fig,axes,'timing')
-            fig,axes=plt.subplots(1,2,figsize=(11,4))
+            fig,axes=plt.subplots(2,1,figsize=(12,8))
             for key in ('next_temperature','next_epsilon','next_phase'):plot(axes[0],key)
             axes[0].set_title('Next-sample exploration settings')
             for key in ('D1_PSNR','D2_PSNR','Root_D1_PSNR','Root_D2_PSNR'):plot(axes[1],key)

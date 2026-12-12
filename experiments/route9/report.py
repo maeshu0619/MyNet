@@ -7,7 +7,7 @@ import pandas as pd
 from utils.bdrate.io import sha256
 
 
-def report(root):
+def report(root,plots_only=False):
     out=root/'report';out.mkdir(exist_ok=True);os.environ.setdefault('MPLCONFIGDIR',str(root/'tmp/matplotlib'))
     import matplotlib
     matplotlib.use('Agg')
@@ -39,7 +39,7 @@ def report(root):
                     if not np.isclose(row['bpp'],row['bits']/c['entry']['points'],rtol=1e-12):raise RuntimeError('bpp分母不一致')
                     rd.append(dict(tag=path.parent.name,source=c['entry']['source'],method=method,voxel=row['voxel_size'],
                         bits=row['bits'],bpp=row['bpp'],D1=row['d1_psnr'],D2=row['d2_psnr'],evaluation_class=c['evaluation_class']))
-            fig,axes=plt.subplots(1,2,figsize=(10,4))
+            fig,axes=plt.subplots(2,1,figsize=(12,8))
             for ax,metric in zip(axes,('d1','d2')):
                 for name,rows in [('GT',c['baseline'])]+list(c['methods'].items()):
                     rows=sorted(rows,key=lambda r:r['voxel_size'])
@@ -54,17 +54,18 @@ def report(root):
             frame_preparation_seconds=d['frame_preparation_seconds'],new_Actual_encodes=d['new_Actual_encodes'],
             family=a['action']['family'],proposal_seconds=a['proposal_seconds'],codec_seconds=a['codec_seconds']))
     tables=[('Training',metrics),('Actions',actions),('Action_timing',timings),('Family_probability',probabilities),('Validation',bd),('RD_points',rd)]
-    for name,rows in tables:pd.DataFrame(rows).to_csv(out/(name+'.csv'),index=False)
-    with pd.ExcelWriter(out/'results.xlsx',engine='openpyxl') as writer:
-        for name,rows in tables:pd.DataFrame(rows).to_excel(writer,sheet_name=name,index=False)
+    if not plots_only:
+        for name,rows in tables:pd.DataFrame(rows).to_csv(out/(name+'.csv'),index=False)
+        with pd.ExcelWriter(out/'results.xlsx',engine='openpyxl') as writer:
+            for name,rows in tables:pd.DataFrame(rows).to_excel(writer,sheet_name=name,index=False)
     if metrics:
-        f=pd.DataFrame(metrics);fig,axes=plt.subplots(2,3,figsize=(13,7))
+        f=pd.DataFrame(metrics);fig,axes=plt.subplots(6,1,figsize=(12,24))
         for ax,name in zip(axes.flat,['Actual_RD_loss','Actual_compression_percent','reward','follow_gain','PG_l2','seconds']):
             ax.plot(f['update'],f[name],alpha=.4,label='raw');ax.plot(f['update'],f[name].rolling(8,min_periods=1).mean(),label='SMA8')
             ax.set_title(name);ax.grid(alpha=.2)
         axes.flat[0].legend();fig.tight_layout();fig.savefig(out/'training.png',dpi=150);plt.close(fig)
     if timings:
-        f=pd.DataFrame(timings);fig,axes=plt.subplots(1,2,figsize=(10,4))
+        f=pd.DataFrame(timings);fig,axes=plt.subplots(2,1,figsize=(12,8))
         axes[0].plot(f.action_step,f.seconds,'.-');axes[0].set_title('One action (not an optimizer Step)')
         if metrics:
             m=pd.DataFrame(metrics);axes[1].plot(m['update'],m.seconds,'.-')
@@ -74,7 +75,7 @@ def report(root):
     if probabilities:
         f=pd.DataFrame(probabilities);f=f[f.decision>0]
         if len(f):
-            fig,axes=plt.subplots(1,2,figsize=(11,4))
+            fig,axes=plt.subplots(2,1,figsize=(12,8))
             for family,rows in f.groupby('family'):
                 axes[0].plot(rows.groupby('update').probability.mean(),label=family)
                 axes[1].plot(rows.groupby('update').executed.sum(),label=family)
@@ -82,7 +83,7 @@ def report(root):
             for ax in axes:ax.set_xlabel('Optimizer Step');ax.grid(alpha=.2)
             axes[0].legend(fontsize=7);fig.tight_layout();fig.savefig(out/'family.png',dpi=150);plt.close(fig)
     if bd:
-        f=pd.DataFrame(bd);fig,axes=plt.subplots(1,2,figsize=(10,4))
+        f=pd.DataFrame(bd);fig,axes=plt.subplots(2,1,figsize=(12,8))
         for ax,metric in zip(axes,('d1','d2')):
             for method in ('Network','Root_only'):
                 rows=f[(f.metric==metric)&(f.method==method)&(f.interpolator=='akima')].sort_values('update')
@@ -90,6 +91,7 @@ def report(root):
                 ax.plot(rows['update'],rows.formal_BD,'.-',label=method)
             ax.set_title(metric.upper()+' strict-valid all-nine Validation');ax.set_ylabel('BD-rate %');ax.grid(alpha=.2)
         axes[0].legend();fig.tight_layout();fig.savefig(out/'validation.png',dpi=150);plt.close(fig)
+    if plots_only:return
     # 旧経路の全保護対象。train.pyの変更は追加dispatchだけであることをsetupで検証済み。
     protected=json.loads((root/'protected.json').read_text());changed=[p for p,v in protected.items() if sha256(p)!=v]
     if changed:raise RuntimeError('保護対象が変化: '+str(changed[:5]))
