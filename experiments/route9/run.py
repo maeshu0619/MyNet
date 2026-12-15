@@ -264,8 +264,13 @@ def main(argv=None):
     if a.validation_frames is not None and a.validation_frames<1:raise ValueError('validation-framesは1以上')
     root=(a.run_root or default_run_root(a.log_root)).resolve()
     if a.stage=='infer':
-        from .inference import infer
-        infer(a);return
+        if a.checkpoint is None:
+            from experiments.route9_best.release import infer_best
+            infer_best(a, root)
+        else:
+            from .inference import infer
+            infer(a)
+        return
     if a.stage=='monitor':
         if a.run_root is None:raise ValueError('--stage monitorには--run-rootを指定する')
         from .monitor import TrainingMonitor
