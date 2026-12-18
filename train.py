@@ -24,6 +24,13 @@ if __name__ == '__main__':
         from models.route9.entry import main as _route9_main
         _route9_main()
         raise SystemExit(0)
+    # Route10もここで分岐し、従来Routeのimportや設定に影響させない。
+    from experiments.route10.entry import route10_args as _route10_args
+    _route10_options = _route10_args(_route9_sys.argv[1:])
+    if _route10_options is not None:
+        from experiments.route10.run import main as _route10_main
+        _route10_main(_route10_options)
+        raise SystemExit(0)
     from models.route8.entry import requested as _route8_requested
     import sys as _route8_sys
     if _route8_requested(_route8_sys.argv[1:]):
