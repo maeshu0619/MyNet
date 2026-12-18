@@ -16,6 +16,7 @@ DATED_FILES = {
     "_epi_metrics.csv": "episodes.csv",
     "_step_loss.png": "step_loss.png",
     "_epi_loss.png": "epi_loss.png",
+    "_total_loss.png": "total_loss.png",
     "_validation.csv": "validation.csv",
     "_validation.png": "validation.png",
 }
@@ -171,9 +172,12 @@ def plot(run, *, validation_only=False):
             for name in names:
                 column = "reward" if name == "rd_loss" else name
                 y = np.array(
-                    [float(row[column]) if row.get(column, "") else np.nan for row in rows]
+                    [
+                        float(row[column]) if row.get(column, "") else np.nan
+                        for row in rows
+                    ]
                 )
-                label = name
+                label = "Total loss" if name == "loss" else name
                 if name == "rd_loss":
                     # 報酬を最小化方向に表示する。評価範囲外の既存ペナルティも含む。
                     y = -y
@@ -209,6 +213,7 @@ def plot(run, *, validation_only=False):
     )
     if not validation_only:
         draw("training.csv", "step_loss.png", "step", groups, 16)
+        draw("training.csv", "total_loss.png", "step", (("loss",),), 16)
         draw(
             "episodes.csv",
             "epi_loss.png",

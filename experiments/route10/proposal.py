@@ -1,5 +1,6 @@
 """合法な移送を逐次組み立てる方策。各決定の分布を保存する。"""
 
+from collections import Counter
 from dataclasses import replace
 from itertools import groupby
 
@@ -25,12 +26,17 @@ class Actor(nn.Module):
         nn.init.normal_(self.head.weight, std=0.035)
         nn.init.zeros_(self.head.bias)
 
-    def distribution(self, head, features, epsilon=0.0, temperature=1.0):
+    def distribution(
+        self, head, features, epsilon=0.0, temperature=1.0, exploration=None
+    ):
         x = torch.as_tensor(features, dtype=torch.float32)
         logits = self.head(self.trunk(x))[:, head]
         prior = 0.18 * x[:, 0] - 0.25 * x[:, 2] - 0.12 * x[:, 3] - 0.6 * x[:, 13]
         p = torch.softmax((logits + prior + 0.8 * x[:, 18]) / temperature, 0)
-        return (1 - epsilon) * p + epsilon / len(p)
+        if exploration is None:
+            return (1 - epsilon) * p + epsilon / len(p)
+        weights = torch.as_tensor(exploration, dtype=p.dtype, device=p.device)
+        return (1 - epsilon) * p + epsilon * (weights / weights.sum())
 
     def replay(self, trace):
         # 順位学習の再評価。過去の標本を方策勾配へ流用しない。
@@ -45,19 +51,48 @@ class Actor(nn.Module):
 
 
 class Decision:
-    def __init__(self, actor, rng, epsilon, temperature, greedy=False):
+    def __init__(
+        self, actor, rng, epsilon, temperature, greedy=False, visits=None, source_bins=0
+    ):
         self.actor, self.rng = actor, rng
         self.epsilon, self.temperature, self.greedy = epsilon, temperature, greedy
+        self.visits = visits
+        self.source_bins = source_bins
         self.trace, self.logp, self.entropy = [], [], []
 
     def pick(self, head, features):
         index = HEADS.index(head)
-        p = self.actor.distribution(index, features, self.epsilon, self.temperature)
+        weights = None
+        if head == "source" and self.visits is not None:
+            # 階層・操作種別・移送元を同じ形状と幅の中で数える。
+            if self.source_bins:
+                # 候補が密集する領域に、候補数に比例した探索確率を割り当てない。
+                keys = [
+                    tuple(row[:2])
+                    + tuple(
+                        min(self.source_bins - 1, int(v * self.source_bins))
+                        for v in row[5:8]
+                    )
+                    for row in features
+                ]
+                sizes = Counter(keys)
+                weights = [
+                    (1 + self.visits.get(key, 0)) ** -0.5 / sizes[key] for key in keys
+                ]
+            else:
+                keys = [tuple(row[:2]) + tuple(row[5:8]) for row in features]
+                weights = [(1 + self.visits.get(key, 0)) ** -0.5 for key in keys]
+        p = self.actor.distribution(
+            index, features, self.epsilon, self.temperature, weights
+        )
         ix = (
             int(p.argmax())
             if self.greedy
             else int(torch.multinomial(p.detach(), 1, generator=self.rng))
         )
+        if weights is not None:
+            key = keys[ix]
+            self.visits[key] = self.visits.get(key, 0) + 1
         self.trace.append((index, [list(f) for f in features], ix))
         self.logp.append(p[ix].clamp_min(1e-12).log())
         self.entropy.append(-(p * p.clamp_min(1e-12).log()).sum())

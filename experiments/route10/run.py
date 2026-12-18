@@ -171,9 +171,16 @@ def main(argv=None):
     )
     p.add_argument("--validate-every", type=int)
     p.add_argument("--seed", type=int, default=247)
-    p.add_argument("--lr", type=float, default=0.008)
-    p.add_argument("--exploration", type=float, default=0.45)
-    p.add_argument("--objective", choices=("pg", "pairs", "hybrid"), default="hybrid")
+    p.add_argument("--lr", type=float, help="学習率。既定0.008、replayでは0.003。")
+    p.add_argument(
+        "--curriculum", choices=("legacy", "coverage", "spatial"), default="legacy"
+    )
+    p.add_argument(
+        "--exploration", type=float, help="初期探索率。legacy 0.45、coverage/spatial 0.65。"
+    )
+    p.add_argument(
+        "--objective", choices=("pg", "pairs", "hybrid", "replay"), default="hybrid"
+    )
     p.add_argument("--budget", type=int, default=2600)
     p.add_argument("--rank-every", type=int, default=4)
     p.add_argument(
@@ -199,6 +206,10 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.schedule_steps is None:
         a.schedule_steps = a.episodes * a.steps_per_episode
+    if a.exploration is None:
+        a.exploration = 0.45 if a.curriculum == "legacy" else 0.65
+    if a.lr is None:
+        a.lr = 0.003 if a.objective == "replay" else 0.008
     if (
         min(a.episodes, a.steps_per_episode, a.schedule_steps) < 1
         or not 0 <= a.exploration <= 1
@@ -224,6 +235,7 @@ def main(argv=None):
                 paths = publish_logs(root, a.log_root)
                 print(f"Route10 log={paths['MyNetwork_train.txt']}", flush=True)
                 print(f"Route10 episode_plot={paths['epi_loss.png']}", flush=True)
+                print(f"Route10 total_loss_plot={paths['total_loss.png']}", flush=True)
         return
     cfg = dict(
         schema="route10-v2",
@@ -233,6 +245,7 @@ def main(argv=None):
         seed=a.seed,
         lr=a.lr,
         exploration=a.exploration,
+        curriculum=a.curriculum,
         objective=a.objective,
         cached=a.cached_train,
         rank_every=a.rank_every,
@@ -268,6 +281,7 @@ def main(argv=None):
             paths = publish_logs(root, a.log_root)
             print(f"Route10 log={paths['MyNetwork_train.txt']}", flush=True)
             print(f"Route10 episode_plot={paths['epi_loss.png']}", flush=True)
+            print(f"Route10 total_loss_plot={paths['total_loss.png']}", flush=True)
         agent = Learner(cfg["seed"], cfg["lr"])
         if a.resume or a.mode != "train":
             state = torch.load(path, map_location="cpu")

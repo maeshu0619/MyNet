@@ -14,12 +14,33 @@ from experiments.route9_patch_rd.patch import Move, Patches, apply
 from models.utils.pointcloud.autonomous_context_arrays import RowIndex
 
 from .entry import route10_args
-from .learning import Learner, curriculum
+from .learning import Learner, archive_pairwise, curriculum
 from .monitor import episodes, publish_logs
 from .proposal import Actor, Decision, FEATURES, Space
 
 
 class Tests(unittest.TestCase):
+    def test_replay_pair_prefers_the_actual_better_plan(self):
+        torch.manual_seed(7)
+        actor = Actor()
+        features = [[0.0] * FEATURES, [0.0] * FEATURES, [0.0] * FEATURES]
+        features[1][5] = 1.0
+        features[2][6] = 1.0
+        bank = [
+            dict(trace=[(2, features, i)], reward=r)
+            for i, r in enumerate((-1.0, 0.0, 1.0))
+        ]
+        opt = torch.optim.AdamW(actor.parameters(), lr=0.03)
+        before = float(archive_pairwise(actor, bank))
+        for _ in range(12):
+            loss = archive_pairwise(actor, bank)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+        self.assertLess(float(archive_pairwise(actor, bank)), before)
+        scores = [float(actor.replay(entry["trace"])) for entry in bank]
+        self.assertGreater(scores[2], scores[0])
+
     def test_dated_logs_survive_atomic_updates_and_separate_same_start_time(self):
         with TemporaryDirectory() as directory:
             logs = Path(directory)
@@ -32,10 +53,14 @@ class Tests(unittest.TestCase):
             route1_log.write_text("Route1\n")
 
             paths = publish_logs(first, logs)
-            self.assertEqual(paths["MyNetwork_train.txt"], parent / "011844_route10.txt")
+            self.assertEqual(
+                paths["MyNetwork_train.txt"], parent / "011844_route10.txt"
+            )
             self.assertEqual(publish_logs(first, logs), paths)
             other = publish_logs(second, logs)
-            self.assertEqual(other["epi_loss.png"], parent / "011844_route10_01_epi_loss.png")
+            self.assertEqual(
+                other["epi_loss.png"], parent / "011844_route10_01_epi_loss.png"
+            )
             self.assertEqual(publish_logs(second, logs), other)
             self.assertEqual(route1_log.read_text(), "Route1\n")
 
@@ -65,6 +90,50 @@ class Tests(unittest.TestCase):
         self.assertEqual(float(decision.logp[0]), float(p[ix].log()))
         decision.logp[0].backward()
         self.assertGreater(float(actor.head.weight.grad.norm()), 0.0)
+
+    def test_coverage_sampling_and_log_probability_agree(self):
+        actor = Actor()
+        features = np.zeros((2, FEATURES), dtype=np.float32)
+        features[1, 5] = 1.0
+        keys = [tuple(row[:2]) + tuple(row[5:8]) for row in features]
+        visits = {keys[0]: 8}
+        epsilon = 0.65
+        base = actor.distribution(2, features, temperature=1.5)
+        expected = (1.0 - epsilon) * base + epsilon * torch.tensor([0.25, 0.75])
+        decision = Decision(
+            actor, torch.Generator().manual_seed(4), epsilon, 1.5, visits=visits
+        )
+        choice = decision.pick("source", features)
+        self.assertAlmostEqual(
+            float(decision.logp[0]), float(expected[choice].log()), places=6
+        )
+        self.assertEqual(sum(visits.values()), 9)
+        decision.logp[0].backward()
+        self.assertGreater(float(actor.head.weight.grad.norm()), 0.0)
+
+        eps = [curriculum(step, 100, [], epsilon, True)[1] for step in range(101)]
+        self.assertEqual(eps[0], epsilon)
+        self.assertGreater(eps[-1], 0.0)
+        self.assertTrue(all(x >= y for x, y in zip(eps, eps[1:])))
+
+        learner = Learner(247, 0.008)
+        learner.source_visits = {"fixture/3.0": visits}
+        restored = Learner(247, 0.008)
+        restored.load_state_dict(learner.state_dict())
+        self.assertEqual(restored.source_visits, learner.source_visits)
+
+    def test_spatial_exploration_does_not_favor_dense_regions(self):
+        actor = Actor()
+        features = np.zeros((3, FEATURES), dtype=np.float32)
+        features[:, 5] = [0.01, 0.05, 0.9]
+        expected = torch.tensor([0.25, 0.25, 0.5])
+        decision = Decision(
+            actor, torch.Generator().manual_seed(5), 1.0, 1.5, visits={}, source_bins=4
+        )
+        choice = decision.pick("source", features)
+        self.assertAlmostEqual(
+            float(decision.logp[0]), float(expected[choice].log()), places=6
+        )
 
     def test_keep_skips_scorer_momentum_before_and_after_resume(self):
         class Toy:
@@ -112,6 +181,17 @@ class Tests(unittest.TestCase):
         for k, v in model.scorer.state_dict().items():
             self.assertTrue(torch.equal(v, saved[k]))
             self.assertTrue(torch.equal(v, resumed.scorer.state_dict()[k]))
+
+        rows = [[0.0] * FEATURES, [1.0] * FEATURES]
+        model.archive["other/3.0"] = [
+            {"trace": [(2, rows, 0)], "reward": -1.0},
+            {"trace": [(2, rows, 1)], "reward": 1.0},
+        ]
+        report = model.update(corpus, preview, state, dict(cfg, objective="replay"))
+        self.assertEqual(report["family"], "Keep")
+        self.assertEqual(report["rank_states"], 1)
+        self.assertGreater(report["rank"], 0.0)
+        self.assertEqual(report["scorer_grad"], 0.0)
 
     def test_placement_changes_x2_for_restore(self):
         x0 = np.array([[0, 0, 0], [8, 4, 4], [9, 12, 0], [30, 30, 30]])
