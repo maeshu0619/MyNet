@@ -31,7 +31,7 @@ def new_run(log_root):
     )
 
 
-def publish_logs(run, log_root):
+def publish_logs(run, log_root, extra=None):
     """日付別フォルダ直下に時刻付きのログと図を公開する。"""
     run = run.resolve()
     parent = run.parent
@@ -56,9 +56,10 @@ def publish_logs(run, log_root):
 
     # ログのリンクを先に確保し、同じ秒に起動したrunと既存のRoute1出力を保護する。
     index = 0
+    files = {**DATED_FILES, **(extra or {})}
     while True:
         name = prefix if index == 0 else f"{prefix}_{index:02d}"
-        paths = {file: parent / (name + suffix) for suffix, file in DATED_FILES.items()}
+        paths = {file: parent / (name + suffix) for suffix, file in files.items()}
         if any(
             (link.exists() or link.is_symlink()) and not same(link, run / file)
             for file, link in paths.items()
@@ -90,7 +91,7 @@ def save_csv(path, rows):
     tmp.replace(path)
 
 
-def episodes(rows, length):
+def episodes(rows, length, *, extra_metrics=()):
     out = []
     for off in range(0, len(rows), length):
         current = rows[off : off + length]
@@ -115,8 +116,8 @@ def episodes(rows, length):
             "candidate_best",
             "improved",
             "seconds",
-        ):
-            vals = [float(row[key]) for row in current if row[key] is not None]
+        ) + extra_metrics:
+            vals = [float(row[key]) for row in current if row.get(key) is not None]
             averaged[key] = sum(vals) / len(vals) if vals else None
         counts = {
             f"family_{f}": sum(row["family"] == f for row in current) / len(current)
@@ -149,7 +150,7 @@ def repair_log(run, history):
     tmp.replace(path)
 
 
-def plot(run, *, validation_only=False):
+def plot(run, *, validation_only=False, extra_groups=(), episode_averages=False):
     import numpy as np
     import matplotlib
 
@@ -196,7 +197,12 @@ def plot(run, *, validation_only=False):
             if ax.lines:
                 ax.legend(loc="best", fontsize="small")
             ax.grid(alpha=0.22)
-        axes[-1, 0].set_xlabel(index)
+        xlabel = (
+            "Step (episode end)"
+            if csv_name == "episodes.csv" and index == "step"
+            else index
+        )
+        axes[-1, 0].set_xlabel(xlabel)
         fig.tight_layout()
         tmp = run / (png + ".tmp")
         fig.savefig(tmp, format="png", dpi=110)
@@ -210,10 +216,12 @@ def plot(run, *, validation_only=False):
         ("improved", "candidate_mean", "candidate_best"),
         ("epsilon", "temperature", "entropy"),
         ("grad", "clip"),
-    )
+    ) + extra_groups
     if not validation_only:
-        draw("training.csv", "step_loss.png", "step", groups, 16)
-        draw("training.csv", "total_loss.png", "step", (("loss",),), 16)
+        source = "episodes.csv" if episode_averages else "training.csv"
+        window = 0 if episode_averages else 16
+        draw(source, "step_loss.png", "step", groups, window)
+        draw(source, "total_loss.png", "step", (("loss",),), window)
         draw(
             "episodes.csv",
             "epi_loss.png",

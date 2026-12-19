@@ -83,7 +83,9 @@ class State:
 
 
 class Corpus:
-    def __init__(self, root, budget, cached, reuse=()):
+    state_capacity = 4
+
+    def __init__(self, root, budget, cached, reuse=(), *, worker_factory=worker_for):
         self.root, self.states = root, OrderedDict()
         self.foundation = Foundation(root)
         protect(root)
@@ -99,7 +101,7 @@ class Corpus:
             self.records.update(zip(names, self.foundation.groups[role]))
         self.selector = Selector(verified_selector(), self.foundation)
         self.budget = Budget(root / "actual_budget.json", budget)
-        self.worker = worker_for(root / f"native_{time.time_ns()}")
+        self.worker = worker_factory(root / f"native_{time.time_ns()}")
         self.envs = Environments(
             root,
             self.worker,
@@ -141,7 +143,7 @@ class Corpus:
     def state(self, name, q, seed):
         k = (name, q, seed)
         if k not in self.states:
-            if len(self.states) >= 4:
+            if len(self.states) >= self.state_capacity:
                 self.states.popitem(last=False)
             base = self.base(name, q)
             widths = self.records[name]["entry"]["voxels"]

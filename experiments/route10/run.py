@@ -4,6 +4,7 @@ import argparse
 import math
 from pathlib import Path
 import os
+import sys
 import time
 
 import torch
@@ -154,6 +155,11 @@ def eval_names(corpus, group):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if "--plan-policy" in argv:
+        from .plan_run import main as plan_main
+
+        return plan_main([arg for arg in argv if arg != "--plan-policy"])
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--mode", choices=("train", "evaluate", "infer", "plot"), default="train"

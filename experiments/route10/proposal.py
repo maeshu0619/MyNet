@@ -14,6 +14,8 @@ from experiments.route9.array_ops import unique_rows
 from experiments.route9_patch_rd.patch import apply
 from models.utils.pointcloud.autonomous_context_arrays import RowIndex
 
+from .expanded import expanded_pool
+
 FEATURES = 19
 HEADS = ("family", "scale", "source", "destination", "amount", "placement")
 
@@ -100,8 +102,11 @@ class Decision:
 
 
 class Space:
-    def __init__(self, points, reference, context, origin, width, bits, seed):
-        self.patches, self.by_level = pool(points, reference, context, origin, seed)
+    def __init__(
+        self, points, reference, context, origin, width, bits, seed, *, expanded=False
+    ):
+        table = expanded_pool if expanded else pool
+        self.patches, self.by_level = table(points, reference, context, origin, seed)
         self.points, self.origin = points, origin
         self.width, self.bits = width, bits
         low, high = self.patches.box

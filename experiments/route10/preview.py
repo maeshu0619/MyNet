@@ -61,7 +61,7 @@ class Preview:
         self.root, self.reuse = root, reuse
         self.proc, self.sr_worker, self.err = None, None, None
 
-    def start(self):
+    def start(self, *, direct_sr=True):
         base = self.root / f"preview_worker_{time.time_ns()}"
         base.mkdir()
         self.err = (base / "sopa.log").open("w")
@@ -81,7 +81,8 @@ class Preview:
         try:
             if not self.reply().get("ready"):
                 raise RuntimeError("確定長workerが起動していない")
-            self.sr_worker = SRDiagnosticCodec(base / "sr")
+            if direct_sr:
+                self.sr_worker = SRDiagnosticCodec(base / "sr")
         except BaseException:
             self.close()
             raise

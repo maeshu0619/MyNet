@@ -72,3 +72,29 @@ python -B train.py --test_route 10 --mode infer --run-root "$RUN" --checkpoint "
 ```
 
 128更新は幅3の短期実測に基づく単純換算で約7分。1600更新は約90分。異なる形状・幅の準備、Validation、GPU待機によって実時間は増える。保存再開、短期訓練、厳格BD-rate、系列別の未達要因は [実験レポート](/data/maejima/log/independent_experiments/route10_20261218/REPORT.md) に示す。
+
+## 完成Planの教師学習を比較する独立経路
+
+`--plan-policy` は新規初期化したActorと採点器で、同一入力・Voxel Sizeの実測候補を比較する。Actorは完成Planを選び、選択したPlanをActual測定する。完成Planは合法な整数X0の削除と追加による移送を1、2、4件組む。X2〜X7、異なるSource、Destination、Placementを含む。既存X2への移送と空きX2活性化を区別し、N0/N1と原点を維持する。既定はN0/N1を維持する。試験フラグ `--standalone-edits` は単独Add／Pruneを別枠で加え、変更後のN0/N1と原点をNative side情報で照合する。初期の既定探索率は0.85。探索は合法な操作・階層を等枠にし、後半は測定済みの良い近傍に重みを加える。
+
+学習対象は良否ペアの順位損失と二軸Huber予測損失の和。 `plan_kl` は順位項を固定温度の実測報酬分布に対するKLへ差し替える。 `frozen --no-focus` は学習なし・探索日程のみの対照。 `--reference-gain` は二軸の基準を同じ入力のKeep予測に置く。`--exact-rate` は確定総物理bitsを別計算し、採点器が符号量に対する品質残差を学習する。 `--experience-run` は旧Route10のActualログを実行開始時に凍結し、入力hash・幅・合法Planが一致する訓練候補だけを読み込む。符号付きの方策勾配項はこの経路に入らない。留保系列の測定は固定候補の `policy_probe.csv` と図へ記録し、訓練に利用しない。正式に比較する場合は9点評価を別途行う。
+
+```bash
+# 新規runの既定は1 Episodeあたり100 Step。5 Episodeで500更新
+python train.py --test_route 10 --plan-policy --objective plan_pair --native-backend cpu --reference-gain --exact-rate --episodes 5
+
+# 既存の16更新の短期試験を再現する設定
+python train.py --test_route 10 --plan-policy --objective plan_pair --native-backend cpu --reference-gain --exact-rate --episodes 2 --steps-per-episode 8 --schedule-steps 16 --validate-every 0
+
+# 開始時に表示されたPlan専用run。予定日程を保った通算Episode上限
+python train.py --test_route 10 --plan-policy --resume --run-root "$RUN" --episodes 4
+
+# 研究用9点評価。CPU/GPUの契約はrunの設定による
+python train.py --test_route 10 --plan-policy --mode evaluate --run-root "$RUN" --group internal --output "$RUN/eval_internal"
+```
+
+`--validate-every` を指定すると、そのEpisode間隔で内部9点を追加採点する。固定・開発Validationで非劣化を確認してから長期設定と採用を判断する。既定のRoute10経路と保存済みrunは独立している。
+
+完成Plan経路の訓練図は、完了したEpisodeごとの算術平均から描く。既定では100・200・300 Stepのように各Episodeの終了位置へ1点ずつ記録する。`total_loss.png` と `step_loss.png` の横軸は累積Step、`epi_loss.png` はEpisode番号。Step別の生データは従来どおり `training.csv` とtxtに保存する。固定診断・Validationは実際の計測時点を表示する。再開では保存済みのEpisode長を使用する。
+
+完成Plan経路の `--budget` は、新規Actual符号化の**通算**上限で、訓練・固定候補診断・Validationが同じ台帳を使う。省略時は保存された更新数と評価間隔から残りに必要な上限を算出する。明示上限に達した場合は完了済みのCheckpointを保持して一時停止し、端末と `run_status.json` に再開コマンドを表示する。元の実行先を `--run-root` に指定し、`--budget` を省くか、消費済みより大きい通算上限を指定する。`--episodes` は再開分を含む通算のEpisode上限である。
