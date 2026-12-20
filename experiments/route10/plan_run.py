@@ -428,7 +428,7 @@ def evaluate(root, corpus, model, cfg, group, subset):
     return summary
 
 
-def main(argv):
+def main(argv, *, selection=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode", choices=("train", "evaluate", "plot"), default="train")
     p.add_argument("--run-root", type=Path)
@@ -467,6 +467,8 @@ def main(argv):
         default="internal",
     )
     p.add_argument("--series", nargs="+")
+    if selection is not None:
+        selection.add_arguments(p)
     a = p.parse_args(argv)
     total = a.episodes * a.steps_per_episode
     if (
@@ -492,17 +494,18 @@ def main(argv):
     root = a.run_root.resolve() if a.run_root else new_run(a.log_root)
     root.mkdir(parents=True, exist_ok=True)
     cfg_path = root / "config.json"
+    schema = SCHEMA if selection is None else selection.SCHEMA
     if a.resume or a.mode != "train":
         if not cfg_path.is_file():
             p.error("保存済み設定が必要")
         cfg = json.loads(cfg_path.read_text())
-        if cfg.get("schema") != SCHEMA:
+        if cfg.get("schema") != schema:
             p.error("Plan実験のrunを指定してください")
     else:
         if any(root.iterdir()):
             p.error("空の実行先を指定してください")
         cfg = dict(
-            schema=SCHEMA,
+            schema=schema,
             steps=a.steps_per_episode,
             horizon=a.schedule_steps or total,
             objective=a.objective,
@@ -518,6 +521,8 @@ def main(argv):
             exact_rate=a.exact_rate,
             standalone=a.standalone_edits,
         )
+        if selection is not None:
+            cfg.update(selection.configuration(a))
     with lock(root):
         if a.mode == "plot":
             plot_training(root)
@@ -553,6 +558,15 @@ def main(argv):
             reference_gain=cfg.get("reference_gain", False),
             exact_rate=cfg.get("exact_rate", False),
         )
+        if selection is not None and a.mode == "train" and (
+            not a.resume or cfg["controlled_collection"]
+        ):
+            selection.initialize_model(model, cfg)
+        collection_actor = (
+            selection.collection_actor(model, cfg)
+            if selection is not None and a.mode == "train"
+            else None
+        )
         opt = torch.optim.AdamW(model.parameters(), lr=cfg["lr"])
         history, archive = [], {}
         if a.resume or a.mode == "evaluate":
@@ -569,7 +583,9 @@ def main(argv):
             history, archive = ckpt["history"], ckpt["archive"]
             initial = str(path)
         else:
-            initial = "fresh Actor and scorer; frozen Route9 reference"
+            initial = cfg.get(
+                "selection_start", "fresh Actor and scorer; frozen Route9 reference"
+            )
         ledger = root / "actual_budget.json"
         spent = json.loads(ledger.read_text())["used"] if ledger.is_file() else 0
         if a.mode == "train":
@@ -642,15 +658,24 @@ def main(argv):
                 evaluate(a.output, corpus, model, cfg, a.group, a.series)
             else:
                 write_status("running")
-                train(root, a.episodes, corpus, cfg, model, opt, gen, history, archive)
+                if selection is not None and not a.resume:
+                    archive = selection.load_replay(corpus, cfg)
+                train(
+                    root, a.episodes, corpus, cfg, model, opt, gen, history, archive,
+                    loss_fn=selection.loss if selection is not None else None,
+                    collection_actor=collection_actor,
+                )
             write_status("completed")
         except LimitReached:
             if a.mode == "train":
                 # 失敗したStepの乱数は既に進んでいる。完了StepのCheckpointを上書きしない。
                 resume_from = root / "latest.pth" if history else root / "initial.pth"
                 resume = (
-                    "python train.py --test_route 10 --plan-policy --resume "
-                    f"--run-root {quote(str(root))} --episodes {a.episodes}"
+                    (
+                        "python train.py --test_route 10 --plan-policy --resume "
+                        if selection is None
+                        else "python -m experiments.route10.selection_run --resume "
+                    ) + f"--run-root {quote(str(root))} --episodes {a.episodes}"
                 )
                 if a.log_root != Path("/data/maejima/log"):
                     resume += f" --log-root {quote(str(a.log_root))}"
@@ -706,7 +731,10 @@ def plot_probe(root):
     tmp.replace(root / "policy_probe.png")
 
 
-def train(root, episode_limit, corpus, cfg, model, opt, gen, history, archive):
+def train(
+    root, episode_limit, corpus, cfg, model, opt, gen, history, archive,
+    *, loss_fn=None, collection_actor=None,
+):
     def save_checkpoint(path):
         tmp = path.with_suffix(".tmp")
         torch.save(
@@ -787,7 +815,12 @@ def train(root, episode_limit, corpus, cfg, model, opt, gen, history, archive):
         if step > 24 and not any(row["improved"] for row in history[-12:]):
             exploration = max(0.30, exploration)
         temperature = max(0.8, 1.5 - 0.7 * step / cfg["horizon"])
-        logits = model(torch.tensor([p.vector for p in plans]))[0].detach()
+        features = torch.tensor([p.vector for p in plans])
+        if collection_actor is None:
+            logits = model(features)[0].detach()
+        else:
+            with torch.no_grad():
+                logits = collection_actor(features).squeeze(-1)
         if cfg.get("focus", True) and step >= cfg["horizon"] // 2:
             best = max(memory, key=lambda i: min(memory[i]["gain"]))
             if best:
@@ -819,7 +852,10 @@ def train(root, episode_limit, corpus, cfg, model, opt, gen, history, archive):
             else []
         )
         measures = [
-            measured_losses(model, list(archive[k].values()), cfg["objective"])
+            (
+                measured_losses(model, list(archive[k].values()), cfg["objective"])
+                if loss_fn is None else loss_fn(model, list(archive[k].values()), cfg)
+            )
             for k in [key, *ordered[:2]]
             if len(archive[k]) > 1
         ]

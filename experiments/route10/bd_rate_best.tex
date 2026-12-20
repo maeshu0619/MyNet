@@ -1,0 +1,40 @@
+% 標準Route10の16更新Checkpoint route10_000016.pth。参照曲線は無編集SparsePCGC。
+% 各系列1フレーム、全9量子化条件、AE=0/SR=2、Akima。本文から \input で取り込める。
+\begin{table}[htb]
+  \centering
+  \caption{8iにおける系列別BD-rate比較（Akima，\%）}
+  \label{tab:route10_8i_bdrate}
+  \begin{tabular}{lrrrr}
+    \hline
+    Sequence & Route9 D1 & Route9 D2 & Route10 D1 & Route10 D2 \\
+    \hline \hline
+    longdress & $-3.9077$ & $-4.2093$ & $-3.9658$ & $-4.2677$ \\
+    loot & $-3.4454$ & $-3.3790$ & $-3.4892$ & $-3.4408$ \\
+    redandblack & $-4.4223$ & $-4.5123$ & $-4.4835$ & $-4.5784$ \\
+    soldier & $-4.0983$ & $-4.4452$ & $-4.0992$ & $-4.4490$ \\
+    \hline
+    平均（4/4系列） & $-3.9684$ & $-4.1364$ & $\mathbf{-4.0094}$ & $\mathbf{-4.1840}$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[htb]
+  \centering
+  \caption{MVUBにおける系列別BD-rate比較（Akima，\%）}
+  \label{tab:route10_mvub_bdrate}
+  \begin{tabular}{lrrrr}
+    \hline
+    Sequence & Route9 D1 & Route9 D2 & Route10 D1 & Route10 D2 \\
+    \hline \hline
+    andrew & $-3.6801$ & $-4.5505$ & $-4.0599$ & $-4.8461$ \\
+    david & $-4.0305$ & $-4.0775$ & $-4.5464$ & $-4.6110$ \\
+    phil & $-4.8342$ & $-5.2159$ & $-5.0146$ & $-5.3930$ \\
+    ricardo & -- & -- & -- & -- \\
+    sarah & $-2.7952$ & $-3.0016$ & $-3.1967$ & $-3.4246$ \\
+    \hline
+    平均（4/5系列） & $-3.8350$ & $-4.2114$ & $\mathbf{-4.2044}$ & $\mathbf{-4.5687}$ \\
+    \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize ricardoは無編集の基準RD曲線が非単調のため厳格評価無効（--）。平均は有効4系列。 \par}
+\end{table}
