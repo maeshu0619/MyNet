@@ -172,13 +172,16 @@ class Benchmark:
             else:
                 coords = np.unique((pts - origin) // 4, axis=0)
                 context = coords, np.full(len(coords), 0.5)
-            state.actions = EditSpace(pts, context, origin, q, base["bits"], self.cfg["seed"],
-                                      self.cfg.get("global_count", False), self.cfg.get("balanced_count", False))
+            state.actions = self.make_space(pts, context, origin, q, base["bits"])
             if len(self.states) >= 4:
                 self.states.popitem(last=False)
             self.states[key] = state
         self.states.move_to_end(key)
         return self.states[key]
+
+    def make_space(self, points, context, origin, q, bits):
+        return EditSpace(points, context, origin, q, bits, self.cfg["seed"],
+                         self.cfg.get("global_count", False), self.cfg.get("balanced_count", False))
 
     def original(self, record):
         key = record["entry"]["source"]
@@ -223,8 +226,7 @@ class Benchmark:
         state = SimpleNamespace(name=name, record=record, q=q, anchor=anchor,
                                 sig=dict(origin=origin.tolist()), plan_grid=points, baseline_x2=baseline_x2)
         context = baseline_x2, np.full(len(baseline_x2), .5)
-        state.actions = EditSpace(points, context, origin, q, bits, self.cfg["seed"],
-                                  self.cfg.get("global_count", False), self.cfg.get("balanced_count", False))
+        state.actions = self.make_space(points, context, origin, q, bits)
         if self.cfg["proxy"] != "rate":
             self.sr_worker = SRDiagnosticCodec(self.root / f"direct_sr_{time.time_ns()}")
             counts = [len(points), len(unique_rows(points // 2))]

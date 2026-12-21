@@ -156,10 +156,6 @@ def eval_names(corpus, group):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    if "--unified-rd" in argv:
-        from .unified_run import main as unified_main
-
-        return unified_main([arg for arg in argv if arg != "--unified-rd"])
     if "--plan-policy" in argv:
         from .plan_run import main as plan_main
 

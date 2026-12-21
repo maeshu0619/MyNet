@@ -31,6 +31,12 @@ if __name__ == '__main__':
         from experiments.route10.run import main as _route10_main
         _route10_main(_route10_options)
         raise SystemExit(0)
+    from experiments.route11.entry import route11_args as _route11_args
+    _route11_options = _route11_args(_route9_sys.argv[1:])
+    if _route11_options is not None:
+        from experiments.route11.run import main as _route11_main
+        _route11_main(_route11_options)
+        raise SystemExit(0)
     from models.route8.entry import requested as _route8_requested
     import sys as _route8_sys
     if _route8_requested(_route8_sys.argv[1:]):
