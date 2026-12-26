@@ -18,6 +18,22 @@ L_totalの表示値、Actual圧縮率、Surrogate予測は別の数値である�
 # Phase1 exits before legacy training imports, log creation, codec or optimizer.
 # For routes1-4 the following dispatch has no state/RNG/config side effects.
 if __name__ == '__main__':
+    import sys as _route12_sys
+    _route12_args = list(_route12_sys.argv[1:])
+    _route12_requested = False
+    for _i, _v in enumerate(_route12_args):
+        if _v in ('--test_route=12', '--test-route=12'):
+            del _route12_args[_i]
+            _route12_requested = True
+            break
+        if _v in ('--test_route', '--test-route') and _route12_args[_i+1:_i+2] == ['12']:
+            del _route12_args[_i:_i+2]
+            _route12_requested = True
+            break
+    if _route12_requested:
+        from experiments.route12.run import main as _route12_main
+        _route12_main(_route12_args)
+        raise SystemExit(0)
     from models.route9.entry import requested as _route9_requested
     import sys as _route9_sys
     if _route9_requested(_route9_sys.argv[1:]):

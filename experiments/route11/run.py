@@ -303,6 +303,26 @@ def train(args, root, corpus, model, opt, rng, saved):
 
 
 def main(argv=None):
+    import sys
+
+    argv = list(sys.argv[1:] if argv is None else argv)
+    legacy = "--from-unedited" in argv
+    for i, token in enumerate(argv):
+        if token == "--run-root" and i + 1 < len(argv):
+            config = Path(argv[i + 1]) / "config.json"
+        elif token.startswith("--run-root="):
+            config = Path(token.split("=", 1)[1]) / "config.json"
+        else:
+            continue
+        legacy |= config.is_file() and json.loads(config.read_text()).get("schema") == SCHEMA
+    if not legacy:
+        from .inherited_run import main as inherited_main
+
+        return inherited_main(argv)
+    return unedited_main([arg for arg in argv if arg != "--from-unedited"])
+
+
+def unedited_main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("train", "evaluate", "infer", "plot"), default="train")
     parser.add_argument("--resume", action="store_true")
