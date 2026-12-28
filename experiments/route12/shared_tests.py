@@ -1,4 +1,4 @@
-import tempfile,unittest
+import csv,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -9,7 +9,7 @@ from experiments.route10.evaluation import candidates,choose
 from experiments.route10.proposal import Actor
 from .shared_policy import proposals,select,completed_plan
 from .validation_guard import preserve
-from .safe_monitor import png,plt,render
+from .safe_monitor import png,plt,render,read
 from experiments.route10.monitor import save_csv,episodes
 
 
@@ -24,6 +24,27 @@ class Space:
         return point,dict(source=[[self.calls,0,0]],family='merge'),x[index]
 
 class SharedTests(unittest.TestCase):
+    def test_large_csv_field_roundtrip_and_limit_restore(self):
+        previous=csv.field_size_limit()
+        try:
+            csv.field_size_limit(131072)
+            with tempfile.TemporaryDirectory() as folder:
+                path=Path(folder)/'training.csv'
+                payload='candidate,"trace"\r\n'+('座標'*100000)
+                with path.open('w',newline='') as handle:
+                    writer=csv.DictWriter(handle,fieldnames=['step','cf_details'])
+                    writer.writeheader();writer.writerow(dict(step=100,cf_details=payload))
+                with path.open(newline='') as handle:
+                    with self.assertRaises(csv.Error):list(csv.DictReader(handle))
+                self.assertEqual(read(path),[dict(step='100',cf_details=payload)])
+                self.assertEqual(csv.field_size_limit(),131072)
+        finally:csv.field_size_limit(previous)
+    def test_csv_read_error_restores_limit(self):
+        previous=csv.field_size_limit()
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'training.csv';path.write_bytes(b'header\n\xff\n')
+            with self.assertRaises(UnicodeDecodeError):read(path)
+        self.assertEqual(csv.field_size_limit(),previous)
     def state(self):return SimpleNamespace(q=3.,actions=lambda:space)
     def test_legacy_candidates(self):
         actor=Actor();corpus=SimpleNamespace(space_digest=lambda s,p:p.tobytes().hex())

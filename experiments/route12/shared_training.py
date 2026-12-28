@@ -10,6 +10,7 @@ from experiments.route9_rd_explore.run import get_grid
 from experiments.route9.array_ops import unique_rows
 from .integrated_training import install_reuse
 from .shared_policy import proposals,select,completed_plan
+from .half_schedule import schedule
 
 
 def update(model,opts,corpus,preview,name,q,seed,cfg,rng,bank,step):
@@ -20,12 +21,14 @@ def update(model,opts,corpus,preview,name,q,seed,cfg,rng,bank,step):
     if hasattr(env,"caches"):env.caches=tuple(dict.fromkeys((*env.caches,PRIOR,top_plan.PREVIOUS)))
     install_reuse(env)
     setup_seconds=time.perf_counter()-begin;cache=env.reused_calls
-    phase,epsilon,temp,scale=curriculum(step,max(1,cfg['horizon']-1),[],cfg['exploration'])
+    phase,epsilon,temp,scale=schedule(step,cfg)
     train_first='first' in opts;train_second='second' in opts
     explore=epsilon>0
     staged=cfg.get('exploration_mode','conditional')=='stage'
     first_explore=explore and (not staged or float(torch.rand((),generator=rng))<epsilon)
+    if cfg.get('lock_first_exploration'):first_explore=False
     proposal_explore=explore and (not staged or float(torch.rand((),generator=rng))<epsilon)
+    if cfg.get('cf_greedy_prefix'):proposal_explore=False
     draw=Decisions(rng,0. if staged else epsilon,temp,first_explore)
     draw.anchor=train_first and cfg['root_anchor']>0
     sampled=bool(first_explore and cfg['observer_every'] and (step+1)%cfg['observer_every']==0)

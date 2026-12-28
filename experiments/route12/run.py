@@ -26,6 +26,24 @@ INITIAL=REFERENCE/"frozen_candidate/route10_000016.pth"
 def main(argv=None):
     import sys
     options=list(sys.argv[1:] if argv is None else argv)
+    if '--broad-rd-policy' in options:
+        from .shared_run import main as shared_main
+        defaults=['--update-design','counterfactual','--cf-adapter','--cf-isolated-heads',
+            '--cf-basis','trunk','--cf-width-support','--learn','second','--cf-learn','actor',
+            '--second-lr','.01','--schedule-profile','half','--lock-first-exploration',
+            '--exploration-mode','stage','--exploration','.85','--probe-every','1',
+            '--observer-every','0','--cf-sampled-prefix','--cf-greedy-teacher']
+        return shared_main(defaults+[v for v in options if v!='--broad-rd-policy'])
+    if '--half-rd-policy' in options:
+        from .shared_run import main as shared_main
+        defaults=['--update-design','counterfactual','--cf-adapter','--cf-isolated-heads',
+            '--cf-basis','trunk','--learn','second','--cf-learn','actor','--second-lr','.01',
+            '--schedule-profile','half','--lock-first-exploration','--exploration-mode','stage',
+            '--probe-every','1','--observer-every','0','--cf-greedy-prefix']
+        return shared_main(defaults+[v for v in options if v!='--half-rd-policy'])
+    if '--counterfactual-policy' in options:
+        from .shared_run import main as shared_main
+        return shared_main([v for v in options if v!='--counterfactual-policy']+['--update-design','counterfactual'])
     if '--shared-policy' in options:
         from .shared_run import main as shared_main
         return shared_main([v for v in options if v!='--shared-policy'])

@@ -49,7 +49,8 @@ METRICS = ("com", "geom", "measured_rd", "first_rd", "policy_first", "policy_sec
            "first_seconds", "candidate_actual_seconds", "candidate_features_seconds",
            "candidate_preview_seconds", "optimizer_seconds", "root_kl", "anchor_loss",
            "d1_cost", "d2_cost", "keep", "update_first", "update_second", "backward_seconds",
-           "expected_selection_rd", "terminal_cost_variance", "actor_conditional_kl", "advantage_first", "advantage_second", "native_seconds", "n0", "n1")
+           "expected_selection_rd", "terminal_cost_variance", "actor_conditional_kl", "advantage_first", "advantage_second", "native_seconds", "n0", "n1",
+           "cf_loss", "cf_risk", "cf_kl", "cf_fit", "cf_mean_rd", "cf_best_rd", "cf_candidates", "cf_backward_seconds", "behavior_pg_loss")
 
 
 class AnchorPreview(Preview):
@@ -205,11 +206,28 @@ def train(args, cfg, model, corpus, preview, opts, rng, saved):
         raise ValueError("--series must select training data only")
     if not (root / "initial.pth").exists():
         checkpoint(root / "initial.pth", cfg, model, opts, rng, saved)
+    def probe(step):
+        if cfg.get('probe_every'):
+            from .fixed_monitor import record as record_probe
+            result=record_probe(root,model,corpus,preview,cfg,names,step)
+            if result and step:
+                initial=json.loads((root/'policy_probe/00000000.json').read_text())
+                reference={(p['series'],p['seed']):p for p in initial['points']}
+                no_worse=all(p[m]<=reference[(p['series'],p['seed'])][m]+1e-12
+                    for p in result['points'] for m in ('d1_cost','d2_cost'))
+                mark=root/'best_probe.json'
+                previous=json.loads(mark.read_text())['measured_rd'] if mark.exists() else initial['measured_rd']
+                if no_worse and result['measured_rd']<previous-1e-12:
+                    checkpoint(root/'best_probe.pth',cfg,model,opts,rng,saved)
+                    atomic_json(mark,dict(step=step,measured_rd=result['measured_rd'],
+                        diagnostic_only=True,scope='fixed training states; not formal BD-rate best'))
+    if not history:probe(0)
 
     def end_episode(step):
         episode = step // cfg["steps"]
         checkpoint(root / f"episode_{episode:04d}.pth", cfg, model, opts, rng, saved)
         save_csv(root / "episodes.csv", episodes(history, cfg["steps"], extra_metrics=METRICS))
+        if cfg.get('probe_every') and episode % cfg['probe_every']==0:probe(step)
         render(root)
         if cfg["validate_every"] and episode % cfg["validate_every"] == 0:
             if any(v["step"] == step for v in saved["validation"]):
@@ -255,6 +273,8 @@ def train(args, cfg, model, corpus, preview, opts, rng, saved):
         selected_update=update
         if cfg.get("update_design")=="inherited":
             from .integrated_training import update as selected_update
+        elif cfg.get("update_design")=="counterfactual":
+            from .counterfactual import update as selected_update
         result = selected_update(model, opts, corpus, preview, name, q, cfg["seed"], cfg, rng,
                         saved["archive"].setdefault(key, {}), step)
         t = time.monotonic() - started
@@ -326,7 +346,30 @@ def main(argv=None):
     p.add_argument("--basic-weight", type=float, choices=(0., .25, .5, .75), default=0.)
     p.add_argument("--clip-mode", choices=("module","stage"), default="module")
     p.add_argument("--freeze-observer", action="store_true")
-    p.add_argument("--update-design",choices=("shared","inherited"),default="shared")
+    p.add_argument("--update-design",choices=("shared","inherited","counterfactual"),default="shared")
+    p.add_argument("--cf-branches",type=int,choices=(2,3,4),default=3)
+    p.add_argument("--cf-learn",choices=("actor","scorer","joint"),default="joint")
+    p.add_argument("--cf-kl",type=float,default=.02)
+    p.add_argument("--cf-temperature",type=float,default=1.)
+    p.add_argument("--cf-adapter",action='store_true')
+    p.add_argument("--cf-core-trainable",action='store_true')
+    p.add_argument("--cf-isolated-heads",action='store_true')
+    p.add_argument("--cf-estimator",choices=('expected','sampled'),default='expected')
+    p.add_argument("--cf-basis",choices=('raw','trunk'),default='raw')
+    p.add_argument("--cf-width-support",action='store_true',help='Apply residual only at saved training widths')
+    p.add_argument("--cf-greedy-teacher",action='store_true',help='Explore executed proposals while teaching on an inference-consistent prefix')
+    p.add_argument("--behavior-pg",type=float,default=0.,help='On-policy RD gradient for the actual sampled proposal set (stage exploration only)')
+    p.add_argument("--cf-greedy-prefix",action='store_true')
+    p.add_argument("--cf-sampled-prefix",dest='cf_greedy_prefix',action='store_false')
+    p.set_defaults(cf_greedy_prefix=False)
+    p.add_argument("--schedule-profile",choices=('legacy','half'),default='legacy')
+    p.add_argument("--exploration-settle",type=float,default=.5)
+    p.add_argument("--epsilon-floor",type=float,default=.08)
+    p.add_argument("--lock-first-exploration",action='store_true')
+    p.add_argument("--explore-first",dest='lock_first_exploration',action='store_false')
+    p.set_defaults(lock_first_exploration=False)
+    p.add_argument("--probe-every",type=int,default=0,help='Fixed Actual monitor interval in Episodes; 0 disables')
+    p.add_argument("--probe-width",type=float,default=3.)
     p.add_argument("--cache-only", action="store_true")
     p.add_argument("--cpu-diagnostic", action="store_true")
     p.add_argument("--observer-every", type=int, default=16)
@@ -396,6 +439,8 @@ def main(argv=None):
         elif args.mode != "train" and not read_checkpoint and (root / "latest.pth").exists():
             read_checkpoint = root / "latest.pth"
         data = torch.load(read_checkpoint, map_location="cpu") if read_checkpoint else None
+        if args.resume and data and data.get('evaluation_only'):
+            p.error('Diagnostic weight-swap checkpoint is evaluation-only')
         if data and data.get("config", {}).get("schema") != SCHEMA:
             p.error("This checkpoint is not an inherited Route12 checkpoint")
         if args.verify_initial and data and data["history"]:
@@ -425,6 +470,30 @@ def main(argv=None):
                        observer_every=args.observer_every,
                        second_baseline=args.second_baseline,credit_estimator=args.credit_estimator,basic_weight=args.basic_weight,clip_mode=args.clip_mode,freeze_observer=args.freeze_observer,update_design=args.update_design,
                        observer_lr_scale=args.observer_lr_scale)
+            if args.update_design=='counterfactual':
+                if args.cf_kl<0 or not np.isfinite(args.cf_kl) or args.cf_temperature<=0 or not np.isfinite(args.cf_temperature):
+                    p.error('Invalid counterfactual objective settings')
+                if args.cf_isolated_heads and not args.cf_adapter:p.error('--cf-isolated-heads requires --cf-adapter')
+                cfg.update(cf_branches=args.cf_branches,cf_learn=args.cf_learn,cf_kl=args.cf_kl,cf_temperature=args.cf_temperature,
+                           cf_adapter=args.cf_adapter,cf_core_trainable=args.cf_core_trainable,cf_isolated_heads=args.cf_isolated_heads,cf_estimator=args.cf_estimator)
+                if args.cf_basis!='raw':
+                    if not(args.cf_adapter and args.cf_isolated_heads):p.error('trunk basis requires independent adapter heads')
+                    cfg['cf_basis']=args.cf_basis
+                if args.cf_width_support:
+                    if not args.cf_adapter:p.error('--cf-width-support requires an adapter')
+                    cfg['cf_width_support']=True
+                if args.cf_greedy_teacher:
+                    cfg['cf_greedy_teacher']=True
+                if args.behavior_pg:
+                    if args.behavior_pg<0 or not np.isfinite(args.behavior_pg) or args.exploration_mode!='stage':
+                        p.error('behavior-pg requires a finite positive weight and stage exploration')
+                    cfg['behavior_pg']=args.behavior_pg
+                if args.schedule_profile=='half':
+                    if not 0<args.exploration_settle<1 or not 0<=args.epsilon_floor<=args.exploration or args.probe_every<0 or args.probe_width not in WIDTHS:
+                        p.error('Invalid half schedule settings')
+                    cfg.update(schedule_profile='half',exploration_settle=args.exploration_settle,epsilon_floor=args.epsilon_floor,
+                        lock_first_exploration=args.lock_first_exploration,probe_every=args.probe_every,probe_width=args.probe_width,
+                        cf_greedy_prefix=args.cf_greedy_prefix)
             atomic_json(config_path, cfg)
         if (cfg.get("native_backend","hybrid")=="cpu-diagnostic")!=args.cpu_diagnostic:
             p.error("Resume/evaluate with the same --cpu-diagnostic backend")
@@ -445,13 +514,19 @@ def main(argv=None):
         random.seed(cfg["seed"])
         print(f"Route12 shared-two-proposal logs={root} checkpoint={root/'latest.pth'}", flush=True)
         print(json.dumps(cfg), flush=True)
-        print(f"Phase starts (update)={[math.ceil(max(1,cfg['horizon']-1)*r)+1 for r in (.2,.5,.8)]} "
+        boundaries=(.2*cfg.get('exploration_settle',.5),.6*cfg.get('exploration_settle',.5),cfg.get('exploration_settle',.5)) if cfg.get('schedule_profile')=='half' else (.2,.5,.8)
+        print(f"Phase starts (update)={[math.ceil(max(1,cfg['horizon']-1)*r)+1 for r in boundaries]} "
               f"target_updates={args.episodes*cfg['steps']}", flush=True)
         if args.mode == "train" and cfg["horizon"]*.2 >= args.episodes*cfg["steps"]:
             print("The requested target ends in Phase 1. Set --schedule-steps at new-run startup "
                   "to match the intended full training length.", flush=True)
         print(f"Route12 dated log={publish(root, args.log_root)}", flush=True)
-        budget = args.budget if args.budget is not None else 5*args.episodes*cfg["steps"] + 256
+        planned_budget=5*args.episodes*cfg['steps']+256
+        if cfg.get('schedule_profile')=='half':
+            probes=1+args.episodes//max(1,cfg.get('probe_every',0)) if cfg.get('probe_every') else 0
+            validations=args.episodes//cfg['validate_every'] if cfg['validate_every'] else 0
+            planned_budget=8*args.episodes*cfg['steps']+18*probes+432*validations+512
+        budget = args.budget if args.budget is not None else planned_budget
         if args.cache_only:
             from .cache_only import factory
             from experiments.route10.data import Corpus as BaseCorpus
@@ -459,6 +534,8 @@ def main(argv=None):
         CorpusType=Corpus
         if args.cpu_diagnostic:
             from .cpu_diagnostic import factory as cpu_factory, Corpus as CorpusType
+            if cfg.get('update_design')=='counterfactual':
+                from .counterfactual_input import Corpus as CorpusType
             from experiments.route10.data import Corpus as BaseCorpus
             BaseCorpus.__init__.__kwdefaults__["worker_factory"] = cpu_factory
         corpus = CorpusType(root, budget, args.reuse_run)
@@ -475,6 +552,17 @@ def main(argv=None):
         try:
             learn_observer = cfg.get("observer_every", 0) > 0
             model = Models(corpus, torch.load(pinned, map_location="cpu"), learn_observer)
+            if cfg.get('cf_adapter'):
+                from .adaptive_actor import AdaptiveActor
+                if cfg.get('cf_isolated_heads'):
+                    from .adaptive_actor import IsolatedActor as AdaptiveActor
+                if cfg.get('cf_basis')=='trunk':
+                    from .adaptive_actor import ContextActor as AdaptiveActor
+                model.second['actor']=AdaptiveActor.inherit(model.second['actor'],cfg.get('cf_core_trainable',False))
+                if cfg.get('cf_width_support'):
+                    model.second['actor'].support_widths=tuple(cfg['widths'])
+            if cfg.get('update_design')=='counterfactual':
+                corpus.cf_initial_actor={k:v.clone() for k,v in model.second['actor'].state_dict().items()}
 
             initial_weights = (
                 {k: v.clone() for k, v in model.state_dict().items()} if args.mode == "probe" else None
@@ -486,6 +574,11 @@ def main(argv=None):
                 for name, mod in part.items():
                     if name != "observation":
                         mod.requires_grad_(active)
+                    if k=='second' and name=='actor' and cfg.get('cf_adapter') and not cfg.get('cf_core_trainable'):
+                        for pname,param in mod.named_parameters():param.requires_grad_(active and (pname=='delta' or pname.startswith('delta.')))
+                    if k=='second' and cfg.get('update_design')=='counterfactual':
+                        if (name=='scorer' and cfg.get('cf_learn')=='actor') or (name=='actor' and cfg.get('cf_learn')=='scorer'):
+                            mod.requires_grad_(False)
                 if active:
                     if "observation" in part and "observer_lr_scale" in cfg:
                         groups = [
@@ -497,6 +590,14 @@ def main(argv=None):
                     else:
                         groups = [p for p in part.parameters() if p.requires_grad]
                     opts[k] = torch.optim.AdamW(groups, lr=cfg[k+"_lr"], weight_decay=0.)
+            if cfg.get('update_design')=='counterfactual':
+                receipt={stage+'.'+name:dict(total=sum(p.numel() for p in mod.parameters()),
+                    trainable=sum(p.numel() for p in mod.parameters() if p.requires_grad),structure=str(mod))
+                    for stage in ('first','second') for name,mod in getattr(model,stage).items()}
+                atomic_json(root/'learning_modules.json',dict(modules=receipt,initial_sha256=expected,
+                    objective='measured finite-subset conditional RD'+(' + on-policy sampled-proposal RD' if cfg.get('behavior_pg') else ''),config=cfg))
+                print('CF learning: measured RD; estimator='+cfg.get('cf_estimator','expected')+
+                      '; inference=unchanged greedy two proposals; modules='+str({k:v['trainable'] for k,v in receipt.items()}),flush=True)
             if data:
                 model.load_state_dict(data["model"], strict=True)
                 for k,opt in opts.items():

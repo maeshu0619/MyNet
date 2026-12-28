@@ -1,5 +1,5 @@
 """CSV-only plotting. Verified PNGs replace previous images atomically."""
-import csv,json,os,tempfile,time
+import csv,json,os,sys,tempfile,time
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -26,7 +26,20 @@ def png(fig,path):
 
 def read(path):
     if not path.is_file():return []
-    with path.open() as f:return list(csv.DictReader(f))
+    # Complete candidate traces can exceed csv's 128 KiB default per field.
+    # Preserve all data and restore the process-wide setting after this read.
+    previous=csv.field_size_limit()
+    limit=sys.maxsize
+    try:
+        while True:
+            try:
+                csv.field_size_limit(limit)
+                break
+            except OverflowError:
+                limit//=10
+        with path.open(newline='') as f:return list(csv.DictReader(f))
+    finally:
+        csv.field_size_limit(previous)
 
 
 @preserve_rng
@@ -38,6 +51,11 @@ def render(root):
             'actions':('keep','new_success','new_plans'),
             'gradients':('grad_first','grad_second','update_first','update_second'),
             'time':('seconds','first_seconds','candidate_actual_seconds','optimizer_seconds')}
+    if any(row.get('cf_risk') not in ('',None) for row in steps):
+        groups['conditional_rd']=('cf_risk','cf_kl','cf_fit')
+        groups['candidate_quality']=('cf_mean_rd','cf_best_rd','measured_rd')
+    if any(float(row.get('behavior_pg_weight') or 0)>0 for row in steps):
+        groups['behavior_pg']=('behavior_pg_loss','advantage_second')
     try:
         for name,keys in groups.items():
             fig,axes=plt.subplots(2,1,figsize=(10,6),squeeze=False)
@@ -58,6 +76,16 @@ def render(root):
                 ax.set_xlabel(label);ax.grid(alpha=.25)
                 if ax.lines:ax.legend()
             fig.tight_layout();png(fig,root/(name+'.png'))
+        probes=read(root/'policy_probe.csv')
+        if probes:
+            fig,axes=plt.subplots(3,1,figsize=(10,9))
+            for ax,keys in zip(axes,(('measured_rd','d1_cost','d2_cost'),('regret',),('candidate_mean','keep_rate'))):
+                for key in keys:
+                    values=[float(r[key]) if r.get(key) not in ('',None) else np.nan for r in probes]
+                    if np.isfinite(values).any():ax.plot([float(r['step']) for r in probes],values,'.-',label=key)
+                ax.set_xlabel('Optimizer iteration (fixed Actual probe; not BD-rate)');ax.grid(alpha=.25)
+                if ax.lines:ax.legend()
+            fig.tight_layout();png(fig,root/'policy_probe.png')
         fig,ax=plt.subplots(figsize=(10,4))
         for key in ('d1','d2','dev_d1','dev_d2'):
             if valid:

@@ -11,4 +11,11 @@ def publish(root,log_root):
         if link.is_symlink() and link.resolve()==target:continue
         if link.exists() or link.is_symlink():raise FileExistsError(link)
         link.symlink_to(target)
+    import json
+    if json.loads((root/'config.json').read_text()).get('probe_every'):
+        for suffix in ('.png','.csv'):
+            link=txt.parent/(prefix+'_policy_probe'+suffix);target=(root/('policy_probe'+suffix)).resolve()
+            if link.is_symlink() and link.resolve()==target:continue
+            if link.exists() or link.is_symlink():raise FileExistsError(link)
+            link.symlink_to(target)
     return txt
