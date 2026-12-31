@@ -1,0 +1,13 @@
+{
+  "current_pairs": 54,
+  "reference_pairs": 54,
+  "pairs": 72,
+  "positive": 21,
+  "current_missed": 9,
+  "reference_missed": 9,
+  "current_false_positive": 3,
+  "reference_false_positive": 3,
+  "negative": 27,
+  "decisions_changed": 0,
+  "eligible": 24
+}

@@ -1,0 +1,59 @@
+{
+  "declared_at": "2026-12-31T05:55:22.049455",
+  "purpose": "After frequency8, diversity/stability only, not a learning or long-term capability test",
+  "evidence": {
+    "26_joint": {
+      "curves": 8,
+      "prune_bins": {
+        "5": 8,
+        "4": 1
+      }
+    },
+    "45_joint": {
+      "curves": 8,
+      "prune_bins": {
+        "5": 18,
+        "4": 3
+      }
+    },
+    "60_joint": {
+      "curves": 5,
+      "prune_bins": {
+        "5": 17,
+        "4": 2
+      }
+    }
+  },
+  "common": {
+    "epsilon": 0.45,
+    "epsilon_floor": 0.08,
+    "seed": 247,
+    "horizon": 32,
+    "curves": 3,
+    "learn": "none",
+    "series": [
+      "loot",
+      "redandblack",
+      "david"
+    ],
+    "baseline": "e45_none first3, unchanged theta0"
+  },
+  "arms": [
+    {
+      "name": "hot135",
+      "base_temperature": 1.35,
+      "sigma_scale": 1.0
+    },
+    {
+      "name": "sigma150",
+      "base_temperature": 1.0,
+      "sigma_scale": 1.5
+    }
+  ],
+  "interpretation": "Temperature changes the common categorical/proposal/Where temperature, not exclusively Gumbel. Sigma multiplier changes the observer continuous Amount only. No width-based long training is launched.",
+  "source_hashes": {
+    "entry.py": "3de07adc64c6d5646c61dc9e23003aa1a153409fe4b01feb836fae4cc2734800",
+    "protocol.py": "40bc4fa245fd29444039939882fdcea0bcc6cc145f9258022db6b5854a05eff4",
+    "width_pilot.py": "8f17ac645ef925e905b288be44e44711608562fe66677f31ce78372e68a1eab6"
+  }
+}

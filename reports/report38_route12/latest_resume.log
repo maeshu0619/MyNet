@@ -1,0 +1,16 @@
+Route12 shared-two-proposal logs=/data/maejima/log/independent_experiments/report38_latest_resume checkpoint=/data/maejima/log/independent_experiments/report38_latest_resume/latest.pth
+{"cache_fixed_observation": true, "joint_control_version": 2, "monitor_version": 2, "storage_version": 2, "cf_adapter": true, "cf_isolated_heads": true, "cf_basis": "trunk", "cf_core_trainable": true, "joint_boundaries": [0.0, 0.01], "joint_core_after": 0.0, "joint_second_kl": 0.02, "skip_initial_evaluation": true, "schema": "route12-staged-joint-v1", "reuse_roots": ["/data/maejima/log/independent_experiments/report37_joint_cpu4", "/data/maejima/log/independent_experiments/report37_coverage4"], "native_backend": "cpu-diagnostic", "learn": "joint", "seed": 247, "pipeline": "shared", "curriculum": "route10", "intermediate_quality": "deferred", "steps": 2, "horizon": 4, "widths": [1.75], "exploration": 0.0, "exploration_mode": "stage", "first_lr": 1e-05, "first_credit": "anchored", "second_lr": 0.0001, "replay": 0.04, "root_anchor": 0.1, "clip": 1.0, "series": ["loot"], "validate_every": 0, "formal": [-3.4318759593332624, -4.069208838952865, -3.536262357367818, -4.40693174967965], "observer_every": 0, "second_baseline": "anchor", "credit_estimator": "sampled", "basic_weight": 0.0, "clip_mode": "module", "freeze_observer": false, "update_design": "shared", "observer_lr_scale": 0.1}
+Phase starts (update)=[2, 3, 4] target_updates=4
+Route12 dated log=/data/maejima/log/20261229/MyNetwork_train/SparsePCGC/102002_route12_report38_latest_resume.txt
+ROUTE9_NATIVE_READY {"ready": true, "contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "cpu", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": null, "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+CPU_DIAGNOSTIC_BASELINE loot q=1.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.25
+CPU_DIAGNOSTIC_BASELINE loot q=1.5
+CPU_DIAGNOSTIC_BASELINE loot q=1.75
+CPU_DIAGNOSTIC_BASELINE loot q=2.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.25
+CPU_DIAGNOSTIC_BASELINE loot q=2.5
+CPU_DIAGNOSTIC_BASELINE loot q=3.0
+CPU_DIAGNOSTIC_BASELINE loot q=4.0
+Episode 2/2 Step 1/2 update=3 time=14.78s loot q=1.75 phase=3 RD=-0.029662 loss=+0.01554 Actual=0 cache=7 ETA=37s
+Episode 2/2 Step 2/2 update=4 time=3.05s loot q=1.75 phase=4 RD=-0.029662 loss=+0.01550 Actual=0 cache=5 ETA=0s

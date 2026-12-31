@@ -1,0 +1,1 @@
+loot 1.0 {'full_output': True, 'prune_plan': True, 'encoder_features': True, 'adapter_features': True, '_joint_amount_logits': True, '_joint_replay_logits': True, '_joint_candidate_ids': True, '_joint_action': True}

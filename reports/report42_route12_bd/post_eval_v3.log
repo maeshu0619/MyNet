@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "reports/report42_route12_bd/post_eval_v3.py", line 24, in <module>
+    execute(['--mode','evaluate','--run-root',str(root),'--checkpoint',str(root/'latest.pth'),'--output',str(out),'--series','loot,'+val,'--reuse-run',str(root),'--budget','200'],'post_'+label+'_v3',str(code))
+  File "reports/report42_route12_bd/post_eval_v3.py", line 18, in execute
+    with (O/(label+'.log')).open('w') as log:subprocess.run([py,'-B','train.py','--test_route','12','--bd-curve-policy']+args,stdout=log,stderr=subprocess.STDOUT,check=True,cwd=cwd)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/subprocess.py", line 516, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/maejima/miniconda3/envs/myOA/bin/python', '-B', 'train.py', '--test_route', '12', '--bd-curve-policy', '--mode', 'evaluate', '--run-root', '/data/maejima/log/independent_experiments/report42_compare_A_8_v2', '--checkpoint', '/data/maejima/log/independent_experiments/report42_compare_A_8_v2/latest.pth', '--output', '/data/maejima/log/independent_experiments/report42_post_A_v3', '--series', 'loot,development/8i_loot_loot_vox10_1152_9f7fd7c6', '--reuse-run', '/data/maejima/log/independent_experiments/report42_compare_A_8_v2', '--budget', '200']' returned non-zero exit status 1.

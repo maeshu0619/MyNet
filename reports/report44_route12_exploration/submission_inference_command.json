@@ -1,0 +1,21 @@
+[
+  "/home/maejima/miniconda3/envs/myOA/bin/python",
+  "-B",
+  "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/formal.py",
+  "--run-root",
+  "/data/maejima/log/independent_experiments/report44_submission_final_checks/20261231/MyNet_train/184722",
+  "--mode",
+  "infer",
+  "--checkpoint",
+  "/data/maejima/log/independent_experiments/report44_submission_final_checks/20261231/MyNet_train/184722/best.pth",
+  "--input-ply",
+  "/data/maejima/log/independent_experiments/report44_submission_input_unregistered.ply",
+  "--voxel-size",
+  "1.75",
+  "--peak",
+  "1023",
+  "--output",
+  "/data/maejima/log/independent_experiments/report44_submission_inference",
+  "--budget",
+  "50"
+]

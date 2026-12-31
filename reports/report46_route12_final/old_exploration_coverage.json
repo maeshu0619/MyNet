@@ -1,0 +1,11 @@
+{
+  "observer_sampled": 26,
+  "first_exploration_branch": 33,
+  "proposal_exploration_branch": 33,
+  "selection_exploration": 22,
+  "any_observer_or_first": 54,
+  "any_effective_coin": 89,
+  "points": 288,
+  "initial_theoretical_any_four": 0.70013424,
+  "initial_theoretical_observer_or_first": 0.4524
+}

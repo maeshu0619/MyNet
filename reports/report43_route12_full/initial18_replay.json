@@ -1,0 +1,297 @@
+{
+  "points": 18,
+  "all_equal": true,
+  "backend": "historically measured hybrid replay; CPU current Forward; no GPU/new Actual",
+  "new_actual": 0,
+  "rows": [
+    {
+      "name": "david",
+      "q": 1.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 1.25,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 1.5,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 1.75,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 2.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 2.25,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 2.5,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 3.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 4.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 1.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 1.25,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 1.5,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 1.75,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 2.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 2.25,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 2.5,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 3.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 4.0,
+      "checks": {
+        "plan": true,
+        "bits": true,
+        "d1": true,
+        "d2": true,
+        "streams": true,
+        "decoded": true,
+        "chosen": true,
+        "candidate_order": true,
+        "candidate_plans": true
+      },
+      "all_equal": true
+    }
+  ],
+  "revision": "zero_complete sources.json: before v3 epsilon/finite-gradient/resume corrections; zero primal unchanged, final-revision confirmation still required"
+}

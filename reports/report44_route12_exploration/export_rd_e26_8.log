@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "reports/report43_route12_full/export_rd.py", line 73, in <module>
+    if __name__=='__main__':main()
+  File "reports/report43_route12_full/export_rd.py", line 40, in main
+    if not path.is_file():raise FileNotFoundError('Measured original baseline unavailable; refusing to fill: '+str(path))
+FileNotFoundError: Measured original baseline unavailable; refusing to fill: /data/maejima/log/independent_experiments/report44_development_initial_saved_cpu/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/7a2d41dff49d2ddf25ba3c33b3fddcf1e24e6140b9937632d322e73c8e716ea3/1.0/9d4ed5d75a9a6f9e19998195d92c11b46ab6c3bd4c25517420893b8d6a3728b2/14e68bc26cd13cad32285736a824c5aabaff1721d813cfb2d0c55dc2e0555465/row.json

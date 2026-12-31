@@ -1,0 +1,15 @@
+{
+  "verified": [
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/same_epsilon_learning.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/development_d2.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/development_j_bd.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/centered_training.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/pg_loss.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/updated.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/development_d1.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/scorer_loss.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/training_bd.png",
+    "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/plots/schedule.png"
+  ],
+  "note": "No smoothing/imputation. Mixed-frame raw costs are accompanied by centered and matched-control plots."
+}

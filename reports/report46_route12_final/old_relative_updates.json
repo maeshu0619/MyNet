@@ -1,0 +1,46 @@
+{
+  "first.root": {
+    "mean_relative_update": 1.0457489328160938e-05,
+    "maximum_relative_update": 2.701158055449058e-05
+  },
+  "first.prune": {
+    "mean_relative_update": 2.50279560266406e-05,
+    "maximum_relative_update": 6.601115799563559e-05
+  },
+  "first.fine": {
+    "mean_relative_update": 3.395368203338287e-05,
+    "maximum_relative_update": 8.230349943276755e-05
+  },
+  "first.top": {
+    "mean_relative_update": 4.3756796920255595e-05,
+    "maximum_relative_update": 6.674970334655695e-05
+  },
+  "first.local_actor": {
+    "mean_relative_update": 3.77993136910741e-05,
+    "maximum_relative_update": 8.618338556003255e-05
+  },
+  "first.selector": {
+    "mean_relative_update": 5.0684384607623376e-05,
+    "maximum_relative_update": 0.0001114005570704377
+  },
+  "second.actor": {
+    "mean_relative_update": 0.00023306402932342054,
+    "maximum_relative_update": 0.0006759730363128319
+  },
+  "second.scorer": {
+    "mean_relative_update": 0.0003815578581544964,
+    "maximum_relative_update": 0.0008339311002818925
+  },
+  "observer.encoder": {
+    "mean_relative_update": 1.8450259642082787e-06,
+    "maximum_relative_update": 4.988747288564695e-06
+  },
+  "observer.adapter": {
+    "mean_relative_update": 3.4487307865121036e-06,
+    "maximum_relative_update": 9.224906893828712e-06
+  },
+  "observer.heads": {
+    "mean_relative_update": 2.7368216632150105e-05,
+    "maximum_relative_update": 6.697173739013607e-05
+  }
+}

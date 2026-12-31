@@ -1,0 +1,281 @@
+{
+  "count": 55,
+  "images": [
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/greedy_plan_changes.png",
+      "bytes": 37385,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/training_objective_mean.png",
+      "bytes": 39624,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/parameters.png",
+      "bytes": 49325,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/auxiliary.png",
+      "bytes": 51907,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/exploration.png",
+      "bytes": 37192,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/selected_edits.png",
+      "bytes": 55071,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/validation_objective.png",
+      "bytes": 44350,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/greedy_physical_changes.png",
+      "bytes": 39747,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/actual_calls.png",
+      "bytes": 51919,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/efficiency.png",
+      "bytes": 64743,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/validation_d2.png",
+      "bytes": 44869,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/training_d2.png",
+      "bytes": 44478,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/optimization_loss.png",
+      "bytes": 43709,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/stage.png",
+      "bytes": 26958,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/effective_candidates.png",
+      "bytes": 47106,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/training_d1.png",
+      "bytes": 43412,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/training_objective.png",
+      "bytes": 48098,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/validation_d1.png",
+      "bytes": 43841,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_rb8/policy_gradient.png",
+      "bytes": 42424,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/greedy_plan_changes.png",
+      "bytes": 37385,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/training_objective_mean.png",
+      "bytes": 39031,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/parameters.png",
+      "bytes": 50002,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/auxiliary.png",
+      "bytes": 53168,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/exploration.png",
+      "bytes": 37192,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/selected_edits.png",
+      "bytes": 57926,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/validation_objective.png",
+      "bytes": 43096,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/greedy_physical_changes.png",
+      "bytes": 39747,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/actual_calls.png",
+      "bytes": 50159,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/efficiency.png",
+      "bytes": 64565,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/validation_d2.png",
+      "bytes": 42568,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/training_d2.png",
+      "bytes": 45990,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/optimization_loss.png",
+      "bytes": 51189,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/stage.png",
+      "bytes": 26958,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/effective_candidates.png",
+      "bytes": 52944,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/training_d1.png",
+      "bytes": 42923,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/training_objective.png",
+      "bytes": 50519,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/validation_d1.png",
+      "bytes": 39289,
+      "verified": true
+    },
+    {
+      "path": "/home/maejima/MasterEx/myNet/reports/report43_route12_full/plots_curve8/policy_gradient.png",
+      "bytes": 49623,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/training_d2.png",
+      "bytes": 44478,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/actual_calls.png",
+      "bytes": 51919,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/validation_objective.png",
+      "bytes": 21070,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/training_objective.png",
+      "bytes": 48098,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/training_objective_mean.png",
+      "bytes": 39624,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/training_d1.png",
+      "bytes": 43412,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/efficiency.png",
+      "bytes": 64743,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/parameters.png",
+      "bytes": 49325,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/auxiliary.png",
+      "bytes": 51907,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/validation_d1.png",
+      "bytes": 21070,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/validation_d2.png",
+      "bytes": 21070,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/selected_edits.png",
+      "bytes": 55071,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/stage.png",
+      "bytes": 26958,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/effective_candidates.png",
+      "bytes": 47106,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/exploration.png",
+      "bytes": 37192,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/optimization_loss.png",
+      "bytes": 43709,
+      "verified": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report43_v5_replot_full8/policy_gradient.png",
+      "bytes": 42424,
+      "verified": true
+    }
+  ],
+  "all_verified": true
+}

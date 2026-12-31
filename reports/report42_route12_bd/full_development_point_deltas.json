@@ -1,0 +1,67 @@
+[
+  {
+    "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+    "q": 2.0,
+    "bits_delta": 0,
+    "d1_delta": 0.0,
+    "d2_delta": 0.0,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "final_plan": true,
+    "prune": true,
+    "stream": false,
+    "decoded": false
+  },
+  {
+    "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+    "q": 1.0,
+    "bits_delta": 0,
+    "d1_delta": -0.0002000000000066393,
+    "d2_delta": -9.99999999891088e-05,
+    "n0_delta": 0,
+    "n1_delta": 2,
+    "final_plan": true,
+    "prune": true,
+    "stream": true,
+    "decoded": true
+  },
+  {
+    "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+    "q": 1.0,
+    "bits_delta": 8,
+    "d1_delta": 0.00019999999999242846,
+    "d2_delta": 0.00019999999999242846,
+    "n0_delta": 0,
+    "n1_delta": 1,
+    "final_plan": true,
+    "prune": true,
+    "stream": true,
+    "decoded": true
+  },
+  {
+    "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+    "q": 1.0,
+    "bits_delta": 0,
+    "d1_delta": -9.99999999891088e-05,
+    "d2_delta": -0.00010000000000331966,
+    "n0_delta": 0,
+    "n1_delta": 1,
+    "final_plan": true,
+    "prune": true,
+    "stream": true,
+    "decoded": true
+  },
+  {
+    "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+    "q": 1.25,
+    "bits_delta": 0,
+    "d1_delta": 0.0002999999999957481,
+    "d2_delta": 0.00039999999999906777,
+    "n0_delta": 0,
+    "n1_delta": 1,
+    "final_plan": true,
+    "prune": true,
+    "stream": true,
+    "decoded": true
+  }
+]

@@ -1,0 +1,277 @@
+{
+  "all_equal": true,
+  "points": [
+    {
+      "name": "loot",
+      "q": 1.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 1.25,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 1.5,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 1.75,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 2.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 2.25,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 2.5,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 3.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "loot",
+      "q": 4.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 1.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 1.25,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 1.5,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 1.75,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 2.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 2.25,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 2.5,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 3.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    },
+    {
+      "name": "david",
+      "q": 4.0,
+      "checks": {
+        "prune_pool_order_equal": true,
+        "prune_attempt_order_equal": true,
+        "where_zero_logits_exact": true,
+        "plan_equal": true,
+        "prune_equal": true,
+        "candidates_equal": true,
+        "reference_plan_equal": true,
+        "all_physical": true,
+        "published_reference_checks": true
+      }
+    }
+  ],
+  "source": "/data/maejima/log/independent_experiments/report42_hybrid18_final/summary.json",
+  "correction": "Original helper equal field combined only pool-order due assignment typo; all stored independent flags/artifacts rechecked here without reForward"
+}

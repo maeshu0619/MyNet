@@ -1,0 +1,61 @@
+{
+  "existing_sources_and_phase1_phase2_files": 139,
+  "changed": [],
+  "missing": [],
+  "protected_checkpoints": [
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_sr_checkpoint.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_checkpoint.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/actor64.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/root.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/top.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/observations_42.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/step64.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/selector64.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/fine.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/prune.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_ae_checkpoint.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/route10_initial.pth",
+      "unchanged": true
+    }
+  ],
+  "issue_rows": 97,
+  "unique_issue_ids": 97,
+  "issues_match_phase2_order": true,
+  "actual_training_or_gpu_evaluation_started": false,
+  "diagnosis_scope": "independent CPU synthetic-forward graph tests and saved artifacts only",
+  "live_run_policy": "training left running; no stop/resume commands; its normal progress not frozen"
+}

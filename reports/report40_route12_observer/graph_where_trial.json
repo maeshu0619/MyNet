@@ -1,0 +1,4360 @@
+[
+  {
+    "leaf_gradients": {
+      "point_transformer_feature_gate": {
+        "parameters": 8,
+        "present": true,
+        "nonzero": 8,
+        "norm": 8.221085594071555e-05
+      },
+      "encoder.stem.0.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.stem.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.stem.3.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.stem.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn11.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn12.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn13.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv1.0.weight": {
+        "parameters": 12288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv1.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv1.1.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv1.1.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn21.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn22.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn23.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv2.0.weight": {
+        "parameters": 12288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv2.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv2.1.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv2.1.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn31.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn32.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.q_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.q_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.k_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.k_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.v_conv.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.v_conv.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.geo_mlp.0.weight": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.geo_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.geo_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.geo_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.rel_mlp.0.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.rel_mlp.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.rel_mlp.1.weight": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.rel_mlp.1.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.rel_mlp.3.weight": {
+        "parameters": 2048,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.rel_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.out_conv.0.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.out_conv.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.out_conv.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.attn33.out_conv.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv3.0.weight": {
+        "parameters": 12288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv3.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv3.1.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.conv3.1.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.global_mlp.0.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.global_mlp.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.global_mlp.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.global_mlp.3.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.0.weight": {
+        "parameters": 49152,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.0.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.1.weight": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.1.bias": {
+        "parameters": 128,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.3.weight": {
+        "parameters": 8192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.3.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.4.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "encoder.fuse_mlp.4.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "point_transformer_feature_adapter.0.weight": {
+        "parameters": 2048,
+        "present": true,
+        "nonzero": 1088,
+        "norm": 0.00019477214374368675
+      },
+      "point_transformer_feature_adapter.0.bias": {
+        "parameters": 32,
+        "present": true,
+        "nonzero": 32,
+        "norm": 2.0024646737248015e-05
+      },
+      "point_transformer_feature_adapter.2.weight": {
+        "parameters": 256,
+        "present": true,
+        "nonzero": 256,
+        "norm": 0.00011240106193178318
+      },
+      "point_transformer_feature_adapter.2.bias": {
+        "parameters": 8,
+        "present": true,
+        "nonzero": 8,
+        "norm": 5.4792799041245624e-05
+      },
+      "cost_attributor.net.0.weight": {
+        "parameters": 9984,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cost_attributor.net.0.bias": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cost_attributor.net.2.weight": {
+        "parameters": 9216,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cost_attributor.net.2.bias": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cost_attributor.net.4.weight": {
+        "parameters": 768,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cost_attributor.net.4.bias": {
+        "parameters": 8,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cause_aggregator.refine.0.weight": {
+        "parameters": 288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cause_aggregator.refine.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cause_aggregator.refine.2.weight": {
+        "parameters": 256,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "cause_aggregator.refine.2.bias": {
+        "parameters": 8,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "policy_module.net.0.weight": {
+        "parameters": 10848,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "policy_module.net.0.bias": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "policy_module.net.2.weight": {
+        "parameters": 9216,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "policy_module.net.2.bias": {
+        "parameters": 96,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "policy_module.net.4.weight": {
+        "parameters": 672,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "policy_module.net.4.bias": {
+        "parameters": 7,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.candidate_local_utility_gate_logits": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.move_voxel_head.0.weight": {
+        "parameters": 3584,
+        "present": true,
+        "nonzero": 2021,
+        "norm": 1.7973040956745359
+      },
+      "actuator.move_voxel_head.0.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 45,
+        "norm": 0.003359778352928015
+      },
+      "actuator.move_voxel_head.2.weight": {
+        "parameters": 4096,
+        "present": true,
+        "nonzero": 1884,
+        "norm": 1.243140159992995
+      },
+      "actuator.move_voxel_head.2.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 47,
+        "norm": 0.0059569474394791065
+      },
+      "actuator.move_voxel_head.4.weight": {
+        "parameters": 1664,
+        "present": true,
+        "nonzero": 1222,
+        "norm": 19.559181104264415
+      },
+      "actuator.move_voxel_head.4.bias": {
+        "parameters": 26,
+        "present": true,
+        "nonzero": 26,
+        "norm": 0.21833478382440316
+      },
+      "actuator.drop_head.0.weight": {
+        "parameters": 3584,
+        "present": true,
+        "nonzero": 2112,
+        "norm": 0.015754890599274395
+      },
+      "actuator.drop_head.0.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 47,
+        "norm": 2.1591692157648393e-05
+      },
+      "actuator.drop_head.2.weight": {
+        "parameters": 4096,
+        "present": true,
+        "nonzero": 1712,
+        "norm": 0.010299638008013048
+      },
+      "actuator.drop_head.2.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 39,
+        "norm": 2.2701405689766152e-05
+      },
+      "actuator.drop_head.4.weight": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 39,
+        "norm": 0.0660298835798753
+      },
+      "actuator.drop_head.4.bias": {
+        "parameters": 1,
+        "present": true,
+        "nonzero": 1,
+        "norm": 0.00031591783044859767
+      },
+      "actuator.add_head.0.weight": {
+        "parameters": 3584,
+        "present": true,
+        "nonzero": 2199,
+        "norm": 7.254891733045394
+      },
+      "actuator.add_head.0.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 49,
+        "norm": 0.009398765500487377
+      },
+      "actuator.add_head.2.weight": {
+        "parameters": 4096,
+        "present": true,
+        "nonzero": 1718,
+        "norm": 3.956974956755335
+      },
+      "actuator.add_head.2.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 37,
+        "norm": 0.0095771144255026
+      },
+      "actuator.add_head.4.weight": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 37,
+        "norm": 19.94654789770583
+      },
+      "actuator.add_head.4.bias": {
+        "parameters": 1,
+        "present": true,
+        "nonzero": 1,
+        "norm": 0.09464402496814728
+      },
+      "actuator.add_voxel_head.0.weight": {
+        "parameters": 3584,
+        "present": true,
+        "nonzero": 1976,
+        "norm": 1.4422640564299036
+      },
+      "actuator.add_voxel_head.0.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 44,
+        "norm": 0.0030449459737162477
+      },
+      "actuator.add_voxel_head.2.weight": {
+        "parameters": 4096,
+        "present": true,
+        "nonzero": 1367,
+        "norm": 0.9093355586490541
+      },
+      "actuator.add_voxel_head.2.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 33,
+        "norm": 0.006112423797261219
+      },
+      "actuator.add_voxel_head.4.weight": {
+        "parameters": 1664,
+        "present": true,
+        "nonzero": 615,
+        "norm": 19.121084566440697
+      },
+      "actuator.add_voxel_head.4.bias": {
+        "parameters": 26,
+        "present": true,
+        "nonzero": 20,
+        "norm": 0.2847985237171439
+      },
+      "actuator.operation_gate_head.0.weight": {
+        "parameters": 3584,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.operation_gate_head.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.operation_gate_head.2.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.operation_gate_head.2.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.operation_gate_head.4.weight": {
+        "parameters": 192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.operation_gate_head.4.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.subtree_move_source_head.0.weight": {
+        "parameters": 3584,
+        "present": true,
+        "nonzero": 2244,
+        "norm": 12.171042929818208
+      },
+      "actuator.subtree_move_source_head.0.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 50,
+        "norm": 0.015441222348012065
+      },
+      "actuator.subtree_move_source_head.2.weight": {
+        "parameters": 4096,
+        "present": true,
+        "nonzero": 2186,
+        "norm": 11.34015175491335
+      },
+      "actuator.subtree_move_source_head.2.bias": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 47,
+        "norm": 0.028769959037306676
+      },
+      "actuator.subtree_move_source_head.4.weight": {
+        "parameters": 64,
+        "present": true,
+        "nonzero": 47,
+        "norm": 136.46314248401143
+      },
+      "actuator.subtree_move_source_head.4.bias": {
+        "parameters": 1,
+        "present": true,
+        "nonzero": 1,
+        "norm": 0.9834975600242615
+      },
+      "actuator.den6_candidate_actor.native_context_preference": {
+        "parameters": 1,
+        "present": true,
+        "nonzero": 1,
+        "norm": 0.07877793163061142
+      },
+      "actuator.den6_candidate_actor.exploration_log_scales": {
+        "parameters": 5,
+        "present": true,
+        "nonzero": 2,
+        "norm": 35.41934339947546
+      },
+      "actuator.den6_candidate_actor.0.weight": {
+        "parameters": 224,
+        "present": true,
+        "nonzero": 160,
+        "norm": 1.0026311995562318
+      },
+      "actuator.den6_candidate_actor.0.bias": {
+        "parameters": 32,
+        "present": true,
+        "nonzero": 32,
+        "norm": 0.24608760308014194
+      },
+      "actuator.den6_candidate_actor.2.weight": {
+        "parameters": 32,
+        "present": true,
+        "nonzero": 32,
+        "norm": 21.840256963301808
+      },
+      "actuator.den6_candidate_actor.2.bias": {
+        "parameters": 1,
+        "present": true,
+        "nonzero": 1,
+        "norm": 2.384185791015625e-06
+      },
+      "actuator.den6_candidate_critic.0.weight": {
+        "parameters": 224,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_critic.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_critic.2.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_critic.2.bias": {
+        "parameters": 2,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_proxy_critic.0.weight": {
+        "parameters": 224,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_proxy_critic.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_proxy_critic.2.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_proxy_critic.2.bias": {
+        "parameters": 2,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_candidate_proposal.0.weight": {
+        "parameters": 224,
+        "present": true,
+        "nonzero": 160,
+        "norm": 0.8495144413804473
+      },
+      "actuator.den6_candidate_proposal.0.bias": {
+        "parameters": 32,
+        "present": true,
+        "nonzero": 32,
+        "norm": 0.26570770926682813
+      },
+      "actuator.den6_candidate_proposal.2.weight": {
+        "parameters": 32,
+        "present": true,
+        "nonzero": 32,
+        "norm": 20.292976470983373
+      },
+      "actuator.den6_candidate_proposal.2.bias": {
+        "parameters": 1,
+        "present": true,
+        "nonzero": 1,
+        "norm": 1.6689300537109375e-06
+      },
+      "actuator.den6_plan_critic.0.weight": {
+        "parameters": 576,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_plan_critic.0.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_plan_critic.2.weight": {
+        "parameters": 1024,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_plan_critic.2.bias": {
+        "parameters": 32,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_plan_critic.4.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.den6_plan_critic.4.bias": {
+        "parameters": 2,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.drop_amount_head.weight": {
+        "parameters": 56,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.drop_amount_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.algorithmic_amount_selector_head.0.weight": {
+        "parameters": 3584,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.algorithmic_amount_selector_head.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.algorithmic_amount_selector_head.2.weight": {
+        "parameters": 1024,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.algorithmic_amount_selector_head.2.bias": {
+        "parameters": 16,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.algorithmic_amount_residual_head.weight": {
+        "parameters": 56,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.algorithmic_amount_residual_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.add_amount_head.weight": {
+        "parameters": 56,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.add_amount_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.move_amount_head.weight": {
+        "parameters": 56,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "actuator.move_amount_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.local_trunk.0.weight": {
+        "parameters": 2976,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.local_trunk.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.local_trunk.2.weight": {
+        "parameters": 2304,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.local_trunk.2.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.local_cost_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.local_cost_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.direction_field_head.weight": {
+        "parameters": 384,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.direction_field_head.bias": {
+        "parameters": 8,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.global_trunk.0.weight": {
+        "parameters": 6288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.global_trunk.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.global_trunk.2.weight": {
+        "parameters": 2304,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.global_trunk.2.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.global_trunk.4.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.global_trunk.4.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.coefficient_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.coefficient_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.coefficient_scale_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.coefficient_scale_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.amount_head.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.amount_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.amount_scale_head.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.amount_scale_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.share_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.share_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.share_scale_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.share_scale_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.gate_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.gate_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.priority_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.priority_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.threshold_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.threshold_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.temperature_head.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.temperature_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.interaction_head.0.weight": {
+        "parameters": 3504,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.interaction_head.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.interaction_head.2.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_only_codec_policy.interaction_head.2.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.plan_tokens": {
+        "parameters": 384,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.slot_ratio_bias": {
+        "parameters": 40,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.slot_share_bias": {
+        "parameters": 24,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.slot_order_bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.slot_variant_bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_local_trunk.0.weight": {
+        "parameters": 2976,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_local_trunk.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_local_trunk.2.weight": {
+        "parameters": 2304,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_local_trunk.2.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_basis_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_basis_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.fixed_codec_basis_head.weight": {
+        "parameters": 357,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_direction_head.weight": {
+        "parameters": 384,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_direction_head.bias": {
+        "parameters": 8,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_global_trunk.0.weight": {
+        "parameters": 6288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_global_trunk.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_global_trunk.2.weight": {
+        "parameters": 2304,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_global_trunk.2.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_global_trunk.4.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.shared_global_trunk.4.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.token_mixer.0.weight": {
+        "parameters": 4608,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.token_mixer.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.token_mixer.2.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.token_mixer.2.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.coefficient_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.coefficient_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.amount_head.weight": {
+        "parameters": 240,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.amount_head.bias": {
+        "parameters": 5,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.share_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.share_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.order_head.weight": {
+        "parameters": 288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.order_head.bias": {
+        "parameters": 6,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.variant_head.weight": {
+        "parameters": 288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.variant_head.bias": {
+        "parameters": 6,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.direction_delta_head.weight": {
+        "parameters": 288,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.direction_delta_head.bias": {
+        "parameters": 6,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.confidence_head.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.confidence_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic.0.weight": {
+        "parameters": 3696,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic.2.weight": {
+        "parameters": 1152,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic.2.bias": {
+        "parameters": 24,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_gain_head.weight": {
+        "parameters": 24,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_gain_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_geometry_head.weight": {
+        "parameters": 24,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_geometry_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_interaction_head.weight": {
+        "parameters": 24,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_interaction_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_uncertainty_head.weight": {
+        "parameters": 24,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "network_k_proposal_policy.critic_uncertainty_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.local_trunk.0.weight": {
+        "parameters": 3504,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.local_trunk.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.local_trunk.2.weight": {
+        "parameters": 2304,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.local_trunk.2.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.local_cost_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.local_cost_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.direct_where_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.direct_where_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.direction_field_head.weight": {
+        "parameters": 384,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.direction_field_head.bias": {
+        "parameters": 8,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.global_trunk.0.weight": {
+        "parameters": 7344,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.global_trunk.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.global_trunk.2.weight": {
+        "parameters": 2304,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.global_trunk.2.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.global_trunk.4.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.global_trunk.4.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.coefficient_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.coefficient_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.coefficient_scale_head.weight": {
+        "parameters": 1008,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.coefficient_scale_head.bias": {
+        "parameters": 21,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.amount_head.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.amount_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.amount_scale_head.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.amount_scale_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.share_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.share_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.share_scale_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.share_scale_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.gate_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.gate_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.priority_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.priority_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.threshold_head.weight": {
+        "parameters": 144,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.threshold_head.bias": {
+        "parameters": 3,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.temperature_head.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.temperature_head.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.interaction_head.0.weight": {
+        "parameters": 3504,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.interaction_head.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.interaction_head.2.weight": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.policy.interaction_head.2.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.utility_head.0.weight": {
+        "parameters": 1392,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.utility_head.0.bias": {
+        "parameters": 48,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.utility_head.2.weight": {
+        "parameters": 192,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "single_plan_student.utility_head.2.bias": {
+        "parameters": 4,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.trunk.0.weight": {
+        "parameters": 768,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.trunk.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.trunk.2.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.trunk.2.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.subtree_select_logit.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.subtree_select_logit.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.subtree_predicted_delta.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.subtree_predicted_delta.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.amount_bin_logits.weight": {
+        "parameters": 512,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.amount_bin_logits.bias": {
+        "parameters": 8,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.amount_residual_raw.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.amount_residual_raw.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.predicted_delta_per_amount.weight": {
+        "parameters": 512,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "algorithmic_proposal_selector.predicted_delta_per_amount.bias": {
+        "parameters": 8,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.trunk.0.weight": {
+        "parameters": 3584,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.trunk.0.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.trunk.2.weight": {
+        "parameters": 4096,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.trunk.2.bias": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.amount_bin_logits.weight": {
+        "parameters": 384,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.amount_bin_logits.bias": {
+        "parameters": 6,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.amount_residual_raw.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.amount_residual_raw.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.predicted_delta.weight": {
+        "parameters": 64,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.predicted_delta.bias": {
+        "parameters": 1,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.predicted_delta_per_amount.weight": {
+        "parameters": 384,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      },
+      "full_cloud_amount_selector.predicted_delta_per_amount.bias": {
+        "parameters": 6,
+        "present": false,
+        "nonzero": 0,
+        "norm": null
+      }
+    },
+    "training": true,
+    "seed": 248,
+    "seconds": 6.795946711208671,
+    "backward_seconds": 1.9992264970205724,
+    "input_voxels": 278042,
+    "full_output_voxels": 279576,
+    "prune_remove": 300,
+    "prune_add": 0,
+    "prune_sha": "975a6478015aa9c5a7a200a055984223c92c953557d634a9b358b44c9d9374f9",
+    "operation_counts": {
+      "Add": 1834,
+      "Prune": 300,
+      "Adjust": 311
+    },
+    "credit_family": "where_sampled",
+    "logp": -17653.3671875,
+    "gradients": {
+      "encoder": {
+        "total": 432096,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "structure_analyzer": {
+        "total": 0,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "point_transformer_feature_adapter": {
+        "total": 2344,
+        "forward": 2344,
+        "grad_present": 2344,
+        "grad_nonzero": 1384,
+        "score_grad_norm": 0.0002323218112998215
+      },
+      "cost_attributor": {
+        "total": 20168,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "cause_aggregator": {
+        "total": 584,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "policy_module": {
+        "total": 20935,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "actuator": {
+        "total": 58495,
+        "forward": 58173,
+        "grad_present": 43199,
+        "grad_nonzero": 22319,
+        "score_grad_norm": 149.22213506414658
+      },
+      "network_only_codec_policy": {
+        "total": 22122,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "network_k_proposal_policy": {
+        "total": 28606,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "single_plan_student": {
+        "total": 25489,
+        "forward": 25489,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "k_proposal_set_loss": {
+        "total": 0,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "single_plan_distillation_loss_module": {
+        "total": 0,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "algorithmic_proposal_selector": {
+        "total": 6227,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      },
+      "full_cloud_amount_selector": {
+        "total": 8718,
+        "forward": 0,
+        "grad_present": 0,
+        "grad_nonzero": 0,
+        "score_grad_norm": 0.0
+      }
+    },
+    "calls": {
+      "point_transformer_feature_adapter.0": {
+        "input": [
+          [
+            1,
+            64,
+            320
+          ]
+        ],
+        "output": [
+          1,
+          32,
+          320
+        ]
+      },
+      "point_transformer_feature_adapter.2": {
+        "input": [
+          [
+            1,
+            32,
+            320
+          ]
+        ],
+        "output": [
+          1,
+          8,
+          320
+        ]
+      },
+      "single_plan_student.policy.local_trunk.0": {
+        "input": [
+          [
+            1,
+            73,
+            278042
+          ]
+        ],
+        "output": [
+          1,
+          48,
+          278042
+        ]
+      },
+      "single_plan_student.policy.local_trunk.2": {
+        "input": [
+          [
+            1,
+            48,
+            278042
+          ]
+        ],
+        "output": [
+          1,
+          48,
+          278042
+        ]
+      },
+      "single_plan_student.policy.direct_where_head": {
+        "input": [
+          [
+            1,
+            48,
+            278042
+          ]
+        ],
+        "output": [
+          1,
+          3,
+          278042
+        ]
+      },
+      "single_plan_student.policy.local_cost_head": {
+        "input": [
+          [
+            1,
+            48,
+            278042
+          ]
+        ],
+        "output": [
+          1,
+          21,
+          278042
+        ]
+      },
+      "single_plan_student.policy.direction_field_head": {
+        "input": [
+          [
+            1,
+            48,
+            278042
+          ]
+        ],
+        "output": [
+          1,
+          8,
+          278042
+        ]
+      },
+      "single_plan_student.policy.global_trunk.0": {
+        "input": [
+          [
+            1,
+            153
+          ]
+        ],
+        "output": [
+          1,
+          48
+        ]
+      },
+      "single_plan_student.policy.global_trunk.2": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          48
+        ]
+      },
+      "single_plan_student.policy.global_trunk.4": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          48
+        ]
+      },
+      "single_plan_student.policy.coefficient_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          21
+        ]
+      },
+      "single_plan_student.policy.coefficient_scale_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          21
+        ]
+      },
+      "single_plan_student.policy.amount_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          1
+        ]
+      },
+      "single_plan_student.policy.amount_scale_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          1
+        ]
+      },
+      "single_plan_student.policy.share_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          3
+        ]
+      },
+      "single_plan_student.policy.share_scale_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          3
+        ]
+      },
+      "single_plan_student.policy.gate_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          3
+        ]
+      },
+      "single_plan_student.policy.temperature_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          1
+        ]
+      },
+      "single_plan_student.policy.priority_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          3
+        ]
+      },
+      "single_plan_student.policy.threshold_head": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          3
+        ]
+      },
+      "single_plan_student.policy.interaction_head.0": {
+        "input": [
+          [
+            1,
+            73
+          ]
+        ],
+        "output": [
+          1,
+          48
+        ]
+      },
+      "single_plan_student.policy.interaction_head.2": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          1
+        ]
+      },
+      "single_plan_student.utility_head.0": {
+        "input": [
+          [
+            1,
+            29
+          ]
+        ],
+        "output": [
+          1,
+          48
+        ]
+      },
+      "single_plan_student.utility_head.2": {
+        "input": [
+          [
+            1,
+            48
+          ]
+        ],
+        "output": [
+          1,
+          4
+        ]
+      },
+      "actuator.operation_gate_head.0": {
+        "input": [
+          [
+            1,
+            56,
+            1
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          1
+        ]
+      },
+      "actuator.operation_gate_head.2": {
+        "input": [
+          [
+            1,
+            64,
+            1
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          1
+        ]
+      },
+      "actuator.operation_gate_head.4": {
+        "input": [
+          [
+            1,
+            64,
+            1
+          ]
+        ],
+        "output": [
+          1,
+          3,
+          1
+        ]
+      },
+      "actuator.drop_amount_head": {
+        "input": [
+          [
+            1,
+            56,
+            1
+          ]
+        ],
+        "output": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actuator.algorithmic_amount_selector_head.0": {
+        "input": [
+          [
+            1,
+            56,
+            278042
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          278042
+        ]
+      },
+      "actuator.algorithmic_amount_selector_head.2": {
+        "input": [
+          [
+            1,
+            64,
+            278042
+          ]
+        ],
+        "output": [
+          1,
+          16,
+          278042
+        ]
+      },
+      "actuator.algorithmic_amount_residual_head": {
+        "input": [
+          [
+            1,
+            56,
+            1
+          ]
+        ],
+        "output": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actuator.drop_head.0": {
+        "input": [
+          [
+            1,
+            56,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.drop_head.2": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.drop_head.4": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          1,
+          15898
+        ]
+      },
+      "actuator.subtree_move_source_head.0": {
+        "input": [
+          [
+            1,
+            56,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.subtree_move_source_head.2": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.subtree_move_source_head.4": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          1,
+          15898
+        ]
+      },
+      "actuator.move_amount_head": {
+        "input": [
+          [
+            1,
+            56,
+            1
+          ]
+        ],
+        "output": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actuator.move_voxel_head.0": {
+        "input": [
+          [
+            1,
+            56,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.move_voxel_head.2": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.move_voxel_head.4": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          26,
+          15898
+        ]
+      },
+      "actuator.add_amount_head": {
+        "input": [
+          [
+            1,
+            56,
+            1
+          ]
+        ],
+        "output": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actuator.add_head.0": {
+        "input": [
+          [
+            1,
+            56,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.add_head.2": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.add_head.4": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          1,
+          15898
+        ]
+      },
+      "actuator.add_voxel_head.0": {
+        "input": [
+          [
+            1,
+            56,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.add_voxel_head.2": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          64,
+          15898
+        ]
+      },
+      "actuator.add_voxel_head.4": {
+        "input": [
+          [
+            1,
+            64,
+            15898
+          ]
+        ],
+        "output": [
+          1,
+          26,
+          15898
+        ]
+      },
+      "actuator.den6_candidate_actor.0": {
+        "input": [
+          [
+            16684,
+            7
+          ]
+        ],
+        "output": [
+          16684,
+          32
+        ]
+      },
+      "actuator.den6_candidate_actor.2": {
+        "input": [
+          [
+            16684,
+            32
+          ]
+        ],
+        "output": [
+          16684,
+          1
+        ]
+      },
+      "actuator.den6_candidate_actor": {
+        "input": [
+          [
+            16684,
+            7
+          ]
+        ],
+        "output": [
+          16684,
+          1
+        ]
+      },
+      "actuator.den6_candidate_proposal.0": {
+        "input": [
+          [
+            16684,
+            7
+          ]
+        ],
+        "output": [
+          16684,
+          32
+        ]
+      },
+      "actuator.den6_candidate_proposal.2": {
+        "input": [
+          [
+            16684,
+            32
+          ]
+        ],
+        "output": [
+          16684,
+          1
+        ]
+      },
+      "actuator.den6_candidate_critic.0": {
+        "input": [
+          [
+            16684,
+            7
+          ]
+        ],
+        "output": [
+          16684,
+          32
+        ]
+      },
+      "actuator.den6_candidate_critic.2": {
+        "input": [
+          [
+            16684,
+            32
+          ]
+        ],
+        "output": [
+          16684,
+          2
+        ]
+      },
+      "actuator.den6_plan_critic.0": {
+        "input": [
+          [
+            1,
+            18
+          ]
+        ],
+        "output": [
+          1,
+          32
+        ]
+      },
+      "actuator.den6_plan_critic.2": {
+        "input": [
+          [
+            1,
+            32
+          ]
+        ],
+        "output": [
+          1,
+          32
+        ]
+      },
+      "actuator.den6_plan_critic.4": {
+        "input": [
+          [
+            1,
+            32
+          ]
+        ],
+        "output": [
+          1,
+          2
+        ]
+      },
+      "actuator": {
+        "input": [],
+        "output": [
+          [
+            1,
+            3,
+            279576
+          ],
+          [
+            1,
+            1,
+            279576
+          ],
+          [],
+          {
+            "learned_drop_ratio_requires_grad": [],
+            "network_drop_logit_for_outcome": [
+              1,
+              1,
+              278042
+            ],
+            "codec_prune_prior_score_for_outcome": [
+              1,
+              1,
+              278042
+            ],
+            "delete_prior_for_outcome": [
+              1,
+              1,
+              278042
+            ],
+            "hard_drop_mask_for_outcome": [
+              1,
+              1,
+              278042
+            ],
+            "hard_delete_selection_mask_for_outcome": [
+              1,
+              1,
+              278042
+            ],
+            "drop_ratio_hard_for_outcome": [],
+            "raw_learned_drop_ratio_for_outcome": [
+              1,
+              1,
+              1
+            ],
+            "codec_prune_prior_hard_action_alpha": [],
+            "codec_prior_amount_blend_applied": [],
+            "codec_prior_amount_blend_alpha": [],
+            "codec_prior_where_distill_loss": [],
+            "codec_prior_amount_distill_loss": [],
+            "learned_add_ratio_requires_grad": [],
+            "learned_move_ratio_requires_grad": [],
+            "operation_amount_logit_loss": [],
+            "drop_amount_logit_mean": [],
+            "add_amount_logit_mean": [],
+            "move_amount_logit_mean": [],
+            "drop_amount_target_logit": [],
+            "add_amount_target_logit": [],
+            "move_amount_target_logit": [],
+            "drop_amount_head_weight_requires_grad": [],
+            "add_amount_head_weight_requires_grad": [],
+            "move_amount_head_weight_requires_grad": [],
+            "move_source_soft_delete": [
+              1,
+              1,
+              278042
+            ],
+            "move_source_soft_keep": [
+              1,
+              1,
+              278042
+            ],
+            "move_target_soft_add": [
+              1,
+              1,
+              278042
+            ],
+            "move_source_voxel_coords": [
+              1,
+              3,
+              278042
+            ],
+            "move_target_voxel_coords": [
+              1,
+              3,
+              278042
+            ],
+            "move_soft_score_effective": [
+              1,
+              1,
+              278042
+            ],
+            "child_slot_candidate_ratio": [],
+            "repair_gate": [
+              1,
+              1,
+              278042
+            ],
+            "leaf_actuator_prior_enabled": [],
+            "leaf_actuator_drop_prior_mean": [],
+            "leaf_actuator_add_prior_mean": [],
+            "leaf_actuator_move_prior_mean": [],
+            "leaf_actuator_best_prior_mean": [],
+            "leaf_actuator_best_prior_max": [],
+            "leaf_target_direction_prior_enabled": [],
+            "leaf_add_target_match_ratio": [],
+            "leaf_move_target_match_ratio": [],
+            "leaf_add_target_bias_mean": [],
+            "leaf_move_target_bias_mean": [],
+            "drop_prob": [
+              1,
+              1,
+              278042
+            ],
+            "keep_prob": [
+              1,
+              1,
+              278042
+            ],
+            "drop_prob_direct": [
+              1,
+              1,
+              278042
+            ],
+            "drop_prob_proxy": [
+              1,
+              1,
+              278042
+            ],
+            "drop_logit": [
+              1,
+              1,
+              278042
+            ],
+            "learned_drop_logit": [
+              1,
+              1,
+              278042
+            ],
+            "soft_drop_where_grad_base": [
+              1,
+              1,
+              278042
+            ],
+            "prune_where_proxy": [
+              1,
+              1,
+              278042
+            ],
+            "soft_drop_prob_for_ste": [
+              1,
+              1,
+              278042
+            ],
+            "soft_drop_where_grad_masked": [
+              1,
+              1,
+              278042
+            ],
+            "soft_drop_where_grad_direct": [
+              1,
+              1,
+              278042
+            ],
+            "add_prob": [
+              1,
+              1,
+              278042
+            ],
+            "add_priority": [
+              1,
+              1,
+              278042
+            ],
+            "add_ratio": [],
+            "drop_ratio_soft": [],
+            "add_ratio_soft": [],
+            "move_ratio_soft": [],
+            "drop_ratio_hard": [],
+            "add_ratio_hard": [],
+            "move_ratio_hard": [],
+            "voxel_soft_drop_mean": [],
+            "voxel_soft_add_mean": [],
+            "voxel_soft_move_mean": [],
+            "add_ratio_loss_value": [],
+            "add_consistency_loss_value": [],
+            "add_amount_consistency_loss_value": [],
+            "add_prob_mean": [],
+            "add_prob_max": [],
+            "add_priority_mean": [],
+            "add_priority_max": [],
+            "add_amount_supervision_loss": [],
+            "add_amount_soft_consistency_loss": [],
+            "actual_oracle_drop_amount_loss": [],
+            "actual_oracle_add_amount_loss": [],
+            "actual_oracle_move_amount_loss": [],
+            "actual_oracle_drop_amount_logit_loss": [],
+            "actual_oracle_add_amount_logit_loss": [],
+            "actual_oracle_amount_supervision_loss": [],
+            "add_soft_budget_mean": [],
+            "add_soft_pair_sum": [],
+            "add_hard_pair_sum": [],
+            "add_soft_hard_sum_abs_diff": [],
+            "add_soft_hard_ratio_abs_diff": [],
+            "add_target_soft_add": [
+              1,
+              1,
+              0
+            ],
+            "add_target_hard_add": [
+              1,
+              1,
+              0
+            ],
+            "add_target_add_st": [
+              1,
+              1,
+              0
+            ],
+            "add_target_voxel_coords": [
+              1,
+              3,
+              0
+            ],
+            "add_target_soft_add_sum": [],
+            "add_target_hard_add_sum": [],
+            "add_target_soft_hard_sum_abs_diff": [],
+            "operation_gate_prob": [
+              1,
+              3,
+              1
+            ],
+            "operation_gate_hard": [
+              1,
+              3,
+              1
+            ],
+            "operation_gate_logit": [
+              1,
+              3,
+              1
+            ],
+            "drop_operation_gate": [],
+            "add_operation_gate": [],
+            "move_operation_gate": [],
+            "operation_gate_oracle_loss": [],
+            "actual_oracle_candidate_where_loss": [],
+            "actual_oracle_direction_supervision_loss": [],
+            "actual_oracle_generated_candidate_count": [],
+            "actual_oracle_accepted_candidate_count": [],
+            "actual_oracle_accepted_prune_count": [],
+            "actual_oracle_accepted_add_count": [],
+            "actual_oracle_accepted_adjust_count": [],
+            "actual_oracle_accepted_subtree_move_count": [],
+            "actual_oracle_accepted_parent_collapse_count": [],
+            "actual_oracle_accepted_pattern_canonicalize_count": [],
+            "actual_oracle_noop_label_count": [],
+            "actual_oracle_noop_label_weight": [],
+            "actual_oracle_high_rate_mppov_count": [],
+            "actual_oracle_low_prob_occupied_count": [],
+            "actual_oracle_single_child_chain_count": [],
+            "actual_oracle_context_pattern_candidate_count": [],
+            "actual_oracle_eval_count": [],
+            "actual_oracle_eval_max": [],
+            "actual_oracle_time": [],
+            "actual_oracle_delta_actual_percent": [],
+            "actual_oracle_proxy_percent": [],
+            "actual_oracle_geometry_percent": [],
+            "actual_oracle_original_actual_bits": [],
+            "actual_oracle_edited_actual_bits": [],
+            "actual_oracle_fast_diagnostic_used": [],
+            "actual_oracle_fast_diagnostic_full_drop_count": [],
+            "actual_oracle_fast_diagnostic_local_drop_count": [],
+            "actual_oracle_fast_diagnostic_full_drop_ratio": [],
+            "actual_oracle_fast_diagnostic_local_drop_ratio": [],
+            "actual_oracle_apply_teacher_actions": [],
+            "actual_oracle_force_no_edit_used": [],
+            "actual_oracle_has_drop": [],
+            "phase0_network_prune_mode": [],
+            "legacy_amount_selector_blocked_by_guidance": [],
+            "algorithmic_proposal_selector_enabled": [],
+            "algorithmic_proposal_selector_active": [],
+            "algorithmic_proposal_where_source_id": [],
+            "algorithmic_proposal_noop_selected": [],
+            "algorithmic_amount_selected_class": [],
+            "algorithmic_amount_selected_bin_ratio": [],
+            "algorithmic_amount_residual": [],
+            "algorithmic_amount_final_ratio": [],
+            "algorithmic_amount_noop_prob": [],
+            "algorithmic_amount_selected_prob": [],
+            "algorithmic_amount_teacher_class": [],
+            "algorithmic_amount_teacher_ratio": [],
+            "algorithmic_amount_selector_teacher_loss": [],
+            "algorithmic_amount_residual_teacher_loss": [],
+            "full_cloud_amount_enabled": [],
+            "full_cloud_amount_input_points": [],
+            "full_cloud_amount_selected_class": [],
+            "full_cloud_amount_action_log_prob": [],
+            "full_cloud_amount_action_temperature": [],
+            "full_cloud_amount_action_entropy": [],
+            "full_cloud_amount_bin": [],
+            "full_cloud_amount_residual_raw": [
+              1,
+              1,
+              1
+            ],
+            "full_cloud_amount_residual": [],
+            "full_cloud_amount_final_ratio": [],
+            "full_cloud_amount_noop_selected": [],
+            "full_cloud_amount_selected_prob": [],
+            "full_cloud_amount_predicted_delta": [],
+            "full_cloud_amount_bin_logits": [
+              1,
+              16
+            ],
+            "full_cloud_amount_predicted_delta_per_amount": [
+              1,
+              16
+            ],
+            "full_cloud_amount_ratio_reg_loss": [],
+            "actual_gate_prune_enabled": [],
+            "actual_gate_prune_allowed": [],
+            "hard_prune_actual_allowed": [],
+            "phase0_network_mode_but_hard_drop_zero": [],
+            "phase0_noop_only_collapse_detected": [],
+            "codec_prune_prior_enabled": [],
+            "codec_prune_prior_phase": [],
+            "codec_prune_prior_ratio": [],
+            "codec_prune_prior_base_ratio": [],
+            "codec_prune_prior_active_ratio": [],
+            "codec_prune_prior_count_alpha": [],
+            "amount_mode_id": [],
+            "amount_mode_network": [],
+            "hard_drop_target_ratio_source_id": [],
+            "hard_drop_target_ratio_value": [],
+            "hard_drop_target_ratio_network_value": [],
+            "hard_drop_target_ratio_codec_prior_value": [],
+            "post_warmup_amount_hybrid_applied": [],
+            "post_warmup_amount_mode_id": [],
+            "post_warmup_amount_strategy_id": [],
+            "post_warmup_amount_tail_phase": [],
+            "post_warmup_amount_alpha": [],
+            "post_warmup_amount_proposal_ratio": [],
+            "post_warmup_amount_teacher_loss": [],
+            "post_warmup_amount_teacher_weight_effective": [],
+            "amount_explore_step": [],
+            "amount_explore_prob": [],
+            "amount_explore_candidate_ratio": [],
+            "amount_explore_candidate_index": [],
+            "amount_explore_teacher_ratio": [],
+            "amount_explore_teacher_count": [],
+            "amount_explore_teacher_score": [],
+            "amount_explore_teacher_alpha": [],
+            "amount_explore_used_teacher": [],
+            "codec_prune_prior_block_size": [],
+            "codec_prune_prior_block_count_mean": [],
+            "prune_ratio_monotonic_floor": [],
+            "network_prune_ratio_floor": [],
+            "network_prune_min_hard_count": [],
+            "network_prune_floor_steps": [],
+            "network_prune_floor_decay_steps": [],
+            "drop_score_gate_applied_to_hard_selection": [],
+            "raw_learned_drop_ratio": [],
+            "raw_learned_add_ratio": [],
+            "raw_learned_move_ratio": [],
+            "learned_drop_ratio_before_floor": [],
+            "learned_drop_ratio_after_floor": [],
+            "learned_drop_ratio_before_gate": [],
+            "learned_drop_ratio_after_gate": [],
+            "learned_drop_ratio_value": [],
+            "effective_drop_ratio_for_hard_count": [],
+            "voxel_count": [],
+            "codec_block_valid_point_count": [],
+            "codec_block_budget_points": [],
+            "codec_block_count": [],
+            "codec_block_selected_block_count": [],
+            "codec_block_selected_point_count": [],
+            "codec_block_budget_zero": [],
+            "codec_block_target_drop_ratio": [],
+            "codec_block_under_selected": [],
+            "where_mode_id": [],
+            "macro_ratio": [],
+            "micro_ratio": [],
+            "macro_selected_block_count": [],
+            "macro_drop_count": [],
+            "micro_drop_count": [],
+            "total_drop_count": [],
+            "selected_block_count": [],
+            "micro_selected_block_count": [],
+            "max_drop_count_per_block": [],
+            "mean_drop_count_per_selected_block": [],
+            "drop_concentration_top1_block_ratio": [],
+            "drop_concentration_top5_block_ratio": [],
+            "hard_where_uses_network_score": [],
+            "heuristic_where_score_mean": [],
+            "heuristic_where_score_std": [],
+            "micro_quota_hit_block_count": [],
+            "micro_min_selected_blocks": [],
+            "micro_candidate_block_count": [],
+            "micro_min_blocks_satisfied": [],
+            "macro_micro_hybrid_fallback": [],
+            "delete_candidate_initial_count": [],
+            "delete_candidate_after_point_cap_count": [],
+            "delete_candidate_after_leaf_mask_count": [],
+            "delete_candidate_count": [],
+            "delete_candidate_point_count": [],
+            "hard_delete_selection_count": [],
+            "hard_delete_selection_point_count": [],
+            "pre_round_target_count": [],
+            "post_round_target_count": [],
+            "min_hard_drop_count_floor_applied": [],
+            "hard_mask_count": [],
+            "final_hard_drop_count": [],
+            "learned_drop_ratio": [],
+            "learned_drop_prob": [],
+            "drop_prob_mean": [],
+            "drop_ratio_soft_batch_mean": [],
+            "drop_ratio_hard_batch_mean": [],
+            "drop_amount_supervision_loss": [],
+            "drop_amount_soft_consistency_loss": [],
+            "soft_drop_budget_mean": [],
+            "valid_delete_voxel_count_mean": [],
+            "soft_drop_sum": [],
+            "hard_drop_sum": [],
+            "drop_soft_hard_sum_abs_diff": [],
+            "soft_drop_voxel_sum": [],
+            "hard_drop_voxel_sum": [],
+            "drop_soft_hard_voxel_sum_abs_diff": [],
+            "drop_soft_hard_ratio_abs_diff": [],
+            "drop_prob_min": [],
+            "drop_prob_max": [],
+            "drop_prob_direct_mean": [],
+            "drop_prob_direct_min": [],
+            "drop_prob_direct_max": [],
+            "drop_prob_proxy_mean": [],
+            "drop_prob_proxy_min": [],
+            "drop_prob_proxy_max": [],
+            "drop_logit_mean": [],
+            "drop_logit_min": [],
+            "drop_logit_max": [],
+            "keep_prob_mean": [],
+            "keep_prob_min": [],
+            "keep_prob_max": [],
+            "drop_entropy": [],
+            "soft_drop_mass": [],
+            "selected_drop_count_hard": [],
+            "prune_soft_geom": [],
+            "prune_soft_rate": [],
+            "prune_soft_node": [],
+            "prune_soft_single": [],
+            "prune_soft_bit": [],
+            "drop_direct_target_loss": [],
+            "learned_drop_ratio_std": [],
+            "learned_add_ratio": [],
+            "learned_add_ratio_std": [],
+            "learned_move_ratio": [],
+            "learned_move_ratio_std": [],
+            "operation_amount_consistency_loss": [],
+            "operation_entropy": [],
+            "operation_entropy_loss": [],
+            "operation_entropy_weight_effective": [],
+            "move_ratio_soft_batch_mean": [],
+            "move_ratio_hard_batch_mean": [],
+            "move_amount_supervision_loss": [],
+            "move_amount_soft_consistency_loss": [],
+            "soft_move_budget_mean": [],
+            "valid_move_source_voxel_count_mean": [],
+            "valid_move_source_voxel_count_effective_mean": [],
+            "soft_move_sum": [],
+            "hard_move_sum": [],
+            "move_soft_hard_sum_abs_diff": [],
+            "soft_move_voxel_sum": [],
+            "hard_move_voxel_sum": [],
+            "move_soft_hard_voxel_sum_abs_diff": [],
+            "move_soft_hard_ratio_abs_diff": [],
+            "soft_activity_loss": [],
+            "subtree_move_source_prob_mean": [],
+            "subtree_move_source_prob_max": [],
+            "move_direction_ce": [],
+            "add_direction_ce": [],
+            "delta": [
+              1,
+              3,
+              278042
+            ],
+            "point_soft_delta_debug": [
+              1,
+              3,
+              278042
+            ],
+            "primitive_delta": [
+              1,
+              3,
+              278042
+            ],
+            "move_ratio": [],
+            "move_score_mean": [],
+            "move_source_prior_mean": [],
+            "empty_target_violation_loss": [],
+            "target_duplicate_voxel_loss": [],
+            "move_target_valid_ratio": [],
+            "moved_delta_mean": [],
+            "hard_drop_ratio": [],
+            "preserve_ratio": [],
+            "edit_reg": [],
+            "ratio_loss": [],
+            "shape_guard": [],
+            "drop_ratio_loss": [],
+            "drop_cap_loss": [],
+            "drop_shape_guard": [],
+            "add_ratio_loss": [],
+            "add_shape_guard": [],
+            "add_offset_reg": [],
+            "add_drop_conflict_loss": [],
+            "added_keep_loss": [],
+            "add_min_offset_loss": [],
+            "quant_move_conflict_loss": [],
+            "quant_add_guard": [],
+            "local_edit_guard": [],
+            "den6_online_policy_log_prob": [],
+            "den6_online_policy_entropy": [],
+            "den6_online_where_log_prob": [],
+            "den6_online_amount_log_prob": [],
+            "den6_online_action_log_prob": [],
+            "den6_online_candidate_local_credit_loss": [],
+            "den6_online_candidate_actor_proxy_loss": [],
+            "den6_online_operation_local_credit_loss": [],
+            "den6_online_amount_local_credit_loss": [],
+            "den6_online_fine_local_credit_loss": [],
+            "den6_online_actor_critic_plan_feature": [
+              18
+            ],
+            "den6_online_actor_critic_plan_value": [],
+            "den6_online_actor_critic_plan_log_variance": [],
+            "den6_online_actor_critic_changed_ratio": [],
+            "den6_online_actor_critic_operation_ratio": [],
+            "network_only_direction_log_prob": [],
+            "network_only_direction_entropy": [],
+            "network_only_total_ratio_raw": [
+              1,
+              1,
+              1
+            ],
+            "network_only_total_ratio": [
+              1,
+              1,
+              1
+            ],
+            "network_only_total_ratio_unconstrained": [
+              1,
+              1,
+              1
+            ],
+            "network_only_total_ratio_mean": [
+              1,
+              1,
+              1
+            ],
+            "network_only_shares": [
+              1,
+              3,
+              1
+            ],
+            "network_only_shares_raw": [
+              1,
+              3,
+              1
+            ],
+            "network_only_shares_mean": [
+              1,
+              3,
+              1
+            ],
+            "network_only_priorities": [
+              1,
+              3,
+              1
+            ],
+            "network_only_temperature": [
+              1,
+              1,
+              1
+            ],
+            "network_only_where_threshold": [
+              1,
+              3,
+              1
+            ],
+            "network_only_where_sampling_temperature": [
+              1,
+              1,
+              1
+            ],
+            "network_only_direction_sampling_temperature": [],
+            "network_only_exploration_fraction": [],
+            "network_only_predicted_local_gain_sum": [
+              1,
+              1
+            ],
+            "network_only_interaction_correction": [
+              1,
+              1
+            ],
+            "network_only_predicted_plan_gain": [
+              1,
+              1
+            ],
+            "network_only_where_entropy": [],
+            "network_only_amount_entropy": [],
+            "network_only_action_entropy": [],
+            "initial_voxel_coords": [
+              1,
+              3,
+              278042
+            ],
+            "final_voxel_coords": [
+              1,
+              3,
+              279576
+            ],
+            "final_voxel_weights": [
+              1,
+              1,
+              279576
+            ],
+            "final_voxel_valid_mask": [
+              1,
+              279576
+            ],
+            "voxel_edit_add_target_coords": [
+              1,
+              3,
+              1834
+            ],
+            "voxel_edit_add_target_mask": [
+              1,
+              1834
+            ],
+            "voxel_step": [
+              1,
+              1,
+              1
+            ],
+            "voxel_offset": [
+              1,
+              3,
+              1
+            ],
+            "point_aligned_initial_voxel_coords": [
+              1,
+              3,
+              278042
+            ],
+            "point_aligned_final_voxel_coords": [
+              1,
+              3,
+              278042
+            ],
+            "point_aligned_final_voxel_weights": [
+              1,
+              1,
+              279576
+            ],
+            "canonical_voxel_coords_before": [
+              1,
+              3,
+              278042
+            ],
+            "voxel_soft_drop_score": [],
+            "voxel_soft_add_score": [],
+            "voxel_soft_move_score": [],
+            "voxel_soft_drop_amount": [],
+            "voxel_soft_add_amount": [],
+            "voxel_soft_move_amount": [],
+            "voxel_soft_edit_score": [],
+            "voxel_soft_edit_count_proxy": [],
+            "canonical_voxel_coords_after": [
+              1,
+              3,
+              279576
+            ],
+            "full_context_bonus_mean": []
+          }
+        ]
+      },
+      "": {
+        "input": [
+          [
+            1,
+            3,
+            278042
+          ],
+          "NoneType"
+        ],
+        "output": [
+          [
+            1,
+            3,
+            279576
+          ],
+          [],
+          [],
+          []
+        ]
+      }
+    },
+    "amount_indices": {
+      "Add": 8,
+      "Prune": 4,
+      "Adjust": 4
+    },
+    "where_count": {
+      "Add": 1834,
+      "Prune": 301,
+      "Adjust": 542
+    },
+    "peak_rss_kib": 3893736
+  }
+]

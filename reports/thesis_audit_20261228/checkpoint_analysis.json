@@ -1,0 +1,50 @@
+{
+  "checkpoint": "episode_0010.pth",
+  "sha256": "cac5dd9578e5027f2f4ace84e205377b2ec6e6b9cfc3975c881b1befbfe06a91",
+  "updates": 1000,
+  "optimizer_stages": [
+    "second"
+  ],
+  "modules": {
+    "first.root": {
+      "tensor_elements": 9665,
+      "changed_tensors": 0,
+      "delta_l2": 0.0
+    },
+    "first.prune": {
+      "tensor_elements": 650,
+      "changed_tensors": 0,
+      "delta_l2": 0.0
+    },
+    "first.fine": {
+      "tensor_elements": 1474,
+      "changed_tensors": 0,
+      "delta_l2": 0.0
+    },
+    "first.top": {
+      "tensor_elements": 1322,
+      "changed_tensors": 0,
+      "delta_l2": 0.0
+    },
+    "first.local_actor": {
+      "tensor_elements": 2717,
+      "changed_tensors": 0,
+      "delta_l2": 0.0
+    },
+    "first.selector": {
+      "tensor_elements": 1274,
+      "changed_tensors": 0,
+      "delta_l2": 0.0
+    },
+    "second.actor": {
+      "tensor_elements": 774,
+      "changed_tensors": 5,
+      "delta_l2": 8.147432304739699
+    },
+    "second.scorer": {
+      "tensor_elements": 626,
+      "changed_tensors": 0,
+      "delta_l2": 0.0
+    }
+  }
+}

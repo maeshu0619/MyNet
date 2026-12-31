@@ -1,0 +1,8 @@
+{
+  "scope": "Post-hoc CPU greedy evaluations at initial and curve8; not in-training validation or checkpoint selection",
+  "sources": [
+    "/data/maejima/log/independent_experiments/report43_cpu_development_initial/evaluation.json",
+    "/data/maejima/log/independent_experiments/report43_cpu_development_control8/evaluation.json"
+  ],
+  "training": "/data/maejima/log/independent_experiments/report43_cpu_curve_control/history.json"
+}

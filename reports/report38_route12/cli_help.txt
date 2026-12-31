@@ -1,0 +1,130 @@
+usage: train.py [-h] [--cache-fixed-observation] [--legacy-joint-io]
+                [--input INPUT] [--peak PEAK]
+                [--joint-boundaries JOINT_BOUNDARIES JOINT_BOUNDARIES]
+                [--joint-core-after JOINT_CORE_AFTER]
+                [--joint-second-kl JOINT_SECOND_KL]
+                [--skip-initial-evaluation]
+                [--mode {train,evaluate,infer,plot,probe}]
+                [--run-root RUN_ROOT] [--checkpoint CHECKPOINT]
+                [--output OUTPUT] [--log-root LOG_ROOT]
+                [--reuse-run REUSE_RUN] [--resume] [--episodes EPISODES]
+                [--steps-per-episode STEPS_PER_EPISODE]
+                [--schedule-steps SCHEDULE_STEPS] [--max-updates MAX_UPDATES]
+                [--learn {none,first,second,joint}] [--seed SEED]
+                [--first-lr FIRST_LR] [--first-credit {anchored,legacy}]
+                [--second-lr SECOND_LR] [--exploration EXPLORATION]
+                [--exploration-mode {conditional,stage}]
+                [--intermediate-quality {deferred,full}]
+                [--pipeline {shared,legacy}]
+                [--curriculum {route10,inherited}] [--replay REPLAY]
+                [--root-anchor ROOT_ANCHOR] [--clip CLIP]
+                [--validate-every VALIDATE_EVERY]
+                [--second-baseline {state,anchor}]
+                [--credit-estimator {sampled,expected}]
+                [--basic-weight {0.0,0.25,0.5,0.75}]
+                [--clip-mode {module,stage}] [--freeze-observer]
+                [--update-design {shared,inherited,counterfactual}]
+                [--cf-branches {2,3,4}] [--cf-learn {actor,scorer,joint}]
+                [--cf-kl CF_KL] [--cf-temperature CF_TEMPERATURE]
+                [--cf-adapter] [--cf-core-trainable] [--cf-isolated-heads]
+                [--cf-estimator {expected,sampled}] [--cf-basis {raw,trunk}]
+                [--cf-width-support] [--cf-greedy-teacher]
+                [--behavior-pg BEHAVIOR_PG] [--cf-greedy-prefix]
+                [--cf-sampled-prefix] [--schedule-profile {legacy,half}]
+                [--exploration-settle EXPLORATION_SETTLE]
+                [--epsilon-floor EPSILON_FLOOR] [--lock-first-exploration]
+                [--explore-first] [--probe-every PROBE_EVERY]
+                [--probe-width PROBE_WIDTH] [--cache-only] [--cpu-diagnostic]
+                [--observer-every OBSERVER_EVERY]
+                [--observer-lr-scale OBSERVER_LR_SCALE] [--budget BUDGET]
+                [--train-widths TRAIN_WIDTHS [TRAIN_WIDTHS ...]]
+                [--series SERIES [SERIES ...]]
+                [--group {internal,fixed,development,train,calibration}]
+                [--width WIDTH] [--verify-initial] [--fresh-final]
+                [--probe-seeds PROBE_SEEDS [PROBE_SEEDS ...]]
+
+Experimental inherited Plan emitter + projected structural features;
+intermediate Native previews remain.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --cache-fixed-observation
+                        Exact run-local memoization of frozen 42 outputs;
+                        trainable decisions remain live
+  --legacy-joint-io     Diagnostic legacy history serialization comparison
+  --input INPUT         Unregistered PLY, infer mode only
+  --peak PEAK
+  --joint-boundaries JOINT_BOUNDARIES JOINT_BOUNDARIES
+  --joint-core-after JOINT_CORE_AFTER
+  --joint-second-kl JOINT_SECOND_KL
+  --skip-initial-evaluation
+                        Diagnostic only; formal runs evaluate initial
+                        development
+  --mode {train,evaluate,infer,plot,probe}
+  --run-root RUN_ROOT
+  --checkpoint CHECKPOINT
+  --output OUTPUT
+  --log-root LOG_ROOT
+  --reuse-run REUSE_RUN
+  --resume
+  --episodes EPISODES
+  --steps-per-episode STEPS_PER_EPISODE
+  --schedule-steps SCHEDULE_STEPS
+  --max-updates MAX_UPDATES
+  --learn {none,first,second,joint}
+  --seed SEED
+  --first-lr FIRST_LR
+  --first-credit {anchored,legacy}
+  --second-lr SECOND_LR
+  --exploration EXPLORATION
+  --exploration-mode {conditional,stage}
+  --intermediate-quality {deferred,full}
+  --pipeline {shared,legacy}
+  --curriculum {route10,inherited}
+  --replay REPLAY
+  --root-anchor ROOT_ANCHOR
+  --clip CLIP
+  --validate-every VALIDATE_EVERY
+  --second-baseline {state,anchor}
+  --credit-estimator {sampled,expected}
+  --basic-weight {0.0,0.25,0.5,0.75}
+  --clip-mode {module,stage}
+  --freeze-observer
+  --update-design {shared,inherited,counterfactual}
+  --cf-branches {2,3,4}
+  --cf-learn {actor,scorer,joint}
+  --cf-kl CF_KL
+  --cf-temperature CF_TEMPERATURE
+  --cf-adapter
+  --cf-core-trainable
+  --cf-isolated-heads
+  --cf-estimator {expected,sampled}
+  --cf-basis {raw,trunk}
+  --cf-width-support    Apply residual only at saved training widths
+  --cf-greedy-teacher   Explore executed proposals while teaching on an
+                        inference-consistent prefix
+  --behavior-pg BEHAVIOR_PG
+                        On-policy RD gradient for the actual sampled proposal
+                        set (stage exploration only)
+  --cf-greedy-prefix
+  --cf-sampled-prefix
+  --schedule-profile {legacy,half}
+  --exploration-settle EXPLORATION_SETTLE
+  --epsilon-floor EPSILON_FLOOR
+  --lock-first-exploration
+  --explore-first
+  --probe-every PROBE_EVERY
+                        Fixed Actual monitor interval in Episodes; 0 disables
+  --probe-width PROBE_WIDTH
+  --cache-only
+  --cpu-diagnostic
+  --observer-every OBSERVER_EVERY
+  --observer-lr-scale OBSERVER_LR_SCALE
+  --budget BUDGET
+  --train-widths TRAIN_WIDTHS [TRAIN_WIDTHS ...]
+  --series SERIES [SERIES ...]
+  --group {internal,fixed,development,train,calibration}
+  --width WIDTH
+  --verify-initial
+  --fresh-final
+  --probe-seeds PROBE_SEEDS [PROBE_SEEDS ...]

@@ -1,0 +1,23 @@
+{
+  "total_parameters": 625792,
+  "trainable": 0,
+  "buffers": 4679,
+  "by_child": {
+    "encoder": 432096,
+    "structure_analyzer": 0,
+    "point_transformer_feature_adapter": 2344,
+    "cost_attributor": 20168,
+    "cause_aggregator": 584,
+    "policy_module": 20935,
+    "actuator": 58495,
+    "network_only_codec_policy": 22122,
+    "network_k_proposal_policy": 28606,
+    "single_plan_student": 25489,
+    "k_proposal_set_loss": 0,
+    "single_plan_distillation_loss_module": 0,
+    "algorithmic_proposal_selector": 6227,
+    "full_cloud_amount_selector": 8718
+  },
+  "forward_used": null,
+  "scope": "exact instantiated current legacy observer, not state element count; actual forward coverage not measured here"
+}

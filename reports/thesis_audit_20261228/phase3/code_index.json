@@ -1,0 +1,196 @@
+{
+  "models/route9/policy.py": {
+    "EditingPolicy": 7,
+    "__init__": 8,
+    "forward": 12,
+    "initialize": 21
+  },
+  "models/route6/model.py": {
+    "configuration": 13,
+    "load_model": 41,
+    "configure_finetuning": 64,
+    "forward": 77
+  },
+  "experiments/route9_online/foundation.py": {
+    "references": 30,
+    "protect": 55,
+    "Foundation": 106,
+    "Environment": 155,
+    "Environments": 173,
+    "__init__": 174,
+    "setup": 141,
+    "encode": 156,
+    "get": 179,
+    "close": 189
+  },
+  "experiments/route9_refine/policy.py": {
+    "SplitPolicy": 8,
+    "__init__": 9,
+    "forward": 31
+  },
+  "experiments/route9_joint/value.py": {
+    "ValuePolicy": 20,
+    "initial_state": 37,
+    "restore_counts": 47,
+    "features": 106,
+    "candidates": 135,
+    "select_follow": 164,
+    "__init__": 21,
+    "forward": 29,
+    "scores": 32,
+    "priority": 63
+  },
+  "experiments/route9_joint/run.py": {
+    "observation": 19,
+    "log_rate": 24,
+    "Study": 31,
+    "main": 359,
+    "__init__": 32,
+    "save": 98,
+    "proposal": 115,
+    "optimize": 120,
+    "record": 137,
+    "train": 145,
+    "validate": 247
+  },
+  "experiments/route9_precision/learner.py": {
+    "Ranker": 18,
+    "supported": 32,
+    "dataset": 40,
+    "rank_loss": 70,
+    "policy_loss": 81,
+    "measure": 88,
+    "stage_support": 137,
+    "save": 153,
+    "train": 159,
+    "select": 298,
+    "__init__": 19,
+    "forward": 25,
+    "utility": 28
+  },
+  "experiments/route9_toprefine/model.py": {
+    "DeltaHead": 26,
+    "load": 37,
+    "groups": 47,
+    "top_penalty": 70,
+    "local_rank_loss": 81,
+    "score": 96,
+    "aggregate": 127,
+    "calibrate": 152,
+    "fit": 175,
+    "run": 237,
+    "choose": 310,
+    "__init__": 27,
+    "forward": 33
+  },
+  "experiments/route9_selector/train.py": {
+    "data": 36,
+    "bank_signature": 56,
+    "matched_prior": 60,
+    "Head": 70,
+    "loss": 102,
+    "fit": 127,
+    "predict": 167,
+    "calibrate": 171,
+    "audit": 182,
+    "summary": 217,
+    "sequence_name": 232,
+    "out_of_group_predictions": 236,
+    "cross_fit": 249,
+    "study": 273,
+    "train": 348,
+    "main": 410,
+    "__init__": 71,
+    "forward": 93
+  },
+  "experiments/route9_selector/collect.py": {
+    "actor_from": 45,
+    "LockedBudget": 54,
+    "BankEnvironment": 64,
+    "collect": 83,
+    "__init__": 55,
+    "charge": 59,
+    "encode": 65,
+    "measure": 107
+  },
+  "experiments/route9_stability/learning.py": {
+    "restore": 17,
+    "advantage": 22,
+    "limitation": 33,
+    "Learner": 44,
+    "__init__": 45,
+    "behavior": 57,
+    "initialize": 65,
+    "choose_start": 79,
+    "rank": 94,
+    "candidates": 100,
+    "select": 128,
+    "value_features": 174,
+    "update_actor": 177,
+    "step": 221,
+    "adapt": 419,
+    "payload": 451,
+    "load": 461
+  },
+  "experiments/route11/inherited_policy.py": {
+    "Decisions": 24,
+    "Dispersed": 48,
+    "refinement": 62,
+    "group_pool": 84,
+    "top_decision": 97,
+    "LocalProposals": 114,
+    "select_first": 131,
+    "Models": 147,
+    "__init__": 148,
+    "pick": 32,
+    "scores": 54,
+    "propose": 120,
+    "first_forward": 173,
+    "second_forward": 204
+  },
+  "experiments/route11/inherited_training.py": {
+    "rd_cost": 22,
+    "utility": 39,
+    "outcome": 44,
+    "update": 51
+  },
+  "experiments/route12/shared_training.py": {
+    "update": 16
+  },
+  "experiments/route12/shared_run.py": {
+    "AnchorPreview": 56,
+    "state_for": 65,
+    "fingerprint": 71,
+    "reference_path": 79,
+    "result_row": 87,
+    "evaluate": 160,
+    "checkpoint": 188,
+    "train": 196,
+    "render": 299,
+    "names_for": 304,
+    "main": 317,
+    "features": 57,
+    "probe": 209,
+    "end_episode": 226
+  },
+  "experiments/route12/shared_policy.py": {
+    "proposals": 9,
+    "select": 29,
+    "completed_plan": 44,
+    "Models": 50,
+    "second_forward": 52
+  },
+  "experiments/route12/counterfactual.py": {
+    "Intervention": 17,
+    "conditional_risk": 36,
+    "teacher_trace": 50,
+    "behavior_policy_loss": 64,
+    "update": 88,
+    "__init__": 18,
+    "pick": 22
+  },
+  "experiments/route12/first_planner.py": {
+    "count_plan": 21,
+    "first_forward": 29
+  }
+}

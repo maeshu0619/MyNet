@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "model": true,
+    "optimizer": true,
+    "archive": true,
+    "rng": true,
+    "torch_rng": true,
+    "numpy_rng": true,
+    "python_rng": true,
+    "last_closed_episode": true
+  },
+  "pngs_verified": 12,
+  "completed": 4
+}

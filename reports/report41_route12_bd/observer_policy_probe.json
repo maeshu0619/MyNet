@@ -1,0 +1,28 @@
+{
+  "points": [
+    {
+      "prefix_length": 560,
+      "prefix_boundary_margin": 1.500546932220459e-05,
+      "label": "initial",
+      "tv": 0.0,
+      "kl": 0.0,
+      "margin": 0.47315216064453125,
+      "pool": 16684,
+      "removed": 560,
+      "prune_sha": "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c"
+    },
+    {
+      "prefix_length": 560,
+      "prefix_boundary_margin": 1.4692544937133789e-05,
+      "label": "after_v6",
+      "tv": 2.9734394502156647e-06,
+      "kl": 3.272882764804308e-08,
+      "margin": 0.4731442928314209,
+      "pool": 16684,
+      "removed": 560,
+      "prune_sha": "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c"
+    }
+  ],
+  "prune_same": true,
+  "scope": "R40 fixed loot q1.75 descriptor; observer-only diagnosis, no Actual; not formal all-curve equality"
+}

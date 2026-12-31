@@ -1,0 +1,18 @@
+[
+  {
+    "label": "sigma150",
+    "temperature": 1.0,
+    "sigma_scale": 1.5,
+    "root": "/data/maejima/log/independent_experiments/report44_width_sigma150_none_cpu",
+    "exit_code": 0,
+    "seconds": 1146.0731062619016
+  },
+  {
+    "label": "hot135",
+    "temperature": 1.35,
+    "sigma_scale": 1.0,
+    "root": "/data/maejima/log/independent_experiments/report44_width_hot135_none_cpu",
+    "exit_code": 0,
+    "seconds": 1420.2574689360335
+  }
+]

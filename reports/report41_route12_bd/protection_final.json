@@ -1,0 +1,83 @@
+{
+  "legacy_joint": {
+    "experiments/route12/joint38_tests.py": true,
+    "experiments/route12/joint_control.py": true,
+    "experiments/route12/joint_entry.py": true,
+    "experiments/route12/joint_fixed_cache.py": true,
+    "experiments/route12/joint_monitor.py": true,
+    "experiments/route12/joint_ply.py": true,
+    "experiments/route12/joint_run.py": true,
+    "experiments/route12/joint_saved_revision.py": true,
+    "experiments/route12/joint_storage.py": true,
+    "experiments/route12/joint_tests.py": true,
+    "experiments/route12/joint_trace.py": true,
+    "experiments/route12/joint_training.py": true
+  },
+  "checkpoints": [
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_sr_checkpoint.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_checkpoint.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/actor64.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/root.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/top.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/observations_42.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/step64.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/selector64.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/fine.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/prune.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_ae_checkpoint.pth",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/route10_initial.pth",
+      "equal": true
+    }
+  ],
+  "pngs_verified": [
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v4/optimization.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v4/time.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v4/measured_bd.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/optimization.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/time.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/measured_bd.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v6/optimization.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v6/time.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_curve_v6/measured_bd.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_after_v5/optimization.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_after_v5/time.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_after_v5/measured_bd.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_after_v6/optimization.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_after_v6/time.png",
+    "/data/maejima/log/independent_experiments/report41_cpu_after_v6/measured_bd.png"
+  ]
+}

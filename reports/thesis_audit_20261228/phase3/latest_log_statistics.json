@@ -1,0 +1,76 @@
+{
+  "rows_snapshot": 6885,
+  "scope": "last64 saved CSV rows, mixed states, not matched Route10 benchmark",
+  "metrics": {
+    "seconds": {
+      "count": 64,
+      "mean": 2.016468307985633,
+      "median": 1.8387565487064421,
+      "p95": 4.533826234540902,
+      "sum": 129.05397171108052
+    },
+    "new_actual": {
+      "count": 64,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0,
+      "sum": 0.0
+    },
+    "reused": {
+      "count": 64,
+      "mean": 5.109375,
+      "median": 5.0,
+      "p95": 6.0,
+      "sum": 327.0
+    },
+    "keep": {
+      "count": 64,
+      "mean": 0.1875,
+      "median": 0.0,
+      "p95": 1.0,
+      "sum": 12.0
+    },
+    "cf_candidates": {
+      "count": 64,
+      "mean": 2.390625,
+      "median": 2.0,
+      "p95": 3.0,
+      "sum": 153.0
+    },
+    "cf_risk": {
+      "count": 64,
+      "mean": -4.65219464450373,
+      "median": -4.736073487044458,
+      "p95": -2.914500806227706,
+      "sum": -297.74045724823867
+    },
+    "measured_rd": {
+      "count": 64,
+      "mean": -0.04693932903202453,
+      "median": -0.050251722238002464,
+      "p95": -0.030600481410281488,
+      "sum": -3.004117058049571
+    }
+  },
+  "time_columns": [
+    "seconds",
+    "first_seconds",
+    "candidate_features_seconds",
+    "candidate_actual_seconds",
+    "setup_seconds",
+    "native_seconds",
+    "backward_seconds",
+    "optimizer_seconds",
+    "cf_features_seconds",
+    "cf_actual_seconds",
+    "cf_backward_seconds",
+    "cf_optimizer_seconds",
+    "cf_total_seconds",
+    "elapsed_seconds",
+    "eta_seconds",
+    "observation_forward_seconds",
+    "observation_compile_seconds",
+    "observation_native_seconds",
+    "observation_total_seconds"
+  ]
+}

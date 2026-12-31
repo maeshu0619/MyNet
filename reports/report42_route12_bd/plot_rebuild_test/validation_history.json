@@ -1,0 +1,387 @@
+[
+  {
+    "d1": -3.2912574613282515,
+    "d2": -3.3923280663231443,
+    "j_bd": -3.316525112576975,
+    "valid": true,
+    "series": [
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2912574613282515,
+        "d2": -3.3923280663231443,
+        "j_bd": -3.316525112576975,
+        "pchip": [
+          -3.2764533326782717,
+          -3.3975325539093437
+        ],
+        "valid": true,
+        "invalid_reason": null,
+        "feasibility_cost": null,
+        "epsilon": 0.0,
+        "seconds": 149.98399180639535,
+        "mean_single_j": -0.03020778104779731,
+        "point_j": [
+          -0.012160906639793379,
+          -0.01910405580907354,
+          -0.03781715984682145,
+          -0.024919360702379253,
+          -0.03300569539728108,
+          -0.004453768496139847,
+          -0.03842944612800883,
+          -0.046834189049395125,
+          -0.05514544736128327
+        ],
+        "prune_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "843909be28d97391c79510caf987939ff61105203576638737e6973233561a31",
+          "c4326acd4bf630705f02e2a4b6b8e1c30d5dec7511fcea7d1472a9ae1b708464",
+          "78454a0ec348fc21eeefa43d8f2e1e0722de3a21aa36bc9117dec9eb4756d813",
+          "f5b56c84d75d7f8c00f3b282099510a17be87225926962b387e2ec0392579dcb",
+          "01b3071311a1544c4bc615bd2bd5810828db72aee54ceefedc6bc9fde7f3812d",
+          "65bd690c6f452652bc6433c47b23969373b0887bf547740fcf990bf914eefb78",
+          "96f5ce063e937428eb8896e7851cdabf8bb979480a627df93badde8691dc8d83",
+          "cdd4413b288bee4eaff694df5cf533bbde4694e4c5c512463beb1630e048226f"
+        ],
+        "new_actual": 3,
+        "plan_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "77d57849b8b914ca15bf1ee99dd70c9178fa2d476c7ce00868d6ecfe6e52bb1f",
+          "8dc6567845afc5748f1add17d3f67639703b43522f4d73c93335bf67fab6a665",
+          "32cb732dfc0d786ac22fe6933762b678df0b3e424849fd35f1f9106162964ebe",
+          "e80f27ffb0dad1837cf4772780d18000abfd8caba436c17511260bf15cfbf949",
+          "be8a91a0c5118a2b308fa8b9c44f6377870f821caf89ddc20e37a5d46303ba64",
+          "f3027d6256486fd5fdaa8fee5cb6e1e972bb052f270a050b85f1736104cdf0d5",
+          "ece5525095a3f74aaf444d45e5e9690e8b4354f39427eb7bd650170da24744e8",
+          "059c2599db509e477b183d523d2dcc5d1a17038788e7de52a45153b737b2f652"
+        ]
+      }
+    ],
+    "training_step": 0,
+    "curve": 0
+  },
+  {
+    "d1": -3.2912574613282515,
+    "d2": -3.3923280663231443,
+    "j_bd": -3.316525112576975,
+    "valid": true,
+    "series": [
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2912574613282515,
+        "d2": -3.3923280663231443,
+        "j_bd": -3.316525112576975,
+        "pchip": [
+          -3.2764533326782717,
+          -3.3975325539093437
+        ],
+        "valid": true,
+        "invalid_reason": null,
+        "feasibility_cost": null,
+        "epsilon": 0.0,
+        "seconds": 18.52763951290399,
+        "mean_single_j": -0.03020778104779731,
+        "point_j": [
+          -0.012160906639793379,
+          -0.01910405580907354,
+          -0.03781715984682145,
+          -0.024919360702379253,
+          -0.03300569539728108,
+          -0.004453768496139847,
+          -0.03842944612800883,
+          -0.046834189049395125,
+          -0.05514544736128327
+        ],
+        "prune_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "843909be28d97391c79510caf987939ff61105203576638737e6973233561a31",
+          "c4326acd4bf630705f02e2a4b6b8e1c30d5dec7511fcea7d1472a9ae1b708464",
+          "78454a0ec348fc21eeefa43d8f2e1e0722de3a21aa36bc9117dec9eb4756d813",
+          "f5b56c84d75d7f8c00f3b282099510a17be87225926962b387e2ec0392579dcb",
+          "01b3071311a1544c4bc615bd2bd5810828db72aee54ceefedc6bc9fde7f3812d",
+          "65bd690c6f452652bc6433c47b23969373b0887bf547740fcf990bf914eefb78",
+          "96f5ce063e937428eb8896e7851cdabf8bb979480a627df93badde8691dc8d83",
+          "cdd4413b288bee4eaff694df5cf533bbde4694e4c5c512463beb1630e048226f"
+        ],
+        "new_actual": 0,
+        "plan_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "77d57849b8b914ca15bf1ee99dd70c9178fa2d476c7ce00868d6ecfe6e52bb1f",
+          "8dc6567845afc5748f1add17d3f67639703b43522f4d73c93335bf67fab6a665",
+          "32cb732dfc0d786ac22fe6933762b678df0b3e424849fd35f1f9106162964ebe",
+          "e80f27ffb0dad1837cf4772780d18000abfd8caba436c17511260bf15cfbf949",
+          "be8a91a0c5118a2b308fa8b9c44f6377870f821caf89ddc20e37a5d46303ba64",
+          "f3027d6256486fd5fdaa8fee5cb6e1e972bb052f270a050b85f1736104cdf0d5",
+          "ece5525095a3f74aaf444d45e5e9690e8b4354f39427eb7bd650170da24744e8",
+          "059c2599db509e477b183d523d2dcc5d1a17038788e7de52a45153b737b2f652"
+        ]
+      }
+    ],
+    "training_step": 18,
+    "curve": 2,
+    "gate": {
+      "improved": false,
+      "advance": false,
+      "reason": "validation_not_improved"
+    }
+  },
+  {
+    "d1": -3.2912574613282515,
+    "d2": -3.3923280663231443,
+    "j_bd": -3.316525112576975,
+    "valid": true,
+    "series": [
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2912574613282515,
+        "d2": -3.3923280663231443,
+        "j_bd": -3.316525112576975,
+        "pchip": [
+          -3.2764533326782717,
+          -3.3975325539093437
+        ],
+        "valid": true,
+        "invalid_reason": null,
+        "feasibility_cost": null,
+        "epsilon": 0.0,
+        "seconds": 18.280377024784684,
+        "mean_single_j": -0.03020778104779731,
+        "point_j": [
+          -0.012160906639793379,
+          -0.01910405580907354,
+          -0.03781715984682145,
+          -0.024919360702379253,
+          -0.03300569539728108,
+          -0.004453768496139847,
+          -0.03842944612800883,
+          -0.046834189049395125,
+          -0.05514544736128327
+        ],
+        "prune_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "843909be28d97391c79510caf987939ff61105203576638737e6973233561a31",
+          "c4326acd4bf630705f02e2a4b6b8e1c30d5dec7511fcea7d1472a9ae1b708464",
+          "78454a0ec348fc21eeefa43d8f2e1e0722de3a21aa36bc9117dec9eb4756d813",
+          "f5b56c84d75d7f8c00f3b282099510a17be87225926962b387e2ec0392579dcb",
+          "01b3071311a1544c4bc615bd2bd5810828db72aee54ceefedc6bc9fde7f3812d",
+          "65bd690c6f452652bc6433c47b23969373b0887bf547740fcf990bf914eefb78",
+          "96f5ce063e937428eb8896e7851cdabf8bb979480a627df93badde8691dc8d83",
+          "cdd4413b288bee4eaff694df5cf533bbde4694e4c5c512463beb1630e048226f"
+        ],
+        "new_actual": 0,
+        "plan_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "77d57849b8b914ca15bf1ee99dd70c9178fa2d476c7ce00868d6ecfe6e52bb1f",
+          "8dc6567845afc5748f1add17d3f67639703b43522f4d73c93335bf67fab6a665",
+          "32cb732dfc0d786ac22fe6933762b678df0b3e424849fd35f1f9106162964ebe",
+          "e80f27ffb0dad1837cf4772780d18000abfd8caba436c17511260bf15cfbf949",
+          "be8a91a0c5118a2b308fa8b9c44f6377870f821caf89ddc20e37a5d46303ba64",
+          "f3027d6256486fd5fdaa8fee5cb6e1e972bb052f270a050b85f1736104cdf0d5",
+          "ece5525095a3f74aaf444d45e5e9690e8b4354f39427eb7bd650170da24744e8",
+          "059c2599db509e477b183d523d2dcc5d1a17038788e7de52a45153b737b2f652"
+        ]
+      }
+    ],
+    "training_step": 36,
+    "curve": 4,
+    "gate": {
+      "improved": false,
+      "advance": false,
+      "reason": "validation_not_improved"
+    }
+  },
+  {
+    "d1": -3.2912574613282515,
+    "d2": -3.3923280663231443,
+    "j_bd": -3.316525112576975,
+    "valid": true,
+    "series": [
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2912574613282515,
+        "d2": -3.3923280663231443,
+        "j_bd": -3.316525112576975,
+        "pchip": [
+          -3.2764533326782717,
+          -3.3975325539093437
+        ],
+        "valid": true,
+        "invalid_reason": null,
+        "feasibility_cost": null,
+        "epsilon": 0.0,
+        "seconds": 17.72872499981895,
+        "mean_single_j": -0.03020778104779731,
+        "point_j": [
+          -0.012160906639793379,
+          -0.01910405580907354,
+          -0.03781715984682145,
+          -0.024919360702379253,
+          -0.03300569539728108,
+          -0.004453768496139847,
+          -0.03842944612800883,
+          -0.046834189049395125,
+          -0.05514544736128327
+        ],
+        "prune_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "843909be28d97391c79510caf987939ff61105203576638737e6973233561a31",
+          "c4326acd4bf630705f02e2a4b6b8e1c30d5dec7511fcea7d1472a9ae1b708464",
+          "78454a0ec348fc21eeefa43d8f2e1e0722de3a21aa36bc9117dec9eb4756d813",
+          "f5b56c84d75d7f8c00f3b282099510a17be87225926962b387e2ec0392579dcb",
+          "01b3071311a1544c4bc615bd2bd5810828db72aee54ceefedc6bc9fde7f3812d",
+          "65bd690c6f452652bc6433c47b23969373b0887bf547740fcf990bf914eefb78",
+          "96f5ce063e937428eb8896e7851cdabf8bb979480a627df93badde8691dc8d83",
+          "cdd4413b288bee4eaff694df5cf533bbde4694e4c5c512463beb1630e048226f"
+        ],
+        "new_actual": 0,
+        "plan_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "77d57849b8b914ca15bf1ee99dd70c9178fa2d476c7ce00868d6ecfe6e52bb1f",
+          "8dc6567845afc5748f1add17d3f67639703b43522f4d73c93335bf67fab6a665",
+          "32cb732dfc0d786ac22fe6933762b678df0b3e424849fd35f1f9106162964ebe",
+          "e80f27ffb0dad1837cf4772780d18000abfd8caba436c17511260bf15cfbf949",
+          "be8a91a0c5118a2b308fa8b9c44f6377870f821caf89ddc20e37a5d46303ba64",
+          "f3027d6256486fd5fdaa8fee5cb6e1e972bb052f270a050b85f1736104cdf0d5",
+          "ece5525095a3f74aaf444d45e5e9690e8b4354f39427eb7bd650170da24744e8",
+          "059c2599db509e477b183d523d2dcc5d1a17038788e7de52a45153b737b2f652"
+        ]
+      }
+    ],
+    "training_step": 54,
+    "curve": 6,
+    "gate": {
+      "improved": false,
+      "advance": false,
+      "reason": "validation_not_improved"
+    }
+  },
+  {
+    "d1": -3.2912574613282515,
+    "d2": -3.3923280663231443,
+    "j_bd": -3.316525112576975,
+    "valid": true,
+    "series": [
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2912574613282515,
+        "d2": -3.3923280663231443,
+        "j_bd": -3.316525112576975,
+        "pchip": [
+          -3.2764533326782717,
+          -3.3975325539093437
+        ],
+        "valid": true,
+        "invalid_reason": null,
+        "feasibility_cost": null,
+        "epsilon": 0.0,
+        "seconds": 18.300206361804157,
+        "mean_single_j": -0.03020778104779731,
+        "point_j": [
+          -0.012160906639793379,
+          -0.01910405580907354,
+          -0.03781715984682145,
+          -0.024919360702379253,
+          -0.03300569539728108,
+          -0.004453768496139847,
+          -0.03842944612800883,
+          -0.046834189049395125,
+          -0.05514544736128327
+        ],
+        "prune_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "843909be28d97391c79510caf987939ff61105203576638737e6973233561a31",
+          "c4326acd4bf630705f02e2a4b6b8e1c30d5dec7511fcea7d1472a9ae1b708464",
+          "78454a0ec348fc21eeefa43d8f2e1e0722de3a21aa36bc9117dec9eb4756d813",
+          "f5b56c84d75d7f8c00f3b282099510a17be87225926962b387e2ec0392579dcb",
+          "01b3071311a1544c4bc615bd2bd5810828db72aee54ceefedc6bc9fde7f3812d",
+          "65bd690c6f452652bc6433c47b23969373b0887bf547740fcf990bf914eefb78",
+          "96f5ce063e937428eb8896e7851cdabf8bb979480a627df93badde8691dc8d83",
+          "cdd4413b288bee4eaff694df5cf533bbde4694e4c5c512463beb1630e048226f"
+        ],
+        "new_actual": 0,
+        "plan_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "77d57849b8b914ca15bf1ee99dd70c9178fa2d476c7ce00868d6ecfe6e52bb1f",
+          "8dc6567845afc5748f1add17d3f67639703b43522f4d73c93335bf67fab6a665",
+          "32cb732dfc0d786ac22fe6933762b678df0b3e424849fd35f1f9106162964ebe",
+          "e80f27ffb0dad1837cf4772780d18000abfd8caba436c17511260bf15cfbf949",
+          "be8a91a0c5118a2b308fa8b9c44f6377870f821caf89ddc20e37a5d46303ba64",
+          "f3027d6256486fd5fdaa8fee5cb6e1e972bb052f270a050b85f1736104cdf0d5",
+          "ece5525095a3f74aaf444d45e5e9690e8b4354f39427eb7bd650170da24744e8",
+          "059c2599db509e477b183d523d2dcc5d1a17038788e7de52a45153b737b2f652"
+        ]
+      }
+    ],
+    "training_step": 72,
+    "curve": 8,
+    "gate": {
+      "improved": false,
+      "advance": true,
+      "reason": "validated_safe_stage1_plateau_expand_where"
+    }
+  },
+  {
+    "d1": -3.2912574613282515,
+    "d2": -3.3923280663231443,
+    "j_bd": -3.316525112576975,
+    "valid": true,
+    "series": [
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2912574613282515,
+        "d2": -3.3923280663231443,
+        "j_bd": -3.316525112576975,
+        "pchip": [
+          -3.2764533326782717,
+          -3.3975325539093437
+        ],
+        "valid": true,
+        "invalid_reason": null,
+        "feasibility_cost": null,
+        "epsilon": 0.0,
+        "seconds": 64.11518283840269,
+        "mean_single_j": -0.03020778104779731,
+        "point_j": [
+          -0.012160906639793379,
+          -0.01910405580907354,
+          -0.03781715984682145,
+          -0.024919360702379253,
+          -0.03300569539728108,
+          -0.004453768496139847,
+          -0.03842944612800883,
+          -0.046834189049395125,
+          -0.05514544736128327
+        ],
+        "prune_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "843909be28d97391c79510caf987939ff61105203576638737e6973233561a31",
+          "c4326acd4bf630705f02e2a4b6b8e1c30d5dec7511fcea7d1472a9ae1b708464",
+          "78454a0ec348fc21eeefa43d8f2e1e0722de3a21aa36bc9117dec9eb4756d813",
+          "f5b56c84d75d7f8c00f3b282099510a17be87225926962b387e2ec0392579dcb",
+          "01b3071311a1544c4bc615bd2bd5810828db72aee54ceefedc6bc9fde7f3812d",
+          "65bd690c6f452652bc6433c47b23969373b0887bf547740fcf990bf914eefb78",
+          "96f5ce063e937428eb8896e7851cdabf8bb979480a627df93badde8691dc8d83",
+          "cdd4413b288bee4eaff694df5cf533bbde4694e4c5c512463beb1630e048226f"
+        ],
+        "new_actual": 0,
+        "plan_hashes": [
+          "918c2f4e7d5bc7072e6a80144702613433f12d60764ccb10948b75e856d29a4f",
+          "77d57849b8b914ca15bf1ee99dd70c9178fa2d476c7ce00868d6ecfe6e52bb1f",
+          "8dc6567845afc5748f1add17d3f67639703b43522f4d73c93335bf67fab6a665",
+          "32cb732dfc0d786ac22fe6933762b678df0b3e424849fd35f1f9106162964ebe",
+          "e80f27ffb0dad1837cf4772780d18000abfd8caba436c17511260bf15cfbf949",
+          "be8a91a0c5118a2b308fa8b9c44f6377870f821caf89ddc20e37a5d46303ba64",
+          "f3027d6256486fd5fdaa8fee5cb6e1e972bb052f270a050b85f1736104cdf0d5",
+          "ece5525095a3f74aaf444d45e5e9690e8b4354f39427eb7bd650170da24744e8",
+          "059c2599db509e477b183d523d2dcc5d1a17038788e7de52a45153b737b2f652"
+        ]
+      }
+    ],
+    "training_step": 90,
+    "curve": 10,
+    "gate": {
+      "improved": false,
+      "advance": false,
+      "reason": "validation_not_improved"
+    }
+  }
+]

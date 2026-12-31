@@ -1,0 +1,63 @@
+{
+  "observer": {
+    "total_parameters": 625792,
+    "trainable": 0,
+    "buffers": 4679,
+    "by_child": {
+      "encoder": 432096,
+      "structure_analyzer": 0,
+      "point_transformer_feature_adapter": 2344,
+      "cost_attributor": 20168,
+      "cause_aggregator": 584,
+      "policy_module": 20935,
+      "actuator": 58495,
+      "network_only_codec_policy": 22122,
+      "network_k_proposal_policy": 28606,
+      "single_plan_student": 25489,
+      "k_proposal_set_loss": 0,
+      "single_plan_distillation_loss_module": 0,
+      "algorithmic_proposal_selector": 6227,
+      "full_cloud_amount_selector": 8718
+    },
+    "forward_used": null,
+    "scope": "exact instantiated current legacy observer, not state element count; actual forward coverage not measured here"
+  },
+  "editing_total": 18270,
+  "editing_optimizer_ceiling": 17598,
+  "preprocessor_total": 644062,
+  "observer_percent": 97.16331657511233,
+  "editing_trainable_percent": 96.32183908045977,
+  "preprocessor_trainable_percent": 2.7323456437423728,
+  "external_codec": {
+    "SOPA": {
+      "parameters": 1251217,
+      "buffers": 0,
+      "trainable": 0
+    },
+    "SR": {
+      "parameters": 209921,
+      "buffers": 0,
+      "trainable": 0
+    },
+    "AE_saved_inactive_AE0": {
+      "parameters": 1498849,
+      "buffers": 0,
+      "trainable": 0
+    }
+  },
+  "reference_policy_parameters": 17644,
+  "note": "reference Root shared, reference copies excluded from inference totals; actual grad/forward counts depend on visited states",
+  "observer_forward_trial": {
+    "total": 625792,
+    "forward_parameter_elements": 492621,
+    "trainable": 0,
+    "optimizer_elements": 0,
+    "grad_nonzero": 0,
+    "changed": 0,
+    "seconds": 7.93100243806839,
+    "input": "/data/maejima/log/independent_experiments/report37_joint_cpu4/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/grid.ply",
+    "context": "/data/maejima/log/independent_experiments/report37_joint_cpu4/observation_context/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/46c89ac3f33caaf8a5ea6bef7c79a501569cc938cb43b1b2e9c0f9e9807e26be.npz",
+    "note": "actual frozen observer full forward; computed parameter use is not causal use by final Prune Plan"
+  },
+  "editing_step_audit": "parameter_audit_steps.csv"
+}

@@ -1,0 +1,55 @@
+{
+  "changes": [
+    {
+      "curve": 8,
+      "q": 2.0,
+      "delta_j": -0.0007584372593116839,
+      "current_index": 0,
+      "reference_index": 2
+    },
+    {
+      "curve": 5,
+      "q": 3.0,
+      "delta_j": 0.02128836071869422,
+      "current_index": 2,
+      "reference_index": 0
+    },
+    {
+      "curve": 4,
+      "q": 2.0,
+      "delta_j": -0.007018329553670544,
+      "current_index": 2,
+      "reference_index": 0
+    },
+    {
+      "curve": 7,
+      "q": 2.0,
+      "delta_j": -0.0067431150377519344,
+      "current_index": 2,
+      "reference_index": 0
+    },
+    {
+      "curve": 7,
+      "q": 3.0,
+      "delta_j": 0.007173260903261092,
+      "current_index": 1,
+      "reference_index": 2
+    },
+    {
+      "curve": 6,
+      "q": 2.0,
+      "delta_j": 0.0041030979084029084,
+      "current_index": 1,
+      "reference_index": 0
+    },
+    {
+      "curve": 2,
+      "q": 2.5,
+      "delta_j": 0.0010117993667035918,
+      "current_index": 2,
+      "reference_index": 0
+    }
+  ],
+  "total_conditional_delta": 0.01905663704632765,
+  "scope": "One-q conditional diagnostic only, not summed formal BD-rate"
+}

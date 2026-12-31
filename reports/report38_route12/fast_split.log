@@ -1,0 +1,62 @@
+Route12 shared-two-proposal logs=/data/maejima/log/independent_experiments/report38_fast_split checkpoint=/data/maejima/log/independent_experiments/report38_fast_split/latest.pth
+{"storage_version": 2, "cf_adapter": true, "cf_isolated_heads": true, "cf_basis": "trunk", "cf_core_trainable": true, "joint_boundaries": [0.0, 0.01], "joint_core_after": 0.0, "joint_second_kl": 0.02, "skip_initial_evaluation": true, "schema": "route12-staged-joint-v1", "reuse_roots": ["/data/maejima/log/independent_experiments/report37_coverage4"], "native_backend": "cpu-diagnostic", "learn": "joint", "seed": 247, "pipeline": "shared", "curriculum": "route10", "intermediate_quality": "deferred", "steps": 2, "horizon": 4, "widths": [1.75, 3.0], "exploration": 0.45, "exploration_mode": "conditional", "first_lr": 1e-05, "first_credit": "anchored", "second_lr": 0.0001, "replay": 0.04, "root_anchor": 0.1, "clip": 1.0, "series": ["loot", "david"], "validate_every": 0, "formal": [-3.4318759593332624, -4.069208838952865, -3.536262357367818, -4.40693174967965], "observer_every": 0, "second_baseline": "anchor", "credit_estimator": "sampled", "basic_weight": 0.0, "clip_mode": "module", "freeze_observer": false, "update_design": "shared", "observer_lr_scale": 0.1}
+Phase starts (update)=[2, 3, 4] target_updates=4
+Route12 dated log=/data/maejima/log/20261229/MyNetwork_train/SparsePCGC/095935_route12_report38_fast_split.txt
+ROUTE9_NATIVE_LOADING seconds=5.0
+ROUTE9_NATIVE_READY {"ready": true, "contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "cpu", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": null, "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+CPU_DIAGNOSTIC_BASELINE loot q=1.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.25
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+Traceback (most recent call last):
+  File "train.py", line 35, in <module>
+    _route12_main(_route12_args)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/run.py", line 31, in main
+    return joint_main([v for v in options if v!='--staged-joint-policy'])
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_entry.py", line 9, in main
+    return joint_run.main(argv)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_run.py", line 655, in main
+    train(args, cfg, model, corpus, preview, opts, rng, saved)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_run.py", line 275, in train
+    result = selected_update(model, opts, corpus, preview, name, q, cfg["seed"], cfg, rng,
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_training.py", line 235, in update
+    def traced_distribution(head,*args,**kwargs):
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_training.py", line 18, in _update
+    env=corpus.environment(name)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/cpu_diagnostic.py", line 44, in environment
+    curve=self.native_curve(name)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/cpu_diagnostic.py", line 25, in native_curve
+    row=env.encode(grid)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_integrated/run.py", line 106, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_stability/run.py", line 102, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_online/foundation.py", line 170, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_precision/study.py", line 74, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_environment.py", line 77, in encode
+    return self._encode_one(x,folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_precision/study.py", line 79, in _encode_one
+    return super()._encode_one(rows, folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_environment.py", line 84, in _encode_one
+    t=time.perf_counter();raw=self.worker.request('encode',folder/'codec',source=str(source),voxel=self.v)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/inherited_input.py", line 46, in profiled_request
+    return request(*args, **kwargs)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_worker.py", line 79, in request
+    try:reply=self.responses.get(timeout=5);break
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/queue.py", line 179, in get
+    self.not_empty.wait(remaining)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/threading.py", line 306, in wait
+    gotit = waiter.acquire(True, timeout)
+KeyboardInterrupt

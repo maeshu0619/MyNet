@@ -1,0 +1,40 @@
+{
+  "scope": "Conditional CPU forecast; measured 3539 seconds per development4 evaluation assumed every8 curves, initial development4183 seconds. Training initial baseline/model loading/queue and safety allowance extra. Not hybrid throughput.",
+  "rows": [
+    {
+      "curves": 32,
+      "training_hours": 3.990413818973161,
+      "periodic_validation_hours": 3.932573493810681,
+      "initial_development_hours": 1.161991806485328,
+      "total_hours": 9.084979119269171
+    },
+    {
+      "curves": 64,
+      "training_hours": 7.980827637946322,
+      "periodic_validation_hours": 7.865146987621362,
+      "initial_development_hours": 1.161991806485328,
+      "total_hours": 17.007966432053014
+    },
+    {
+      "curves": 128,
+      "training_hours": 15.961655275892644,
+      "periodic_validation_hours": 15.730293975242724,
+      "initial_development_hours": 1.161991806485328,
+      "total_hours": 32.853941057620695
+    },
+    {
+      "curves": 256,
+      "training_hours": 31.92331055178529,
+      "periodic_validation_hours": 31.460587950485447,
+      "initial_development_hours": 1.161991806485328,
+      "total_hours": 64.54589030875607
+    },
+    {
+      "curves": 512,
+      "training_hours": 63.84662110357058,
+      "periodic_validation_hours": 62.921175900970894,
+      "initial_development_hours": 1.161991806485328,
+      "total_hours": 127.92978881102681
+    }
+  ]
+}

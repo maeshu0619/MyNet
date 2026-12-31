@@ -1,0 +1,387 @@
+{
+  "checkpoint": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/latest.pth",
+  "checkpoint_sha256": "b3789ef74224512f9cbc0f62ff02fd27ae053ad020fa94a53be97aa12ad810d8",
+  "native_contract": "b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1",
+  "points": [
+    {
+      "q": 1.0,
+      "input": "/data/maejima/log/independent_experiments/route7_20261205_0025/teachers/train_02/frames/loot_vox10_1102/v_1.0/grid.ply",
+      "input_sha256": "af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/1.0/621eca0811ecfa34be6490cce9f22074e63d751e23cb064757d4bb2729b86939.npz",
+      "native_context_sha256": "621eca0811ecfa34be6490cce9f22074e63d751e23cb064757d4bb2729b86939",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 19.325832149013877,
+          "prune_count": 1585,
+          "prune_hash": "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+          "full_atom_hash": "f4ac5752b364351a9ab299d0b14b7528645fbb64880e6579617962cd29ddd867",
+          "pool_sha": "8d6cfa83e5ede1ae1fb8c6096e7dd8b4d3f158ee1ee352e0087063005ca36049",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 12.870377794839442,
+          "prune_count": 1585,
+          "prune_hash": "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+          "full_atom_hash": "f4ac5752b364351a9ab299d0b14b7528645fbb64880e6579617962cd29ddd867",
+          "pool_sha": "8d6cfa83e5ede1ae1fb8c6096e7dd8b4d3f158ee1ee352e0087063005ca36049",
+          "max_logit_change_from_where": 2.384185791015625e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 11.55014421325177,
+          "prune_count": 1585,
+          "prune_hash": "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+          "full_atom_hash": "f4ac5752b364351a9ab299d0b14b7528645fbb64880e6579617962cd29ddd867",
+          "pool_sha": "8d6cfa83e5ede1ae1fb8c6096e7dd8b4d3f158ee1ee352e0087063005ca36049",
+          "max_logit_change_from_where": 2.384185791015625e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 1.25,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.25/grid.ply",
+      "input_sha256": "2fb5d0b7e06bc06566308c88a03e0307315120c0ac96b0ef04e95b4951853cec",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/1.25/bbbcf60f3b168e4fc957323a8168e78c61cc81d3a53cc85040fc9e28534cd9cd.npz",
+      "native_context_sha256": "bbbcf60f3b168e4fc957323a8168e78c61cc81d3a53cc85040fc9e28534cd9cd",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 11.14523962000385,
+          "prune_count": 1054,
+          "prune_hash": "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+          "full_atom_hash": "209770a25562d0c4f36c76f73f8e76a65cc86496271a5d3e57d56e49d197a95d",
+          "pool_sha": "e2bcd1112817a3fa496088a4b71301a2287867f3ed7ea518c25f71a0103ae217",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 7.581868968904018,
+          "prune_count": 1054,
+          "prune_hash": "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+          "full_atom_hash": "209770a25562d0c4f36c76f73f8e76a65cc86496271a5d3e57d56e49d197a95d",
+          "pool_sha": "e2bcd1112817a3fa496088a4b71301a2287867f3ed7ea518c25f71a0103ae217",
+          "max_logit_change_from_where": 1.7881393432617188e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 7.417807757854462,
+          "prune_count": 1054,
+          "prune_hash": "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+          "full_atom_hash": "209770a25562d0c4f36c76f73f8e76a65cc86496271a5d3e57d56e49d197a95d",
+          "pool_sha": "e2bcd1112817a3fa496088a4b71301a2287867f3ed7ea518c25f71a0103ae217",
+          "max_logit_change_from_where": 1.7881393432617188e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 1.5,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.5/grid.ply",
+      "input_sha256": "06052ce266c06f416f1ebeee41b3a371f1fd5e8db7b0ff3b16b0cd0d93ddf4a3",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/1.5/7fcd24224009bb68cf7547920df2ec339cd1ada9993abf4832f72df25d0a7fc2.npz",
+      "native_context_sha256": "7fcd24224009bb68cf7547920df2ec339cd1ada9993abf4832f72df25d0a7fc2",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 7.673895664978772,
+          "prune_count": 750,
+          "prune_hash": "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+          "full_atom_hash": "217d84232c867051b3eb0d96dd8174e6836546010cec84f56eeee8c58f79a8a5",
+          "pool_sha": "3e0a42fc8f2aa2146f1dfbc594d245138203bb7ce58057afffb8d1d1ce276644",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 5.222083248198032,
+          "prune_count": 750,
+          "prune_hash": "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+          "full_atom_hash": "217d84232c867051b3eb0d96dd8174e6836546010cec84f56eeee8c58f79a8a5",
+          "pool_sha": "3e0a42fc8f2aa2146f1dfbc594d245138203bb7ce58057afffb8d1d1ce276644",
+          "max_logit_change_from_where": 1.5273690223693848e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 4.946619626134634,
+          "prune_count": 750,
+          "prune_hash": "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+          "full_atom_hash": "217d84232c867051b3eb0d96dd8174e6836546010cec84f56eeee8c58f79a8a5",
+          "pool_sha": "3e0a42fc8f2aa2146f1dfbc594d245138203bb7ce58057afffb8d1d1ce276644",
+          "max_logit_change_from_where": 1.5273690223693848e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 1.75,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/grid.ply",
+      "input_sha256": "add53b084860b6bd51dabbf5c8e24d9835fab8dceacbc5ad911bd93aba826ec1",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/1.75/46c89ac3f33caaf8a5ea6bef7c79a501569cc938cb43b1b2e9c0f9e9807e26be.npz",
+      "native_context_sha256": "46c89ac3f33caaf8a5ea6bef7c79a501569cc938cb43b1b2e9c0f9e9807e26be",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 5.730908362194896,
+          "prune_count": 560,
+          "prune_hash": "7e00f835e992a408086211b280b7b9bcafdd24d4dbec669208f49cee1040c7a0",
+          "full_atom_hash": "7616598c1705bed5683735269c9396521a338332056cf48ef8ce0723e6274077",
+          "pool_sha": "8a3a7fb3e48a7171f7b99ae6ce2d50c2e2d3f5e62f5d40ddc02a9ce74debce36",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 3.89874557685107,
+          "prune_count": 560,
+          "prune_hash": "7e00f835e992a408086211b280b7b9bcafdd24d4dbec669208f49cee1040c7a0",
+          "full_atom_hash": "7616598c1705bed5683735269c9396521a338332056cf48ef8ce0723e6274077",
+          "pool_sha": "8a3a7fb3e48a7171f7b99ae6ce2d50c2e2d3f5e62f5d40ddc02a9ce74debce36",
+          "max_logit_change_from_where": 1.601874828338623e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 3.7720078099519014,
+          "prune_count": 560,
+          "prune_hash": "7e00f835e992a408086211b280b7b9bcafdd24d4dbec669208f49cee1040c7a0",
+          "full_atom_hash": "7616598c1705bed5683735269c9396521a338332056cf48ef8ce0723e6274077",
+          "pool_sha": "8a3a7fb3e48a7171f7b99ae6ce2d50c2e2d3f5e62f5d40ddc02a9ce74debce36",
+          "max_logit_change_from_where": 1.601874828338623e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 2.0,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/2.0/grid.ply",
+      "input_sha256": "888cf77ba2d2c7be7b605573042380e524110d7f48ff64f278e026036e660295",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/2.0/42c8b3cce80d036e1fbf0dbe6f1f02ef34009406e9a06cbdcc5ec487fcdcc28f.npz",
+      "native_context_sha256": "42c8b3cce80d036e1fbf0dbe6f1f02ef34009406e9a06cbdcc5ec487fcdcc28f",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 4.52066035894677,
+          "prune_count": 434,
+          "prune_hash": "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+          "full_atom_hash": "4c70090694d8865ea3e777039eec0f6ffc47e70df91976f6e49d54b84ec4bd0d",
+          "pool_sha": "deec4d2f65bbf658904dd36f6cc81fb977e61b3ca87880b0b4451ea0f78a1516",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 3.028692005202174,
+          "prune_count": 434,
+          "prune_hash": "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+          "full_atom_hash": "4c70090694d8865ea3e777039eec0f6ffc47e70df91976f6e49d54b84ec4bd0d",
+          "pool_sha": "deec4d2f65bbf658904dd36f6cc81fb977e61b3ca87880b0b4451ea0f78a1516",
+          "max_logit_change_from_where": 2.384185791015625e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 3.4563390519469976,
+          "prune_count": 434,
+          "prune_hash": "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+          "full_atom_hash": "4c70090694d8865ea3e777039eec0f6ffc47e70df91976f6e49d54b84ec4bd0d",
+          "pool_sha": "deec4d2f65bbf658904dd36f6cc81fb977e61b3ca87880b0b4451ea0f78a1516",
+          "max_logit_change_from_where": 2.384185791015625e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 2.25,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/2.25/grid.ply",
+      "input_sha256": "2f3d996e8d8b536bac7db17fb386ccd95909ad4cbf4e49f8a2a93dc95c29e173",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/2.25/a9c55afe5d72c47c31f23923e5095afbf9f7b09a5f935b5bb6c29bd75a14cda2.npz",
+      "native_context_sha256": "a9c55afe5d72c47c31f23923e5095afbf9f7b09a5f935b5bb6c29bd75a14cda2",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 4.047818919178098,
+          "prune_count": 347,
+          "prune_hash": "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+          "full_atom_hash": "efe3a2aa11e10cb4df602292e12b91f0e84b7af0c7b98bea560a6765986b5914",
+          "pool_sha": "fd46f8c8a91c6122a48128877fb093579aa953d06aebb8b3e3b3b98ee3b8a786",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 2.286727807018906,
+          "prune_count": 347,
+          "prune_hash": "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+          "full_atom_hash": "efe3a2aa11e10cb4df602292e12b91f0e84b7af0c7b98bea560a6765986b5914",
+          "pool_sha": "fd46f8c8a91c6122a48128877fb093579aa953d06aebb8b3e3b3b98ee3b8a786",
+          "max_logit_change_from_where": 1.471489667892456e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 2.172642454970628,
+          "prune_count": 347,
+          "prune_hash": "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+          "full_atom_hash": "efe3a2aa11e10cb4df602292e12b91f0e84b7af0c7b98bea560a6765986b5914",
+          "pool_sha": "fd46f8c8a91c6122a48128877fb093579aa953d06aebb8b3e3b3b98ee3b8a786",
+          "max_logit_change_from_where": 1.471489667892456e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 2.5,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/2.5/grid.ply",
+      "input_sha256": "a2f449c428e13c84ded56885ab7d9eb690c46eca0b863c53d49601556b8e7989",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/2.5/1d7d89c3f27c39be5dd5fbc2a1c4e026bad4d3925f1fb87d6d0dca81edbe686a.npz",
+      "native_context_sha256": "1d7d89c3f27c39be5dd5fbc2a1c4e026bad4d3925f1fb87d6d0dca81edbe686a",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 2.939290835056454,
+          "prune_count": 283,
+          "prune_hash": "e5e9cee31cf1d1f5c7627958db7f8310185123866e7395c51f2745fbc9b4d027",
+          "full_atom_hash": "3d0b69fa97d70998c5c1186ab874b979cecadb6d86b3c67ce75300a67ea3d5bc",
+          "pool_sha": "64e788e5153ad8113321cb907e2395494ecb1c4793be5952c5076879ee402e4d",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 2.4276507180184126,
+          "prune_count": 283,
+          "prune_hash": "e5e9cee31cf1d1f5c7627958db7f8310185123866e7395c51f2745fbc9b4d027",
+          "full_atom_hash": "3d0b69fa97d70998c5c1186ab874b979cecadb6d86b3c67ce75300a67ea3d5bc",
+          "pool_sha": "64e788e5153ad8113321cb907e2395494ecb1c4793be5952c5076879ee402e4d",
+          "max_logit_change_from_where": 1.341104507446289e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 1.7590066161938012,
+          "prune_count": 283,
+          "prune_hash": "e5e9cee31cf1d1f5c7627958db7f8310185123866e7395c51f2745fbc9b4d027",
+          "full_atom_hash": "3d0b69fa97d70998c5c1186ab874b979cecadb6d86b3c67ce75300a67ea3d5bc",
+          "pool_sha": "64e788e5153ad8113321cb907e2395494ecb1c4793be5952c5076879ee402e4d",
+          "max_logit_change_from_where": 1.341104507446289e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 3.0,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/3.0/grid.ply",
+      "input_sha256": "986f513c3e8e5bc770291d8e31c2271e09a7631a0bec5d9e6fe14ced61eeae4c",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/3.0/9ccf2c9491ef488c9b3e826854e553c4edc075f95ce9ae9bb1e6ef5169ac5cfc.npz",
+      "native_context_sha256": "9ccf2c9491ef488c9b3e826854e553c4edc075f95ce9ae9bb1e6ef5169ac5cfc",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 1.93980360776186,
+          "prune_count": 199,
+          "prune_hash": "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+          "full_atom_hash": "6d9ea64671cf079bb0ee528c0765db592e4b3050502ecdbc443bf6f72bc371fc",
+          "pool_sha": "fbcc60fc2f65d3228f42bee130173393f8d2c94013ec47916bc22074c79dcb7c",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 1.2935649598948658,
+          "prune_count": 199,
+          "prune_hash": "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+          "full_atom_hash": "6d9ea64671cf079bb0ee528c0765db592e4b3050502ecdbc443bf6f72bc371fc",
+          "pool_sha": "fbcc60fc2f65d3228f42bee130173393f8d2c94013ec47916bc22074c79dcb7c",
+          "max_logit_change_from_where": 1.4528632164001465e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 1.1836461760103703,
+          "prune_count": 199,
+          "prune_hash": "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+          "full_atom_hash": "6d9ea64671cf079bb0ee528c0765db592e4b3050502ecdbc443bf6f72bc371fc",
+          "pool_sha": "fbcc60fc2f65d3228f42bee130173393f8d2c94013ec47916bc22074c79dcb7c",
+          "max_logit_change_from_where": 1.4528632164001465e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    },
+    {
+      "q": 4.0,
+      "input": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/4.0/grid.ply",
+      "input_sha256": "e2440c432759c8659599bdbe1b6bea71121c4357b1cfef152fee835b40c43854",
+      "native_context": "reports/report42_route12_bd/feature_causality_inputs/4.0/cca87042f90ccad20b085b3bccd2ebdc5e75c5ccdd1b84277bc1472d220eaa25.npz",
+      "native_context_sha256": "cca87042f90ccad20b085b3bccd2ebdc5e75c5ccdd1b84277bc1472d220eaa25",
+      "cases": [
+        {
+          "stage": 2,
+          "seconds": 1.2051096237264574,
+          "prune_count": 113,
+          "prune_hash": "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285",
+          "full_atom_hash": "fd500475ca6176a7c205619770e593eac7799aa0156dd9b71d68fb84cf8d81bc",
+          "pool_sha": "1ffb8e81783bb137b11f6510cce21204d91291236b2c38b51d97b8f85631f64a",
+          "max_logit_change_from_where": 0.0,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 3,
+          "seconds": 0.7537072678096592,
+          "prune_count": 113,
+          "prune_hash": "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285",
+          "full_atom_hash": "fd500475ca6176a7c205619770e593eac7799aa0156dd9b71d68fb84cf8d81bc",
+          "pool_sha": "1ffb8e81783bb137b11f6510cce21204d91291236b2c38b51d97b8f85631f64a",
+          "max_logit_change_from_where": 1.6577541828155518e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        },
+        {
+          "stage": 4,
+          "seconds": 0.9347098241560161,
+          "prune_count": 113,
+          "prune_hash": "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285",
+          "full_atom_hash": "fd500475ca6176a7c205619770e593eac7799aa0156dd9b71d68fb84cf8d81bc",
+          "pool_sha": "1ffb8e81783bb137b11f6510cce21204d91291236b2c38b51d97b8f85631f64a",
+          "max_logit_change_from_where": 1.6577541828155518e-07,
+          "prune_equal_to_where": true,
+          "pool_equal_to_where": true
+        }
+      ]
+    }
+  ],
+  "new_actual": 0,
+  "scope": "Same trained Where parameters; inference stage switch disables learned Adapter/fusion paths without changing or overwriting any saved weights. CPU observer Forward uses the exact saved hybrid Native contexts. It is not a new Codec/BD evaluation."
+}

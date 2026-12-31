@@ -1,0 +1,4594 @@
+[
+  {
+    "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_sr_checkpoint.pth",
+    "sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+    "top_keys": [
+      "model"
+    ],
+    "state_tensor_elements_including_buffers": 209921,
+    "tensor_shapes": {
+      "upsampler.upsampler.block0.0.kernel.": [
+        27,
+        1,
+        32
+      ],
+      "upsampler.upsampler.block0.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.deconv.kernel.": [
+        8,
+        32,
+        32
+      ],
+      "upsampler.upsampler.deconv.bias.": [
+        1,
+        32
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.upsampler.block1.1.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv0.kernel.": [
+        32,
+        32
+      ],
+      "upsampler.classifier.conv0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv1.kernel.": [
+        32,
+        32
+      ],
+      "upsampler.classifier.conv1.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv2.kernel.": [
+        32,
+        1
+      ],
+      "upsampler.classifier.conv2.bias.": [
+        1,
+        1
+      ]
+    },
+    "warning": "state_dict count includes buffers; not automatically the exact Parameter count"
+  },
+  {
+    "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_checkpoint.pth",
+    "sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "top_keys": [
+      "model"
+    ],
+    "state_tensor_elements_including_buffers": 1251217,
+    "tensor_shapes": {
+      "upsampler.block_in.0.0.kernel.": [
+        27,
+        1,
+        32
+      ],
+      "upsampler.block_in.0.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_in.0.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_in.0.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_in.0.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_in.0.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_in.1.kernel.": [
+        8,
+        32,
+        32
+      ],
+      "upsampler.block_in.1.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.0.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.0.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.0.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.0.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.0.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.0.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.1.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.1.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.1.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.1.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.1.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.1.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.2.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.2.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.2.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.2.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.2.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.2.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.3.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.3.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.3.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.3.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.3.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.3.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.4.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.4.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.4.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.4.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.4.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.4.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.5.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.5.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.5.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.5.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.5.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.5.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.6.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.6.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.6.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.6.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.6.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.6.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.7.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.7.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.block_list.7.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.block_list.7.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.block_list.7.3.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.block_list.7.3.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv0.kernel.": [
+        32,
+        32
+      ],
+      "upsampler.classifier.conv0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv1.kernel.": [
+        32,
+        32
+      ],
+      "upsampler.classifier.conv1.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv2.kernel.": [
+        32,
+        1
+      ],
+      "upsampler.classifier.conv2.bias.": [
+        1,
+        1
+      ]
+    },
+    "warning": "state_dict count includes buffers; not automatically the exact Parameter count"
+  },
+  {
+    "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/observations_42.pth",
+    "sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+    "top_keys": [
+      "point_transformer_feature_gate",
+      "single_plan_distillation_updates",
+      "single_plan_actual_training_updates",
+      "single_plan_shadow_balance_scale",
+      "encoder.stem.0.weight",
+      "encoder.stem.0.bias",
+      "encoder.stem.3.weight",
+      "encoder.stem.3.bias",
+      "encoder.attn11.q_conv.weight",
+      "encoder.attn11.q_conv.bias"
+    ],
+    "state_tensor_elements_including_buffers": 627325,
+    "tensor_shapes": {
+      "point_transformer_feature_gate.": [
+        1,
+        8,
+        1
+      ],
+      "single_plan_distillation_updates.": [],
+      "single_plan_actual_training_updates.": [],
+      "single_plan_shadow_balance_scale.": [],
+      "encoder.stem.0.weight.": [
+        64,
+        1,
+        1
+      ],
+      "encoder.stem.0.bias.": [
+        64
+      ],
+      "encoder.stem.3.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.stem.3.bias.": [
+        64
+      ],
+      "encoder.attn11.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn11.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn11.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn11.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn11.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn11.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn11.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn11.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn11.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn11.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn11.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn11.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn11.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn11.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn11.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn11.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn11.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn11.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn11.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn11.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn11.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn11.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn11.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.attn12.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn12.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn12.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn12.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn12.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn12.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn12.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn12.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn12.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn12.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn12.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn12.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn12.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn12.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn12.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn12.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn12.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn12.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn12.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn12.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn12.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn12.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn12.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.attn13.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn13.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn13.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn13.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn13.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn13.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn13.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn13.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn13.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn13.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn13.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn13.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn13.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn13.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn13.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn13.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn13.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn13.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn13.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn13.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn13.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn13.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn13.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.conv1.0.weight.": [
+        64,
+        192,
+        1
+      ],
+      "encoder.conv1.0.bias.": [
+        64
+      ],
+      "encoder.conv1.1.weight.": [
+        64
+      ],
+      "encoder.conv1.1.bias.": [
+        64
+      ],
+      "encoder.conv1.1.running_mean.": [
+        64
+      ],
+      "encoder.conv1.1.running_var.": [
+        64
+      ],
+      "encoder.conv1.1.num_batches_tracked.": [],
+      "encoder.attn21.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn21.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn21.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn21.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn21.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn21.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn21.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn21.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn21.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn21.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn21.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn21.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn21.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn21.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn21.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn21.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn21.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn21.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn21.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn21.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn21.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn21.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn21.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.attn22.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn22.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn22.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn22.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn22.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn22.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn22.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn22.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn22.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn22.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn22.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn22.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn22.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn22.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn22.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn22.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn22.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn22.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn22.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn22.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn22.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn22.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn22.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.attn23.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn23.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn23.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn23.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn23.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn23.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn23.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn23.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn23.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn23.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn23.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn23.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn23.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn23.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn23.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn23.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn23.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn23.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn23.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn23.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn23.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn23.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn23.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.conv2.0.weight.": [
+        64,
+        192,
+        1
+      ],
+      "encoder.conv2.0.bias.": [
+        64
+      ],
+      "encoder.conv2.1.weight.": [
+        64
+      ],
+      "encoder.conv2.1.bias.": [
+        64
+      ],
+      "encoder.conv2.1.running_mean.": [
+        64
+      ],
+      "encoder.conv2.1.running_var.": [
+        64
+      ],
+      "encoder.conv2.1.num_batches_tracked.": [],
+      "encoder.attn31.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn31.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn31.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn31.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn31.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn31.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn31.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn31.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn31.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn31.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn31.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn31.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn31.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn31.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn31.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn31.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn31.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn31.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn31.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn31.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn31.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn31.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn31.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.attn32.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn32.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn32.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn32.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn32.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn32.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn32.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn32.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn32.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn32.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn32.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn32.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn32.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn32.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn32.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn32.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn32.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn32.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn32.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn32.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn32.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn32.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn32.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.attn33.q_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn33.q_conv.bias.": [
+        64
+      ],
+      "encoder.attn33.k_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn33.k_conv.bias.": [
+        64
+      ],
+      "encoder.attn33.v_conv.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.attn33.v_conv.bias.": [
+        64
+      ],
+      "encoder.attn33.geo_mlp.0.weight.": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "encoder.attn33.geo_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn33.geo_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn33.geo_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn33.rel_mlp.0.weight.": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "encoder.attn33.rel_mlp.0.bias.": [
+        32
+      ],
+      "encoder.attn33.rel_mlp.1.weight.": [
+        32
+      ],
+      "encoder.attn33.rel_mlp.1.bias.": [
+        32
+      ],
+      "encoder.attn33.rel_mlp.1.running_mean.": [
+        32
+      ],
+      "encoder.attn33.rel_mlp.1.running_var.": [
+        32
+      ],
+      "encoder.attn33.rel_mlp.1.num_batches_tracked.": [],
+      "encoder.attn33.rel_mlp.3.weight.": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "encoder.attn33.rel_mlp.3.bias.": [
+        64
+      ],
+      "encoder.attn33.out_conv.0.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.attn33.out_conv.0.bias.": [
+        128
+      ],
+      "encoder.attn33.out_conv.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.attn33.out_conv.3.bias.": [
+        64
+      ],
+      "encoder.conv3.0.weight.": [
+        64,
+        192,
+        1
+      ],
+      "encoder.conv3.0.bias.": [
+        64
+      ],
+      "encoder.conv3.1.weight.": [
+        64
+      ],
+      "encoder.conv3.1.bias.": [
+        64
+      ],
+      "encoder.conv3.1.running_mean.": [
+        64
+      ],
+      "encoder.conv3.1.running_var.": [
+        64
+      ],
+      "encoder.conv3.1.num_batches_tracked.": [],
+      "encoder.global_mlp.0.weight.": [
+        64,
+        64,
+        1
+      ],
+      "encoder.global_mlp.0.bias.": [
+        64
+      ],
+      "encoder.global_mlp.3.weight.": [
+        128,
+        64,
+        1
+      ],
+      "encoder.global_mlp.3.bias.": [
+        128
+      ],
+      "encoder.fuse_mlp.0.weight.": [
+        128,
+        384,
+        1
+      ],
+      "encoder.fuse_mlp.0.bias.": [
+        128
+      ],
+      "encoder.fuse_mlp.1.weight.": [
+        128
+      ],
+      "encoder.fuse_mlp.1.bias.": [
+        128
+      ],
+      "encoder.fuse_mlp.1.running_mean.": [
+        128
+      ],
+      "encoder.fuse_mlp.1.running_var.": [
+        128
+      ],
+      "encoder.fuse_mlp.1.num_batches_tracked.": [],
+      "encoder.fuse_mlp.3.weight.": [
+        64,
+        128,
+        1
+      ],
+      "encoder.fuse_mlp.3.bias.": [
+        64
+      ],
+      "encoder.fuse_mlp.4.weight.": [
+        64
+      ],
+      "encoder.fuse_mlp.4.bias.": [
+        64
+      ],
+      "encoder.fuse_mlp.4.running_mean.": [
+        64
+      ],
+      "encoder.fuse_mlp.4.running_var.": [
+        64
+      ],
+      "encoder.fuse_mlp.4.num_batches_tracked.": [],
+      "point_transformer_feature_adapter.0.weight.": [
+        32,
+        64,
+        1
+      ],
+      "point_transformer_feature_adapter.0.bias.": [
+        32
+      ],
+      "point_transformer_feature_adapter.2.weight.": [
+        8,
+        32,
+        1
+      ],
+      "point_transformer_feature_adapter.2.bias.": [
+        8
+      ],
+      "cost_attributor.net.0.weight.": [
+        96,
+        104,
+        1
+      ],
+      "cost_attributor.net.0.bias.": [
+        96
+      ],
+      "cost_attributor.net.2.weight.": [
+        96,
+        96,
+        1
+      ],
+      "cost_attributor.net.2.bias.": [
+        96
+      ],
+      "cost_attributor.net.4.weight.": [
+        8,
+        96,
+        1
+      ],
+      "cost_attributor.net.4.bias.": [
+        8
+      ],
+      "cause_aggregator.refine.0.weight.": [
+        32,
+        9,
+        1
+      ],
+      "cause_aggregator.refine.0.bias.": [
+        32
+      ],
+      "cause_aggregator.refine.2.weight.": [
+        8,
+        32,
+        1
+      ],
+      "cause_aggregator.refine.2.bias.": [
+        8
+      ],
+      "policy_module.net.0.weight.": [
+        96,
+        113,
+        1
+      ],
+      "policy_module.net.0.bias.": [
+        96
+      ],
+      "policy_module.net.2.weight.": [
+        96,
+        96,
+        1
+      ],
+      "policy_module.net.2.bias.": [
+        96
+      ],
+      "policy_module.net.4.weight.": [
+        7,
+        96,
+        1
+      ],
+      "policy_module.net.4.bias.": [
+        7
+      ],
+      "actuator.candidate_local_utility_gate_logits.": [
+        3
+      ],
+      "actuator.sparse_amount_policy_version.": [],
+      "actuator.sparse_amount_reference_add_weight.": [
+        1,
+        56,
+        1
+      ],
+      "actuator.sparse_amount_reference_add_bias.": [
+        1
+      ],
+      "actuator.sparse_amount_reference_prune_weight.": [
+        1,
+        56,
+        1
+      ],
+      "actuator.sparse_amount_reference_prune_bias.": [
+        1
+      ],
+      "actuator.sparse_amount_reference_adjust_weight.": [
+        1,
+        56,
+        1
+      ],
+      "actuator.sparse_amount_reference_adjust_bias.": [
+        1
+      ],
+      "actuator.move_voxel_head.0.weight.": [
+        64,
+        56,
+        1
+      ],
+      "actuator.move_voxel_head.0.bias.": [
+        64
+      ],
+      "actuator.move_voxel_head.2.weight.": [
+        64,
+        64,
+        1
+      ],
+      "actuator.move_voxel_head.2.bias.": [
+        64
+      ],
+      "actuator.move_voxel_head.4.weight.": [
+        26,
+        64,
+        1
+      ],
+      "actuator.move_voxel_head.4.bias.": [
+        26
+      ],
+      "actuator.drop_head.0.weight.": [
+        64,
+        56,
+        1
+      ],
+      "actuator.drop_head.0.bias.": [
+        64
+      ],
+      "actuator.drop_head.2.weight.": [
+        64,
+        64,
+        1
+      ],
+      "actuator.drop_head.2.bias.": [
+        64
+      ],
+      "actuator.drop_head.4.weight.": [
+        1,
+        64,
+        1
+      ],
+      "actuator.drop_head.4.bias.": [
+        1
+      ],
+      "actuator.add_head.0.weight.": [
+        64,
+        56,
+        1
+      ],
+      "actuator.add_head.0.bias.": [
+        64
+      ],
+      "actuator.add_head.2.weight.": [
+        64,
+        64,
+        1
+      ],
+      "actuator.add_head.2.bias.": [
+        64
+      ],
+      "actuator.add_head.4.weight.": [
+        1,
+        64,
+        1
+      ],
+      "actuator.add_head.4.bias.": [
+        1
+      ],
+      "actuator.add_voxel_head.0.weight.": [
+        64,
+        56,
+        1
+      ],
+      "actuator.add_voxel_head.0.bias.": [
+        64
+      ],
+      "actuator.add_voxel_head.2.weight.": [
+        64,
+        64,
+        1
+      ],
+      "actuator.add_voxel_head.2.bias.": [
+        64
+      ],
+      "actuator.add_voxel_head.4.weight.": [
+        26,
+        64,
+        1
+      ],
+      "actuator.add_voxel_head.4.bias.": [
+        26
+      ],
+      "actuator.operation_gate_head.0.weight.": [
+        64,
+        56,
+        1
+      ],
+      "actuator.operation_gate_head.0.bias.": [
+        64
+      ],
+      "actuator.operation_gate_head.2.weight.": [
+        64,
+        64,
+        1
+      ],
+      "actuator.operation_gate_head.2.bias.": [
+        64
+      ],
+      "actuator.operation_gate_head.4.weight.": [
+        3,
+        64,
+        1
+      ],
+      "actuator.operation_gate_head.4.bias.": [
+        3
+      ],
+      "actuator.subtree_move_source_head.0.weight.": [
+        64,
+        56,
+        1
+      ],
+      "actuator.subtree_move_source_head.0.bias.": [
+        64
+      ],
+      "actuator.subtree_move_source_head.2.weight.": [
+        64,
+        64,
+        1
+      ],
+      "actuator.subtree_move_source_head.2.bias.": [
+        64
+      ],
+      "actuator.subtree_move_source_head.4.weight.": [
+        1,
+        64,
+        1
+      ],
+      "actuator.subtree_move_source_head.4.bias.": [
+        1
+      ],
+      "actuator.den6_candidate_actor.native_context_preference.": [],
+      "actuator.den6_candidate_actor.exploration_log_scales.": [
+        5
+      ],
+      "actuator.den6_candidate_actor.0.weight.": [
+        32,
+        7
+      ],
+      "actuator.den6_candidate_actor.0.bias.": [
+        32
+      ],
+      "actuator.den6_candidate_actor.2.weight.": [
+        1,
+        32
+      ],
+      "actuator.den6_candidate_actor.2.bias.": [
+        1
+      ],
+      "actuator.den6_candidate_critic.0.weight.": [
+        32,
+        7
+      ],
+      "actuator.den6_candidate_critic.0.bias.": [
+        32
+      ],
+      "actuator.den6_candidate_critic.2.weight.": [
+        2,
+        32
+      ],
+      "actuator.den6_candidate_critic.2.bias.": [
+        2
+      ],
+      "actuator.den6_candidate_proxy_critic.0.weight.": [
+        32,
+        7
+      ],
+      "actuator.den6_candidate_proxy_critic.0.bias.": [
+        32
+      ],
+      "actuator.den6_candidate_proxy_critic.2.weight.": [
+        2,
+        32
+      ],
+      "actuator.den6_candidate_proxy_critic.2.bias.": [
+        2
+      ],
+      "actuator.den6_candidate_proposal.0.weight.": [
+        32,
+        7
+      ],
+      "actuator.den6_candidate_proposal.0.bias.": [
+        32
+      ],
+      "actuator.den6_candidate_proposal.2.weight.": [
+        1,
+        32
+      ],
+      "actuator.den6_candidate_proposal.2.bias.": [
+        1
+      ],
+      "actuator.den6_plan_critic.0.weight.": [
+        32,
+        18
+      ],
+      "actuator.den6_plan_critic.0.bias.": [
+        32
+      ],
+      "actuator.den6_plan_critic.2.weight.": [
+        32,
+        32
+      ],
+      "actuator.den6_plan_critic.2.bias.": [
+        32
+      ],
+      "actuator.den6_plan_critic.4.weight.": [
+        2,
+        32
+      ],
+      "actuator.den6_plan_critic.4.bias.": [
+        2
+      ],
+      "actuator.drop_amount_head.weight.": [
+        1,
+        56,
+        1
+      ],
+      "actuator.drop_amount_head.bias.": [
+        1
+      ],
+      "actuator.algorithmic_amount_selector_head.0.weight.": [
+        64,
+        56,
+        1
+      ],
+      "actuator.algorithmic_amount_selector_head.0.bias.": [
+        64
+      ],
+      "actuator.algorithmic_amount_selector_head.2.weight.": [
+        16,
+        64,
+        1
+      ],
+      "actuator.algorithmic_amount_selector_head.2.bias.": [
+        16
+      ],
+      "actuator.algorithmic_amount_residual_head.weight.": [
+        1,
+        56,
+        1
+      ],
+      "actuator.algorithmic_amount_residual_head.bias.": [
+        1
+      ],
+      "actuator.add_amount_head.weight.": [
+        1,
+        56,
+        1
+      ],
+      "actuator.add_amount_head.bias.": [
+        1
+      ],
+      "actuator.move_amount_head.weight.": [
+        1,
+        56,
+        1
+      ],
+      "actuator.move_amount_head.bias.": [
+        1
+      ],
+      "network_only_codec_policy.local_trunk.0.weight.": [
+        48,
+        62,
+        1
+      ],
+      "network_only_codec_policy.local_trunk.0.bias.": [
+        48
+      ],
+      "network_only_codec_policy.local_trunk.2.weight.": [
+        48,
+        48,
+        1
+      ],
+      "network_only_codec_policy.local_trunk.2.bias.": [
+        48
+      ],
+      "network_only_codec_policy.local_cost_head.weight.": [
+        21,
+        48,
+        1
+      ],
+      "network_only_codec_policy.local_cost_head.bias.": [
+        21
+      ],
+      "network_only_codec_policy.direction_field_head.weight.": [
+        8,
+        48,
+        1
+      ],
+      "network_only_codec_policy.direction_field_head.bias.": [
+        8
+      ],
+      "network_only_codec_policy.global_trunk.0.weight.": [
+        48,
+        131
+      ],
+      "network_only_codec_policy.global_trunk.0.bias.": [
+        48
+      ],
+      "network_only_codec_policy.global_trunk.2.weight.": [
+        48,
+        48
+      ],
+      "network_only_codec_policy.global_trunk.2.bias.": [
+        48
+      ],
+      "network_only_codec_policy.global_trunk.4.weight.": [
+        48
+      ],
+      "network_only_codec_policy.global_trunk.4.bias.": [
+        48
+      ],
+      "network_only_codec_policy.coefficient_head.weight.": [
+        21,
+        48
+      ],
+      "network_only_codec_policy.coefficient_head.bias.": [
+        21
+      ],
+      "network_only_codec_policy.coefficient_scale_head.weight.": [
+        21,
+        48
+      ],
+      "network_only_codec_policy.coefficient_scale_head.bias.": [
+        21
+      ],
+      "network_only_codec_policy.amount_head.weight.": [
+        1,
+        48
+      ],
+      "network_only_codec_policy.amount_head.bias.": [
+        1
+      ],
+      "network_only_codec_policy.amount_scale_head.weight.": [
+        1,
+        48
+      ],
+      "network_only_codec_policy.amount_scale_head.bias.": [
+        1
+      ],
+      "network_only_codec_policy.share_head.weight.": [
+        3,
+        48
+      ],
+      "network_only_codec_policy.share_head.bias.": [
+        3
+      ],
+      "network_only_codec_policy.share_scale_head.weight.": [
+        3,
+        48
+      ],
+      "network_only_codec_policy.share_scale_head.bias.": [
+        3
+      ],
+      "network_only_codec_policy.gate_head.weight.": [
+        3,
+        48
+      ],
+      "network_only_codec_policy.gate_head.bias.": [
+        3
+      ],
+      "network_only_codec_policy.priority_head.weight.": [
+        3,
+        48
+      ],
+      "network_only_codec_policy.priority_head.bias.": [
+        3
+      ],
+      "network_only_codec_policy.threshold_head.weight.": [
+        3,
+        48
+      ],
+      "network_only_codec_policy.threshold_head.bias.": [
+        3
+      ],
+      "network_only_codec_policy.temperature_head.weight.": [
+        1,
+        48
+      ],
+      "network_only_codec_policy.temperature_head.bias.": [
+        1
+      ],
+      "network_only_codec_policy.interaction_head.0.weight.": [
+        48,
+        73
+      ],
+      "network_only_codec_policy.interaction_head.0.bias.": [
+        48
+      ],
+      "network_only_codec_policy.interaction_head.2.weight.": [
+        1,
+        48
+      ],
+      "network_only_codec_policy.interaction_head.2.bias.": [
+        1
+      ],
+      "network_k_proposal_policy.plan_tokens.": [
+        8,
+        48
+      ],
+      "network_k_proposal_policy.slot_ratio_bias.": [
+        8,
+        5
+      ],
+      "network_k_proposal_policy.slot_share_bias.": [
+        8,
+        3
+      ],
+      "network_k_proposal_policy.slot_order_bias.": [
+        8,
+        6
+      ],
+      "network_k_proposal_policy.slot_variant_bias.": [
+        8,
+        6
+      ],
+      "network_k_proposal_policy.shared_local_trunk.0.weight.": [
+        48,
+        62,
+        1
+      ],
+      "network_k_proposal_policy.shared_local_trunk.0.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.shared_local_trunk.2.weight.": [
+        48,
+        48,
+        1
+      ],
+      "network_k_proposal_policy.shared_local_trunk.2.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.shared_basis_head.weight.": [
+        21,
+        48,
+        1
+      ],
+      "network_k_proposal_policy.shared_basis_head.bias.": [
+        21
+      ],
+      "network_k_proposal_policy.fixed_codec_basis_head.weight.": [
+        21,
+        17,
+        1
+      ],
+      "network_k_proposal_policy.shared_direction_head.weight.": [
+        8,
+        48,
+        1
+      ],
+      "network_k_proposal_policy.shared_direction_head.bias.": [
+        8
+      ],
+      "network_k_proposal_policy.shared_global_trunk.0.weight.": [
+        48,
+        131
+      ],
+      "network_k_proposal_policy.shared_global_trunk.0.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.shared_global_trunk.2.weight.": [
+        48,
+        48
+      ],
+      "network_k_proposal_policy.shared_global_trunk.2.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.shared_global_trunk.4.weight.": [
+        48
+      ],
+      "network_k_proposal_policy.shared_global_trunk.4.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.token_mixer.0.weight.": [
+        48,
+        96
+      ],
+      "network_k_proposal_policy.token_mixer.0.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.token_mixer.2.weight.": [
+        48
+      ],
+      "network_k_proposal_policy.token_mixer.2.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.coefficient_head.weight.": [
+        21,
+        48
+      ],
+      "network_k_proposal_policy.coefficient_head.bias.": [
+        21
+      ],
+      "network_k_proposal_policy.amount_head.weight.": [
+        5,
+        48
+      ],
+      "network_k_proposal_policy.amount_head.bias.": [
+        5
+      ],
+      "network_k_proposal_policy.share_head.weight.": [
+        3,
+        48
+      ],
+      "network_k_proposal_policy.share_head.bias.": [
+        3
+      ],
+      "network_k_proposal_policy.order_head.weight.": [
+        6,
+        48
+      ],
+      "network_k_proposal_policy.order_head.bias.": [
+        6
+      ],
+      "network_k_proposal_policy.variant_head.weight.": [
+        6,
+        48
+      ],
+      "network_k_proposal_policy.variant_head.bias.": [
+        6
+      ],
+      "network_k_proposal_policy.direction_delta_head.weight.": [
+        6,
+        48
+      ],
+      "network_k_proposal_policy.direction_delta_head.bias.": [
+        6
+      ],
+      "network_k_proposal_policy.confidence_head.weight.": [
+        1,
+        48
+      ],
+      "network_k_proposal_policy.confidence_head.bias.": [
+        1
+      ],
+      "network_k_proposal_policy.critic.0.weight.": [
+        48,
+        77
+      ],
+      "network_k_proposal_policy.critic.0.bias.": [
+        48
+      ],
+      "network_k_proposal_policy.critic.2.weight.": [
+        24,
+        48
+      ],
+      "network_k_proposal_policy.critic.2.bias.": [
+        24
+      ],
+      "network_k_proposal_policy.critic_gain_head.weight.": [
+        1,
+        24
+      ],
+      "network_k_proposal_policy.critic_gain_head.bias.": [
+        1
+      ],
+      "network_k_proposal_policy.critic_geometry_head.weight.": [
+        1,
+        24
+      ],
+      "network_k_proposal_policy.critic_geometry_head.bias.": [
+        1
+      ],
+      "network_k_proposal_policy.critic_interaction_head.weight.": [
+        1,
+        24
+      ],
+      "network_k_proposal_policy.critic_interaction_head.bias.": [
+        1
+      ],
+      "network_k_proposal_policy.critic_uncertainty_head.weight.": [
+        1,
+        24
+      ],
+      "network_k_proposal_policy.critic_uncertainty_head.bias.": [
+        1
+      ],
+      "single_plan_student.policy.local_trunk.0.weight.": [
+        48,
+        73,
+        1
+      ],
+      "single_plan_student.policy.local_trunk.0.bias.": [
+        48
+      ],
+      "single_plan_student.policy.local_trunk.2.weight.": [
+        48,
+        48,
+        1
+      ],
+      "single_plan_student.policy.local_trunk.2.bias.": [
+        48
+      ],
+      "single_plan_student.policy.local_cost_head.weight.": [
+        21,
+        48,
+        1
+      ],
+      "single_plan_student.policy.local_cost_head.bias.": [
+        21
+      ],
+      "single_plan_student.policy.direct_where_head.weight.": [
+        3,
+        48,
+        1
+      ],
+      "single_plan_student.policy.direct_where_head.bias.": [
+        3
+      ],
+      "single_plan_student.policy.direction_field_head.weight.": [
+        8,
+        48,
+        1
+      ],
+      "single_plan_student.policy.direction_field_head.bias.": [
+        8
+      ],
+      "single_plan_student.policy.global_trunk.0.weight.": [
+        48,
+        153
+      ],
+      "single_plan_student.policy.global_trunk.0.bias.": [
+        48
+      ],
+      "single_plan_student.policy.global_trunk.2.weight.": [
+        48,
+        48
+      ],
+      "single_plan_student.policy.global_trunk.2.bias.": [
+        48
+      ],
+      "single_plan_student.policy.global_trunk.4.weight.": [
+        48
+      ],
+      "single_plan_student.policy.global_trunk.4.bias.": [
+        48
+      ],
+      "single_plan_student.policy.coefficient_head.weight.": [
+        21,
+        48
+      ],
+      "single_plan_student.policy.coefficient_head.bias.": [
+        21
+      ],
+      "single_plan_student.policy.coefficient_scale_head.weight.": [
+        21,
+        48
+      ],
+      "single_plan_student.policy.coefficient_scale_head.bias.": [
+        21
+      ],
+      "single_plan_student.policy.amount_head.weight.": [
+        1,
+        48
+      ],
+      "single_plan_student.policy.amount_head.bias.": [
+        1
+      ],
+      "single_plan_student.policy.amount_scale_head.weight.": [
+        1,
+        48
+      ],
+      "single_plan_student.policy.amount_scale_head.bias.": [
+        1
+      ],
+      "single_plan_student.policy.share_head.weight.": [
+        3,
+        48
+      ],
+      "single_plan_student.policy.share_head.bias.": [
+        3
+      ],
+      "single_plan_student.policy.share_scale_head.weight.": [
+        3,
+        48
+      ],
+      "single_plan_student.policy.share_scale_head.bias.": [
+        3
+      ],
+      "single_plan_student.policy.gate_head.weight.": [
+        3,
+        48
+      ],
+      "single_plan_student.policy.gate_head.bias.": [
+        3
+      ],
+      "single_plan_student.policy.priority_head.weight.": [
+        3,
+        48
+      ],
+      "single_plan_student.policy.priority_head.bias.": [
+        3
+      ],
+      "single_plan_student.policy.threshold_head.weight.": [
+        3,
+        48
+      ],
+      "single_plan_student.policy.threshold_head.bias.": [
+        3
+      ],
+      "single_plan_student.policy.temperature_head.weight.": [
+        1,
+        48
+      ],
+      "single_plan_student.policy.temperature_head.bias.": [
+        1
+      ],
+      "single_plan_student.policy.interaction_head.0.weight.": [
+        48,
+        73
+      ],
+      "single_plan_student.policy.interaction_head.0.bias.": [
+        48
+      ],
+      "single_plan_student.policy.interaction_head.2.weight.": [
+        1,
+        48
+      ],
+      "single_plan_student.policy.interaction_head.2.bias.": [
+        1
+      ],
+      "single_plan_student.utility_head.0.weight.": [
+        48,
+        29
+      ],
+      "single_plan_student.utility_head.0.bias.": [
+        48
+      ],
+      "single_plan_student.utility_head.2.weight.": [
+        4,
+        48
+      ],
+      "single_plan_student.utility_head.2.bias.": [
+        4
+      ],
+      "algorithmic_proposal_selector.trunk.0.weight.": [
+        64,
+        12
+      ],
+      "algorithmic_proposal_selector.trunk.0.bias.": [
+        64
+      ],
+      "algorithmic_proposal_selector.trunk.2.weight.": [
+        64,
+        64
+      ],
+      "algorithmic_proposal_selector.trunk.2.bias.": [
+        64
+      ],
+      "algorithmic_proposal_selector.subtree_select_logit.weight.": [
+        1,
+        64
+      ],
+      "algorithmic_proposal_selector.subtree_select_logit.bias.": [
+        1
+      ],
+      "algorithmic_proposal_selector.subtree_predicted_delta.weight.": [
+        1,
+        64
+      ],
+      "algorithmic_proposal_selector.subtree_predicted_delta.bias.": [
+        1
+      ],
+      "algorithmic_proposal_selector.amount_bin_logits.weight.": [
+        8,
+        64
+      ],
+      "algorithmic_proposal_selector.amount_bin_logits.bias.": [
+        8
+      ],
+      "algorithmic_proposal_selector.amount_residual_raw.weight.": [
+        1,
+        64
+      ],
+      "algorithmic_proposal_selector.amount_residual_raw.bias.": [
+        1
+      ],
+      "algorithmic_proposal_selector.predicted_delta_per_amount.weight.": [
+        8,
+        64
+      ],
+      "algorithmic_proposal_selector.predicted_delta_per_amount.bias.": [
+        8
+      ],
+      "full_cloud_amount_selector.trunk.0.weight.": [
+        64,
+        56
+      ],
+      "full_cloud_amount_selector.trunk.0.bias.": [
+        64
+      ],
+      "full_cloud_amount_selector.trunk.2.weight.": [
+        64,
+        64
+      ],
+      "full_cloud_amount_selector.trunk.2.bias.": [
+        64
+      ],
+      "full_cloud_amount_selector.amount_bin_logits.weight.": [
+        6,
+        64
+      ],
+      "full_cloud_amount_selector.amount_bin_logits.bias.": [
+        6
+      ],
+      "full_cloud_amount_selector.amount_residual_raw.weight.": [
+        1,
+        64
+      ],
+      "full_cloud_amount_selector.amount_residual_raw.bias.": [
+        1
+      ],
+      "full_cloud_amount_selector.predicted_delta.weight.": [
+        1,
+        64
+      ],
+      "full_cloud_amount_selector.predicted_delta.bias.": [
+        1
+      ],
+      "full_cloud_amount_selector.predicted_delta_per_amount.weight.": [
+        6,
+        64
+      ],
+      "full_cloud_amount_selector.predicted_delta_per_amount.bias.": [
+        6
+      ]
+    },
+    "warning": "state_dict count includes buffers; not automatically the exact Parameter count"
+  },
+  {
+    "file": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_ae_checkpoint.pth",
+    "sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+    "top_keys": [
+      "model"
+    ],
+    "state_tensor_elements_including_buffers": 1499009,
+    "tensor_shapes": {
+      "downsampler.downsampler0.block0.0.kernel.": [
+        27,
+        1,
+        32
+      ],
+      "downsampler.downsampler0.block0.0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block0.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.conv.kernel.": [
+        8,
+        32,
+        32
+      ],
+      "downsampler.downsampler0.conv.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "downsampler.downsampler0.block1.0.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "downsampler.downsampler0.block1.1.kernel.": [
+        27,
+        32,
+        64
+      ],
+      "downsampler.downsampler0.block1.1.bias.": [
+        1,
+        64
+      ],
+      "downsampler.downsampler1.block0.0.kernel.": [
+        27,
+        64,
+        64
+      ],
+      "downsampler.downsampler1.block0.0.bias.": [
+        1,
+        64
+      ],
+      "downsampler.downsampler1.conv.kernel.": [
+        8,
+        64,
+        64
+      ],
+      "downsampler.downsampler1.conv.bias.": [
+        1,
+        64
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv0_0.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv0_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv0_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv0_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv1_0.kernel.": [
+        64,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv1_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv1_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv1_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv1_2.kernel.": [
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.0.conv1_2.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv0_0.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv0_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv0_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv0_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv1_0.kernel.": [
+        64,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv1_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv1_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv1_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv1_2.kernel.": [
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.1.conv1_2.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv0_0.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv0_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv0_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv0_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv1_0.kernel.": [
+        64,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv1_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv1_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv1_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv1_2.kernel.": [
+        32,
+        32
+      ],
+      "downsampler.downsampler1.block1.0.layers.2.conv1_2.bias.": [
+        1,
+        32
+      ],
+      "downsampler.downsampler1.block1.1.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.downsampler1.block1.1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.0.kernel.": [
+        27,
+        32,
+        64
+      ],
+      "downsampler.upsampler0.block0.0.bias.": [
+        1,
+        64
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv0_0.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv0_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv0_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv0_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv1_0.kernel.": [
+        64,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv1_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv1_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv1_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv1_2.kernel.": [
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.0.conv1_2.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv0_0.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv0_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv0_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv0_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv1_0.kernel.": [
+        64,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv1_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv1_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv1_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv1_2.kernel.": [
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.1.conv1_2.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv0_0.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv0_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv0_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv0_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv1_0.kernel.": [
+        64,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv1_0.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv1_1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv1_1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv1_2.kernel.": [
+        32,
+        32
+      ],
+      "downsampler.upsampler0.block0.2.layers.2.conv1_2.bias.": [
+        1,
+        32
+      ],
+      "downsampler.upsampler0.deconv.kernel.": [
+        8,
+        64,
+        64
+      ],
+      "downsampler.upsampler0.deconv.bias.": [
+        1,
+        64
+      ],
+      "downsampler.upsampler0.block1.1.kernel.": [
+        27,
+        64,
+        32
+      ],
+      "downsampler.upsampler0.block1.1.bias.": [
+        1,
+        32
+      ],
+      "downsampler.entropy_bottleneck.matrix.": [
+        32,
+        1,
+        3
+      ],
+      "downsampler.entropy_bottleneck.bias.": [
+        32,
+        1,
+        1
+      ],
+      "downsampler.entropy_bottleneck.factor.": [
+        32,
+        1,
+        1
+      ],
+      "downsampler.entropy_bottleneck._matrices.0.": [
+        32,
+        3,
+        1
+      ],
+      "downsampler.entropy_bottleneck._matrices.1.": [
+        32,
+        3,
+        3
+      ],
+      "downsampler.entropy_bottleneck._matrices.2.": [
+        32,
+        3,
+        3
+      ],
+      "downsampler.entropy_bottleneck._matrices.3.": [
+        32,
+        1,
+        3
+      ],
+      "downsampler.entropy_bottleneck._biases.0.": [
+        32,
+        3,
+        1
+      ],
+      "downsampler.entropy_bottleneck._biases.1.": [
+        32,
+        3,
+        1
+      ],
+      "downsampler.entropy_bottleneck._biases.2.": [
+        32,
+        3,
+        1
+      ],
+      "downsampler.entropy_bottleneck._biases.3.": [
+        32,
+        1,
+        1
+      ],
+      "downsampler.entropy_bottleneck._factors.0.": [
+        32,
+        3,
+        1
+      ],
+      "downsampler.entropy_bottleneck._factors.1.": [
+        32,
+        3,
+        1
+      ],
+      "downsampler.entropy_bottleneck._factors.2.": [
+        32,
+        3,
+        1
+      ],
+      "downsampler.entropy_bottleneck._factors.3.": [
+        32,
+        1,
+        1
+      ],
+      "upsampler.upsampler.block0.0.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.upsampler.block0.0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block0.2.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.deconv.kernel.": [
+        8,
+        32,
+        32
+      ],
+      "upsampler.upsampler.deconv.bias.": [
+        1,
+        32
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.0.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.1.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_0.kernel.": [
+        27,
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv0_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_0.kernel.": [
+        32,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_0.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_1.kernel.": [
+        27,
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_1.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_2.kernel.": [
+        16,
+        16
+      ],
+      "upsampler.upsampler.block1.0.layers.2.conv1_2.bias.": [
+        1,
+        16
+      ],
+      "upsampler.upsampler.block1.1.kernel.": [
+        27,
+        32,
+        32
+      ],
+      "upsampler.upsampler.block1.1.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv0.kernel.": [
+        32,
+        32
+      ],
+      "upsampler.classifier.conv0.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv1.kernel.": [
+        32,
+        32
+      ],
+      "upsampler.classifier.conv1.bias.": [
+        1,
+        32
+      ],
+      "upsampler.classifier.conv2.kernel.": [
+        32,
+        1
+      ],
+      "upsampler.classifier.conv2.bias.": [
+        1,
+        1
+      ]
+    },
+    "warning": "state_dict count includes buffers; not automatically the exact Parameter count"
+  }
+]

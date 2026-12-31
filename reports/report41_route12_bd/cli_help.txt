@@ -1,0 +1,27 @@
+usage: train.py [-h] --run-root RUN_ROOT [--cpu-diagnostic] [--resume]
+                [--curves CURVES] [--series SERIES]
+                [--observer-stage {fixed,where}] [--seed SEED]
+                [--budget BUDGET] [--reuse-run REUSE_RUN] [--epsilon EPSILON]
+                [--learn {joint,none}] [--mode {train,evaluate}]
+                [--output OUTPUT] [--checkpoint CHECKPOINT]
+
+Experimental measured-curve PG. Full formal qualification is still required.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --run-root RUN_ROOT
+  --cpu-diagnostic
+  --resume
+  --curves CURVES
+  --series SERIES
+  --observer-stage {fixed,where}
+                        Adapter/fuse stages are blocked pending causal-
+                        gradient regression
+  --seed SEED
+  --budget BUDGET
+  --reuse-run REUSE_RUN
+  --epsilon EPSILON
+  --learn {joint,none}
+  --mode {train,evaluate}
+  --output OUTPUT
+  --checkpoint CHECKPOINT

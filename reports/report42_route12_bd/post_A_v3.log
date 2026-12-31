@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "train.py", line 35, in <module>
+    _route12_main(_route12_args)
+  File "/home/maejima/MasterEx/myNet/reports/report42_route12_bd/eval_bundle_A_v3/myNet/experiments/route12/run.py", line 31, in main
+    return bd_main([v for v in options if v!='--bd-curve-policy'])
+  File "/home/maejima/MasterEx/myNet/reports/report42_route12_bd/eval_bundle_A_v3/myNet/experiments/route12/bd_run.py", line 176, in main
+    corpus=LiveCorpus(root,a.budget,a.reuse_run)
+  File "/home/maejima/MasterEx/myNet/reports/report42_route12_bd/eval_bundle_A_v3/myNet/experiments/route11/inherited_input.py", line 33, in __init__
+    super().__init__(root, budget, True, reuse)
+  File "/home/maejima/MasterEx/myNet/reports/report42_route12_bd/eval_bundle_A_v3/myNet/experiments/route10/data.py", line 102, in __init__
+    self.selector = Selector(verified_selector(), self.foundation)
+  File "/home/maejima/MasterEx/myNet/reports/report42_route12_bd/eval_bundle_A_v3/myNet/experiments/route9_selector/evaluate.py", line 44, in __init__
+    raise ValueError("候補生成Actorの署名不一致")
+ValueError: 候補生成Actorの署名不一致

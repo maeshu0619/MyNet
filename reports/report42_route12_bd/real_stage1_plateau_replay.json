@@ -1,0 +1,22 @@
+[
+  {
+    "curve": 4,
+    "all_groups_effective": true,
+    "decision": {
+      "improved": false,
+      "advance": false,
+      "reason": "validation_not_improved"
+    },
+    "stage": 1
+  },
+  {
+    "curve": 8,
+    "all_groups_effective": true,
+    "decision": {
+      "improved": false,
+      "advance": true,
+      "reason": "validated_safe_stage1_plateau_expand_where"
+    },
+    "stage": 2
+  }
+]

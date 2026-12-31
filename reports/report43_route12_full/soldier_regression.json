@@ -1,0 +1,96 @@
+{
+  "scope": "CPU greedy initial vs RB8; no new evaluation",
+  "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+  "points": [
+    {
+      "q": 1.0,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": 16,
+      "d1_delta": 0.00039999999999906777,
+      "d2_delta": 0.00030000000000995897,
+      "n0_delta": -102,
+      "n1_delta": -7
+    },
+    {
+      "q": 1.25,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": -24,
+      "d1_delta": -0.007000000000005002,
+      "d2_delta": -0.00539999999999452,
+      "n0_delta": -51,
+      "n1_delta": -11
+    },
+    {
+      "q": 1.5,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": 0,
+      "d1_delta": -0.0002999999999957481,
+      "d2_delta": -9.99999999891088e-05,
+      "n0_delta": -24,
+      "n1_delta": -3
+    },
+    {
+      "q": 1.75,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": 24,
+      "d1_delta": -0.0033000000000029672,
+      "d2_delta": 0.0002999999999957481,
+      "n0_delta": -1,
+      "n1_delta": -3
+    },
+    {
+      "q": 2.0,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": 0,
+      "d1_delta": -0.0002999999999957481,
+      "d2_delta": 0.00010000000000331966,
+      "n0_delta": -39,
+      "n1_delta": 0
+    },
+    {
+      "q": 2.25,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": -16,
+      "d1_delta": -0.0062999999999959755,
+      "d2_delta": -0.006700000000002149,
+      "n0_delta": -5,
+      "n1_delta": -1
+    },
+    {
+      "q": 2.5,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": 0,
+      "d1_delta": -0.0023999999999944066,
+      "d2_delta": -0.00280000000000058,
+      "n0_delta": 9,
+      "n1_delta": -1
+    },
+    {
+      "q": 3.0,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": 16,
+      "d1_delta": 0.003400000000006287,
+      "d2_delta": 0.0035999999999987153,
+      "n0_delta": 8,
+      "n1_delta": 0
+    },
+    {
+      "q": 4.0,
+      "prune_changed": true,
+      "plan_changed": true,
+      "bits_delta": 0,
+      "d1_delta": -9.999999999621423e-05,
+      "d2_delta": 0.00019999999999953388,
+      "n0_delta": -2,
+      "n1_delta": 0
+    }
+  ]
+}

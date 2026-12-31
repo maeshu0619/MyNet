@@ -1,0 +1,6 @@
+{
+  "full_voxels_equal": true,
+  "prune_equal": true,
+  "training_parameters": 578,
+  "codec_evaluation": false
+}

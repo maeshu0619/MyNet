@@ -1,0 +1,2115 @@
+{
+  "summary": {
+    "initial": {
+      "count": 2,
+      "mean_rd": -0.05560888737545385,
+      "mean_regret": 0.0,
+      "candidates": 4,
+      "both_improving_candidates": 3,
+      "keep": 0
+    },
+    "updated": {
+      "count": 2,
+      "mean_rd": -0.05560888737545385,
+      "mean_regret": 0.0,
+      "candidates": 4,
+      "both_improving_candidates": 3,
+      "keep": 0
+    }
+  },
+  "points": [
+    {
+      "model": "initial",
+      "series": "loot",
+      "q": 3.0,
+      "seed": 247,
+      "com": -0.029229638314938366,
+      "geom": -0.03084981448016722,
+      "measured_rd": -0.060079452795105584,
+      "d1_cost": -0.059862695914937814,
+      "d2_cost": -0.060729723435608896,
+      "status": "measured+measured",
+      "first_rd": -0.05846404849935335,
+      "first_d1_cost": -0.058437883686681055,
+      "first_d2_cost": -0.05854254293737022,
+      "root_bits": 7704,
+      "first_bits": 7568,
+      "bits": 7552,
+      "d1_psnr": 58.9148,
+      "d2_psnr": 59.3872,
+      "loss": 0.0,
+      "pg": 0.0,
+      "policy_first": 0.0,
+      "policy_second": 0.0,
+      "scorer": 0.0,
+      "rank": 0.0,
+      "root_kl": 0.0,
+      "anchor_loss": 0.0,
+      "second_credit": -0.001615404295752236,
+      "second_baseline": "anchor",
+      "expected_selection_rd": -0.060079452795105584,
+      "terminal_cost_variance": 0.0,
+      "credit_estimator": "sampled",
+      "first_exploration_branch": null,
+      "proposal_exploration_branch": null,
+      "exploration_mode": "conditional",
+      "advantage_first": -0.060079452795105584,
+      "advantage_second": -0.001615404295752236,
+      "reward": 0.060079452795105584,
+      "epsilon": 0.0,
+      "temperature": 1.35,
+      "phase": 1,
+      "entropy": 0.9418663382530212,
+      "grad_first": null,
+      "grad_second": null,
+      "grad": null,
+      "clip": false,
+      "module_grad": {},
+      "module_grad_post": {},
+      "module_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_relative_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_grad_rms": {},
+      "module_grad_max": {},
+      "module_grad_mean_abs": {},
+      "actor_conditional_kl": 0.0,
+      "update_first": 0.0,
+      "update_second": 0.0,
+      "first_seconds": 26.267997876740992,
+      "candidate_features_seconds": 10.215429321397096,
+      "candidate_actual_seconds": 3.354584379121661,
+      "setup_seconds": 10.900133641902357,
+      "native_seconds": 18.363135888706893,
+      "native_requests": 4,
+      "backward_seconds": 2.300366759300232e-07,
+      "optimizer_seconds": 0.0009016250260174274,
+      "optimizer_step_calls": 0,
+      "first_action": {
+        "family": "Prune",
+        "variant": "anchor",
+        "scope": 64
+      },
+      "root_action": {
+        "kind": "Count",
+        "family": "Count",
+        "n0": 94555,
+        "n1": 21722,
+        "ratio0": 0.9599979694400731,
+        "ratio1": 0.8600047509699897
+      },
+      "family": "restore",
+      "second_plan": {
+        "family": "restore",
+        "level": 4,
+        "source": [
+          [
+            11,
+            75,
+            12
+          ],
+          [
+            16,
+            84,
+            12
+          ],
+          [
+            12,
+            16,
+            3
+          ],
+          [
+            12,
+            79,
+            11
+          ]
+        ],
+        "destination": [
+          [
+            11,
+            70,
+            11
+          ],
+          [
+            17,
+            84,
+            7
+          ],
+          [
+            13,
+            13,
+            5
+          ],
+          [
+            16,
+            83,
+            10
+          ]
+        ],
+        "requested_amount": 4,
+        "amount": 4,
+        "placement": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": 26
+      },
+      "second_selected": true,
+      "candidate_count": 2,
+      "legal_candidates": 2,
+      "candidate_details": [
+        {
+          "id": "d01287459b237da5f474021bb1c99539feb961cf0e24e4d5e6f3bdf57bc7eb5f",
+          "plan": {
+            "family": "restore",
+            "level": 4,
+            "source": [
+              [
+                12,
+                15,
+                3
+              ],
+              [
+                11,
+                75,
+                12
+              ],
+              [
+                16,
+                84,
+                12
+              ],
+              [
+                12,
+                79,
+                11
+              ]
+            ],
+            "destination": [
+              [
+                13,
+                13,
+                5
+              ],
+              [
+                11,
+                70,
+                11
+              ],
+              [
+                17,
+                84,
+                7
+              ],
+              [
+                16,
+                83,
+                10
+              ]
+            ],
+            "requested_amount": 4,
+            "amount": 4,
+            "placement": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "cost": 32
+          },
+          "proposal_probability": 8.036580538828275e-07,
+          "predicted_gain": [
+            0.3075767755508423,
+            0.2915676236152649
+          ],
+          "actual": {
+            "com": -0.029229638314938366,
+            "geom": -0.030713192401707813,
+            "measured_rd": -0.059942830716646175,
+            "d1_cost": -0.059822051030284866,
+            "d2_cost": -0.06030516977573011,
+            "status": "measured+measured"
+          }
+        },
+        {
+          "id": "bbcc06a853612fbf995669c6fc08e1db78f1d6b852b4d32e75ebae4dadda989c",
+          "plan": {
+            "family": "restore",
+            "level": 4,
+            "source": [
+              [
+                11,
+                75,
+                12
+              ],
+              [
+                16,
+                84,
+                12
+              ],
+              [
+                12,
+                16,
+                3
+              ],
+              [
+                12,
+                79,
+                11
+              ]
+            ],
+            "destination": [
+              [
+                11,
+                70,
+                11
+              ],
+              [
+                17,
+                84,
+                7
+              ],
+              [
+                13,
+                13,
+                5
+              ],
+              [
+                16,
+                83,
+                10
+              ]
+            ],
+            "requested_amount": 4,
+            "amount": 4,
+            "placement": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "cost": 26
+          },
+          "proposal_probability": 1.1476332701931824e-06,
+          "predicted_gain": [
+            0.3116259276866913,
+            0.29702237248420715
+          ],
+          "actual": {
+            "com": -0.029229638314938366,
+            "geom": -0.03084981448016722,
+            "measured_rd": -0.060079452795105584,
+            "d1_cost": -0.059862695914937814,
+            "d2_cost": -0.060729723435608896,
+            "status": "measured+measured"
+          }
+        }
+      ],
+      "selection": {
+        "index": 2,
+        "exploit_index": 2,
+        "selection_probability": 1.0,
+        "selection_distribution": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exploration_branch": null,
+        "deviated_from_greedy": false
+      },
+      "keep": 0,
+      "chosen": "bbcc06a853612fbf995669c6fc08e1db78f1d6b852b4d32e75ebae4dadda989c",
+      "regret": 0.0,
+      "new_plans": 2,
+      "new_success": 2,
+      "candidate_both_count": 2,
+      "selected_both_improve": true,
+      "false_accept": false,
+      "accept_threshold": 0.0,
+      "proposal_log_probability": -27.711898803710938,
+      "first_log_probability": null,
+      "improved": 1,
+      "new_actual": 4,
+      "reused": 5,
+      "final_plan_remove": 4854,
+      "final_plan_add": 594,
+      "actual_grid": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/3.0/eaf90fcad00b13fe8519f9513d99a06387563a28c0d762cac2ba3ea5d08b7fea/native_only/MINE_grid.ply",
+      "decoded_path": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/3.0/eaf90fcad00b13fe8519f9513d99a06387563a28c0d762cac2ba3ea5d08b7fea/native_only/codec/payload/decoded.ply",
+      "baseline_bits": 7776,
+      "first_n0": 94434,
+      "first_n1": 21657,
+      "n0": 94434,
+      "n1": 21657,
+      "input_n0": 98694,
+      "input_n1": 25325,
+      "lr_first": null,
+      "lr_second": null,
+      "observer_credit": null,
+      "output_plan_applications": 1,
+      "final_plan_sha256": "961db7da22a710fd6808787a86212ab9065cd32529316239c8614c2a77bbbc34",
+      "observation_forward_seconds": 1.2714814241044223,
+      "observation_compile_seconds": 0.10180466389283538,
+      "observation_native_seconds": 0.01404500100761652,
+      "observation_total_seconds": 2.04688092879951,
+      "actor_fixed_feature_diagnostics": [
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.038620591163635254,
+          "greedy_changed": false,
+          "tv": 0.000133514404296875,
+          "kl": -9.167706593871117e-08
+        },
+        {
+          "head": 1,
+          "choices": 2,
+          "initial_log_margin": 0.04397237300872803,
+          "greedy_changed": false,
+          "tv": 9.641051292419434e-06,
+          "kl": -8.276765584014356e-08
+        },
+        {
+          "head": 2,
+          "choices": 13,
+          "initial_log_margin": 0.0016553401947021484,
+          "greedy_changed": false,
+          "tv": 0.0001231841742992401,
+          "kl": -9.201085049426183e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.062285542488098145,
+          "greedy_changed": false,
+          "tv": 3.381073474884033e-05,
+          "kl": 3.774403012357652e-08
+        },
+        {
+          "head": 4,
+          "choices": 3,
+          "initial_log_margin": 0.020313262939453125,
+          "greedy_changed": false,
+          "tv": 0.00011050701141357422,
+          "kl": -6.7739165388047695e-09
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 12,
+          "initial_log_margin": 0.010349273681640625,
+          "greedy_changed": false,
+          "tv": 0.00012592598795890808,
+          "kl": 7.271410140674561e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.043040931224823,
+          "greedy_changed": false,
+          "tv": 2.8774142265319824e-05,
+          "kl": -1.7662387108430266e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 11,
+          "initial_log_margin": 0.013544321060180664,
+          "greedy_changed": false,
+          "tv": 0.0001164563000202179,
+          "kl": 6.337904778774828e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.05352938175201416,
+          "greedy_changed": false,
+          "tv": 3.886222839355469e-05,
+          "kl": -2.421074896119535e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 10,
+          "initial_log_margin": 0.006733894348144531,
+          "greedy_changed": false,
+          "tv": 0.00011275336146354675,
+          "kl": 9.697942005004734e-08
+        },
+        {
+          "head": 3,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.038620591163635254,
+          "greedy_changed": false,
+          "tv": 0.000133514404296875,
+          "kl": -9.167706593871117e-08
+        },
+        {
+          "head": 1,
+          "choices": 2,
+          "initial_log_margin": 0.04397237300872803,
+          "greedy_changed": false,
+          "tv": 9.641051292419434e-06,
+          "kl": -8.276765584014356e-08
+        },
+        {
+          "head": 2,
+          "choices": 12,
+          "initial_log_margin": 0.010489940643310547,
+          "greedy_changed": false,
+          "tv": 0.0001275576651096344,
+          "kl": 9.456016414333135e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.04295247793197632,
+          "greedy_changed": false,
+          "tv": 2.89231538772583e-05,
+          "kl": 3.937020665034652e-08
+        },
+        {
+          "head": 4,
+          "choices": 3,
+          "initial_log_margin": 0.019202470779418945,
+          "greedy_changed": false,
+          "tv": 0.00011101365089416504,
+          "kl": 1.5928526408970356e-07
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 11,
+          "initial_log_margin": 0.002037525177001953,
+          "greedy_changed": false,
+          "tv": 0.00011856108903884888,
+          "kl": 1.5224668459268287e-07
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.05346846580505371,
+          "greedy_changed": false,
+          "tv": 3.884732723236084e-05,
+          "kl": 6.836125976406038e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 10,
+          "initial_log_margin": 0.010948896408081055,
+          "greedy_changed": false,
+          "tv": 0.00011533871293067932,
+          "kl": -2.4489054339937866e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.06608879566192627,
+          "greedy_changed": false,
+          "tv": 3.758072853088379e-05,
+          "kl": -4.0938175516203046e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 9,
+          "initial_log_margin": 0.006733894348144531,
+          "greedy_changed": false,
+          "tv": 0.00011930614709854126,
+          "kl": -2.1245796233415604e-09
+        },
+        {
+          "head": 3,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        }
+      ]
+    },
+    {
+      "model": "initial",
+      "series": "david",
+      "q": 3.0,
+      "seed": 247,
+      "com": -0.06669137449867228,
+      "geom": 0.015553052542870163,
+      "measured_rd": -0.05113832195580212,
+      "d1_cost": -0.050241228958227115,
+      "d2_cost": -0.05382960094852712,
+      "status": "measured+measured",
+      "first_rd": -0.035284130269306074,
+      "first_d1_cost": -0.03448675274335443,
+      "first_d2_cost": -0.037676262847161024,
+      "root_bits": 4608,
+      "first_bits": 4480,
+      "bits": 4408,
+      "d1_psnr": 52.8354,
+      "d2_psnr": 53.8042,
+      "loss": 0.0,
+      "pg": 0.0,
+      "policy_first": 0.0,
+      "policy_second": 0.0,
+      "scorer": 0.0,
+      "rank": 0.0,
+      "root_kl": 0.0,
+      "anchor_loss": 0.0,
+      "second_credit": -0.015854191686496044,
+      "second_baseline": "anchor",
+      "expected_selection_rd": -0.05113832195580212,
+      "terminal_cost_variance": 0.0,
+      "credit_estimator": "sampled",
+      "first_exploration_branch": null,
+      "proposal_exploration_branch": null,
+      "exploration_mode": "conditional",
+      "advantage_first": -0.05113832195580212,
+      "advantage_second": -0.015854191686496044,
+      "reward": 0.05113832195580212,
+      "epsilon": 0.0,
+      "temperature": 1.35,
+      "phase": 1,
+      "entropy": 0.5770867466926575,
+      "grad_first": null,
+      "grad_second": null,
+      "grad": null,
+      "clip": false,
+      "module_grad": {},
+      "module_grad_post": {},
+      "module_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_relative_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_grad_rms": {},
+      "module_grad_max": {},
+      "module_grad_mean_abs": {},
+      "actor_conditional_kl": 0.0,
+      "update_first": 0.0,
+      "update_second": 0.0,
+      "first_seconds": 7.85730846831575,
+      "candidate_features_seconds": 3.4523131060414016,
+      "candidate_actual_seconds": 1.90025441814214,
+      "setup_seconds": 2.508599472232163,
+      "native_seconds": 6.054936851374805,
+      "native_requests": 4,
+      "backward_seconds": 5.010515451431274e-07,
+      "optimizer_seconds": 0.0021789157763123512,
+      "optimizer_step_calls": 0,
+      "first_action": {
+        "family": "Prune",
+        "variant": "where",
+        "scope": 64
+      },
+      "root_action": {
+        "kind": "Count",
+        "family": "Count",
+        "n0": 33833,
+        "n1": 6999,
+        "ratio0": 1.0199879409104613,
+        "ratio1": 0.8600393217006636
+      },
+      "family": "restore",
+      "second_plan": {
+        "family": "restore",
+        "level": 6,
+        "source": [
+          [
+            20,
+            32,
+            33
+          ]
+        ],
+        "destination": [
+          [
+            21,
+            29,
+            37
+          ]
+        ],
+        "requested_amount": 1,
+        "amount": 1,
+        "placement": [
+          0
+        ],
+        "cost": 8
+      },
+      "second_selected": true,
+      "candidate_count": 2,
+      "legal_candidates": 2,
+      "candidate_details": [
+        {
+          "id": "81acf00a26888664f3f96632569e7d77ce12c74142ffd0022a64256e1f176970",
+          "plan": {
+            "family": "restore",
+            "level": 6,
+            "source": [
+              [
+                20,
+                32,
+                33
+              ]
+            ],
+            "destination": [
+              [
+                21,
+                29,
+                37
+              ]
+            ],
+            "requested_amount": 1,
+            "amount": 1,
+            "placement": [
+              0
+            ],
+            "cost": 8
+          },
+          "proposal_probability": 0.06966740638017654,
+          "predicted_gain": [
+            1.50679612159729,
+            1.484032154083252
+          ],
+          "actual": {
+            "com": -0.06669137449867228,
+            "geom": 0.015553052542870163,
+            "measured_rd": -0.05113832195580212,
+            "d1_cost": -0.050241228958227115,
+            "d2_cost": -0.05382960094852712,
+            "status": "measured+measured"
+          }
+        },
+        {
+          "id": "29b3981b058fcd5c29264b50bbecb753a4c866be25143381cfc55b21c976a7ed",
+          "plan": {
+            "family": "restore",
+            "level": 4,
+            "source": [
+              [
+                11,
+                27,
+                16
+              ],
+              [
+                8,
+                33,
+                11
+              ],
+              [
+                28,
+                24,
+                15
+              ],
+              [
+                8,
+                28,
+                7
+              ]
+            ],
+            "destination": [
+              [
+                11,
+                28,
+                18
+              ],
+              [
+                8,
+                31,
+                10
+              ],
+              [
+                25,
+                25,
+                16
+              ],
+              [
+                13,
+                27,
+                7
+              ]
+            ],
+            "requested_amount": 4,
+            "amount": 4,
+            "placement": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "cost": 16
+          },
+          "proposal_probability": 0.00011158848064951599,
+          "predicted_gain": [
+            -0.5448806881904602,
+            -0.5708416104316711
+          ],
+          "actual": {
+            "com": -0.04692433375789562,
+            "geom": 0.017767708473559886,
+            "measured_rd": -0.029156625284335734,
+            "d1_cost": -0.028445181702431842,
+            "d2_cost": -0.031290956030047404,
+            "status": "measured+measured"
+          }
+        }
+      ],
+      "selection": {
+        "index": 1,
+        "exploit_index": 1,
+        "selection_probability": 1.0,
+        "selection_distribution": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exploration_branch": null,
+        "deviated_from_greedy": false
+      },
+      "keep": 0,
+      "chosen": "81acf00a26888664f3f96632569e7d77ce12c74142ffd0022a64256e1f176970",
+      "regret": 0.0,
+      "new_plans": 2,
+      "new_success": 1,
+      "candidate_both_count": 1,
+      "selected_both_improve": true,
+      "false_accept": false,
+      "accept_threshold": 0.0,
+      "proposal_log_probability": -11.764717102050781,
+      "first_log_probability": null,
+      "improved": 1,
+      "new_actual": 4,
+      "reused": 5,
+      "final_plan_remove": 1582,
+      "final_plan_add": 2017,
+      "actual_grid": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/977e35f8269410f56592686c618161301eee0ee27b99fac0f352ec2599d851e7/3.0/7d8844aadef30abe3ad4155a43830c06ff83fad79eb647a2656906b050729206/native_only/MINE_grid.ply",
+      "decoded_path": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/977e35f8269410f56592686c618161301eee0ee27b99fac0f352ec2599d851e7/3.0/7d8844aadef30abe3ad4155a43830c06ff83fad79eb647a2656906b050729206/native_only/codec/payload/decoded.ply",
+      "baseline_bits": 4712,
+      "first_n0": 33673,
+      "first_n1": 6934,
+      "n0": 33673,
+      "n1": 6934,
+      "input_n0": 33238,
+      "input_n1": 8180,
+      "lr_first": null,
+      "lr_second": null,
+      "observer_credit": null,
+      "output_plan_applications": 1,
+      "final_plan_sha256": "4f671cda8989c66111993e9744716eb5bec96361938a42b1cbe0fc4b64fe6d22",
+      "observation_forward_seconds": 0.4619612139649689,
+      "observation_compile_seconds": 0.03301836969330907,
+      "observation_native_seconds": 0.0051011270843446255,
+      "observation_total_seconds": 0.5122413407079875,
+      "actor_fixed_feature_diagnostics": [
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.06026822328567505,
+          "greedy_changed": false,
+          "tv": 0.0003220885992050171,
+          "kl": 1.870503183454275e-07
+        },
+        {
+          "head": 1,
+          "choices": 4,
+          "initial_log_margin": 0.04370748996734619,
+          "greedy_changed": false,
+          "tv": 1.9028782844543457e-05,
+          "kl": 9.300765668740496e-08
+        },
+        {
+          "head": 2,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.028931021690368652,
+          "greedy_changed": false,
+          "tv": 1.6450881958007812e-05,
+          "kl": 9.295035852119327e-10
+        },
+        {
+          "head": 4,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.06026822328567505,
+          "greedy_changed": false,
+          "tv": 0.0003220885992050171,
+          "kl": 1.870503183454275e-07
+        },
+        {
+          "head": 1,
+          "choices": 2,
+          "initial_log_margin": 0.044032931327819824,
+          "greedy_changed": false,
+          "tv": 9.700655937194824e-06,
+          "kl": -1.0870735422940925e-07
+        },
+        {
+          "head": 2,
+          "choices": 5,
+          "initial_log_margin": 0.00437772274017334,
+          "greedy_changed": false,
+          "tv": 0.00017141550779342651,
+          "kl": 2.408341970294714e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.08246737718582153,
+          "greedy_changed": false,
+          "tv": 5.5596232414245605e-05,
+          "kl": -2.9893271857872605e-08
+        },
+        {
+          "head": 4,
+          "choices": 3,
+          "initial_log_margin": 0.020133018493652344,
+          "greedy_changed": false,
+          "tv": 0.00011336803436279297,
+          "kl": 8.546339813619852e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 4,
+          "initial_log_margin": 0.017826557159423828,
+          "greedy_changed": false,
+          "tv": 0.000181637704372406,
+          "kl": 1.6341800801455975e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.10115784406661987,
+          "greedy_changed": false,
+          "tv": 6.744265556335449e-05,
+          "kl": -6.797927198931575e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 3,
+          "initial_log_margin": 0.016974925994873047,
+          "greedy_changed": false,
+          "tv": 0.00010699033737182617,
+          "kl": 1.3584212865680456e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.0681983232498169,
+          "greedy_changed": false,
+          "tv": 4.082918167114258e-05,
+          "kl": 1.5985278878360987e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 2,
+          "initial_log_margin": 0.00654071569442749,
+          "greedy_changed": false,
+          "tv": 0.00014258921146392822,
+          "kl": -8.054485078901052e-08
+        },
+        {
+          "head": 3,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        }
+      ]
+    },
+    {
+      "model": "updated",
+      "series": "loot",
+      "q": 3.0,
+      "seed": 247,
+      "com": -0.029229638314938366,
+      "geom": -0.03084981448016722,
+      "measured_rd": -0.060079452795105584,
+      "d1_cost": -0.059862695914937814,
+      "d2_cost": -0.060729723435608896,
+      "status": "measured+measured",
+      "first_rd": -0.05846404849935335,
+      "first_d1_cost": -0.058437883686681055,
+      "first_d2_cost": -0.05854254293737022,
+      "root_bits": 7704,
+      "first_bits": 7568,
+      "bits": 7552,
+      "d1_psnr": 58.9148,
+      "d2_psnr": 59.3872,
+      "loss": 0.0,
+      "pg": 0.0,
+      "policy_first": 0.0,
+      "policy_second": 0.0,
+      "scorer": 0.0,
+      "rank": 0.0,
+      "root_kl": 0.0,
+      "anchor_loss": 0.0,
+      "second_credit": -0.001615404295752236,
+      "second_baseline": "anchor",
+      "expected_selection_rd": -0.060079452795105584,
+      "terminal_cost_variance": 0.0,
+      "credit_estimator": "sampled",
+      "first_exploration_branch": null,
+      "proposal_exploration_branch": null,
+      "exploration_mode": "conditional",
+      "advantage_first": -0.060079452795105584,
+      "advantage_second": -0.001615404295752236,
+      "reward": 0.060079452795105584,
+      "epsilon": 0.0,
+      "temperature": 1.35,
+      "phase": 1,
+      "entropy": 0.9418659806251526,
+      "grad_first": null,
+      "grad_second": null,
+      "grad": null,
+      "clip": false,
+      "module_grad": {},
+      "module_grad_post": {},
+      "module_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_relative_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_grad_rms": {},
+      "module_grad_max": {},
+      "module_grad_mean_abs": {},
+      "actor_conditional_kl": 0.0,
+      "update_first": 0.0,
+      "update_second": 0.0,
+      "first_seconds": 1.1558099137619138,
+      "candidate_features_seconds": 0.5575674180872738,
+      "candidate_actual_seconds": 0.012972769793123007,
+      "setup_seconds": 0.006211565807461739,
+      "native_seconds": 0.0,
+      "native_requests": 0,
+      "backward_seconds": 2.407468855381012e-07,
+      "optimizer_seconds": 0.0010385718196630478,
+      "optimizer_step_calls": 0,
+      "first_action": {
+        "family": "Prune",
+        "variant": "anchor",
+        "scope": 64
+      },
+      "root_action": {
+        "kind": "Count",
+        "family": "Count",
+        "n0": 94555,
+        "n1": 21722,
+        "ratio0": 0.9599979694400731,
+        "ratio1": 0.8600047509699897
+      },
+      "family": "restore",
+      "second_plan": {
+        "family": "restore",
+        "level": 4,
+        "source": [
+          [
+            11,
+            75,
+            12
+          ],
+          [
+            16,
+            84,
+            12
+          ],
+          [
+            12,
+            16,
+            3
+          ],
+          [
+            12,
+            79,
+            11
+          ]
+        ],
+        "destination": [
+          [
+            11,
+            70,
+            11
+          ],
+          [
+            17,
+            84,
+            7
+          ],
+          [
+            13,
+            13,
+            5
+          ],
+          [
+            16,
+            83,
+            10
+          ]
+        ],
+        "requested_amount": 4,
+        "amount": 4,
+        "placement": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": 26
+      },
+      "second_selected": true,
+      "candidate_count": 2,
+      "legal_candidates": 2,
+      "candidate_details": [
+        {
+          "id": "d01287459b237da5f474021bb1c99539feb961cf0e24e4d5e6f3bdf57bc7eb5f",
+          "plan": {
+            "family": "restore",
+            "level": 4,
+            "source": [
+              [
+                12,
+                15,
+                3
+              ],
+              [
+                11,
+                75,
+                12
+              ],
+              [
+                16,
+                84,
+                12
+              ],
+              [
+                12,
+                79,
+                11
+              ]
+            ],
+            "destination": [
+              [
+                13,
+                13,
+                5
+              ],
+              [
+                11,
+                70,
+                11
+              ],
+              [
+                17,
+                84,
+                7
+              ],
+              [
+                16,
+                83,
+                10
+              ]
+            ],
+            "requested_amount": 4,
+            "amount": 4,
+            "placement": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "cost": 32
+          },
+          "proposal_probability": 8.030773415157455e-07,
+          "predicted_gain": [
+            0.30974671244621277,
+            0.2935907244682312
+          ],
+          "actual": {
+            "com": -0.029229638314938366,
+            "geom": -0.030713192401707813,
+            "measured_rd": -0.059942830716646175,
+            "d1_cost": -0.059822051030284866,
+            "d2_cost": -0.06030516977573011,
+            "status": "measured+measured"
+          }
+        },
+        {
+          "id": "bbcc06a853612fbf995669c6fc08e1db78f1d6b852b4d32e75ebae4dadda989c",
+          "plan": {
+            "family": "restore",
+            "level": 4,
+            "source": [
+              [
+                11,
+                75,
+                12
+              ],
+              [
+                16,
+                84,
+                12
+              ],
+              [
+                12,
+                16,
+                3
+              ],
+              [
+                12,
+                79,
+                11
+              ]
+            ],
+            "destination": [
+              [
+                11,
+                70,
+                11
+              ],
+              [
+                17,
+                84,
+                7
+              ],
+              [
+                13,
+                13,
+                5
+              ],
+              [
+                16,
+                83,
+                10
+              ]
+            ],
+            "requested_amount": 4,
+            "amount": 4,
+            "placement": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "cost": 26
+          },
+          "proposal_probability": 1.1468072216302971e-06,
+          "predicted_gain": [
+            0.3136517405509949,
+            0.2989148497581482
+          ],
+          "actual": {
+            "com": -0.029229638314938366,
+            "geom": -0.03084981448016722,
+            "measured_rd": -0.060079452795105584,
+            "d1_cost": -0.059862695914937814,
+            "d2_cost": -0.060729723435608896,
+            "status": "measured+measured"
+          }
+        }
+      ],
+      "selection": {
+        "index": 2,
+        "exploit_index": 2,
+        "selection_probability": 1.0,
+        "selection_distribution": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exploration_branch": null,
+        "deviated_from_greedy": false
+      },
+      "keep": 0,
+      "chosen": "bbcc06a853612fbf995669c6fc08e1db78f1d6b852b4d32e75ebae4dadda989c",
+      "regret": 0.0,
+      "new_plans": 2,
+      "new_success": 2,
+      "candidate_both_count": 2,
+      "selected_both_improve": true,
+      "false_accept": false,
+      "accept_threshold": 0.0,
+      "proposal_log_probability": -27.713346481323242,
+      "first_log_probability": null,
+      "improved": 1,
+      "new_actual": 0,
+      "reused": 6,
+      "final_plan_remove": 4854,
+      "final_plan_add": 594,
+      "actual_grid": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/3.0/eaf90fcad00b13fe8519f9513d99a06387563a28c0d762cac2ba3ea5d08b7fea/native_only/MINE_grid.ply",
+      "decoded_path": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/3.0/eaf90fcad00b13fe8519f9513d99a06387563a28c0d762cac2ba3ea5d08b7fea/native_only/codec/payload/decoded.ply",
+      "baseline_bits": 7776,
+      "first_n0": 94434,
+      "first_n1": 21657,
+      "n0": 94434,
+      "n1": 21657,
+      "input_n0": 98694,
+      "input_n1": 25325,
+      "lr_first": null,
+      "lr_second": null,
+      "observer_credit": null,
+      "output_plan_applications": 1,
+      "final_plan_sha256": "961db7da22a710fd6808787a86212ab9065cd32529316239c8614c2a77bbbc34",
+      "actor_fixed_feature_diagnostics": [
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.038620591163635254,
+          "greedy_changed": false,
+          "tv": 0.000133514404296875,
+          "kl": -9.167706593871117e-08
+        },
+        {
+          "head": 1,
+          "choices": 2,
+          "initial_log_margin": 0.04397237300872803,
+          "greedy_changed": false,
+          "tv": 9.641051292419434e-06,
+          "kl": -8.276765584014356e-08
+        },
+        {
+          "head": 2,
+          "choices": 13,
+          "initial_log_margin": 0.0016553401947021484,
+          "greedy_changed": false,
+          "tv": 0.0001231841742992401,
+          "kl": -9.201085049426183e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.062285542488098145,
+          "greedy_changed": false,
+          "tv": 3.381073474884033e-05,
+          "kl": 3.774403012357652e-08
+        },
+        {
+          "head": 4,
+          "choices": 3,
+          "initial_log_margin": 0.020313262939453125,
+          "greedy_changed": false,
+          "tv": 0.00011050701141357422,
+          "kl": -6.7739165388047695e-09
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 12,
+          "initial_log_margin": 0.010349273681640625,
+          "greedy_changed": false,
+          "tv": 0.00012592598795890808,
+          "kl": 7.271410140674561e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.043040931224823,
+          "greedy_changed": false,
+          "tv": 2.8774142265319824e-05,
+          "kl": -1.7662387108430266e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 11,
+          "initial_log_margin": 0.013544321060180664,
+          "greedy_changed": false,
+          "tv": 0.0001164563000202179,
+          "kl": 6.337904778774828e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.05352938175201416,
+          "greedy_changed": false,
+          "tv": 3.886222839355469e-05,
+          "kl": -2.421074896119535e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 10,
+          "initial_log_margin": 0.006733894348144531,
+          "greedy_changed": false,
+          "tv": 0.00011275336146354675,
+          "kl": 9.697942005004734e-08
+        },
+        {
+          "head": 3,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.038620591163635254,
+          "greedy_changed": false,
+          "tv": 0.000133514404296875,
+          "kl": -9.167706593871117e-08
+        },
+        {
+          "head": 1,
+          "choices": 2,
+          "initial_log_margin": 0.04397237300872803,
+          "greedy_changed": false,
+          "tv": 9.641051292419434e-06,
+          "kl": -8.276765584014356e-08
+        },
+        {
+          "head": 2,
+          "choices": 12,
+          "initial_log_margin": 0.010489940643310547,
+          "greedy_changed": false,
+          "tv": 0.0001275576651096344,
+          "kl": 9.456016414333135e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.04295247793197632,
+          "greedy_changed": false,
+          "tv": 2.89231538772583e-05,
+          "kl": 3.937020665034652e-08
+        },
+        {
+          "head": 4,
+          "choices": 3,
+          "initial_log_margin": 0.019202470779418945,
+          "greedy_changed": false,
+          "tv": 0.00011101365089416504,
+          "kl": 1.5928526408970356e-07
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 11,
+          "initial_log_margin": 0.002037525177001953,
+          "greedy_changed": false,
+          "tv": 0.00011856108903884888,
+          "kl": 1.5224668459268287e-07
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.05346846580505371,
+          "greedy_changed": false,
+          "tv": 3.884732723236084e-05,
+          "kl": 6.836125976406038e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 10,
+          "initial_log_margin": 0.010948896408081055,
+          "greedy_changed": false,
+          "tv": 0.00011533871293067932,
+          "kl": -2.4489054339937866e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.06608879566192627,
+          "greedy_changed": false,
+          "tv": 3.758072853088379e-05,
+          "kl": -4.0938175516203046e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 9,
+          "initial_log_margin": 0.006733894348144531,
+          "greedy_changed": false,
+          "tv": 0.00011930614709854126,
+          "kl": -2.1245796233415604e-09
+        },
+        {
+          "head": 3,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        }
+      ]
+    },
+    {
+      "model": "updated",
+      "series": "david",
+      "q": 3.0,
+      "seed": 247,
+      "com": -0.06669137449867228,
+      "geom": 0.015553052542870163,
+      "measured_rd": -0.05113832195580212,
+      "d1_cost": -0.050241228958227115,
+      "d2_cost": -0.05382960094852712,
+      "status": "measured+measured",
+      "first_rd": -0.035284130269306074,
+      "first_d1_cost": -0.03448675274335443,
+      "first_d2_cost": -0.037676262847161024,
+      "root_bits": 4608,
+      "first_bits": 4480,
+      "bits": 4408,
+      "d1_psnr": 52.8354,
+      "d2_psnr": 53.8042,
+      "loss": 0.0,
+      "pg": 0.0,
+      "policy_first": 0.0,
+      "policy_second": 0.0,
+      "scorer": 0.0,
+      "rank": 0.0,
+      "root_kl": 0.0,
+      "anchor_loss": 0.0,
+      "second_credit": -0.015854191686496044,
+      "second_baseline": "anchor",
+      "expected_selection_rd": -0.05113832195580212,
+      "terminal_cost_variance": 0.0,
+      "credit_estimator": "sampled",
+      "first_exploration_branch": null,
+      "proposal_exploration_branch": null,
+      "exploration_mode": "conditional",
+      "advantage_first": -0.05113832195580212,
+      "advantage_second": -0.015854191686496044,
+      "reward": 0.05113832195580212,
+      "epsilon": 0.0,
+      "temperature": 1.35,
+      "phase": 1,
+      "entropy": 0.577085018157959,
+      "grad_first": null,
+      "grad_second": null,
+      "grad": null,
+      "clip": false,
+      "module_grad": {},
+      "module_grad_post": {},
+      "module_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_relative_update": {
+        "first_root": 0.0,
+        "first_prune": 0.0,
+        "first_fine": 0.0,
+        "first_top": 0.0,
+        "first_local_actor": 0.0,
+        "first_selector": 0.0,
+        "second_actor": 0.0,
+        "second_scorer": 0.0
+      },
+      "module_grad_rms": {},
+      "module_grad_max": {},
+      "module_grad_mean_abs": {},
+      "actor_conditional_kl": 0.0,
+      "update_first": 0.0,
+      "update_second": 0.0,
+      "first_seconds": 0.4953554258681834,
+      "candidate_features_seconds": 0.2529179099947214,
+      "candidate_actual_seconds": 0.007422326132655144,
+      "setup_seconds": 0.003060129936784506,
+      "native_seconds": 0.0,
+      "native_requests": 0,
+      "backward_seconds": 2.798624336719513e-07,
+      "optimizer_seconds": 0.0009850198403000832,
+      "optimizer_step_calls": 0,
+      "first_action": {
+        "family": "Prune",
+        "variant": "where",
+        "scope": 64
+      },
+      "root_action": {
+        "kind": "Count",
+        "family": "Count",
+        "n0": 33833,
+        "n1": 6999,
+        "ratio0": 1.0199879409104613,
+        "ratio1": 0.8600393217006636
+      },
+      "family": "restore",
+      "second_plan": {
+        "family": "restore",
+        "level": 6,
+        "source": [
+          [
+            20,
+            32,
+            33
+          ]
+        ],
+        "destination": [
+          [
+            21,
+            29,
+            37
+          ]
+        ],
+        "requested_amount": 1,
+        "amount": 1,
+        "placement": [
+          0
+        ],
+        "cost": 8
+      },
+      "second_selected": true,
+      "candidate_count": 2,
+      "legal_candidates": 2,
+      "candidate_details": [
+        {
+          "id": "81acf00a26888664f3f96632569e7d77ce12c74142ffd0022a64256e1f176970",
+          "plan": {
+            "family": "restore",
+            "level": 6,
+            "source": [
+              [
+                20,
+                32,
+                33
+              ]
+            ],
+            "destination": [
+              [
+                21,
+                29,
+                37
+              ]
+            ],
+            "requested_amount": 1,
+            "amount": 1,
+            "placement": [
+              0
+            ],
+            "cost": 8
+          },
+          "proposal_probability": 0.069709412753582,
+          "predicted_gain": [
+            1.5098509788513184,
+            1.4869087934494019
+          ],
+          "actual": {
+            "com": -0.06669137449867228,
+            "geom": 0.015553052542870163,
+            "measured_rd": -0.05113832195580212,
+            "d1_cost": -0.050241228958227115,
+            "d2_cost": -0.05382960094852712,
+            "status": "measured+measured"
+          }
+        },
+        {
+          "id": "29b3981b058fcd5c29264b50bbecb753a4c866be25143381cfc55b21c976a7ed",
+          "plan": {
+            "family": "restore",
+            "level": 4,
+            "source": [
+              [
+                11,
+                27,
+                16
+              ],
+              [
+                8,
+                33,
+                11
+              ],
+              [
+                28,
+                24,
+                15
+              ],
+              [
+                8,
+                28,
+                7
+              ]
+            ],
+            "destination": [
+              [
+                11,
+                28,
+                18
+              ],
+              [
+                8,
+                31,
+                10
+              ],
+              [
+                25,
+                25,
+                16
+              ],
+              [
+                13,
+                27,
+                7
+              ]
+            ],
+            "requested_amount": 4,
+            "amount": 4,
+            "placement": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "cost": 16
+          },
+          "proposal_probability": 0.00011155995889566839,
+          "predicted_gain": [
+            -0.5421848297119141,
+            -0.5683357119560242
+          ],
+          "actual": {
+            "com": -0.04692433375789562,
+            "geom": 0.017767708473559886,
+            "measured_rd": -0.029156625284335734,
+            "d1_cost": -0.028445181702431842,
+            "d2_cost": -0.031290956030047404,
+            "status": "measured+measured"
+          }
+        }
+      ],
+      "selection": {
+        "index": 1,
+        "exploit_index": 1,
+        "selection_probability": 1.0,
+        "selection_distribution": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exploration_branch": null,
+        "deviated_from_greedy": false
+      },
+      "keep": 0,
+      "chosen": "81acf00a26888664f3f96632569e7d77ce12c74142ffd0022a64256e1f176970",
+      "regret": 0.0,
+      "new_plans": 2,
+      "new_success": 1,
+      "candidate_both_count": 1,
+      "selected_both_improve": true,
+      "false_accept": false,
+      "accept_threshold": 0.0,
+      "proposal_log_probability": -11.764369010925293,
+      "first_log_probability": null,
+      "improved": 1,
+      "new_actual": 0,
+      "reused": 6,
+      "final_plan_remove": 1582,
+      "final_plan_add": 2017,
+      "actual_grid": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/977e35f8269410f56592686c618161301eee0ee27b99fac0f352ec2599d851e7/3.0/7d8844aadef30abe3ad4155a43830c06ff83fad79eb647a2656906b050729206/native_only/MINE_grid.ply",
+      "decoded_path": "/data/maejima/log/independent_experiments/report37_final_split/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/977e35f8269410f56592686c618161301eee0ee27b99fac0f352ec2599d851e7/3.0/7d8844aadef30abe3ad4155a43830c06ff83fad79eb647a2656906b050729206/native_only/codec/payload/decoded.ply",
+      "baseline_bits": 4712,
+      "first_n0": 33673,
+      "first_n1": 6934,
+      "n0": 33673,
+      "n1": 6934,
+      "input_n0": 33238,
+      "input_n1": 8180,
+      "lr_first": null,
+      "lr_second": null,
+      "observer_credit": null,
+      "output_plan_applications": 1,
+      "final_plan_sha256": "4f671cda8989c66111993e9744716eb5bec96361938a42b1cbe0fc4b64fe6d22",
+      "actor_fixed_feature_diagnostics": [
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.06026822328567505,
+          "greedy_changed": false,
+          "tv": 0.0003220885992050171,
+          "kl": 1.870503183454275e-07
+        },
+        {
+          "head": 1,
+          "choices": 4,
+          "initial_log_margin": 0.04370748996734619,
+          "greedy_changed": false,
+          "tv": 1.9028782844543457e-05,
+          "kl": 9.300765668740496e-08
+        },
+        {
+          "head": 2,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.028931021690368652,
+          "greedy_changed": false,
+          "tv": 1.6450881958007812e-05,
+          "kl": 9.295035852119327e-10
+        },
+        {
+          "head": 4,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 0,
+          "choices": 2,
+          "initial_log_margin": 0.06026822328567505,
+          "greedy_changed": false,
+          "tv": 0.0003220885992050171,
+          "kl": 1.870503183454275e-07
+        },
+        {
+          "head": 1,
+          "choices": 2,
+          "initial_log_margin": 0.044032931327819824,
+          "greedy_changed": false,
+          "tv": 9.700655937194824e-06,
+          "kl": -1.0870735422940925e-07
+        },
+        {
+          "head": 2,
+          "choices": 5,
+          "initial_log_margin": 0.00437772274017334,
+          "greedy_changed": false,
+          "tv": 0.00017141550779342651,
+          "kl": 2.408341970294714e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.08246737718582153,
+          "greedy_changed": false,
+          "tv": 5.5596232414245605e-05,
+          "kl": -2.9893271857872605e-08
+        },
+        {
+          "head": 4,
+          "choices": 3,
+          "initial_log_margin": 0.020133018493652344,
+          "greedy_changed": false,
+          "tv": 0.00011336803436279297,
+          "kl": 8.546339813619852e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 4,
+          "initial_log_margin": 0.017826557159423828,
+          "greedy_changed": false,
+          "tv": 0.000181637704372406,
+          "kl": 1.6341800801455975e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.10115784406661987,
+          "greedy_changed": false,
+          "tv": 6.744265556335449e-05,
+          "kl": -6.797927198931575e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 3,
+          "initial_log_margin": 0.016974925994873047,
+          "greedy_changed": false,
+          "tv": 0.00010699033737182617,
+          "kl": 1.3584212865680456e-08
+        },
+        {
+          "head": 3,
+          "choices": 2,
+          "initial_log_margin": 0.0681983232498169,
+          "greedy_changed": false,
+          "tv": 4.082918167114258e-05,
+          "kl": 1.5985278878360987e-08
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 2,
+          "choices": 2,
+          "initial_log_margin": 0.00654071569442749,
+          "greedy_changed": false,
+          "tv": 0.00014258921146392822,
+          "kl": -8.054485078901052e-08
+        },
+        {
+          "head": 3,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        },
+        {
+          "head": 5,
+          "choices": 1,
+          "initial_log_margin": null,
+          "greedy_changed": false,
+          "tv": 0.0,
+          "kl": 0.0
+        }
+      ]
+    }
+  ],
+  "diagnostic": "fixed inference, two proposals; not BD-rate"
+}

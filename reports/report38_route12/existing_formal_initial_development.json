@@ -1,0 +1,550 @@
+{
+  "series": {
+    "development/8i_longdress_longdress_vox10_1301_59162967": {
+      "anchor": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.5939401196657323,
+            "method": "akima",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.7148,
+            "psnr_high": 69.7591,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9609379276369815,
+            "mean_log10_rate_delta": -0.01589566640967324,
+            "crossings_psnr": [
+              61.28937283238741,
+              61.54472042399405
+            ]
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.5554924494267754,
+            "method": "pchip",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.7148,
+            "psnr_high": 69.7591,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9609379276369815,
+            "mean_log10_rate_delta": -0.015722500092659204,
+            "crossings_psnr": [
+              61.294061869930275,
+              61.540240048751976
+            ]
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.8636632685452303,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 56.0883,
+            "psnr_high": 71.9003,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9600135999902861,
+            "mean_log10_rate_delta": -0.01711243065365669,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.8478585261741354,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 56.0883,
+            "psnr_high": 71.9003,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9600135999902861,
+            "mean_log10_rate_delta": -0.01704103883154452,
+            "crossings_psnr": []
+          }
+        }
+      },
+      "full": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.622380913837847,
+            "method": "akima",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.7052,
+            "psnr_high": 69.7591,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9615947780393023,
+            "mean_log10_rate_delta": -0.016023806718289825,
+            "crossings_psnr": [
+              61.2893204972709,
+              61.54448503698728
+            ]
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.5847561171392788,
+            "method": "pchip",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.7052,
+            "psnr_high": 69.7591,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9615947780393023,
+            "mean_log10_rate_delta": -0.0158542958604217,
+            "crossings_psnr": [
+              61.29415568241643,
+              61.54031289942869
+            ]
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.891371836752583,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 56.0854,
+            "psnr_high": 71.9003,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9601896712930922,
+            "mean_log10_rate_delta": -0.017237621743720483,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.8773292993724797,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 56.0854,
+            "psnr_high": 71.9003,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9601896712930922,
+            "mean_log10_rate_delta": -0.017174171134553395,
+            "crossings_psnr": []
+          }
+        }
+      }
+    },
+    "development/8i_loot_loot_vox10_1152_9f7fd7c6": {
+      "anchor": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.231860580197861,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 55.6035,
+            "psnr_high": 69.4733,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9749613383944888,
+            "mean_log10_rate_delta": -0.014267609135739106,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.232330974224877,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 55.6035,
+            "psnr_high": 69.4733,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9749613383944888,
+            "mean_log10_rate_delta": -0.014269720264753366,
+            "crossings_psnr": []
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.3390776715475816,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 55.9048,
+            "psnr_high": 71.3713,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9752014527295428,
+            "mean_log10_rate_delta": -0.014749065184658287,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.3555457553101173,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 55.9048,
+            "psnr_high": 71.3713,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9752014527295428,
+            "mean_log10_rate_delta": -0.01482306207030814,
+            "crossings_psnr": []
+          }
+        }
+      },
+      "full": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.2912574613281946,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 55.5952,
+            "psnr_high": 69.4733,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9755447771685644,
+            "mean_log10_rate_delta": -0.014534263614211599,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.2764533326782717,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 55.5952,
+            "psnr_high": 69.4733,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9755447771685644,
+            "mean_log10_rate_delta": -0.014467787107926202,
+            "crossings_psnr": []
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.392328066323195,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 55.8957,
+            "psnr_high": 71.3713,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9757752304568789,
+            "mean_log10_rate_delta": -0.014988383458625331,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.3975325539095484,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 55.8957,
+            "psnr_high": 71.3713,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9757752304568789,
+            "mean_log10_rate_delta": -0.01501178057688931,
+            "crossings_psnr": []
+          }
+        }
+      }
+    },
+    "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0": {
+      "anchor": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.405176858490456,
+            "method": "akima",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.2076,
+            "psnr_high": 69.1629,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9684724072840322,
+            "mean_log10_rate_delta": -0.015046148339388577,
+            "crossings_psnr": [
+              61.00861386261205,
+              61.551782899654256
+            ]
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.4659614778819874,
+            "method": "pchip",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.2076,
+            "psnr_high": 69.1629,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9684724072840322,
+            "mean_log10_rate_delta": -0.01531952462743376,
+            "crossings_psnr": [
+              61.00632057957781,
+              61.774333634889395
+            ]
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -5.416436961490684,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 55.5952,
+            "psnr_high": 71.2755,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9703155940594058,
+            "mean_log10_rate_delta": -0.024184329791759898,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -5.485399489823815,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 55.5952,
+            "psnr_high": 71.2755,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9703155940594058,
+            "mean_log10_rate_delta": -0.024501096980598835,
+            "crossings_psnr": []
+          }
+        }
+      },
+      "full": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.526115059713173,
+            "method": "akima",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.2026,
+            "psnr_high": 69.1629,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9688193981789912,
+            "mean_log10_rate_delta": -0.015590232368683005,
+            "crossings_psnr": [
+              61.009947107284106,
+              61.53543661687794
+            ]
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.599428542378687,
+            "method": "pchip",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.2026,
+            "psnr_high": 69.1629,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9688193981789912,
+            "mean_log10_rate_delta": -0.01592039161422343,
+            "crossings_psnr": [
+              61.007652476315016,
+              61.71747422834261
+            ]
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -5.5416405891964615,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 55.5937,
+            "psnr_high": 71.2755,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9704084158415841,
+            "mean_log10_rate_delta": -0.02475960168778102,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -5.616562457133631,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 55.5937,
+            "psnr_high": 71.2755,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9704084158415841,
+            "mean_log10_rate_delta": -0.02510420924872487,
+            "crossings_psnr": []
+          }
+        }
+      }
+    },
+    "development/8i_soldier_soldier_vox10_0687_7a2d41df": {
+      "anchor": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.6377499586253017,
+            "method": "akima",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.5866,
+            "psnr_high": 69.4392,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9788923985782232,
+            "mean_log10_rate_delta": -0.016093067856503482,
+            "crossings_psnr": [
+              61.01774907078873,
+              61.203859478318016,
+              66.5838505536209,
+              68.74149127772061
+            ]
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.6145866777247653,
+            "method": "pchip",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.5866,
+            "psnr_high": 69.4392,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9788923985782232,
+            "mean_log10_rate_delta": -0.015988685941301477,
+            "crossings_psnr": [
+              61.022407128995425,
+              61.318154762393256,
+              68.70073983824786,
+              66.92665256357016
+            ]
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -4.739469212487797,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 56.0085,
+            "psnr_high": 71.5628,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9732264644416909,
+            "mean_log10_rate_delta": -0.021087002947823313,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -4.691554562795415,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 56.0085,
+            "psnr_high": 71.5628,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9732264644416909,
+            "mean_log10_rate_delta": -0.020868614112300732,
+            "crossings_psnr": []
+          }
+        }
+      },
+      "full": {
+        "d1": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -3.7052959945920563,
+            "method": "akima",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.5937,
+            "psnr_high": 69.4392,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9783906778882512,
+            "mean_log10_rate_delta": -0.016397597449446653,
+            "crossings_psnr": [
+              61.0178399813162,
+              61.20403728580038,
+              66.5808875511706,
+              68.74462657376111
+            ]
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -3.684889549253844,
+            "method": "pchip",
+            "warnings": [
+              "Curves cross; BD-rate averages gains and losses"
+            ],
+            "psnr_low": 55.5937,
+            "psnr_high": 69.4392,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9783906778882512,
+            "mean_log10_rate_delta": -0.016305572994059176,
+            "crossings_psnr": [
+              61.02234577458982,
+              61.30971757192902,
+              68.70073983824786,
+              66.92665256357016
+            ]
+          }
+        },
+        "d2": {
+          "akima": {
+            "status": "ok",
+            "bd_rate_percent": -4.8023865064463624,
+            "method": "akima",
+            "warnings": [],
+            "psnr_low": 56.0218,
+            "psnr_high": 71.5628,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9723942886461182,
+            "mean_log10_rate_delta": -0.021373938795902752,
+            "crossings_psnr": []
+          },
+          "pchip": {
+            "status": "ok",
+            "bd_rate_percent": -4.754774873947287,
+            "method": "pchip",
+            "warnings": [],
+            "psnr_low": 56.0218,
+            "psnr_high": 71.5628,
+            "anchor_points": 9,
+            "mine_points": 9,
+            "common_psnr_fraction_of_union": 0.9723942886461182,
+            "mean_log10_rate_delta": -0.021156787341435588,
+            "crossings_psnr": []
+          }
+        }
+      }
+    }
+  },
+  "strict_mean": [
+    -3.536262357367818,
+    -4.40693174967965
+  ],
+  "checked_points": 0,
+  "equal_points": 0
+}

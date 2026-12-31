@@ -1,0 +1,77 @@
+{
+  "rb": {
+    "completed_curves": 8,
+    "transaction_seconds": 3224.1304784864187,
+    "collect_seconds": 3180.415486143902,
+    "after_collect_seconds": 43.71499234251678,
+    "overlapping_timers": {
+      "setup_seconds": 0.20586144225671887,
+      "first_seconds": 2435.587081299629,
+      "observation_forward_seconds": 394.19810353405774,
+      "observation_compile_seconds": 26.85240504378453,
+      "observation_native_seconds": 957.1522973361425,
+      "candidate_features_seconds": 613.0982822701335,
+      "candidate_actual_seconds": 114.21460308739915,
+      "native_seconds": 2287.1909629800357,
+      "native_requests": 146
+    },
+    "new_actual": 146,
+    "point_reused_counter": 358,
+    "point_reuse_fraction": 0.7103174603174603,
+    "notes": "CPU diagnostic, concurrent server load; first/observation/native timers overlap. after_collect includes BD credit, audit/backward/optimizer and release; not optimizer-only time."
+  },
+  "curve": {
+    "completed_curves": 8,
+    "transaction_seconds": 2728.043736578431,
+    "collect_seconds": 2683.411091474816,
+    "after_collect_seconds": 44.63264510361478,
+    "overlapping_timers": {
+      "setup_seconds": 0.2012002426199615,
+      "first_seconds": 2151.2316247941926,
+      "observation_forward_seconds": 386.04338508751243,
+      "observation_compile_seconds": 26.79671389842406,
+      "observation_native_seconds": 798.3563626953401,
+      "candidate_features_seconds": 437.7661220752634,
+      "candidate_actual_seconds": 76.81570962909609,
+      "native_seconds": 1855.4705382063985,
+      "native_requests": 112
+    },
+    "new_actual": 112,
+    "point_reused_counter": 392,
+    "point_reuse_fraction": 0.7777777777777778,
+    "notes": "CPU diagnostic, concurrent server load; first/observation/native timers overlap. after_collect includes BD credit, audit/backward/optimizer and release; not optimizer-only time."
+  },
+  "forecast": {
+    "backend": "cpu-diagnostic",
+    "seconds_per_curve": 448.92155463448063,
+    "scope": "Conditional estimate from seven transactions with new Actual; no fresh hybrid forecast",
+    "curves": {
+      "32": {
+        "training_steps": 288,
+        "training_hours": 3.990413818973161,
+        "with_50_percent_contingency_hours": 5.985620728459742
+      },
+      "64": {
+        "training_steps": 576,
+        "training_hours": 7.980827637946322,
+        "with_50_percent_contingency_hours": 11.971241456919484
+      },
+      "128": {
+        "training_steps": 1152,
+        "training_hours": 15.961655275892644,
+        "with_50_percent_contingency_hours": 23.94248291383897
+      },
+      "256": {
+        "training_steps": 2304,
+        "training_hours": 31.92331055178529,
+        "with_50_percent_contingency_hours": 47.88496582767794
+      },
+      "512": {
+        "training_steps": 4608,
+        "training_hours": 63.84662110357058,
+        "with_50_percent_contingency_hours": 95.76993165535588
+      }
+    },
+    "excluded": "Initial baseline, development validation, source loading and worker/GPU queue; measured separately"
+  }
+}

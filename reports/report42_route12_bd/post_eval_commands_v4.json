@@ -1,0 +1,104 @@
+[
+  {
+    "label": "post_A_v4",
+    "args": [
+      "--mode",
+      "evaluate",
+      "--run-root",
+      "/data/maejima/log/independent_experiments/report42_compare_A_8_v2",
+      "--checkpoint",
+      "/data/maejima/log/independent_experiments/report42_compare_A_8_v2/latest.pth",
+      "--output",
+      "/data/maejima/log/independent_experiments/report42_post_A_v4",
+      "--series",
+      "loot,development/8i_loot_loot_vox10_1152_9f7fd7c6",
+      "--reuse-run",
+      "/data/maejima/log/independent_experiments/report42_compare_A_8_v2",
+      "--budget",
+      "200"
+    ],
+    "seconds": 1307.8931412696838
+  },
+  {
+    "label": "post_B_v4",
+    "args": [
+      "--mode",
+      "evaluate",
+      "--run-root",
+      "/data/maejima/log/independent_experiments/report42_compare_B_8_v2",
+      "--checkpoint",
+      "/data/maejima/log/independent_experiments/report42_compare_B_8_v2/latest.pth",
+      "--output",
+      "/data/maejima/log/independent_experiments/report42_post_B_v4",
+      "--series",
+      "loot,development/8i_loot_loot_vox10_1152_9f7fd7c6",
+      "--reuse-run",
+      "/data/maejima/log/independent_experiments/report42_compare_B_8_v2",
+      "--budget",
+      "200"
+    ],
+    "seconds": 395.4728660583496
+  },
+  {
+    "label": "post_C_v4",
+    "args": [
+      "--mode",
+      "evaluate",
+      "--run-root",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2",
+      "--checkpoint",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2/latest.pth",
+      "--output",
+      "/data/maejima/log/independent_experiments/report42_post_C_v4",
+      "--series",
+      "loot,development/8i_loot_loot_vox10_1152_9f7fd7c6",
+      "--reuse-run",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2",
+      "--budget",
+      "200"
+    ],
+    "seconds": 622.4146432876587
+  },
+  {
+    "label": "best_C_v4",
+    "args": [
+      "--mode",
+      "evaluate",
+      "--run-root",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2",
+      "--checkpoint",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2/best.pth",
+      "--output",
+      "/data/maejima/log/independent_experiments/report42_best_C_v4",
+      "--series",
+      "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+      "--reuse-run",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2",
+      "--budget",
+      "100"
+    ],
+    "seconds": 1103.6692187786102
+  },
+  {
+    "label": "infer_v4",
+    "args": [
+      "--mode",
+      "infer",
+      "--run-root",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2",
+      "--checkpoint",
+      "/data/maejima/log/independent_experiments/report42_compare_C_8_v2/latest.pth",
+      "--output",
+      "/data/maejima/log/independent_experiments/report42_unregistered_ply_v4",
+      "--input-ply",
+      "/home/maejima/MasterEx/myNet/reports/report42_route12_bd/unregistered_real_input.ply",
+      "--voxel-size",
+      "1.75",
+      "--peak",
+      "1023",
+      "--budget",
+      "50"
+    ],
+    "seconds": 1683.1042311191559
+  }
+]

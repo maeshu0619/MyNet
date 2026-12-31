@@ -1,0 +1,12 @@
+{
+  "total": 625792,
+  "forward_parameter_elements": 492621,
+  "trainable": 0,
+  "optimizer_elements": 0,
+  "grad_nonzero": 0,
+  "changed": 0,
+  "seconds": 7.93100243806839,
+  "input": "/data/maejima/log/independent_experiments/report37_joint_cpu4/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/grid.ply",
+  "context": "/data/maejima/log/independent_experiments/report37_joint_cpu4/observation_context/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/46c89ac3f33caaf8a5ea6bef7c79a501569cc938cb43b1b2e9c0f9e9807e26be.npz",
+  "note": "actual frozen observer full forward; computed parameter use is not causal use by final Prune Plan"
+}

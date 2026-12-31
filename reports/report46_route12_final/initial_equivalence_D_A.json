@@ -1,0 +1,321 @@
+{
+  "count": 63,
+  "all_equal": true,
+  "checks": [
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_2d5a9f482b54.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_a48e2b41fd28.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_b1479ed33ec6.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "file": "initial_development_fbcb3ef1a4ff.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_07d046d5fac1.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_3cb556a5f6b0.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "file": "initial_training_5c52b6deb363.json",
+      "q": 4.0,
+      "equal": true
+    }
+  ]
+}

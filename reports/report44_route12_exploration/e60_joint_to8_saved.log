@@ -1,0 +1,469 @@
+ROUTE9_NATIVE_READY {"ready": true, "contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "cpu", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": null, "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+CPU_DIAGNOSTIC_BASELINE loot q=1.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.25
+CPU_DIAGNOSTIC_BASELINE loot q=1.5
+CPU_DIAGNOSTIC_BASELINE loot q=1.75
+CPU_DIAGNOSTIC_BASELINE loot q=2.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.25
+CPU_DIAGNOSTIC_BASELINE loot q=2.5
+CPU_DIAGNOSTIC_BASELINE loot q=3.0
+CPU_DIAGNOSTIC_BASELINE loot q=4.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+ROUTE9_NATIVE_BUSY encode seconds=60.0
+ROUTE9_NATIVE_BUSY encode seconds=65.0
+ROUTE9_NATIVE_BUSY encode seconds=70.0
+BD_POINT loot 1.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+BD_POINT loot 1.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+BD_POINT loot 1.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+BD_POINT loot 1.75 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT loot 2.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT loot 2.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 2.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 3.0 train
+BD_POINT loot 4.0 train
+CURVE_DONE 4 -3.3910429990679267 -3.5064422314591592 stage 3 updated 372476
+CPU_DIAGNOSTIC_BASELINE redandblack q=1.0
+CPU_DIAGNOSTIC_BASELINE redandblack q=1.25
+CPU_DIAGNOSTIC_BASELINE redandblack q=1.5
+CPU_DIAGNOSTIC_BASELINE redandblack q=1.75
+CPU_DIAGNOSTIC_BASELINE redandblack q=2.0
+CPU_DIAGNOSTIC_BASELINE redandblack q=2.25
+CPU_DIAGNOSTIC_BASELINE redandblack q=2.5
+CPU_DIAGNOSTIC_BASELINE redandblack q=3.0
+CPU_DIAGNOSTIC_BASELINE redandblack q=4.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+ROUTE9_NATIVE_BUSY encode seconds=60.0
+ROUTE9_NATIVE_BUSY encode seconds=65.0
+ROUTE9_NATIVE_BUSY encode seconds=70.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+BD_POINT redandblack 1.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+BD_POINT redandblack 1.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+BD_POINT redandblack 1.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+BD_POINT redandblack 1.75 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT redandblack 2.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT redandblack 2.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT redandblack 2.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT redandblack 3.0 train
+BD_POINT redandblack 4.0 train
+CURVE_DONE 5 -3.110045102339291 -4.493577298480956 stage 3 updated 371993
+CPU_DIAGNOSTIC_BASELINE david q=1.0
+CPU_DIAGNOSTIC_BASELINE david q=1.25
+CPU_DIAGNOSTIC_BASELINE david q=1.5
+CPU_DIAGNOSTIC_BASELINE david q=1.75
+CPU_DIAGNOSTIC_BASELINE david q=2.0
+CPU_DIAGNOSTIC_BASELINE david q=2.25
+CPU_DIAGNOSTIC_BASELINE david q=2.5
+CPU_DIAGNOSTIC_BASELINE david q=3.0
+CPU_DIAGNOSTIC_BASELINE david q=4.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT david 1.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT david 1.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT david 1.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT david 1.75 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT david 2.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT david 2.25 train
+BD_POINT david 2.5 train
+BD_POINT david 3.0 train
+BD_POINT david 4.0 train
+CURVE_DONE 6 -3.27147728067029 -3.532759215588014 stage 3 updated 372805
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+ROUTE9_NATIVE_BUSY encode seconds=60.0
+ROUTE9_NATIVE_BUSY encode seconds=65.0
+ROUTE9_NATIVE_BUSY encode seconds=70.0
+ROUTE9_NATIVE_BUSY encode seconds=75.0
+ROUTE9_NATIVE_BUSY encode seconds=80.0
+BD_POINT loot 1.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+BD_POINT loot 1.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+BD_POINT loot 1.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT loot 1.75 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT loot 2.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT loot 2.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 2.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 3.0 train
+BD_POINT loot 4.0 train
+CURVE_DONE 7 -2.9003034357354363 -2.989136502072472 stage 3 updated 372855
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+ROUTE9_NATIVE_BUSY encode seconds=60.0
+BD_POINT redandblack 1.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+BD_POINT redandblack 1.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+BD_POINT redandblack 1.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT redandblack 1.75 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT redandblack 2.0 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT redandblack 2.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT redandblack 2.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT redandblack 3.0 train
+BD_POINT redandblack 4.0 train
+CURVE_DONE 8 -4.060398213695994 -4.224088796000148 stage 3 updated 371417

@@ -1,0 +1,139 @@
+[
+  {
+    "root": "/data/maejima/log/20270101/MyNet_train/000110",
+    "completed_curves": 8,
+    "training_steps": 72,
+    "validation": [
+      {
+        "curve": 0,
+        "training_step": 0,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      },
+      {
+        "curve": 4,
+        "training_step": 36,
+        "d1": -3.5326719091205327,
+        "d2": -4.404728093088634,
+        "j_bd": -3.7506859551125578,
+        "valid": true
+      },
+      {
+        "curve": 8,
+        "training_step": 72,
+        "d1": -3.5280833040198676,
+        "d2": -4.400944664174221,
+        "j_bd": -3.746298644058456,
+        "valid": true
+      }
+    ],
+    "mean_training_bd": {
+      "d1": -3.8292764083356032,
+      "d2": -4.173954808624215,
+      "j_bd": -3.9035505787323057
+    },
+    "actual": 156,
+    "training_seconds": 952.1335556209087,
+    "observer_sampled": 9,
+    "unique_plan_hashes": 68,
+    "eligible": 48,
+    "selected_edits": 24,
+    "candidates": 96,
+    "both_positive": 47,
+    "positives_missed_sign": 17,
+    "pairwise_correct": 110,
+    "pairwise_count": 144,
+    "modules": {
+      "first.fine": {
+        "trainable": 1474,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1879182366544803,
+        "clipped_curves": 1,
+        "max_relative_update": 8.230349943276755e-05
+      },
+      "first.local_actor": {
+        "trainable": 2717,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 11.482729066919948,
+        "clipped_curves": 5,
+        "max_relative_update": 8.618338556003255e-05
+      },
+      "first.prune": {
+        "trainable": 650,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.5723378514883756,
+        "clipped_curves": 0,
+        "max_relative_update": 6.601115799563559e-05
+      },
+      "first.root": {
+        "trainable": 8833,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 37.12691727303589,
+        "clipped_curves": 7,
+        "max_relative_update": 2.701158055449058e-05
+      },
+      "first.selector": {
+        "trainable": 1202,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1321630530069506,
+        "clipped_curves": 1,
+        "max_relative_update": 0.0001114005570704377
+      },
+      "first.top": {
+        "trainable": 1322,
+        "primary_active": 4,
+        "updated_curves": 4,
+        "max_raw_norm": 0.6446901608641221,
+        "clipped_curves": 0,
+        "max_relative_update": 6.674970334655695e-05
+      },
+      "observer.adapter": {
+        "trainable": 2344,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.003770275008545976,
+        "clipped_curves": 0,
+        "max_relative_update": 9.224906893828712e-06
+      },
+      "observer.encoder": {
+        "trainable": 432096,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 2.9600406553214254,
+        "clipped_curves": 1,
+        "max_relative_update": 4.988747288564695e-06
+      },
+      "observer.heads": {
+        "trainable": 56064,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 14608.657963417918,
+        "clipped_curves": 7,
+        "max_relative_update": 6.696034211119215e-06
+      },
+      "second.actor": {
+        "trainable": 774,
+        "primary_active": 5,
+        "updated_curves": 8,
+        "max_raw_norm": 0.18222866786033357,
+        "clipped_curves": 0,
+        "max_relative_update": 0.0006759730363128319
+      },
+      "second.scorer": {
+        "trainable": 626,
+        "primary_active": 0,
+        "updated_curves": 8,
+        "max_raw_norm": 0.08726085351809003,
+        "clipped_curves": 0,
+        "max_relative_update": 0.008339214867156181
+      }
+    }
+  }
+]

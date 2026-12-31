@@ -1,0 +1,255 @@
+{
+  "scope": "synthetic inputs to original module forwards; no Codec/cloud forward; cost fixture is not measured RD; no claim of learning efficacy",
+  "seed": 20261229,
+  "results": {
+    "first.root": {
+      "total": 9505,
+      "registered": 9505,
+      "optimizer": 9505,
+      "steps": [
+        {
+          "grad_present_elements": 8833,
+          "grad_nonzero_elements": 0,
+          "grad_pre_norm": 0.0,
+          "none_names": [
+            "count.dual.weight",
+            "decision.weight"
+          ]
+        },
+        {
+          "grad_present_elements": 8833,
+          "grad_nonzero_elements": 0,
+          "grad_pre_norm": 0.0,
+          "none_names": [
+            "count.dual.weight",
+            "decision.weight"
+          ]
+        },
+        {
+          "grad_present_elements": 8833,
+          "grad_nonzero_elements": 0,
+          "grad_pre_norm": 0.0,
+          "none_names": [
+            "count.dual.weight",
+            "decision.weight"
+          ]
+        }
+      ],
+      "changed_elements": 0,
+      "delta_l2": 0.0,
+      "fixture_tv": 0.0,
+      "argmax_before": 3,
+      "argmax_after": 3,
+      "causal_real_inference_parameter_count": null
+    },
+    "first.prune": {
+      "total": 650,
+      "registered": 650,
+      "optimizer": 650,
+      "steps": [
+        {
+          "grad_present_elements": 650,
+          "grad_nonzero_elements": 650,
+          "grad_pre_norm": 0.022323179232613153,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 650,
+          "grad_nonzero_elements": 650,
+          "grad_pre_norm": 0.02233455408658183,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 650,
+          "grad_nonzero_elements": 650,
+          "grad_pre_norm": 0.02234600818019397,
+          "none_names": []
+        }
+      ],
+      "changed_elements": 650,
+      "delta_l2": 0.0076410183471512,
+      "fixture_tv": 0.0018074288964271545,
+      "argmax_before": 1,
+      "argmax_after": 1,
+      "causal_real_inference_parameter_count": null
+    },
+    "first.fine": {
+      "total": 1474,
+      "registered": 1474,
+      "optimizer": 1474,
+      "steps": [
+        {
+          "grad_present_elements": 1474,
+          "grad_nonzero_elements": 1474,
+          "grad_pre_norm": 0.02031826339422663,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 1474,
+          "grad_nonzero_elements": 1474,
+          "grad_pre_norm": 0.020302556350945168,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 1474,
+          "grad_nonzero_elements": 1474,
+          "grad_pre_norm": 0.020287127175908467,
+          "none_names": []
+        }
+      ],
+      "changed_elements": 1474,
+      "delta_l2": 0.011508403183123834,
+      "fixture_tv": 0.0026827529072761536,
+      "argmax_before": 0,
+      "argmax_after": 0,
+      "causal_real_inference_parameter_count": null
+    },
+    "first.top": {
+      "total": 1322,
+      "registered": 1322,
+      "optimizer": 1322,
+      "steps": [
+        {
+          "grad_present_elements": 1322,
+          "grad_nonzero_elements": 1322,
+          "grad_pre_norm": 0.025839244749765903,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 1322,
+          "grad_nonzero_elements": 1322,
+          "grad_pre_norm": 0.025829918013219325,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 1322,
+          "grad_nonzero_elements": 1322,
+          "grad_pre_norm": 0.0258208401000969,
+          "none_names": []
+        }
+      ],
+      "changed_elements": 1322,
+      "delta_l2": 0.010896791005885401,
+      "fixture_tv": 0.0026149526238441467,
+      "argmax_before": 0,
+      "argmax_after": 0,
+      "causal_real_inference_parameter_count": null
+    },
+    "first.selector": {
+      "total": 1202,
+      "registered": 1202,
+      "optimizer": 1202,
+      "steps": [
+        {
+          "grad_present_elements": 1202,
+          "grad_nonzero_elements": 1202,
+          "grad_pre_norm": 0.11047655573349419,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 1202,
+          "grad_nonzero_elements": 1202,
+          "grad_pre_norm": 0.11117126163136873,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 1202,
+          "grad_nonzero_elements": 1202,
+          "grad_pre_norm": 0.11185102465426036,
+          "none_names": []
+        }
+      ],
+      "changed_elements": 1202,
+      "delta_l2": 0.01038498311090909,
+      "fixture_tv": 0.01567281037569046,
+      "argmax_before": 2,
+      "argmax_after": 2,
+      "causal_real_inference_parameter_count": null
+    },
+    "second.actor": {
+      "total": 774,
+      "registered": 774,
+      "optimizer": 774,
+      "steps": [
+        {
+          "grad_present_elements": 654,
+          "grad_nonzero_elements": 529,
+          "grad_pre_norm": 0.02902454126009176,
+          "none_names": [
+            "delta.0",
+            "delta.1",
+            "delta.3",
+            "delta.4",
+            "delta.5"
+          ]
+        },
+        {
+          "grad_present_elements": 654,
+          "grad_nonzero_elements": 529,
+          "grad_pre_norm": 0.029037260769159027,
+          "none_names": [
+            "delta.0",
+            "delta.1",
+            "delta.3",
+            "delta.4",
+            "delta.5"
+          ]
+        },
+        {
+          "grad_present_elements": 654,
+          "grad_nonzero_elements": 528,
+          "grad_pre_norm": 0.029050350983580834,
+          "none_names": [
+            "delta.0",
+            "delta.1",
+            "delta.3",
+            "delta.4",
+            "delta.5"
+          ]
+        }
+      ],
+      "changed_elements": 529,
+      "delta_l2": 0.006885564367056294,
+      "fixture_tv": 0.0016161352396011353,
+      "argmax_before": 2,
+      "argmax_after": 2,
+      "causal_real_inference_parameter_count": null
+    },
+    "second.scorer": {
+      "total": 626,
+      "registered": 626,
+      "optimizer": 626,
+      "steps": [
+        {
+          "grad_present_elements": 626,
+          "grad_nonzero_elements": 600,
+          "grad_pre_norm": 0.026908124822254357,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 626,
+          "grad_nonzero_elements": 601,
+          "grad_pre_norm": 0.026904668631905933,
+          "none_names": []
+        },
+        {
+          "grad_present_elements": 626,
+          "grad_nonzero_elements": 600,
+          "grad_pre_norm": 0.02690147069306737,
+          "none_names": []
+        }
+      ],
+      "changed_elements": 601,
+      "delta_l2": 0.007254492481444724,
+      "fixture_tv": 0.0009661316871643066,
+      "argmax_before": 3,
+      "argmax_after": 3,
+      "causal_real_inference_parameter_count": null
+    }
+  },
+  "unprobed": [
+    "first.local_actor",
+    "observation",
+    "external Codec"
+  ]
+}

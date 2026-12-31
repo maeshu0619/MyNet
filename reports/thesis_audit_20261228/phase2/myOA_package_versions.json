@@ -1,0 +1,8 @@
+{
+  "MinkowskiEngine": "distribution metadata not found",
+  "numpy": "1.23.5",
+  "scipy": "1.8.1",
+  "matplotlib": "3.7.5",
+  "Pillow": "9.0.1",
+  "open3d": "0.17.0"
+}

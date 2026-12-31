@@ -1,0 +1,147 @@
+{
+  "existing_source_comparisons": {
+    "experiments/route12/joint_run.py": true,
+    "experiments/route12/bd_preview.py": true,
+    "experiments/route12/cpu_diagnostic.py": true,
+    "experiments/route12/bd_features.py": true,
+    "experiments/route12/bench_route10.py": true,
+    "experiments/route12/paper_figures.py": true,
+    "experiments/route12/shared_input.py": true,
+    "experiments/route12/shared_tests.py": true,
+    "experiments/route12/plan.py": true,
+    "experiments/route12/joint_entry.py": true,
+    "experiments/route12/count_study.py": true,
+    "experiments/route12/bd42_tests.py": true,
+    "experiments/route12/update_tests.py": true,
+    "experiments/route12/summarize.py": true,
+    "experiments/route12/counterfactual_tests.py": true,
+    "experiments/route12/integrated_policy.py": true,
+    "experiments/route12/joint_tests.py": true,
+    "experiments/route12/joint_ply.py": true,
+    "experiments/route12/first_planner.py": true,
+    "experiments/route12/bd_inputs.py": true,
+    "experiments/route12/logging.py": true,
+    "experiments/route12/integrated_runtime.py": true,
+    "experiments/route12/shared_runtime.py": true,
+    "experiments/route12/data.py": true,
+    "experiments/route12/shared_probe.py": true,
+    "experiments/route12/bd_observer.py": true,
+    "experiments/route12/joint_control.py": true,
+    "experiments/route12/shared_monitor.py": true,
+    "experiments/route12/learning.py": true,
+    "experiments/route12/integrated_reference.py": true,
+    "experiments/route12/half_tests.py": true,
+    "experiments/route12/proposal.py": true,
+    "experiments/route12/ablation_suite.py": true,
+    "experiments/route12/joint_trace.py": true,
+    "experiments/route12/joint_training.py": true,
+    "experiments/route12/bd_run.py": true,
+    "experiments/route12/fixed_monitor.py": true,
+    "experiments/route12/adaptive_actor.py": true,
+    "experiments/route12/bd_prefix.py": true,
+    "experiments/route12/shared_policy.py": true,
+    "experiments/route12/bd_objective.py": true,
+    "experiments/route12/count_metadata_tests.py": true,
+    "experiments/route12/validation_guard.py": true,
+    "experiments/route12/safe_monitor.py": true,
+    "experiments/route12/cache_only.py": true,
+    "experiments/route12/joint_fixed_cache.py": true,
+    "experiments/route12/shared_training.py": true,
+    "experiments/route12/planning_input.py": true,
+    "experiments/route12/joint_saved_revision.py": true,
+    "experiments/route12/integrated_training.py": true,
+    "experiments/route12/bd_control.py": true,
+    "experiments/route12/joint38_tests.py": true,
+    "experiments/route12/projected.py": true,
+    "experiments/route12/sr_count_probe.py": true,
+    "experiments/route12/study.py": true,
+    "experiments/route12/projected_pool.py": true,
+    "experiments/route12/shared_run.py": true,
+    "experiments/route12/__init__.py": true,
+    "experiments/route12/bd_point.py": true,
+    "experiments/route12/counterfactual_input.py": true,
+    "experiments/route12/half_schedule.py": true,
+    "experiments/route12/joint_storage.py": true,
+    "experiments/route12/run.py": true,
+    "experiments/route12/counterfactual.py": true,
+    "experiments/route12/evaluation.py": true,
+    "experiments/route12/bd_tests.py": true,
+    "experiments/route12/expanded.py": true,
+    "experiments/route12/analysis.py": true,
+    "experiments/route12/joint_monitor.py": true,
+    "experiments/route12/integrated_run.py": true,
+    "experiments/route12/plan_tests.py": true,
+    "experiments/route12/BD_FORMAL_README.md": true
+  },
+  "all_existing_source_equal_except_new_dispatch": true,
+  "dispatch_added_lines": 3,
+  "existing_checkpoints": [
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_sr_checkpoint.pth",
+      "sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_checkpoint.pth",
+      "sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/actor64.pth",
+      "sha256": "a6a933458874dc59b8e9c14245b34844726e8d8e653c36ceb9f1d90fb5148def",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/root.pth",
+      "sha256": "6c443ebd128eb5c1ede21f712eebccb243eb720d2beec6ae8ef4aee076024ce1",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/top.pth",
+      "sha256": "1b1f55174563bf48c3354b382fce79beb9291c883efb8ee4c26abe8b1c823e8a",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/observations_42.pth",
+      "sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/step64.pth",
+      "sha256": "a6a933458874dc59b8e9c14245b34844726e8d8e653c36ceb9f1d90fb5148def",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/selector64.pth",
+      "sha256": "d1e9e9f80f8eb9e1396cf563f441ac85cf72c0c29edd1b6bfcea9458a1e430d8",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/fine.pth",
+      "sha256": "82205ea832d1b15d3d019035b4798797fa2aa8c27482fda6bf94c9ec0ead23eb",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/prune.pth",
+      "sha256": "bcf0dfe7a5772224fa14e20dc4465d7726d91647d4d661cdc1a002e71dbb3f97",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_ae_checkpoint.pth",
+      "sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/route10_initial.pth",
+      "sha256": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+      "unchanged": true
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/route10_20261218/frozen_candidate/route10_000016.pth",
+      "sha256": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+      "unchanged": true
+    }
+  ],
+  "all_checkpoints_equal": true,
+  "scope": "Read-only hash verification, Report43 reports/scripts/new runs excluded; user pre-existing diffs preserved"
+}

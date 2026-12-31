@@ -1,0 +1,104 @@
+{
+  "modules": {
+    "first.root": {
+      "total": 9505,
+      "trainable": 0,
+      "structure": "EditingPolicy(\n  (count): CountPolicy(\n    (scorer): Sequential(\n      (0): Linear(in_features=79, out_features=48, bias=True)\n      (1): SiLU()\n      (2): Linear(in_features=48, out_features=48, bias=True)\n      (3): SiLU()\n      (4): Linear(in_features=48, out_features=1, bias=True)\n    )\n    (condition): Linear(in_features=12, out_features=48, bias=True)\n    (dual): Linear(in_features=48, out_features=2, bias=False)\n  )\n  (structure): Linear(in_features=41, out_features=48, bias=False)\n  (decision): Linear(in_features=12, out_features=48, bias=False)\n)"
+    },
+    "first.prune": {
+      "total": 650,
+      "trainable": 0,
+      "structure": "ValuePolicy(\n  (predict): Sequential(\n    (0): Linear(in_features=24, out_features=24, bias=True)\n    (1): Tanh()\n    (2): Linear(in_features=24, out_features=2, bias=True)\n  )\n)"
+    },
+    "first.fine": {
+      "total": 1474,
+      "trainable": 0,
+      "structure": "Ranker(\n  (head): Sequential(\n    (0): Linear(in_features=43, out_features=32, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=32, out_features=2, bias=True)\n  )\n)"
+    },
+    "first.top": {
+      "total": 1322,
+      "trainable": 0,
+      "structure": "DeltaHead(\n  (body): Sequential(\n    (0): Linear(in_features=52, out_features=24, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=24, out_features=2, bias=True)\n  )\n)"
+    },
+    "first.local_actor": {
+      "total": 2717,
+      "trainable": 0,
+      "structure": "Proposer(\n  (context): Sequential(\n    (0): Linear(in_features=8, out_features=24, bias=True)\n    (1): SiLU()\n  )\n  (families): Linear(in_features=24, out_features=7, bias=True)\n  (amount): Sequential(\n    (0): Linear(in_features=32, out_features=20, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=20, out_features=1, bias=True)\n  )\n  (where): Sequential(\n    (0): Linear(in_features=44, out_features=24, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=24, out_features=1, bias=True)\n  )\n  (layout): Linear(in_features=44, out_features=12, bias=True)\n)"
+    },
+    "first.selector": {
+      "total": 1202,
+      "trainable": 0,
+      "structure": "Head(\n  (model): Sequential(\n    (0): Linear(in_features=72, out_features=16, bias=True)\n    (1): SiLU()\n    (2): Linear(in_features=16, out_features=2, bias=True)\n  )\n)"
+    },
+    "second.actor": {
+      "total": 774,
+      "trainable": 144,
+      "structure": "ContextActor(\n  (trunk): Sequential(\n    (0): Linear(in_features=19, out_features=24, bias=True)\n    (1): Tanh()\n  )\n  (head): Linear(in_features=24, out_features=6, bias=True)\n  (delta): ParameterList(\n      (0): Parameter containing: [torch.FloatTensor of size 24]\n      (1): Parameter containing: [torch.FloatTensor of size 24]\n      (2): Parameter containing: [torch.FloatTensor of size 24]\n      (3): Parameter containing: [torch.FloatTensor of size 24]\n      (4): Parameter containing: [torch.FloatTensor of size 24]\n      (5): Parameter containing: [torch.FloatTensor of size 24]\n  )\n)"
+    },
+    "second.scorer": {
+      "total": 626,
+      "trainable": 0,
+      "structure": "Scorer(\n  (net): Sequential(\n    (0): Linear(in_features=23, out_features=24, bias=True)\n    (1): Tanh()\n    (2): Linear(in_features=24, out_features=2, bias=True)\n  )\n)"
+    }
+  },
+  "initial_sha256": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+  "objective": "measured finite-subset conditional RD",
+  "config": {
+    "schema": "route12-shared-v1",
+    "reuse_roots": [],
+    "native_backend": "hybrid",
+    "learn": "second",
+    "seed": 247,
+    "pipeline": "shared",
+    "curriculum": "route10",
+    "intermediate_quality": "deferred",
+    "steps": 100,
+    "horizon": 10000,
+    "widths": [
+      1.75,
+      2.25,
+      3.0
+    ],
+    "exploration": 0.45,
+    "exploration_mode": "stage",
+    "first_lr": 5e-07,
+    "first_credit": "anchored",
+    "second_lr": 0.01,
+    "replay": 0.04,
+    "root_anchor": 0.1,
+    "clip": 1.0,
+    "series": null,
+    "validate_every": 10,
+    "formal": [
+      -3.4318759593332624,
+      -4.069208838952865,
+      -3.536262357367818,
+      -4.40693174967965
+    ],
+    "observer_every": 0,
+    "second_baseline": "state",
+    "credit_estimator": "sampled",
+    "basic_weight": 0.0,
+    "clip_mode": "module",
+    "freeze_observer": false,
+    "update_design": "counterfactual",
+    "observer_lr_scale": 0.1,
+    "cf_branches": 3,
+    "cf_learn": "actor",
+    "cf_kl": 0.02,
+    "cf_temperature": 1.0,
+    "cf_adapter": true,
+    "cf_core_trainable": false,
+    "cf_isolated_heads": true,
+    "cf_estimator": "expected",
+    "cf_basis": "trunk",
+    "cf_width_support": true,
+    "schedule_profile": "half",
+    "exploration_settle": 0.5,
+    "epsilon_floor": 0.08,
+    "lock_first_exploration": true,
+    "probe_every": 1,
+    "probe_width": 3.0,
+    "cf_greedy_prefix": true
+  }
+}

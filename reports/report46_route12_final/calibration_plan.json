@@ -1,0 +1,15 @@
+{
+  "created": "2027-01-01T00:35:04.722690",
+  "reason": "A4 both axes degraded; same-input scorer decisions0/24 changed, pair accuracy54/72 unchanged. Test improved use of already measured candidate experiences, not more random bad edits.",
+  "curves": 8,
+  "horizon": 32,
+  "validation_every": 8,
+  "scorer_steps": 8,
+  "epsilon": 0.26,
+  "floor": 0.08,
+  "seed": 247,
+  "budget": 1000,
+  "same_network_and_pg": true,
+  "extra_pg_replay": false,
+  "source_sha256": "a74b5125f2704bf26b84b845963f7ae08670cd1caa6f25e906f6a2fad56925bd"
+}

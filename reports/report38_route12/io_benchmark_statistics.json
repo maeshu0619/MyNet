@@ -1,0 +1,34 @@
+[
+  {
+    "rows": 100,
+    "measurement": "serialization only, repeated historical telemetry fixture",
+    "legacy": {
+      "mean": 0.01850537220016122,
+      "median": 0.01855229027569294,
+      "max_of_5": 0.01872907718643546
+    },
+    "journal": {
+      "mean": 0.00015313681215047836,
+      "median": 0.00015453295782208443,
+      "max_of_5": 0.0001634359359741211
+    },
+    "old_bytes": 97199,
+    "new_bytes": 751
+  },
+  {
+    "rows": 1000,
+    "measurement": "serialization only, repeated historical telemetry fixture",
+    "legacy": {
+      "mean": 0.18888124749064444,
+      "median": 0.18935428373515606,
+      "max_of_5": 0.19347241427749395
+    },
+    "journal": {
+      "mean": 0.0005222680047154427,
+      "median": 0.0003682640381157398,
+      "max_of_5": 0.0008818167261779308
+    },
+    "old_bytes": 909743,
+    "new_bytes": 2543
+  }
+]

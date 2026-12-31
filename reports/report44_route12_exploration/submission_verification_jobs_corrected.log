@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "reports/report44_route12_exploration/verify_submission.py", line 84, in <module>
+    if __name__=='__main__':main()
+  File "reports/report44_route12_exploration/verify_submission.py", line 43, in main
+    checks['observer_reference_canonical']=equal(canonical_references(a,x['observer_reference']),canonical_references(b,y['observer_reference']))
+  File "reports/report44_route12_exploration/verify_submission.py", line 25, in canonical_references
+    if len(matched)!=len(refs):raise ValueError('Every reference must map to its real source-ID/width; no unmatched references ignored')
+ValueError: Every reference must map to its real source-ID/width; no unmatched references ignored

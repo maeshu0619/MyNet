@@ -1,0 +1,8 @@
+{
+  "checkpoint": "/data/maejima/log/independent_experiments/report37_joint_cpu4/protected/observations_42.pth",
+  "sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+  "grid": "/data/maejima/log/independent_experiments/report37_joint_cpu4/live_inputs/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/grid.ply",
+  "context": "/data/maejima/log/independent_experiments/report37_joint_cpu4/observation_context/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/46c89ac3f33caaf8a5ea6bef7c79a501569cc938cb43b1b2e9c0f9e9807e26be.npz",
+  "encoder_0grad": true,
+  "note": "unit score gradient connectivity only; no optimizer/RD improvement test"
+}

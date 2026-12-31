@@ -1,0 +1,584 @@
+[
+  {
+    "id": "C1",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C2",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C3",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C4",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C5",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C6",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C7",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C8",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C9",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C10",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C11",
+    "page": 10,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C12",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C13",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C14",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C15",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C16",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "C17",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.1",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.2",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.3",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.4",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.5",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.6",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.7",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.8",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.9",
+    "page": 11,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.10",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.11",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.12",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.13",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.14",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.15",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.16",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.17",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.18",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.19",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.20",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.21",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.22",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.23",
+    "page": 12,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.24",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.25",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.26",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.27",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.28",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.29",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.30",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.31",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.32",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.33",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.34",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.35",
+    "page": 13,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.36",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.37",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.38",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.39",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.40",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.41",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.42",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.43",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.44",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.45",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.46",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.47",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.48",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.49",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.50",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.51",
+    "page": 14,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.52",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.53",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.54",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.55",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.56",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.57",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.58",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.59",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.60",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.61",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.62",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.63",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.64",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.65",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.66",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.67",
+    "page": 15,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.68",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.69",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.70",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.71",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.72",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.73",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.74",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.75",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.76",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.77",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.78",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.79",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  },
+  {
+    "id": "No.80",
+    "page": 16,
+    "page_matches": true,
+    "quote_matches": true
+  }
+]

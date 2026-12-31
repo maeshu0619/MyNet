@@ -1,0 +1,112 @@
+[
+  {
+    "evaluation_root": "/data/maejima/log/independent_experiments/report44_development_initial_saved_cpu",
+    "checkpoint": "/data/maejima/log/independent_experiments/report44_e26_joint_cpu/initial.pth",
+    "checkpoint_sha256": "75778d65a6dfce18ed43acbd619d0af5d5ae572951f0e6605fd37771e9212f0c",
+    "measurements": {
+      "d1": -3.536262357367691,
+      "d2": -4.406931749679651,
+      "j_bd": -3.753929705445681,
+      "curve": 0,
+      "training_step": 0
+    },
+    "files": {
+      "sources.json": "1473b79111eb57c9cf508c51b28d75bbca3a6891db00b45a870cb2218f979fe9",
+      "runtime_guard.json": "be59063dd2953a8d34799e08d0cc9d0e501e018d4104e224ede8101427005c85",
+      "config.json": "9f2f1ac68fa8c7c806bdd5b921830a30f4affda728c191f11af169bd16de44be",
+      "split.json": "11751a6bfa4d34593f7b3b7ca02c16500ba65fabcbea1980b6f803bfed101251",
+      "evaluation.json": "8d7099941a38002c498197529c2a0ca87d946ed6a707ac40719dfd0b3c2eb384"
+    },
+    "backend": "CPU, same physical contract",
+    "role": "development used for selection; not independent Test",
+    "ancestry": "Full ancestral training-frame history remains incomplete"
+  },
+  {
+    "evaluation_root": "/data/maejima/log/independent_experiments/report44_e26_development8_cpu",
+    "checkpoint": "/data/maejima/log/independent_experiments/report44_e26_joint_cpu/curve_000008.pth",
+    "checkpoint_sha256": "623e6133414f1a126ecb88a7d6f9ffb435f5fcbedef077185e4a578b791214de",
+    "measurements": {
+      "d1": -3.543678084856177,
+      "d2": -4.439478779267883,
+      "j_bd": -3.7676282584591037,
+      "curve": 8,
+      "training_step": 72
+    },
+    "files": {
+      "sources.json": "1473b79111eb57c9cf508c51b28d75bbca3a6891db00b45a870cb2218f979fe9",
+      "runtime_guard.json": "be59063dd2953a8d34799e08d0cc9d0e501e018d4104e224ede8101427005c85",
+      "config.json": "9f2f1ac68fa8c7c806bdd5b921830a30f4affda728c191f11af169bd16de44be",
+      "split.json": "11751a6bfa4d34593f7b3b7ca02c16500ba65fabcbea1980b6f803bfed101251",
+      "evaluation.json": "8eaa62d2655e8dfee792bd1c6707099f0c9671f4cdd0dcff81d864f773d9dd1d"
+    },
+    "backend": "CPU, same physical contract",
+    "role": "development used for selection; not independent Test",
+    "ancestry": "Full ancestral training-frame history remains incomplete"
+  },
+  {
+    "evaluation_root": "/data/maejima/log/independent_experiments/report44_e45_development8_cpu",
+    "checkpoint": "/data/maejima/log/independent_experiments/report44_e45_joint_cpu/curve_000008.pth",
+    "checkpoint_sha256": "143641d4b1c16fde1f8dacf8f0643510611cc9e4fca1dc402759acfa4b8fa635",
+    "measurements": {
+      "d1": -3.5311921406743543,
+      "d2": -4.429633176060252,
+      "j_bd": -3.755802399520829,
+      "curve": 8,
+      "training_step": 72
+    },
+    "files": {
+      "sources.json": "1473b79111eb57c9cf508c51b28d75bbca3a6891db00b45a870cb2218f979fe9",
+      "runtime_guard.json": "be59063dd2953a8d34799e08d0cc9d0e501e018d4104e224ede8101427005c85",
+      "config.json": "9f2f1ac68fa8c7c806bdd5b921830a30f4affda728c191f11af169bd16de44be",
+      "split.json": "11751a6bfa4d34593f7b3b7ca02c16500ba65fabcbea1980b6f803bfed101251",
+      "evaluation.json": "41d73ab26e9de22b26e81051a23877ff23519a2c193825517a91b68e62d45122"
+    },
+    "backend": "CPU, same physical contract",
+    "role": "development used for selection; not independent Test",
+    "ancestry": "Full ancestral training-frame history remains incomplete"
+  },
+  {
+    "evaluation_root": "/data/maejima/log/independent_experiments/report44_e60_development8_cpu",
+    "checkpoint": "/data/maejima/log/independent_experiments/report44_e60_joint_cpu/curve_000008.pth",
+    "checkpoint_sha256": "7ab9e275d05df24a50614de295a24557eef39f025367f5c334c5d5b4891472d4",
+    "measurements": {
+      "d1": -3.4361190561634904,
+      "d2": -4.2547914572876255,
+      "j_bd": -3.6388730782768723,
+      "curve": 8,
+      "training_step": 72
+    },
+    "files": {
+      "sources.json": "1473b79111eb57c9cf508c51b28d75bbca3a6891db00b45a870cb2218f979fe9",
+      "runtime_guard.json": "be59063dd2953a8d34799e08d0cc9d0e501e018d4104e224ede8101427005c85",
+      "config.json": "9f2f1ac68fa8c7c806bdd5b921830a30f4affda728c191f11af169bd16de44be",
+      "split.json": "11751a6bfa4d34593f7b3b7ca02c16500ba65fabcbea1980b6f803bfed101251",
+      "evaluation.json": "a9fe83415d6d806393b47fce525d472f8ceb9aa45d9080862868991c096fe8d6"
+    },
+    "backend": "CPU, same physical contract",
+    "role": "development used for selection; not independent Test",
+    "ancestry": "Full ancestral training-frame history remains incomplete"
+  },
+  {
+    "evaluation_root": "/data/maejima/log/independent_experiments/report44_e26_development16_cpu",
+    "checkpoint": "/data/maejima/log/independent_experiments/report44_e26_joint_cpu/curve_000016.pth",
+    "checkpoint_sha256": "20dda966a3e0c7f055fa636085b77cc4fdbc109be018a9e392afffb8d1ba4858",
+    "measurements": {
+      "d1": -3.536526225922617,
+      "d2": -4.436005536004124,
+      "j_bd": -3.7613960534429935,
+      "curve": 16,
+      "training_step": 144
+    },
+    "files": {
+      "sources.json": "1473b79111eb57c9cf508c51b28d75bbca3a6891db00b45a870cb2218f979fe9",
+      "runtime_guard.json": "be59063dd2953a8d34799e08d0cc9d0e501e018d4104e224ede8101427005c85",
+      "config.json": "9f2f1ac68fa8c7c806bdd5b921830a30f4affda728c191f11af169bd16de44be",
+      "split.json": "11751a6bfa4d34593f7b3b7ca02c16500ba65fabcbea1980b6f803bfed101251",
+      "evaluation.json": "9e73819eb07333588b4c5069b37610139ef2ce5b215c2936ae3c15b4683c6c1f"
+    },
+    "backend": "CPU, same physical contract",
+    "role": "development used for selection; not independent Test",
+    "ancestry": "Full ancestral training-frame history remains incomplete"
+  }
+]

@@ -1,0 +1,54 @@
+BD_POINT loot 1.0 deterministic
+BD_POINT loot 1.25 deterministic
+BD_POINT loot 1.5 deterministic
+BD_POINT loot 1.75 deterministic
+BD_POINT loot 2.0 deterministic
+BD_POINT loot 2.25 deterministic
+BD_POINT loot 2.5 deterministic
+BD_POINT loot 3.0 deterministic
+BD_POINT loot 4.0 deterministic
+BD_POINT david 1.0 deterministic
+BD_POINT david 1.25 deterministic
+BD_POINT david 1.5 deterministic
+BD_POINT david 1.75 deterministic
+BD_POINT david 2.0 deterministic
+Traceback (most recent call last):
+  File "train.py", line 35, in <module>
+    _route12_main(_route12_args)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/run.py", line 31, in main
+    return full_main([v for v in options if v!='--full-bd-policy'])
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_run.py", line 386, in main
+    v=deterministic([name],'initial_training')
+  File "/home/maejima/MasterEx/myNet/experiments/route12/validation_guard.py", line 33, in wrapped
+    try:return function(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_run.py", line 356, in deterministic
+    data=collect(name,False);results.append(data['summary'])
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_run.py", line 302, in collect
+    value=_update(model,point_opts,corpus,preview,name,q,a.seed,this_cfg,point_rng,{},0)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_point.py", line 72, in _update
+    row,_,_=corpus.measure(state,option['points'],option['features'])
+  File "/home/maejima/MasterEx/myNet/experiments/route10/data.py", line 171, in measure
+    row = env.encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/integrated_training.py", line 34, in encode
+    return previous(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/runtime.py", line 107, in encode
+    return env.full_encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_integrated/run.py", line 106, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_stability/run.py", line 102, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_online/foundation.py", line 170, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_precision/study.py", line 74, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_environment.py", line 77, in encode
+    return self._encode_one(x,folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_precision/study.py", line 79, in _encode_one
+    return super()._encode_one(rows, folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_environment.py", line 84, in _encode_one
+    t=time.perf_counter();raw=self.worker.request('encode',folder/'codec',source=str(source),voxel=self.v)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/inherited_input.py", line 46, in profiled_request
+    return request(*args, **kwargs)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_replay.py", line 23, in request
+    raise ReplayMiss('Hybrid cache-only: unmeasured request; no value was substituted. '+str(args[:1])[:160])
+experiments.route12.full_replay.ReplayMiss: Hybrid cache-only: unmeasured request; no value was substituted. ('encode',)

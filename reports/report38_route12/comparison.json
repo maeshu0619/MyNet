@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "model": true,
+    "optimizer": true,
+    "rng": true,
+    "torch_rng": true,
+    "numpy_rng": true,
+    "python_rng": true,
+    "archive": true,
+    "point_results": true
+  },
+  "fast": {
+    "mean": 15.695365146850236,
+    "median": 15.27288470393978,
+    "p95": 25.804611643915994,
+    "actual": 0,
+    "cache": 31
+  },
+  "legacy": {
+    "mean": 10.330226696212776,
+    "median": 10.016851138556376,
+    "p95": 17.460972419264724,
+    "actual": 0,
+    "cache": 31
+  },
+  "note": "CPU cached 4 points; includes process/environment startup, not matched hybrid or cold speed proof; profiler/plot-only changes after measured revision explicitly documented"
+}

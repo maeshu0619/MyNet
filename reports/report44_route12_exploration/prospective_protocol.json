@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-31",
+  "network": "Report43 unchanged; observer-stage full fixes identical scope across update/frozen arms",
+  "trainable_joint": 508102,
+  "deployed_elements": 644062,
+  "seed": 247,
+  "series": [
+    "loot",
+    "redandblack",
+    "david"
+  ],
+  "epsilon_initial": [
+    0.26,
+    0.45,
+    0.6
+  ],
+  "epsilon_floor": 0.08,
+  "horizon_curves": 32,
+  "conditional_noise": "controlled: same temperature and Fine sigma across epsilon arms, equivalent to original epsilon=.26 noise schedule",
+  "credit": "rb",
+  "objective": "unchanged measured 9-point Akima mean+worst BD",
+  "backend": "CPU only while other users occupy GPU",
+  "pilot_curves": 3,
+  "first_target_curves": "8 for all three epsilons and their frozen controls, unless a strict invalid curve or resource fault prevents legitimate update",
+  "pilot_budget_cap": 400,
+  "validation_selection": "Only declared development4, greedy; both axes initial nondegrading plus objective improvement. No Test.",
+  "extensions": "After8 use greedy development and acquired candidate/probability/calibration evidence for bounded16, then32. Never early-eliminate for high initial exploratory BD alone.",
+  "same_epsilon_comparison": "At each matched frame/cycle compare trained pre-update theta_(t-1) with frozen theta0; same epsilon/temperature/sigma/seed. Distinguish this from final theta8 greedy evaluation.",
+  "update_control": "joint versus none, fixed research scope; no-update must preserve every model tensor and optimizer/RNG accounting",
+  "selection_warning": "No recommendation based only on exploratory best candidate or loss",
+  "sources": {
+    "entry.py": "3de07adc64c6d5646c61dc9e23003aa1a153409fe4b01feb836fae4cc2734800",
+    "protocol.py": "40bc4fa245fd29444039939882fdcea0bcc6cc145f9258022db6b5854a05eff4"
+  },
+  "pilot_purpose": "Three curves check diversity/stability only, never reject high epsilon for initial BD worsening or infer long-term learning ability"
+}

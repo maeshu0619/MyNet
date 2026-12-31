@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "reports/report44_route12_exploration/entry.py", line 52, in <module>
+    if __name__=='__main__':main()
+  File "reports/report44_route12_exploration/entry.py", line 49, in main
+    return namespace['main'](argv)
+  File "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/entry.py:materialized", line 39, in main
+  File "reports/report44_route12_exploration/entry.py", line 31, in manifest
+    value[str(path.relative_to(repo))]=hashlib.sha256(path.read_bytes()).hexdigest()
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/pathlib.py", line 908, in relative_to
+    raise ValueError("{!r} does not start with {!r}"
+ValueError: 'reports/report44_route12_exploration/entry.py' does not start with '/home/maejima/MasterEx/myNet'

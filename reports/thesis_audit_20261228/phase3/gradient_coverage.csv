@@ -1,0 +1,9 @@
+module,total,half_registered,half_optimizer,probe_registered,probe_optimizer,probe_grad_present,probe_grad_nonzero,probe_changed,real_inference_causal_count,scope
+first.root,9505,0,0,9505,9505,8833,8833,8833,,合成特徴のCPUグラフ試験。Actual/実点群での有効学習数ではない
+first.prune,650,0,0,650,650,650,650,650,,合成特徴のCPUグラフ試験。Actual/実点群での有効学習数ではない
+first.fine,1474,0,0,1474,1474,1474,1474,1474,,合成特徴のCPUグラフ試験。Actual/実点群での有効学習数ではない
+first.top,1322,0,0,1322,1322,1322,1322,1322,,合成特徴のCPUグラフ試験。Actual/実点群での有効学習数ではない
+first.local_actor,2717,0,0,,,,,,,今回未測定。過去Actual勾配はReport32診断参照
+first.selector,1202,0,0,1202,1202,1202,1202,1202,,合成特徴のCPUグラフ試験。Actual/実点群での有効学習数ではない
+second.actor,774,144,144,774,774,654,529,529,,合成特徴のCPUグラフ試験。Actual/実点群での有効学習数ではない
+second.scorer,626,0,0,626,626,626,601,601,,合成特徴のCPUグラフ試験。Actual/実点群での有効学習数ではない

@@ -1,0 +1,36 @@
+--- A frozen revision
++++ current revision
+@@ -114,6 +114,14 @@
+     temporary.replace(path)
+ 
+ 
++def observer_pool_hash(debug, profile):
++    """A cache hit has no new Forward trace; never report the previous input's trace."""
++    if profile.get('fixed_observation_cache_hit') or debug is None:
++        return None
++    pool=debug.get('_joint_candidate_ids')
++    return hashlib.sha256(json.dumps(json_safe(pool),sort_keys=True).encode()).hexdigest() if pool is not None else None
++
++
+ def main(argv=None):
+     p = parser(); a = p.parse_args(argv)
+     if a.epsilon == 0: a.epsilon_floor = 0.
+@@ -133,6 +141,7 @@
+         if saved_config['cpu_diagnostic'] != a.cpu_diagnostic: p.error('Backend must match training')
+         # Architecture is inherited from the source run, never guessed from evaluation defaults.
+         a.observer_stage = saved_config['observer_stage']
++        a.seed = saved_config['seed']
+     else: root = source_root
+     root.mkdir(parents=True, exist_ok=True)
+     with lock(root):
+@@ -281,9 +290,7 @@
+                     value['row']=row
+                     value['original_gt_points']=int(corpus.records[name]['entry']['points'])
+                     value['bpp_original_gt']=row['bits']/value['original_gt_points']
+-                    debug=getattr(corpus,'observer_debug',{})
+-                    pool=debug.get('_joint_candidate_ids',{})
+-                    value['observer_candidate_order_sha256']=hashlib.sha256(json.dumps(json_safe(pool),sort_keys=True).encode()).hexdigest()
++                    value['observer_candidate_order_sha256']=observer_pool_hash(getattr(corpus,'observer_debug',None),getattr(env,'last_observation_profile',{}))
+                     details.append(json_safe(dict(q=q,**value)))
+                     atomic_json(root/'partial_curve.json',dict(series=name,curve=cycle+1,training=training,complete=False,points=details))
+                     print('BD_POINT',name,q,'train' if training else 'deterministic',flush=True)

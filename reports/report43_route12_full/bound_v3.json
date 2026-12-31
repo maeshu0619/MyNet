@@ -1,0 +1,6 @@
+{
+  "pid": 3199075,
+  "root": "/data/maejima/log/independent_experiments/report43_cpu_full_v3",
+  "reason": "Our prototype bounded after first checkpoint; conditional selection-credit correction uses new revision",
+  "user_training_touched": false
+}

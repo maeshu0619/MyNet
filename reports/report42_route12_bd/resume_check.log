@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "reports/report42_route12_bd/resume_check.py", line 10, in <module>
+    raise RuntimeError('Comparison failed; diagnose before extra tests')
+RuntimeError: Comparison failed; diagnose before extra tests

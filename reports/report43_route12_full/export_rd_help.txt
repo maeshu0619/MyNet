@@ -1,0 +1,14 @@
+usage: export_rd.py [-h] --run-root RUN_ROOT [--baseline-run BASELINE_RUN]
+                    [--prefix PREFIX] --output OUTPUT
+
+Export measured RD tables and recompute strict BD without Codec/GPU/training.
+Baseline rows are found by the ORIGINAL integer-grid digest,
+source/Codec/quality contracts and exact q. No point is inferred from a
+plotted curve or a BD scalar.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --run-root RUN_ROOT
+  --baseline-run BASELINE_RUN
+  --prefix PREFIX
+  --output OUTPUT

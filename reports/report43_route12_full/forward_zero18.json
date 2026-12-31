@@ -1,0 +1,295 @@
+{
+  "count": 18,
+  "all_equal": false,
+  "scope": "CPU Forward on protected hybrid Native descriptors; no fresh hybrid Actual",
+  "rows": [
+    {
+      "name": "loot",
+      "q": 1.0,
+      "input_sha256": "af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": false,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": false
+    },
+    {
+      "name": "loot",
+      "q": 1.25,
+      "input_sha256": "2fb5d0b7e06bc06566308c88a03e0307315120c0ac96b0ef04e95b4951853cec",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 1.5,
+      "input_sha256": "06052ce266c06f416f1ebeee41b3a371f1fd5e8db7b0ff3b16b0cd0d93ddf4a3",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 1.75,
+      "input_sha256": "add53b084860b6bd51dabbf5c8e24d9835fab8dceacbc5ad911bd93aba826ec1",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 2.0,
+      "input_sha256": "888cf77ba2d2c7be7b605573042380e524110d7f48ff64f278e026036e660295",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 2.25,
+      "input_sha256": "2f3d996e8d8b536bac7db17fb386ccd95909ad4cbf4e49f8a2a93dc95c29e173",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 2.5,
+      "input_sha256": "a2f449c428e13c84ded56885ab7d9eb690c46eca0b863c53d49601556b8e7989",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 3.0,
+      "input_sha256": "986f513c3e8e5bc770291d8e31c2271e09a7631a0bec5d9e6fe14ced61eeae4c",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "loot",
+      "q": 4.0,
+      "input_sha256": "e2440c432759c8659599bdbe1b6bea71121c4357b1cfef152fee835b40c43854",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 1.0,
+      "input_sha256": "977e35f8269410f56592686c618161301eee0ee27b99fac0f352ec2599d851e7",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 1.25,
+      "input_sha256": "1f92c0aea16373cd8c8e0ae732f64e54f9f75b9c0953c248fac6e04fa14f24a4",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 1.5,
+      "input_sha256": "8c144549fba68b56834a9a9b3808a0da9ecdf69b84273de048c689c02c465f18",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 1.75,
+      "input_sha256": "da774206e7331d8770b289d35c52ae32fa340cf36dbb00f43b2a7f5b57dee22e",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 2.0,
+      "input_sha256": "47c43ee8b512ab6154bdcb9dd11dfa7e205244f01c2b5063feb9b6777f25ef6d",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 2.25,
+      "input_sha256": "ac44aaf0e0191247ef48c7798b649fa7589e861cf4dffb35edeaaaa5cc366a76",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 2.5,
+      "input_sha256": "fe848fb2127a74c211941e15dd2cd02350a8490b842e030ef5c31c257a5746b1",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 3.0,
+      "input_sha256": "4ed37fb58d29c06e5476223e4c0d636aef959959faf67cb90cccd52fc0596885",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    },
+    {
+      "name": "david",
+      "q": 4.0,
+      "input_sha256": "895d47af5d29039b946fca85cec32e5d58d282f6313ffa7693b360570522f876",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    }
+  ]
+}

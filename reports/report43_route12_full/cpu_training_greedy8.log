@@ -1,0 +1,125 @@
+ROUTE9_NATIVE_READY {"ready": true, "contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "cpu", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": null, "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+CPU_DIAGNOSTIC_BASELINE loot q=1.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+ROUTE9_NATIVE_BUSY encode seconds=60.0
+ROUTE9_NATIVE_BUSY encode seconds=65.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.25
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.5
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.75
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.25
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.5
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+CPU_DIAGNOSTIC_BASELINE loot q=3.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+CPU_DIAGNOSTIC_BASELINE loot q=4.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+ROUTE9_NATIVE_BUSY encode seconds=60.0
+ROUTE9_NATIVE_BUSY encode seconds=65.0
+BD_POINT loot 1.0 deterministic
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+BD_POINT loot 1.25 deterministic
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+BD_POINT loot 1.5 deterministic
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT loot 1.75 deterministic
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT loot 2.0 deterministic
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 2.25 deterministic
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 2.5 deterministic
+BD_POINT loot 3.0 deterministic
+BD_POINT loot 4.0 deterministic
+DETERMINISTIC_BD {'d1': -3.5151538890618816, 'd2': -3.45006334506966, 'j_bd': -3.4663359810677155, 'valid': True, 'series': [{'series': 'loot', 'd1': -3.5151538890618816, 'd2': -3.45006334506966, 'j_bd': -3.4663359810677155, 'pchip': [-3.5866603823287866, -3.4557465523164597], 'valid': True, 'invalid_reason': None, 'feasibility_cost': None, 'epsilon': 0.0, 'temperature': 1.0, 'seconds': 783.7964142542332, 'forward_visited_parameter_names': ['actuator.add_amount_head.bias', 'actuator.add_amount_head.weight', 'actuator.add_head.0.bias', 'actuator.add_head.0.weight', 'actuator.add_head.2.bias', 'actuator.add_head.2.weight', 'actuator.add_head.4.bias', 'actuator.add_head.4.weight', 'actuator.add_voxel_head.0.bias', 'actuator.add_voxel_head.0.weight', 'actuator.add_voxel_head.2.bias', 'actuator.add_voxel_head.2.weight', 'actuator.add_voxel_head.4.bias', 'actuator.add_voxel_head.4.weight', 'actuator.algorithmic_amount_residual_head.bias', 'actuator.algorithmic_amount_residual_head.weight', 'actuator.algorithmic_amount_selector_head.0.bias', 'actuator.algorithmic_amount_selector_head.0.weight', 'actuator.algorithmic_amount_selector_head.2.bias', 'actuator.algorithmic_amount_selector_head.2.weight', 'actuator.candidate_local_utility_gate_logits', 'actuator.den6_candidate_actor.0.bias', 'actuator.den6_candidate_actor.0.weight', 'actuator.den6_candidate_actor.2.bias', 'actuator.den6_candidate_actor.2.weight', 'actuator.den6_candidate_actor.exploration_log_scales', 'actuator.den6_candidate_actor.native_context_preference', 'actuator.den6_candidate_critic.0.bias', 'actuator.den6_candidate_critic.0.weight', 'actuator.den6_candidate_critic.2.bias', 'actuator.den6_candidate_critic.2.weight', 'actuator.den6_candidate_proposal.0.bias', 'actuator.den6_candidate_proposal.0.weight', 'actuator.den6_candidate_proposal.2.bias', 'actuator.den6_candidate_proposal.2.weight', 'actuator.den6_plan_critic.0.bias', 'actuator.den6_plan_critic.0.weight', 'actuator.den6_plan_critic.2.bias', 'actuator.den6_plan_critic.2.weight', 'actuator.den6_plan_critic.4.bias', 'actuator.den6_plan_critic.4.weight', 'actuator.drop_amount_head.bias', 'actuator.drop_amount_head.weight', 'actuator.drop_head.0.bias', 'actuator.drop_head.0.weight', 'actuator.drop_head.2.bias', 'actuator.drop_head.2.weight', 'actuator.drop_head.4.bias', 'actuator.drop_head.4.weight', 'actuator.move_amount_head.bias', 'actuator.move_amount_head.weight', 'actuator.move_voxel_head.0.bias', 'actuator.move_voxel_head.0.weight', 'actuator.move_voxel_head.2.bias', 'actuator.move_voxel_head.2.weight', 'actuator.move_voxel_head.4.bias', 'actuator.move_voxel_head.4.weight', 'actuator.operation_gate_head.0.bias', 'actuator.operation_gate_head.0.weight', 'actuator.operation_gate_head.2.bias', 'actuator.operation_gate_head.2.weight', 'actuator.operation_gate_head.4.bias', 'actuator.operation_gate_head.4.weight', 'actuator.subtree_move_source_head.0.bias', 'actuator.subtree_move_source_head.0.weight', 'actuator.subtree_move_source_head.2.bias', 'actuator.subtree_move_source_head.2.weight', 'actuator.subtree_move_source_head.4.bias', 'actuator.subtree_move_source_head.4.weight', 'encoder.attn11.geo_mlp.0.bias', 'encoder.attn11.geo_mlp.0.weight', 'encoder.attn11.geo_mlp.3.bias', 'encoder.attn11.geo_mlp.3.weight', 'encoder.attn11.k_conv.bias', 'encoder.attn11.k_conv.weight', 'encoder.attn11.out_conv.0.bias', 'encoder.attn11.out_conv.0.weight', 'encoder.attn11.out_conv.3.bias', 'encoder.attn11.out_conv.3.weight', 'encoder.attn11.q_conv.bias', 'encoder.attn11.q_conv.weight', 'encoder.attn11.rel_mlp.0.bias', 'encoder.attn11.rel_mlp.0.weight', 'encoder.attn11.rel_mlp.1.bias', 'encoder.attn11.rel_mlp.1.weight', 'encoder.attn11.rel_mlp.3.bias', 'encoder.attn11.rel_mlp.3.weight', 'encoder.attn11.v_conv.bias', 'encoder.attn11.v_conv.weight', 'encoder.attn12.geo_mlp.0.bias', 'encoder.attn12.geo_mlp.0.weight', 'encoder.attn12.geo_mlp.3.bias', 'encoder.attn12.geo_mlp.3.weight', 'encoder.attn12.k_conv.bias', 'encoder.attn12.k_conv.weight', 'encoder.attn12.out_conv.0.bias', 'encoder.attn12.out_conv.0.weight', 'encoder.attn12.out_conv.3.bias', 'encoder.attn12.out_conv.3.weight', 'encoder.attn12.q_conv.bias', 'encoder.attn12.q_conv.weight', 'encoder.attn12.rel_mlp.0.bias', 'encoder.attn12.rel_mlp.0.weight', 'encoder.attn12.rel_mlp.1.bias', 'encoder.attn12.rel_mlp.1.weight', 'encoder.attn12.rel_mlp.3.bias', 'encoder.attn12.rel_mlp.3.weight', 'encoder.attn12.v_conv.bias', 'encoder.attn12.v_conv.weight', 'encoder.attn13.geo_mlp.0.bias', 'encoder.attn13.geo_mlp.0.weight', 'encoder.attn13.geo_mlp.3.bias', 'encoder.attn13.geo_mlp.3.weight', 'encoder.attn13.k_conv.bias', 'encoder.attn13.k_conv.weight', 'encoder.attn13.out_conv.0.bias', 'encoder.attn13.out_conv.0.weight', 'encoder.attn13.out_conv.3.bias', 'encoder.attn13.out_conv.3.weight', 'encoder.attn13.q_conv.bias', 'encoder.attn13.q_conv.weight', 'encoder.attn13.rel_mlp.0.bias', 'encoder.attn13.rel_mlp.0.weight', 'encoder.attn13.rel_mlp.1.bias', 'encoder.attn13.rel_mlp.1.weight', 'encoder.attn13.rel_mlp.3.bias', 'encoder.attn13.rel_mlp.3.weight', 'encoder.attn13.v_conv.bias', 'encoder.attn13.v_conv.weight', 'encoder.attn21.geo_mlp.0.bias', 'encoder.attn21.geo_mlp.0.weight', 'encoder.attn21.geo_mlp.3.bias', 'encoder.attn21.geo_mlp.3.weight', 'encoder.attn21.k_conv.bias', 'encoder.attn21.k_conv.weight', 'encoder.attn21.out_conv.0.bias', 'encoder.attn21.out_conv.0.weight', 'encoder.attn21.out_conv.3.bias', 'encoder.attn21.out_conv.3.weight', 'encoder.attn21.q_conv.bias', 'encoder.attn21.q_conv.weight', 'encoder.attn21.rel_mlp.0.bias', 'encoder.attn21.rel_mlp.0.weight', 'encoder.attn21.rel_mlp.1.bias', 'encoder.attn21.rel_mlp.1.weight', 'encoder.attn21.rel_mlp.3.bias', 'encoder.attn21.rel_mlp.3.weight', 'encoder.attn21.v_conv.bias', 'encoder.attn21.v_conv.weight', 'encoder.attn22.geo_mlp.0.bias', 'encoder.attn22.geo_mlp.0.weight', 'encoder.attn22.geo_mlp.3.bias', 'encoder.attn22.geo_mlp.3.weight', 'encoder.attn22.k_conv.bias', 'encoder.attn22.k_conv.weight', 'encoder.attn22.out_conv.0.bias', 'encoder.attn22.out_conv.0.weight', 'encoder.attn22.out_conv.3.bias', 'encoder.attn22.out_conv.3.weight', 'encoder.attn22.q_conv.bias', 'encoder.attn22.q_conv.weight', 'encoder.attn22.rel_mlp.0.bias', 'encoder.attn22.rel_mlp.0.weight', 'encoder.attn22.rel_mlp.1.bias', 'encoder.attn22.rel_mlp.1.weight', 'encoder.attn22.rel_mlp.3.bias', 'encoder.attn22.rel_mlp.3.weight', 'encoder.attn22.v_conv.bias', 'encoder.attn22.v_conv.weight', 'encoder.attn23.geo_mlp.0.bias', 'encoder.attn23.geo_mlp.0.weight', 'encoder.attn23.geo_mlp.3.bias', 'encoder.attn23.geo_mlp.3.weight', 'encoder.attn23.k_conv.bias', 'encoder.attn23.k_conv.weight', 'encoder.attn23.out_conv.0.bias', 'encoder.attn23.out_conv.0.weight', 'encoder.attn23.out_conv.3.bias', 'encoder.attn23.out_conv.3.weight', 'encoder.attn23.q_conv.bias', 'encoder.attn23.q_conv.weight', 'encoder.attn23.rel_mlp.0.bias', 'encoder.attn23.rel_mlp.0.weight', 'encoder.attn23.rel_mlp.1.bias', 'encoder.attn23.rel_mlp.1.weight', 'encoder.attn23.rel_mlp.3.bias', 'encoder.attn23.rel_mlp.3.weight', 'encoder.attn23.v_conv.bias', 'encoder.attn23.v_conv.weight', 'encoder.attn31.geo_mlp.0.bias', 'encoder.attn31.geo_mlp.0.weight', 'encoder.attn31.geo_mlp.3.bias', 'encoder.attn31.geo_mlp.3.weight', 'encoder.attn31.k_conv.bias', 'encoder.attn31.k_conv.weight', 'encoder.attn31.out_conv.0.bias', 'encoder.attn31.out_conv.0.weight', 'encoder.attn31.out_conv.3.bias', 'encoder.attn31.out_conv.3.weight', 'encoder.attn31.q_conv.bias', 'encoder.attn31.q_conv.weight', 'encoder.attn31.rel_mlp.0.bias', 'encoder.attn31.rel_mlp.0.weight', 'encoder.attn31.rel_mlp.1.bias', 'encoder.attn31.rel_mlp.1.weight', 'encoder.attn31.rel_mlp.3.bias', 'encoder.attn31.rel_mlp.3.weight', 'encoder.attn31.v_conv.bias', 'encoder.attn31.v_conv.weight', 'encoder.attn32.geo_mlp.0.bias', 'encoder.attn32.geo_mlp.0.weight', 'encoder.attn32.geo_mlp.3.bias', 'encoder.attn32.geo_mlp.3.weight', 'encoder.attn32.k_conv.bias', 'encoder.attn32.k_conv.weight', 'encoder.attn32.out_conv.0.bias', 'encoder.attn32.out_conv.0.weight', 'encoder.attn32.out_conv.3.bias', 'encoder.attn32.out_conv.3.weight', 'encoder.attn32.q_conv.bias', 'encoder.attn32.q_conv.weight', 'encoder.attn32.rel_mlp.0.bias', 'encoder.attn32.rel_mlp.0.weight', 'encoder.attn32.rel_mlp.1.bias', 'encoder.attn32.rel_mlp.1.weight', 'encoder.attn32.rel_mlp.3.bias', 'encoder.attn32.rel_mlp.3.weight', 'encoder.attn32.v_conv.bias', 'encoder.attn32.v_conv.weight', 'encoder.attn33.geo_mlp.0.bias', 'encoder.attn33.geo_mlp.0.weight', 'encoder.attn33.geo_mlp.3.bias', 'encoder.attn33.geo_mlp.3.weight', 'encoder.attn33.k_conv.bias', 'encoder.attn33.k_conv.weight', 'encoder.attn33.out_conv.0.bias', 'encoder.attn33.out_conv.0.weight', 'encoder.attn33.out_conv.3.bias', 'encoder.attn33.out_conv.3.weight', 'encoder.attn33.q_conv.bias', 'encoder.attn33.q_conv.weight', 'encoder.attn33.rel_mlp.0.bias', 'encoder.attn33.rel_mlp.0.weight', 'encoder.attn33.rel_mlp.1.bias', 'encoder.attn33.rel_mlp.1.weight', 'encoder.attn33.rel_mlp.3.bias', 'encoder.attn33.rel_mlp.3.weight', 'encoder.attn33.v_conv.bias', 'encoder.attn33.v_conv.weight', 'encoder.conv1.0.bias', 'encoder.conv1.0.weight', 'encoder.conv1.1.bias', 'encoder.conv1.1.weight', 'encoder.conv2.0.bias', 'encoder.conv2.0.weight', 'encoder.conv2.1.bias', 'encoder.conv2.1.weight', 'encoder.conv3.0.bias', 'encoder.conv3.0.weight', 'encoder.conv3.1.bias', 'encoder.conv3.1.weight', 'encoder.fuse_mlp.0.bias', 'encoder.fuse_mlp.0.weight', 'encoder.fuse_mlp.1.bias', 'encoder.fuse_mlp.1.weight', 'encoder.fuse_mlp.3.bias', 'encoder.fuse_mlp.3.weight', 'encoder.fuse_mlp.4.bias', 'encoder.fuse_mlp.4.weight', 'encoder.global_mlp.0.bias', 'encoder.global_mlp.0.weight', 'encoder.global_mlp.3.bias', 'encoder.global_mlp.3.weight', 'encoder.stem.0.bias', 'encoder.stem.0.weight', 'encoder.stem.3.bias', 'encoder.stem.3.weight', 'point_transformer_feature_adapter.0.bias', 'point_transformer_feature_adapter.0.weight', 'point_transformer_feature_adapter.2.bias', 'point_transformer_feature_adapter.2.weight', 'point_transformer_feature_gate'], 'mean_single_j': -0.03095643776212819, 'point_j': [-0.016959894093222325, -0.023150584986393843, -0.027123756940312452, -0.029656347107977286, 0.0, -0.0359058475243695, -0.03848218886963109, -0.06008535134149688, -0.04724396899575033], 'prune_hashes': ['031667645e4f7da531b89015ad54162a48a2d4adee9e8a3eb0bfd2f836012c15', '442f3c6a4bdc0fc74880289e8c3a86fd979622082ee2bd92659a88ba06f2b344', '34d4e2976b8b6a5f6917193730b353de44858f0aab49c3487f974a00efcc9652', 'adea5d9dd7a7a383888a12ef946e360b3f835c24f26df490c508d3f4e662db0f', '18c06e0a1aa401d1b7c31b8a7735ca808ac193ec72344049c46550eac246c5af', 'e9782d7ec8e376dfdcf708d53c3cf6e22fc52e69fdb6eeceb284bc3b1bebf6c1', 'dd096ac6cb818daece278e9c6362b25934f068fbc818933e8287d0c7fc2d4cb2', 'a834012f748146f8efd116e1c4ce4b60b876574e9a266e6c506b8f129eef2252', 'fbfb8f411f5972f97ebfc6bd9b3e6f7ec9aecf04cfce1bf3b72bbeb02a79dfc2'], 'new_actual': 32, 'plan_hashes': ['031667645e4f7da531b89015ad54162a48a2d4adee9e8a3eb0bfd2f836012c15', 'dcc81da875ad08e5e5c78af48519fe60dfc15aa20b8aca2ef48c8e71e06cd7bb', '463ff867ee731be775ddcca7246acd03bd59529d29f29df5c21c8c64937258b2', 'c3efa7409469ed7700344ebaa815d6cc6433e43ae71fc5c1016addb21a3d3315', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', '326e486cbd28edd298d665aacedd268b0e8108e73f82e3f18e58f7b3155d6b83', '3b09551ac985444af25b9c49ca1d612b4f72558c88b27c9865e316e7c0cb169a', '0ab781e762f4a03fdb45baba5cd9e40a0c42bce2c3cbaf111a224c9efdcbaa87', '07deb91384ef96614ba6b1efe267875109e6d868bfce4346d2c0a51c5254eb74'], 'stream_hashes': [['2f1fc7437dfce23e8c8d3ef780fcff76fec8cd0e1eb8174c41401d00430eedbd', 'fe2727f442df0c87a7432761533ca90d954cde7887a71fc766c9d31d6775606a'], ['3c23f6b8c9d0b2c6f990a612dcb64dc6c5935bcfc1eace8ba9c8eb51cfabb8e7', '0f1dffa3e55f34822cc8564448290f0d539e76e72045db747257e986a6b02e60'], ['2632d66257c6b70d41669afab99d609ab12002aef1362aab578719474491bf83', '8ddb0f7cd260d124557751bd7feb5ad515853ab2a9acd5acdb88dca73a5f5225'], ['497c075239083507f9be6e156c750a91937a5932ee626d167d9692d17550d844', 'b6c772e415d1e05703f774a7675292eb06fa3f146c83a95118eb2ec4956998f8'], ['433351cb4676c3db2b59313fce814a684ddf64d41f0ab087694df98f14ba058f', 'fce53d69cde70dde7ce47a5bc7bc96b230e6f339fd9cec39f2d0a076cca8cdcb'], ['a68b3ef68a3eb3136699ff9e7c70139783e68452eefde03753463342f6517877', 'c0b75663254f026c4af16c89ea42ff941675e44cc643129c4b9cc4acd3655443'], ['857fe06a7074432056c1b1cf6fb97acdb71ac1425bb1a44abddbcbf33af49e41', '3cd2d5074b1bc8fa3471cb69ef2f6e0fa2c95a55289f332eb3bf05b5082b87fa'], ['10377c24e34ff0a2450723c608219aed05ffb696a732e04b0ca04a79e84b283e', '7faa035e8b9a56b0853c9421d80ed5a6b255daa77de0cf59da8e368dc55a7a7b'], ['3872cc99ec98fda3baea7e5ecf45d01b5ca616240d9f864cec78568c44fe39fd', '5423083f086076fad08c9b0f7003226f7dc8af036a2c3d272ab9ebaa96f93795']], 'decoded_hashes': ['f2cfc420f036023b4fcc61ca48d0c3ff9cc82410b1e7c7b0badd89ce8b1f3906', 'fc676b0aa643e780d859774b988ce0c49df8a84e7fa5e5a92c9a46c908f4855d', 'd58e8b15dd2a52affc916af334dd1ace848f6b4e5f98620c7ea43d5151df52e5', 'b7ae692272edcf0f23a00b503028d45f4961894486e6bfceed4199299c584f41', '8f6b6ed8e3d35a2f01c72b64ad06b60cb43f017a0ce6b05a61e774b5e65e0cee', '3360f4cf28d3e4bffa42af032d303508c0f832459d756899019cea8a55fb4941', '85b93e50c414e3fdba104cb869bbb483e4c20095c272ec24a290dce7b0f639e8', '1b3b3b7093f794df3db8bb2399ca430b085c43da2b8c5e800864a5e94eefb4a5', '041259c35b2efed0cb2faf7b110ac6a2100f416feb16c70335933660bda57d06']}], 'training_step': 72, 'curve': 8}

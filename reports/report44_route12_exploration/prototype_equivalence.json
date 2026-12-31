@@ -1,0 +1,13 @@
+{
+  "scope": "Prototype formal instrumentation versus saved Report44 curve1; final revision undergoes separate resume test",
+  "checks": {
+    "model": true,
+    "observer": true,
+    "pg_loss": true,
+    "optimization_loss": true,
+    "d1": true,
+    "d2": true,
+    "j_bd": true,
+    "updated": true
+  }
+}

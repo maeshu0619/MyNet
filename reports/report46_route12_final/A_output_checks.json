@@ -1,0 +1,15 @@
+{
+  "points": 72,
+  "all_counts_preserved": true,
+  "normal_pngs": [
+    "Exploration.png",
+    "Loss_components.png",
+    "Action_distribution.png",
+    "Parameter_updates.png",
+    "Validation_BD_Objective.png",
+    "Validation_BD.png",
+    "Training_BD.png",
+    "Loss.png",
+    "Training_BD_Objective.png"
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "none": {
+    "history": [
+      {
+        "name": "loot",
+        "q": 3.0,
+        "rd": -0.0016827202816382084,
+        "chosen": "bc180bcbc566cc3e8dc7dcdac3c07479cf98237abb44d4fe8b0d798054a5e1bd",
+        "regret": 0.0,
+        "actual": 2,
+        "seconds": 33.46322413068265,
+        "updates": {
+          "first_root": 0.0,
+          "first_prune": 0.0,
+          "first_fine": 0.0,
+          "first_top": 0.0,
+          "first_local_actor": 0.0,
+          "first_selector": 0.0,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      },
+      {
+        "name": "david",
+        "q": 1.75,
+        "rd": 0.03727908499603291,
+        "chosen": "4beca7cc76ab1b50bc3babeaa83d60c88faadb27cef95dccf82c47468edf8d11",
+        "regret": 0.0008131132336955602,
+        "actual": 4,
+        "seconds": 34.20489753084257,
+        "updates": {
+          "first_root": 0.0,
+          "first_prune": 0.0,
+          "first_fine": 0.0,
+          "first_top": 0.0,
+          "first_local_actor": 0.0,
+          "first_selector": 0.0,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      },
+      {
+        "name": "loot",
+        "q": 1.75,
+        "rd": -0.007492454360962506,
+        "chosen": "ee4bb8970a16bcaeabda1e580ba5e291fb223c2ac9495656c0b3a8c16cdf62d5",
+        "regret": 0.00018008800564729525,
+        "actual": 3,
+        "seconds": 76.62239101389423,
+        "updates": {
+          "first_root": 0.0,
+          "first_prune": 0.0,
+          "first_fine": 0.0,
+          "first_top": 0.0,
+          "first_local_actor": 0.0,
+          "first_selector": 0.0,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      },
+      {
+        "name": "david",
+        "q": 3.0,
+        "rd": -0.045306923960967395,
+        "chosen": "b68d59245ededcca7f23bad0e1ab0e6033009b0fba27928caaee746ca5e9a747",
+        "regret": 0.0,
+        "actual": 4,
+        "seconds": 11.429019630886614,
+        "updates": {
+          "first_root": 0.0,
+          "first_prune": 0.0,
+          "first_fine": 0.0,
+          "first_top": 0.0,
+          "first_local_actor": 0.0,
+          "first_selector": 0.0,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      }
+    ],
+    "probe": [
+      {
+        "name": "loot",
+        "rd": -0.060079452795105584,
+        "chosen": "bbcc06a853612fbf995669c6fc08e1db78f1d6b852b4d32e75ebae4dadda989c",
+        "regret": 0.0
+      },
+      {
+        "name": "david",
+        "rd": -0.05113832195580212,
+        "chosen": "81acf00a26888664f3f96632569e7d77ce12c74142ffd0022a64256e1f176970",
+        "regret": 0.0
+      }
+    ]
+  },
+  "first": {
+    "history": [
+      {
+        "name": "loot",
+        "q": 3.0,
+        "rd": -0.0016827202816382084,
+        "chosen": "bc180bcbc566cc3e8dc7dcdac3c07479cf98237abb44d4fe8b0d798054a5e1bd",
+        "regret": 0.0,
+        "actual": 0,
+        "seconds": 0.6298127747140825,
+        "updates": {
+          "first_root": 0.0008258178603425867,
+          "first_prune": 0.0,
+          "first_fine": 0.0,
+          "first_top": 0.0,
+          "first_local_actor": 0.0,
+          "first_selector": 0.0,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      },
+      {
+        "name": "david",
+        "q": 1.75,
+        "rd": 0.03727908499603291,
+        "chosen": "4beca7cc76ab1b50bc3babeaa83d60c88faadb27cef95dccf82c47468edf8d11",
+        "regret": 0.0008131132336955602,
+        "actual": 0,
+        "seconds": 2.372620938811451,
+        "updates": {
+          "first_root": 0.0006171274073648725,
+          "first_prune": 0.0,
+          "first_fine": 0.0003382646602647145,
+          "first_top": 0.0002953017381902681,
+          "first_local_actor": 0.0004567366424433071,
+          "first_selector": 0.00030095089197765577,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      },
+      {
+        "name": "loot",
+        "q": 1.75,
+        "rd": -0.007492454360962506,
+        "chosen": "ee4bb8970a16bcaeabda1e580ba5e291fb223c2ac9495656c0b3a8c16cdf62d5",
+        "regret": 0.00018008800564729525,
+        "actual": 0,
+        "seconds": 2.840461670886725,
+        "updates": {
+          "first_root": 0.0003523402471248067,
+          "first_prune": 0.0,
+          "first_fine": 0.00016183602970536027,
+          "first_top": 0.0001312355989646704,
+          "first_local_actor": 0.0002216358147910321,
+          "first_selector": 0.0001464760376590545,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      },
+      {
+        "name": "david",
+        "q": 3.0,
+        "rd": -0.045306923960967395,
+        "chosen": "b68d59245ededcca7f23bad0e1ab0e6033009b0fba27928caaee746ca5e9a747",
+        "regret": 0.0,
+        "actual": 0,
+        "seconds": 0.872560499701649,
+        "updates": {
+          "first_root": 0.000157262849077445,
+          "first_prune": 9.384588531228464e-05,
+          "first_fine": 8.997581546259685e-05,
+          "first_top": 0.0,
+          "first_local_actor": 0.00011032412355578939,
+          "first_selector": 7.690358714329898e-05,
+          "second_actor": 0.0,
+          "second_scorer": 0.0
+        }
+      }
+    ],
+    "probe": [
+      {
+        "name": "loot",
+        "rd": -0.060079452795105584,
+        "chosen": "bbcc06a853612fbf995669c6fc08e1db78f1d6b852b4d32e75ebae4dadda989c",
+        "regret": 0.0
+      },
+      {
+        "name": "david",
+        "rd": -0.05113832195580212,
+        "chosen": "81acf00a26888664f3f96632569e7d77ce12c74142ffd0022a64256e1f176970",
+        "regret": 0.0
+      }
+    ]
+  },
+  "joint": {
+    "history": [
+      {
+        "name": "loot",
+        "q": 3.0,
+        "rd": -0.0016827202816382084,
+        "chosen": "bc180bcbc566cc3e8dc7dcdac3c07479cf98237abb44d4fe8b0d798054a5e1bd",
+        "regret": 0.0,
+        "actual": 0,
+        "seconds": 0.6298840409144759,
+        "updates": {
+          "first_root": 0.0008258178603425867,
+          "first_prune": 0.0,
+          "first_fine": 0.0,
+          "first_top": 0.0,
+          "first_local_actor": 0.0,
+          "first_selector": 0.0,
+          "second_actor": 0.0025198129998875306,
+          "second_scorer": 0.0022478634266431823
+        }
+      },
+      {
+        "name": "david",
+        "q": 1.75,
+        "rd": 0.03727908499603291,
+        "chosen": "4beca7cc76ab1b50bc3babeaa83d60c88faadb27cef95dccf82c47468edf8d11",
+        "regret": 0.0008131132336955602,
+        "actual": 0,
+        "seconds": 2.279260655865073,
+        "updates": {
+          "first_root": 0.0006171274073648725,
+          "first_prune": 0.0,
+          "first_fine": 0.0003382646602647145,
+          "first_top": 0.0002953017381902681,
+          "first_local_actor": 0.0004567366424433071,
+          "first_selector": 0.00030095089197765577,
+          "second_actor": 0.0018131764634521077,
+          "second_scorer": 0.0020361356713205652
+        }
+      },
+      {
+        "name": "loot",
+        "q": 1.75,
+        "rd": -0.007492454360962506,
+        "chosen": "ee4bb8970a16bcaeabda1e580ba5e291fb223c2ac9495656c0b3a8c16cdf62d5",
+        "regret": 0.00018008800564729525,
+        "actual": 0,
+        "seconds": 2.65419580321759,
+        "updates": {
+          "first_root": 0.0003523402471248067,
+          "first_prune": 0.0,
+          "first_fine": 0.00016183602970536027,
+          "first_top": 0.0001312355989646704,
+          "first_local_actor": 0.0002216358147910321,
+          "first_selector": 0.0001464760376590545,
+          "second_actor": 0.0010572750522387507,
+          "second_scorer": 0.0013907562973655139
+        }
+      },
+      {
+        "name": "david",
+        "q": 3.0,
+        "rd": -0.045306923960967395,
+        "chosen": "b68d59245ededcca7f23bad0e1ab0e6033009b0fba27928caaee746ca5e9a747",
+        "regret": 0.0,
+        "actual": 0,
+        "seconds": 0.8971211011521518,
+        "updates": {
+          "first_root": 0.000157262849077445,
+          "first_prune": 9.384588531228464e-05,
+          "first_fine": 8.997581546259685e-05,
+          "first_top": 0.0,
+          "first_local_actor": 0.00011032412355578939,
+          "first_selector": 7.690358714329898e-05,
+          "second_actor": 0.0006229883531502007,
+          "second_scorer": 0.0006838763188391282
+        }
+      }
+    ],
+    "probe": [
+      {
+        "name": "loot",
+        "rd": -0.060079452795105584,
+        "chosen": "bbcc06a853612fbf995669c6fc08e1db78f1d6b852b4d32e75ebae4dadda989c",
+        "regret": 0.0
+      },
+      {
+        "name": "david",
+        "rd": -0.05113832195580212,
+        "chosen": "81acf00a26888664f3f96632569e7d77ce12c74142ffd0022a64256e1f176970",
+        "regret": 0.0
+      }
+    ]
+  }
+}

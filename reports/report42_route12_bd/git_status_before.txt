@@ -1,0 +1,31 @@
+ M experiments/route12/planning_input.py
+ M experiments/route12/run.py
+?? experiments/route12/BD_README.md
+?? experiments/route12/JOINT_README.md
+?? experiments/route12/bd_objective.py
+?? experiments/route12/bd_observer.py
+?? experiments/route12/bd_point.py
+?? experiments/route12/bd_prefix.py
+?? experiments/route12/bd_run.py
+?? experiments/route12/bd_tests.py
+?? experiments/route12/count_metadata_tests.py
+?? experiments/route12/joint38_tests.py
+?? experiments/route12/joint_control.py
+?? experiments/route12/joint_entry.py
+?? experiments/route12/joint_fixed_cache.py
+?? experiments/route12/joint_monitor.py
+?? experiments/route12/joint_ply.py
+?? experiments/route12/joint_run.py
+?? experiments/route12/joint_saved_revision.py
+?? experiments/route12/joint_storage.py
+?? experiments/route12/joint_tests.py
+?? experiments/route12/joint_trace.py
+?? experiments/route12/joint_training.py
+?? reference
+?? reports/20261228_route12_validation_metadata_fix.md
+?? reports/report37_route12_joint/
+?? reports/report38_route12/
+?? reports/report40_route12_observer/
+?? reports/report41_route12_bd/
+?? reports/report42_route12_bd/
+?? reports/thesis_audit_20261228/

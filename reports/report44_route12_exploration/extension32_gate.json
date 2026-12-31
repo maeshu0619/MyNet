@@ -1,0 +1,13 @@
+{
+  "declared_at": "2026-12-31T06:28:57.523441",
+  "scope": "Budget gate for an optional capped32 research trial, never a formal long-training approval",
+  "requires": [
+    "Complete selected16 and greedy development4",
+    "Valid full nine-point curves, unchanged source/schedule and fixed control",
+    "D1 and D2 development means nondegrading versus both initial and curve8",
+    "J_BD improves versus curve8 by at least0.001 percentage point; computational-priority threshold, not statistical significance",
+    "At least two development frames improve both axes versus initial",
+    "No evidence of source/state/RNG/optimizer or cache corruption"
+  ],
+  "otherwise": "Do not automatically extend32. Preserve8/16 and report every result. No Test selection or forced weight replacement."
+}

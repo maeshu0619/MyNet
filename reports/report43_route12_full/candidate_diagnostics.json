@@ -1,0 +1,54 @@
+{
+  "rb": {
+    "counts": {
+      "selected_Keep": 51,
+      "candidates": 96,
+      "candidate_both_positive": 43,
+      "candidate_false_rejection": 17,
+      "candidate_false_acceptance": 2,
+      "selected_restore": 14,
+      "selected_merge": 7
+    },
+    "prediction_rmse_bd_pp": 0.40181582684504014,
+    "mean_counterfactual_selection_regret_pp": 0.0016932383027913642,
+    "max_counterfactual_selection_regret_pp": 0.011011536102047081,
+    "mean_regret_by_q": {
+      "1.0": 0.0,
+      "1.25": 0.0,
+      "1.5": 0.0,
+      "1.75": 0.0,
+      "2.0": 0.0059011916855050695,
+      "2.25": 0.0016973416775762917,
+      "2.5": 0.0,
+      "3.0": 0.0010209154496575445,
+      "4.0": 0.006619695912383372
+    },
+    "scope": "Training exploratory candidates only; measured nine-point counterfactuals, not final greedy generalization"
+  },
+  "curve": {
+    "counts": {
+      "selected_Keep": 49,
+      "candidates": 96,
+      "candidate_both_positive": 44,
+      "candidate_false_rejection": 17,
+      "candidate_false_acceptance": 2,
+      "selected_restore": 10,
+      "selected_merge": 13
+    },
+    "prediction_rmse_bd_pp": 0.4523416356079924,
+    "mean_counterfactual_selection_regret_pp": 0.001863589949153995,
+    "max_counterfactual_selection_regret_pp": 0.016398593485158486,
+    "mean_regret_by_q": {
+      "1.0": 0.0,
+      "1.25": 0.0,
+      "1.5": 0.0,
+      "1.75": 0.0,
+      "2.0": 0.00586412244517015,
+      "2.25": 0.0022046746172947884,
+      "2.5": 0.0,
+      "3.0": 0.0020498241856448107,
+      "4.0": 0.0066536882942762055
+    },
+    "scope": "Training exploratory candidates only; measured nine-point counterfactuals, not final greedy generalization"
+  }
+}

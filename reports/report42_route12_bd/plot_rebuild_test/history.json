@@ -1,0 +1,3732 @@
+[
+  {
+    "series": "loot",
+    "d1": -3.454619511309128,
+    "d2": -3.5063810275127136,
+    "j_bd": -3.4675598903600244,
+    "pchip": [
+      -3.520260047262754,
+      -3.50882882541358
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.26,
+    "seconds": 17.013286103028804,
+    "mean_single_j": -0.030113127881853614,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.02761912130832548,
+      -0.029661997772215162,
+      0.0,
+      -0.02910715916914708,
+      -0.03740720854879554,
+      -0.06109091171072175,
+      -0.04602490371934685
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 0,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "9105c3a20625e9383f9a0c7457ef089514fc7626d8f1f977da2476240d1e2366",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "836772b3a0c8a392ed3f973bdbfd541fc032eecbebd5eff6631e80cf06b3310e",
+      "ab039d6106d85e1e1cf38f81a70d7136b7826ac43d6bd53c172898553fb9137a",
+      "ccc59b137e817a9fa604b4c3a20c4f3bc5d03de3dc7cceffdf4329d02f7f0851",
+      "239c3bd81581d6b596a9c743e0d5ce7048b91fc0d43b8478abaaee64aa191bbd"
+    ],
+    "curve": 1,
+    "training_step": 9,
+    "optimizer_updates": 1,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": 1.5563468933105469,
+    "aux_loss": 0.0,
+    "scorer_loss": 0.051761407405138016,
+    "optimization_loss": 1.5641111135482788,
+    "advantage": -0.014651983519112566,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 0.9957755853941174,
+        "sha256": "5911ef19cbec3124378dbcd980f49f397618984e1f620b75754d21d8a25794ef"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.013083571192567837,
+        "sha256": "5282e4bcc77a5a850a9e34dc10b0ef1e52682da8918291a520118b0ad57737d6"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 0.005703656243740203,
+        "sha256": "9a610e0e9d5b5a27d625a74349f6b35df36924a41a41daf1d7f34398b246929e"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.03546771466095087,
+        "sha256": "39078fbf1c1eabd6f50d22ff2b0aaeb0f242f75f85a66b456883ffa4b2d2248e"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.024686312321299655,
+        "sha256": "8d9267647234f83a58520c6bdda861020e5fafe61541322a69f8627b7e205d1b"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 0.9957755853941174,
+        "sha256": "276d8d69d7d990fec0414f6dc9f07ec760a5a3ae714ea042635e4d9d4edc46f4"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.013083571192567837,
+        "sha256": "5282e4bcc77a5a850a9e34dc10b0ef1e52682da8918291a520118b0ad57737d6"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 0.005703656243740203,
+        "sha256": "9a610e0e9d5b5a27d625a74349f6b35df36924a41a41daf1d7f34398b246929e"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.035467714651436284,
+        "sha256": "c6908a6e874170ae789d2d19a69805984a5c6377ecad04dd3dcf32e3590c9b00"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 0.9957755853941174,
+        "sha256": "276d8d69d7d990fec0414f6dc9f07ec760a5a3ae714ea042635e4d9d4edc46f4"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.013083571192567837,
+        "sha256": "5282e4bcc77a5a850a9e34dc10b0ef1e52682da8918291a520118b0ad57737d6"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 0.005703656243740203,
+        "sha256": "9a610e0e9d5b5a27d625a74349f6b35df36924a41a41daf1d7f34398b246929e"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.035467714651436284,
+        "sha256": "c6908a6e874170ae789d2d19a69805984a5c6377ecad04dd3dcf32e3590c9b00"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 7009,
+      "first.prune": 554,
+      "first.fine": 1282,
+      "first.top": 0,
+      "first.local_actor": 0,
+      "first.selector": 0,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 2.684628894650021e-05,
+      "first.prune": 6.452410470559915e-05,
+      "first.fine": 8.081718827475936e-05,
+      "first.top": 0.0,
+      "first.local_actor": 0.0,
+      "first.selector": 0.0,
+      "second.actor": 0.0009160783618466087,
+      "second.scorer": 0.000830485438695402,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 10125,
+    "update_seconds": 17.15554912481457,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -3.127601467965005,
+    "d2": -2.775801754336478,
+    "j_bd": -2.86375168274361,
+    "pchip": [
+      -3.173476214066572,
+      -2.7803520007869644
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.2531491579260158,
+    "seconds": 16.2539390376769,
+    "mean_single_j": -0.02421778576286318,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.020533771821815684,
+      -0.029661997772215162,
+      4.509168249624228e-05,
+      -0.029169335227939845,
+      -0.03740720854879554,
+      -0.061126001469367974,
+      0.0
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 0,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "bb4501fdf4b970dcac75401223ec6073e51fd89d5c3e2153a1feb696711da9c8",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "96771be019e7483a3ede2f7aafd2bf4fc6b095e023c59bdc8a2f0b2dbe146d02",
+      "c5a123e57d3d15bb4cd0e819efa58d92fbad0b0169ac073eaa1cb54a20774130",
+      "ab039d6106d85e1e1cf38f81a70d7136b7826ac43d6bd53c172898553fb9137a",
+      "9a33b04582b2f6aa572f8292502d9cf3467eed40bca70a668a2c50760d98db1d",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "curve": 2,
+    "training_step": 18,
+    "optimizer_updates": 2,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": -69.89208221435547,
+    "aux_loss": 2.5417330107302405e-07,
+    "scorer_loss": 0.016000712290406227,
+    "optimization_loss": -69.88967895507812,
+    "advantage": 0.5906214224492135,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 30.832013897838003,
+        "sha256": "185389ad90818eae87c92efd58f3cef50cdb166eab6a6ae018bdad8ff90c714f"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 0.4708268446185542,
+        "sha256": "184cd9b8c0bfaedaeba0efedb419d375a689ccdb883c2ca40fcf22f37a1fb79f"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 890,
+        "norm": 0.5345977220927328,
+        "sha256": "dd28071164a95eea7653311ffb0bbe8f04dd4b7139f2587e2329d2b3e8f9800a"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 391,
+        "nonzero": 318,
+        "norm": 0.600406103740802,
+        "sha256": "61852afea39af4890eeb2000f2dd0f8932dcf2772081dabc5ca001ccb97b92da"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 994,
+        "norm": 0.9016791300055979,
+        "sha256": "f19e1cc35e94afb8ceedc5f743803ffdb9bf859e23d24c67d9d2aaadd52e74aa"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 1.5164970174333134,
+        "sha256": "79b5b24e46b94bf09a53a3d6520babfadfb68e59ee226a60ad4224f1907cb885"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.010106954657054504,
+        "sha256": "643ab3d5c530e752bab1df515bc2dbad1ba0e5af5757c01fe8cff7edf6df6207"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 30.83357597286748,
+        "sha256": "55ff432a6b2a6b348a0854f66006971d8505f5e5a517a44c00aa7a1ca94271a8"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 0.4708268010334809,
+        "sha256": "2183ee5a9aa93bed35e6a8790a390d0902e76c1660d61c916f0d5d8e2bf5d60d"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 890,
+        "norm": 0.5345977220927328,
+        "sha256": "dd28071164a95eea7653311ffb0bbe8f04dd4b7139f2587e2329d2b3e8f9800a"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 391,
+        "nonzero": 318,
+        "norm": 0.600406103740802,
+        "sha256": "61852afea39af4890eeb2000f2dd0f8932dcf2772081dabc5ca001ccb97b92da"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 994,
+        "norm": 0.9016791300055979,
+        "sha256": "f19e1cc35e94afb8ceedc5f743803ffdb9bf859e23d24c67d9d2aaadd52e74aa"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 1.5164969482450974,
+        "sha256": "3bdbf8e28174cd640e311a41223139a5aaaf8f8b288c82850230335370841f00"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 30.83357597286748,
+        "sha256": "55ff432a6b2a6b348a0854f66006971d8505f5e5a517a44c00aa7a1ca94271a8"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 0.4708268010334809,
+        "sha256": "2183ee5a9aa93bed35e6a8790a390d0902e76c1660d61c916f0d5d8e2bf5d60d"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 890,
+        "norm": 0.5345977220927328,
+        "sha256": "dd28071164a95eea7653311ffb0bbe8f04dd4b7139f2587e2329d2b3e8f9800a"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 391,
+        "nonzero": 318,
+        "norm": 0.600406103740802,
+        "sha256": "61852afea39af4890eeb2000f2dd0f8932dcf2772081dabc5ca001ccb97b92da"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 994,
+        "norm": 0.9016791300055979,
+        "sha256": "f19e1cc35e94afb8ceedc5f743803ffdb9bf859e23d24c67d9d2aaadd52e74aa"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 1.5164969482450974,
+        "sha256": "3bdbf8e28174cd640e311a41223139a5aaaf8f8b288c82850230335370841f00"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 7009,
+      "first.prune": 0,
+      "first.fine": 1282,
+      "first.top": 890,
+      "first.local_actor": 318,
+      "first.selector": 994,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 2.119602220743907e-05,
+      "first.prune": 0.0,
+      "first.fine": 6.097229276996945e-05,
+      "first.top": 7.248519919194759e-05,
+      "first.local_actor": 3.195911047861324e-05,
+      "first.selector": 0.00010879475633299041,
+      "second.actor": 0.0006709838381028264,
+      "second.scorer": 0.0007193435263819031,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 11773,
+    "update_seconds": 16.402429953217506,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -3.420914112344369,
+    "d2": -3.210415929216853,
+    "j_bd": -3.263040474998732,
+    "pchip": [
+      -3.5278538115538582,
+      -3.2015752620514926
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.2336396103067893,
+    "seconds": 31.196034866850823,
+    "mean_single_j": -0.02756650929458745,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.03449879130277234,
+      -0.029539263477000297,
+      0.0,
+      -0.01961918580857555,
+      -0.03740720854879554,
+      -0.06179982001532204,
+      -0.025127465790690612
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 0,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "37e797910774787f561629a9d0d22d0b8f98829a7a934acbf0ae06de461b6676",
+      "e297738e9171cfe6405095946b6091c6adf96ebf210e797dbd4f00272650268f",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ff574576fb7d42f866073815f8fb9ccaa9f71e97b1f14097e37320a5d22f866f",
+      "ab039d6106d85e1e1cf38f81a70d7136b7826ac43d6bd53c172898553fb9137a",
+      "b5728421372fdf23f250e589ed662526d053eea5fa484330f423833b99b032de",
+      "ce32918d50ee201d63088217683750b3dcdb84d4a22d71e95902a2a40b250dab"
+    ],
+    "curve": 3,
+    "training_step": 27,
+    "optimizer_updates": 3,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": -28.485380172729492,
+    "aux_loss": 9.281478128286835e-07,
+    "scorer_loss": 0.03908756747841835,
+    "optimization_loss": -28.479516983032227,
+    "advantage": 0.13227048794917007,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 14.34165343108545,
+        "sha256": "6a85f7130b266c28b395a8a23b831efbe0214b52ca6b097904b823a3a5a9ba86"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.07169640631247828,
+        "sha256": "536caeb51a01c08f14f775b44bcb80840955df2d005027ce100d044aa593ae4a"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 0.16397142062704453,
+        "sha256": "7cd874619694524d46974456f546a273e7fd8ce30fa66d3a2d605367da2ffe7c"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 865,
+        "norm": 0.11219116962991446,
+        "sha256": "da3511215c0252c44baf0af725914591145241abee2a3f69a1a66772c92c96d5"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2272,
+        "norm": 4.7933668933562625,
+        "sha256": "11102a70cf1b15cc081a1fb7cc9e8f9270bbd26f4d14e9aff65346a3874651bb"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 914,
+        "norm": 0.3477348872163414,
+        "sha256": "5f5f918f4fe4150ba73f17c738827d30fac18303430b20389bca5f5045125b8e"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.46175477743442883,
+        "sha256": "3cb7d1676055e76b69398d8b043181e1e3504de7c6963e4ec380e6cab214dcca"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.02781926772014232,
+        "sha256": "42e7961ad47fb87ea82f62168d0895503c3ba0c5715b1f5b101c39d5c775a3a5"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 14.337771029180864,
+        "sha256": "39ea9c21382689036dd8ab3ee4d63bb1066e734ce1ef366e5ae65049e73c4889"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.07169624189773259,
+        "sha256": "cf3adff2509391ddb7f6f16a0046ea456479b7843e2dc6304dddaafa3e135b04"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 0.16397157722096106,
+        "sha256": "9baa57db606bfc6bb396398afdc69c042536729973c4c99054f07f537a995424"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 865,
+        "norm": 0.11219115035234017,
+        "sha256": "d38f58e1702b7646b577e9ec53ef1c144fe2db895e11f6762e67ab4a0c3bf78e"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2272,
+        "norm": 4.793366849828719,
+        "sha256": "e941c6f0788ba28f8eaccb9b1d60335dba20f2ec2ea46baeaed3af44b4aeb761"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 914,
+        "norm": 0.34773474107897767,
+        "sha256": "94a6a8ebd949e9bae74a544c90cb48a3b120fd225409f46bfd6cec9eb98b8fc3"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 725,
+        "norm": 0.4617547994507937,
+        "sha256": "d8c9b42d97ddca427a0f1213f1283d4d693f8f6af77d3552dbf86d4c0c5d2452"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 14.337771029180864,
+        "sha256": "39ea9c21382689036dd8ab3ee4d63bb1066e734ce1ef366e5ae65049e73c4889"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.07169624189773259,
+        "sha256": "cf3adff2509391ddb7f6f16a0046ea456479b7843e2dc6304dddaafa3e135b04"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 0.16397157722096106,
+        "sha256": "9baa57db606bfc6bb396398afdc69c042536729973c4c99054f07f537a995424"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 865,
+        "norm": 0.11219115035234017,
+        "sha256": "d38f58e1702b7646b577e9ec53ef1c144fe2db895e11f6762e67ab4a0c3bf78e"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2272,
+        "norm": 4.793366849828719,
+        "sha256": "e941c6f0788ba28f8eaccb9b1d60335dba20f2ec2ea46baeaed3af44b4aeb761"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 914,
+        "norm": 0.34773474107897767,
+        "sha256": "94a6a8ebd949e9bae74a544c90cb48a3b120fd225409f46bfd6cec9eb98b8fc3"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 725,
+        "norm": 0.4617547994507937,
+        "sha256": "d8c9b42d97ddca427a0f1213f1283d4d693f8f6af77d3552dbf86d4c0c5d2452"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 7006,
+      "first.prune": 554,
+      "first.fine": 1282,
+      "first.top": 890,
+      "first.local_actor": 2272,
+      "first.selector": 1010,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 1.7638349907581486e-05,
+      "first.prune": 4.385949046173794e-05,
+      "first.fine": 5.919845999614507e-05,
+      "first.top": 4.325332601962429e-05,
+      "first.local_actor": 8.064895783200408e-05,
+      "first.selector": 7.574623662456595e-05,
+      "second.actor": 0.0005011617354044183,
+      "second.scorer": 0.0007259472157793231,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 14294,
+    "update_seconds": 31.343712938018143,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -3.565878536553889,
+    "d2": -3.389594335236786,
+    "j_bd": -3.433665385566062,
+    "pchip": [
+      -3.676146626851801,
+      -3.405714229935292
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.2044415089128581,
+    "seconds": 73.04371265787631,
+    "mean_single_j": -0.031153698151672096,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.03348247383419353,
+      -0.029661997772215162,
+      0.0,
+      -0.02998906363010025,
+      -0.03740720854879554,
+      -0.062498056644592265,
+      -0.047237634227021444
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 13,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "75d455341f63598e48082ab880e0bcea3df08818d4a967ede2acb5e3f62a84bc",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "f7bdfe508346991e8b9cc7b3dbd6ca4d1036c45fd13c70a01c110467985e32a9",
+      "ab039d6106d85e1e1cf38f81a70d7136b7826ac43d6bd53c172898553fb9137a",
+      "a31f99b3149f2ec71f4a425f893424da2d02b8fc7d9d826ebe1bbcdcdc211bfc",
+      "83d1f869ed4ffff3d45fd8091ddaaa9f395ae07414c17a7d6184c4b1aff60241"
+    ],
+    "curve": 4,
+    "training_step": 36,
+    "optimizer_updates": 4,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": 10.179850578308105,
+    "aux_loss": 1.3181973201881192e-07,
+    "scorer_loss": 0.06117682531476021,
+    "optimization_loss": 10.189026832580566,
+    "advantage": -0.051581471413076674,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 1.3574118010261815,
+        "sha256": "c57e379dfe23a1464a9cffd65b53b3a7123eb84559e0fbd792a7460d7adb896f"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 0.07475711512995113,
+        "sha256": "7fea13257944abab778ac77aa1267551b6d846c9ecd50251179783307080a9b7"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 937,
+        "norm": 0.011140347906289984,
+        "sha256": "08d5c7397c7272cfef42bbed1cad850fd09a139c1c6bea34b2b87fe58b4ecc8d"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2272,
+        "norm": 0.9003510388806799,
+        "sha256": "afb945627c97504fb14ff8bc20ca12b300b1f473a0ece53c1bc88640543fe5af"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 865,
+        "norm": 0.05798135428846403,
+        "sha256": "a90bfbbb2af95118f6cf42f684770b181f129fc95c9117c1b8558f47098faf82"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.22549828776754277,
+        "sha256": "fdf066323e356ffe1fab349c2a4aa3f0e507521e92027dcaa51debb57b6f98ea"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.03581803127392958,
+        "sha256": "506e7c642edf0dbd46de8134f3766626c61044c6bc0dde028372f73494db3e22"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 1.3564092136208428,
+        "sha256": "044c86654372b33e2bbb3ad0b66754c7c9c43217a97f0f4119334a71f96b7f61"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 0.07475692417051928,
+        "sha256": "dbb775455e2b2f528f9ee7015ab4bc6c14a224586e1c6e0124ba5f07f01c5111"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 937,
+        "norm": 0.011140351941236745,
+        "sha256": "d840271c788aee4a409496ca8258ebf3b1d9b0177567ca25b010d926f208ad2a"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2272,
+        "norm": 0.900350855246054,
+        "sha256": "ab01afe22641bb49e205b1c851439bb0e06bd622b612b35a3fe98d0ef91124d3"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 865,
+        "norm": 0.05798130435710711,
+        "sha256": "805216c59f9875cec90726f2933041a3b438ff766748b1de2f954d244c868455"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.22549852267993614,
+        "sha256": "51d1ade71fe799c9dc62c0507fbc8a168991daf90ae266b0a6066fdf67a196bd"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 1.3564092136208428,
+        "sha256": "044c86654372b33e2bbb3ad0b66754c7c9c43217a97f0f4119334a71f96b7f61"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 0.07475692417051928,
+        "sha256": "dbb775455e2b2f528f9ee7015ab4bc6c14a224586e1c6e0124ba5f07f01c5111"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 937,
+        "norm": 0.011140351941236745,
+        "sha256": "d840271c788aee4a409496ca8258ebf3b1d9b0177567ca25b010d926f208ad2a"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2272,
+        "norm": 0.900350855246054,
+        "sha256": "ab01afe22641bb49e205b1c851439bb0e06bd622b612b35a3fe98d0ef91124d3"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 865,
+        "norm": 0.05798130435710711,
+        "sha256": "805216c59f9875cec90726f2933041a3b438ff766748b1de2f954d244c868455"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.22549852267993614,
+        "sha256": "51d1ade71fe799c9dc62c0507fbc8a168991daf90ae266b0a6066fdf67a196bd"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 6992,
+      "first.prune": 0,
+      "first.fine": 1282,
+      "first.top": 962,
+      "first.local_actor": 2272,
+      "first.selector": 1010,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 1.147957086191718e-05,
+      "first.prune": 0.0,
+      "first.fine": 4.337211744636088e-05,
+      "first.top": 3.606297995560507e-05,
+      "first.local_actor": 4.8764835244317926e-05,
+      "first.selector": 5.622218521312282e-05,
+      "second.actor": 0.0004418711367700736,
+      "second.scorer": 0.0007345350935044976,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 13798,
+    "update_seconds": 73.1964299287647,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -2.8451778570825526,
+    "d2": -2.4838779189033664,
+    "j_bd": -2.574202903448163,
+    "pchip": [
+      -2.8825327574991313,
+      -2.4827798394439693
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.16999999999999998,
+    "seconds": 69.66069787787274,
+    "mean_single_j": -0.025447738657360868,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.010143859147100243,
+      -0.029661997772215162,
+      0.0,
+      -0.03044964462911755,
+      -0.03740720854879554,
+      -0.03402245488386721,
+      -0.047237634227021444
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 14,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "1fcd317ec5f4595dad8eabbf8f7afd43c3115cb98ec2f424b2b7821623ec1489",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "f6cbd3c1d8b7132cfdb5972d3e8bd64297dc926f96e96c5093e74817c411a3dc",
+      "ab039d6106d85e1e1cf38f81a70d7136b7826ac43d6bd53c172898553fb9137a",
+      "92456a520e8f84095ad49f9a7f1034ba24b94f73ff99c05b25498ed8d76d8e4f",
+      "83d1f869ed4ffff3d45fd8091ddaaa9f395ae07414c17a7d6184c4b1aff60241"
+    ],
+    "curve": 5,
+    "training_step": 45,
+    "optimizer_updates": 5,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": -143.9312286376953,
+    "aux_loss": 9.766732773641706e-07,
+    "scorer_loss": 0.05538374185562134,
+    "optimization_loss": -143.9229278564453,
+    "advantage": 0.8130391578461298,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 51.2863319019992,
+        "sha256": "78c1ae679026975ef081ac8daf837f35040ed4da98d6537cd0ec4a05642f4447"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 1.046800116409364,
+        "sha256": "1ff66298b8cf363c89caeb71bda168a7f7df79f87facfcce5065b39b0b8c2d9f"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 1.559749344336518,
+        "sha256": "48b1194de9c49330f4f99e5af446a316d83ec7fcccbd46ff41b19bb3b87a63d8"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 961,
+        "norm": 0.4899223471704276,
+        "sha256": "d829cac55204e9dec52bbd40ed55b045bb346a184948da1f28eca9f5907e6179"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2364,
+        "norm": 33.11100271271747,
+        "sha256": "25ec1ca2e79c82731585f78adbf35186bee468b73a872fe0752fb45e08e895cb"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 994,
+        "norm": 0.9076780318174895,
+        "sha256": "d4839b29016fb4bf1441361741870fc88287a1590eef6bebbdf7086b0daa7d4b"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 2.5336764338661357,
+        "sha256": "58283e92b2afa9c3673fdcd9336f5cb9e8c570acd7614358cec4e0429aeaeeaf"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.031556062261024496,
+        "sha256": "3c0c5652ddcc1eadf65d155a6e36684ed129098a5828e6ee4b15b4048becce6b"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 51.288533391095875,
+        "sha256": "47ff0037a3ba758edd2d07a3609269f25d0c3d02b9b8fd7051eb71d22a367844"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 1.0468001210822244,
+        "sha256": "b7c2b758d96ec037eef345d66315e819ebc5686f3534c9032c54366fa7ab7ce1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 1.5597496169021143,
+        "sha256": "338d0116b39e074aed8bbbe80fd6a53c4cb27ef60fef70d88f87e30bef833055"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 961,
+        "norm": 0.4899223471704276,
+        "sha256": "d829cac55204e9dec52bbd40ed55b045bb346a184948da1f28eca9f5907e6179"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2363,
+        "norm": 33.11100675196003,
+        "sha256": "61ddb756556938185288864f42d9eb27cde4c16aa4f83c934250f230c329f3b6"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 994,
+        "norm": 0.9076779671514276,
+        "sha256": "4d899fb00cb461f3bcafd1770ca50f7b4f51594019040199c0c0185b3e5e5ff2"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 2.533676475809499,
+        "sha256": "3fc0b67180e602cf752bc99edac136311bd7244eafffd1e08ba3654883c255a8"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 51.288533391095875,
+        "sha256": "47ff0037a3ba758edd2d07a3609269f25d0c3d02b9b8fd7051eb71d22a367844"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 1.0468001210822244,
+        "sha256": "b7c2b758d96ec037eef345d66315e819ebc5686f3534c9032c54366fa7ab7ce1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1282,
+        "norm": 1.5597496169021143,
+        "sha256": "338d0116b39e074aed8bbbe80fd6a53c4cb27ef60fef70d88f87e30bef833055"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 961,
+        "norm": 0.4899223471704276,
+        "sha256": "d829cac55204e9dec52bbd40ed55b045bb346a184948da1f28eca9f5907e6179"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2363,
+        "norm": 33.11100675196003,
+        "sha256": "61ddb756556938185288864f42d9eb27cde4c16aa4f83c934250f230c329f3b6"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 994,
+        "norm": 0.9076779671514276,
+        "sha256": "4d899fb00cb461f3bcafd1770ca50f7b4f51594019040199c0c0185b3e5e5ff2"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 2.533676475809499,
+        "sha256": "3fc0b67180e602cf752bc99edac136311bd7244eafffd1e08ba3654883c255a8"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 6994,
+      "first.prune": 554,
+      "first.fine": 1282,
+      "first.top": 985,
+      "first.local_actor": 2420,
+      "first.selector": 1009,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 1.1246691637931262e-05,
+      "first.prune": 4.3724028556995036e-05,
+      "first.fine": 5.049646425283073e-05,
+      "first.top": 3.7106671813604855e-05,
+      "first.local_actor": 4.622525674118618e-05,
+      "first.selector": 5.4454793407577346e-05,
+      "second.actor": 0.00038834062993835434,
+      "second.scorer": 0.0007549303662617925,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 14524,
+    "update_seconds": 69.80685658473521,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -3.5400040419784404,
+    "d2": -3.540396953617033,
+    "j_bd": -3.540102269888089,
+    "pchip": [
+      -3.606028412601234,
+      -3.545483449513467
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.1355584910871419,
+    "seconds": 66.11526600224897,
+    "mean_single_j": -0.030802680196463275,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.02761912130832548,
+      -0.029661997772215162,
+      -0.00031718086941654854,
+      -0.03159111904043961,
+      -0.03780253168721326,
+      -0.06288768815540727,
+      -0.047237634227021444
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 11,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "9105c3a20625e9383f9a0c7457ef089514fc7626d8f1f977da2476240d1e2366",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "55d199e8fd9c61cb2c472a9fc2b736c80a95002b23c414ce1b358f3c2b276687",
+      "f56e7978eccf52007e1d351ac25178676b173151a2453ad31501f14246cfbbf5",
+      "05a8c380ffed485a6f0beef6716c719101c8052e5ad71d59e56f4f632ef9a6b5",
+      "a28a7a0585776c912b924081fe9b2d5697bb75fe19c0fdb7d4665bdf02034de4",
+      "83d1f869ed4ffff3d45fd8091ddaaa9f395ae07414c17a7d6184c4b1aff60241"
+    ],
+    "curve": 6,
+    "training_step": 54,
+    "optimizer_updates": 6,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": 35.3584098815918,
+    "aux_loss": 7.274285063196828e-10,
+    "scorer_loss": 0.07642034441232681,
+    "optimization_loss": 35.369873046875,
+    "advantage": -0.23416412437840872,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.7400931421129056,
+        "sha256": "12861d2221e7347146359f8498829c56b3f65ebbb40eb4ff4d9c27fb82604751"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.037749698249497914,
+        "sha256": "b94902ef7dbf01b3d11e0eaf7bdffcb92b10254697f6bd8a4f4183cd93f11f34"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.7400929691733504,
+        "sha256": "a9777cec1c638ffd6e1c3b125b81d4bd2e8842ad6362aad694b0208ce1a6ae1c"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.7400929691733504,
+        "sha256": "a9777cec1c638ffd6e1c3b125b81d4bd2e8842ad6362aad694b0208ce1a6ae1c"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 0,
+      "first.prune": 0,
+      "first.fine": 0,
+      "first.top": 0,
+      "first.local_actor": 0,
+      "first.selector": 0,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 0.0,
+      "first.prune": 0.0,
+      "first.fine": 0.0,
+      "first.top": 0.0,
+      "first.local_actor": 0.0,
+      "first.selector": 0.0,
+      "second.actor": 0.000353492218871287,
+      "second.scorer": 0.0007241346094272894,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 1280,
+    "update_seconds": 66.25569017417729,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -3.474133958639608,
+    "d2": -3.4410050971855224,
+    "j_bd": -3.4492873125490435,
+    "pchip": [
+      -3.5436780476107903,
+      -3.4460921343438846
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.10636038969321072,
+    "seconds": 65.09817653894424,
+    "mean_single_j": -0.03034016751584699,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.02761912130832548,
+      -0.029661997772215162,
+      0.0,
+      -0.031067903543563084,
+      -0.03746413853186757,
+      -0.05990386355149954,
+      -0.047237634227021444
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 12,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "9105c3a20625e9383f9a0c7457ef089514fc7626d8f1f977da2476240d1e2366",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "c413ad94fa1157c6252ee7c543bafb88a32fc620ef130373e4680a2fecd202aa",
+      "e496b07d5dad2a0702c3e2db018cbad05df0b1989f7adf96438f1c0c9d6925c2",
+      "9ab8b0c8cca26d2ada5c5f3a3e22f218254894f05286fe9f7d9b75b713958444",
+      "83d1f869ed4ffff3d45fd8091ddaaa9f395ae07414c17a7d6184c4b1aff60241"
+    ],
+    "curve": 7,
+    "training_step": 63,
+    "optimizer_updates": 7,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": 15.395174026489258,
+    "aux_loss": 2.149916156213294e-07,
+    "scorer_loss": 0.053629305213689804,
+    "optimization_loss": 15.403218269348145,
+    "advantage": -0.11993275460152253,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 3.57165661372287,
+        "sha256": "e4d93779b2b1559adf92f1d2c89229d22cbcb2b0f2e0a343b6e57933f74adb08"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.17272124353702412,
+        "sha256": "0196863d32c74c777d66647a0c6a0b249a024025ed72cf838fdb7b0c073bb791"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.035764474753770696,
+        "sha256": "1bd15ddcb21eecf175e5087cf7ead01116324418b86e1cd5cd0fb251835b5efb"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 3.5726925064244646,
+        "sha256": "467ff7ec1f0d654c6a6b82ba1d6075f3863172bf9de7f939df7ba613417566f3"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.17272120901597932,
+        "sha256": "d498c31ffe5daa374d73d70de34625021e2b9859dc354cdf07becb1fb794c6f6"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 3.5726925064244646,
+        "sha256": "467ff7ec1f0d654c6a6b82ba1d6075f3863172bf9de7f939df7ba613417566f3"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.17272120901597932,
+        "sha256": "d498c31ffe5daa374d73d70de34625021e2b9859dc354cdf07becb1fb794c6f6"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 6994,
+      "first.prune": 0,
+      "first.fine": 0,
+      "first.top": 0,
+      "first.local_actor": 0,
+      "first.selector": 0,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 9.971746951608283e-06,
+      "first.prune": 0.0,
+      "first.fine": 0.0,
+      "first.top": 0.0,
+      "first.local_actor": 0.0,
+      "first.selector": 0.0,
+      "second.actor": 0.00033102206814956915,
+      "second.scorer": 0.000724782618012471,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 8274,
+    "update_seconds": 65.2414025682956,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -3.4804710614483523,
+    "d2": -3.4241644723455775,
+    "j_bd": -3.438241119621271,
+    "pchip": [
+      -3.548539936456722,
+      -3.428807809758245
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.0868508420739842,
+    "seconds": 63.659115922637284,
+    "mean_single_j": -0.0306326490281117,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.02761912130832548,
+      -0.029860212678294508,
+      0.00040467055640098284,
+      -0.03195243489179112,
+      -0.03740720854879554,
+      -0.05846404849935335,
+      -0.05068863717471557
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 11,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "9105c3a20625e9383f9a0c7457ef089514fc7626d8f1f977da2476240d1e2366",
+      "9c38a42b8a9f6d0629b45ff718de8f586fbc0792254aee34d2de0c272bf24945",
+      "02e53954c3aa791302d5e3fcc85e5adda999f97b47ac310db07596477006a8c2",
+      "0115d430a55a291769d74aba1d3ea16cdba39662ee3665d6c544ee8d8978420d",
+      "ab039d6106d85e1e1cf38f81a70d7136b7826ac43d6bd53c172898553fb9137a",
+      "86a92f39294f8d6227824a690b6654e5170bb087b4590d17bad8db3787a62db0",
+      "fd22bde8dbc40cb8f39bc2b89fe56f353f66fc76c508fadf54f22ddad40ccab9"
+    ],
+    "curve": 8,
+    "training_step": 72,
+    "optimizer_updates": 8,
+    "stage": 1,
+    "objective": "bd",
+    "pg_loss": 16.230186462402344,
+    "aux_loss": 8.931990702620851e-10,
+    "scorer_loss": 0.020521754398941994,
+    "optimization_loss": 16.233264923095703,
+    "advantage": -0.09689328621359783,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.32373063178003203,
+        "sha256": "1e7cd1345f6e4a06281e103ca063cf8f325ee53038bb02d25ea374f268634267"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.01642771188290318,
+        "sha256": "865a39a4d68cbd85386de4b2a1fde765b6e579da2cde16f77e7e0633f3bd065d"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 725,
+        "norm": 0.3237304489428737,
+        "sha256": "6e945f887f02c6274f5579dedfc373df17863f9add75ecc789fdc52224eeed30"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 725,
+        "norm": 0.3237304489428737,
+        "sha256": "6e945f887f02c6274f5579dedfc373df17863f9add75ecc789fdc52224eeed30"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 0,
+      "first.prune": 0,
+      "first.fine": 0,
+      "first.top": 0,
+      "first.local_actor": 0,
+      "first.selector": 0,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 0,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 0.0,
+      "first.prune": 0.0,
+      "first.fine": 0.0,
+      "first.top": 0.0,
+      "first.local_actor": 0.0,
+      "first.selector": 0.0,
+      "second.actor": 0.000277269136180379,
+      "second.scorer": 0.000691035082731399,
+      "observer.where": 0.0,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 17598,
+    "updated": 1280,
+    "update_seconds": 63.81218301411718,
+    "main_peak_rss_mib": 6591.5234375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -3.495382970827217,
+    "d2": -3.43115192138842,
+    "j_bd": -3.4472096837481194,
+    "pchip": [
+      -3.5665554728461517,
+      -3.436457126122755
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.08,
+    "seconds": 104.31844067806378,
+    "mean_single_j": -0.03065247892248139,
+    "point_j": [
+      -0.017006845678440796,
+      -0.023100003029689876,
+      -0.02761912130832548,
+      -0.029661997772215162,
+      0.00024160396509591598,
+      -0.03144376416923403,
+      -0.03740720854879554,
+      -0.05940517171837205,
+      -0.05046980204235546
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "e0656cd344f9a3b979231deab437ab12f8ce09082a03677566f6268149a2a977",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 10,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "7cd31af365e0b9e72b968a433c653c6ef6f7024f2201b0ea08f308990ed6dc15",
+      "9105c3a20625e9383f9a0c7457ef089514fc7626d8f1f977da2476240d1e2366",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "d338bb34d410a53012d8bc94550bcc94b0ed1852c0cce93bc6fdb7853f83ac0a",
+      "9c8ee0611ceabedcfb797e13ba412165c004b80885cd4bcf56a23fd1795e8ddc",
+      "ab039d6106d85e1e1cf38f81a70d7136b7826ac43d6bd53c172898553fb9137a",
+      "5c3473357d8988e701c5e93c056b3a56b5ec8ca9acefe031f8e235d3001bd469",
+      "83ee9f6c88750755b16cfc823c6e3a6b7845adc015e0238c509dc528d2bef350"
+    ],
+    "curve": 9,
+    "training_step": 81,
+    "optimizer_updates": 9,
+    "stage": 2,
+    "objective": "bd",
+    "pg_loss": 11.555769920349121,
+    "aux_loss": 9.62544710603197e-10,
+    "scorer_loss": 0.042948946356773376,
+    "optimization_loss": 11.562211990356445,
+    "advantage": -0.09617252171908586,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.21496782292649633,
+        "sha256": "257ed559edb4335b6e7aa073df8fac7f8432fd8b30a966776c4a1e38bc4b3074"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.03097043855309421,
+        "sha256": "9485e767e0e83bb599e7b123f9e90a011230359bf1bff619e88d21aef261f015"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 578,
+        "present": 578,
+        "nonzero": 322,
+        "norm": 4.4325928454274557e-10,
+        "sha256": "738cce967c78da6d5ff1e8b197f630e665ca16cfb1c3387b0caa46c949da8a90"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.21496795509031466,
+        "sha256": "3751829d72bf3fc25a7f4cf5a4237325d3dea7637ac362a49709538f70733e74"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 578,
+        "present": 578,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "35956830dc0e1c6938923d39e417eba774c6b059bb38a8a8de026da72f74da51"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c81abb959d2e0f110fb1f8ebd4aa57cc179845cacee09140611282e4b2fbfc7c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "c2a31b17986f86c59d2b5a8fc9bd3d646477f78daecb3456a30b20f2d4c2931e"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.21496795509031466,
+        "sha256": "3751829d72bf3fc25a7f4cf5a4237325d3dea7637ac362a49709538f70733e74"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 578,
+        "present": 578,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "35956830dc0e1c6938923d39e417eba774c6b059bb38a8a8de026da72f74da51"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 0,
+      "first.prune": 0,
+      "first.fine": 0,
+      "first.top": 0,
+      "first.local_actor": 0,
+      "first.selector": 0,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 67,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 0.0,
+      "first.prune": 0.0,
+      "first.fine": 0.0,
+      "first.top": 0.0,
+      "first.local_actor": 0.0,
+      "first.selector": 0.0,
+      "second.actor": 0.00024991692698631994,
+      "second.scorer": 0.0007006216146213498,
+      "observer.where": 8.584740398253083e-08,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 18176,
+    "updated": 1347,
+    "update_seconds": 104.5354624139145,
+    "main_peak_rss_mib": 7019.2734375,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  },
+  {
+    "series": "loot",
+    "d1": -2.97417492721805,
+    "d2": -3.0146228928898466,
+    "j_bd": -2.9842869186359993,
+    "pchip": [
+      -3.022930554580939,
+      -2.9985426153023473
+    ],
+    "valid": true,
+    "invalid_reason": null,
+    "feasibility_cost": null,
+    "epsilon": 0.08,
+    "seconds": 119.60234624380246,
+    "mean_single_j": -0.023866820982434693,
+    "point_j": [
+      -0.017006845678440796,
+      -0.005912176335409758,
+      -0.02761912130832548,
+      -0.029661997772215162,
+      0.028991859266915894,
+      -0.02910715916914708,
+      -0.0359781513938221,
+      -0.05127016222444633,
+      -0.047237634227021444
+    ],
+    "prune_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "2316cf89b4f310e07d033d45a1a374fc76ba6cbac637aa79279cde91869c65d9",
+      "ae16a41b78c8ff48eb0d2bc67ec5501c95e7ccb21c3cfa2317df44d9bc79054d",
+      "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "6aa1850cfc872586e15614aa80e6c8ddafdd1ee787b19b0c2af41af29110b4d6",
+      "12ca83a87ad74305084a9a1fab6c07f569f717ba40e0f3f523fb10a18c09d8f3",
+      "3947477c84e7dae9c538350596c273e44bee5a1c35961bc8c843caeb2156f133",
+      "df97e9dbb7404889e6a2b2ba75434bd5f43e8db9047e6d7c39cb4b21a5abf028",
+      "d35b646c1f895b31035c52e919fddaf94c8e64dddd3ed16bd3889b5cfb685285"
+    ],
+    "new_actual": 16,
+    "plan_hashes": [
+      "fd1b82079b63a38d299fc5484ca31ba3cd91cbcd2b8616060a870104519e436d",
+      "8bea94d600e44194744d605d749c9d1cd339988cb39be83e4f2587a0458500d7",
+      "9105c3a20625e9383f9a0c7457ef089514fc7626d8f1f977da2476240d1e2366",
+      "25ee949b4fa6386d218d6356417ff4da22198e7bc814a96982c3c2c9826e663a",
+      "c00af2fb3224b56cfa5a6f470fb36702e7f93e02337504ea0c5ea1db0da6a567",
+      "836772b3a0c8a392ed3f973bdbfd541fc032eecbebd5eff6631e80cf06b3310e",
+      "935da515bff5fd325b269da92a43bb1d8903c6faa87366432583affecdce9dff",
+      "26d215c9eaae11f0d7d36cf2b1e094085165fce0c7428f2a274b5be2856445f8",
+      "83d1f869ed4ffff3d45fd8091ddaaa9f395ae07414c17a7d6184c4b1aff60241"
+    ],
+    "curve": 10,
+    "training_step": 90,
+    "optimizer_updates": 10,
+    "stage": 2,
+    "objective": "bd",
+    "pg_loss": -704.5594482421875,
+    "aux_loss": 1.5704391387316718e-07,
+    "scorer_loss": 0.05231669917702675,
+    "optimization_loss": -704.5515747070312,
+    "advantage": 0.376367495564943,
+    "gradient_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 11.27043044664798,
+        "sha256": "b408341b95596869f0d92ba3bddb3696d546fc957895e6f56ed2df6aba3cc67c"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.3434590292910415,
+        "sha256": "e71a5b244a2c8570297a3bcf0c91c791bc5e86f7e7c3d54e5c95e1dcd29fc8f5"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 1.0042693324818979,
+        "sha256": "f8c2a649265383d50584454291f15118e631a9b5b569f3aa20040227901b13fb"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 817,
+        "norm": 0.08109668373514656,
+        "sha256": "d6f7ca19c78a6093db9b1276dd35d1ec8705d86a9769762136a4e796ec45fa02"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2257,
+        "norm": 11.187751686766752,
+        "sha256": "54e46512609a6a049bd12cf9da9919d74674f3c1b6cee6d261d2a8b7c70ba423"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 914,
+        "norm": 0.32009264414182953,
+        "sha256": "fb125449fa512b328b0be12dd9167ec6809ee21232e8faa846861a4657b45244"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.7283578658954262,
+        "sha256": "ea072bb94dc69dd32be2ddc34df6f92a5ef6e41ce93041f1986cdb427c391f0a"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.03538946134986064,
+        "sha256": "d6ddf14fdcf06ca1df5c628ffbe0e0081e129ce11f67f248fa53a53dd4743e6c"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 578,
+        "present": 578,
+        "nonzero": 322,
+        "norm": 2.2703283687426334,
+        "sha256": "de32996780b1dbaed19dea7119888e11318c93afd936d1d5cf76bba5114312a2"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "primary_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 11.269701629748688,
+        "sha256": "ce4ca15f071d51a8953b1e196f7bc05de4044aef507603b5d8864ecd45177405"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.3434589225082875,
+        "sha256": "91d29ea422972b1d529bdea0aa470bbdf32a4c1fe696794f6833c19205cd6417"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 1.0042700201847983,
+        "sha256": "72db43abdb12214169a3de5af77a72c81cd11e78494cc3ddb99554fd13c9890d"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 817,
+        "norm": 0.08109668373514656,
+        "sha256": "d6f7ca19c78a6093db9b1276dd35d1ec8705d86a9769762136a4e796ec45fa02"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2256,
+        "norm": 11.187745626343995,
+        "sha256": "a620601a026be8498b7d25bb5a046c61a28e598992ccc51e99a8324828d3e413"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 914,
+        "norm": 0.3200926784325971,
+        "sha256": "4c8254cb5b0e5499b4ff68ca675bc889ac7cfb2803df12e279310b60a6e1de66"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 724,
+        "norm": 0.7283574107183846,
+        "sha256": "1086e7ec221f903709be7839b60b988346ee967f54d29f59a1b0e2080f9df3a2"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 578,
+        "present": 578,
+        "nonzero": 321,
+        "norm": 2.2703283687426286,
+        "sha256": "ac0a4d487e951862163ca0b1c2dc032fc0eb554a5caf4909cb543ee2b2f0b064"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "bd_pg_audit": {
+      "first.root": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7009,
+        "norm": 11.269701629748688,
+        "sha256": "ce4ca15f071d51a8953b1e196f7bc05de4044aef507603b5d8864ecd45177405"
+      },
+      "first.prune": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 554,
+        "norm": 0.3434589225082875,
+        "sha256": "91d29ea422972b1d529bdea0aa470bbdf32a4c1fe696794f6833c19205cd6417"
+      },
+      "first.fine": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1218,
+        "norm": 1.0042700201847983,
+        "sha256": "72db43abdb12214169a3de5af77a72c81cd11e78494cc3ddb99554fd13c9890d"
+      },
+      "first.top": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 817,
+        "norm": 0.08109668373514656,
+        "sha256": "d6f7ca19c78a6093db9b1276dd35d1ec8705d86a9769762136a4e796ec45fa02"
+      },
+      "first.local_actor": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2256,
+        "norm": 11.187745626343995,
+        "sha256": "a620601a026be8498b7d25bb5a046c61a28e598992ccc51e99a8324828d3e413"
+      },
+      "first.selector": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 914,
+        "norm": 0.3200926784325971,
+        "sha256": "4c8254cb5b0e5499b4ff68ca675bc889ac7cfb2803df12e279310b60a6e1de66"
+      },
+      "second.actor": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 724,
+        "norm": 0.7283574107183846,
+        "sha256": "1086e7ec221f903709be7839b60b988346ee967f54d29f59a1b0e2080f9df3a2"
+      },
+      "second.scorer": {
+        "total": 626,
+        "trainable": 626,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "ca496c14642c78af6dd4250191fe175f6dafd72b4c33bcbab43c454aae051da1"
+      },
+      "observer.where": {
+        "total": 584,
+        "trainable": 578,
+        "present": 578,
+        "nonzero": 321,
+        "norm": 2.2703283687426286,
+        "sha256": "ac0a4d487e951862163ca0b1c2dc032fc0eb554a5caf4909cb543ee2b2f0b064"
+      },
+      "observer.adapter": {
+        "total": 2344,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observer.fusion": {
+        "total": 57920,
+        "trainable": 0,
+        "present": 0,
+        "nonzero": 0,
+        "norm": 0.0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "updates": {
+      "first.root": 6995,
+      "first.prune": 554,
+      "first.fine": 1282,
+      "first.top": 1009,
+      "first.local_actor": 2419,
+      "first.selector": 1007,
+      "second.actor": 726,
+      "second.scorer": 554,
+      "observer.where": 321,
+      "observer.adapter": 0,
+      "observer.fusion": 0
+    },
+    "relative_updates": {
+      "first.root": 1.082763187109207e-05,
+      "first.prune": 2.6213868134211302e-05,
+      "first.fine": 5.2911482633303245e-05,
+      "first.top": 3.3745511824349616e-05,
+      "first.local_actor": 4.346660677984076e-05,
+      "first.selector": 4.711649010885325e-05,
+      "second.actor": 0.00027388121839531585,
+      "second.scorer": 0.0007209115368486669,
+      "observer.where": 2.637682230424749e-05,
+      "observer.adapter": 0.0,
+      "observer.fusion": 0.0
+    },
+    "trainable": 18176,
+    "updated": 14867,
+    "update_seconds": 119.9111565258354,
+    "main_peak_rss_mib": 7080.21875,
+    "learning_rates": {
+      "first": [
+        1e-05
+      ],
+      "second": [
+        0.0001
+      ],
+      "observer": [
+        1e-05,
+        1e-06,
+        1e-07
+      ]
+    }
+  }
+]

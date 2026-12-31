@@ -1,0 +1,101 @@
+{
+  "1.0": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "1.25": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "1.5": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "1.75": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "2.0": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "2.25": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "2.5": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "3.0": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  },
+  "4.0": {
+    "final_plan_sha256": true,
+    "bits": true,
+    "d1_psnr": true,
+    "d2_psnr": true,
+    "n0": true,
+    "n1": true,
+    "prune_hash": true,
+    "streams_sha256": true,
+    "decoded_sha256": true
+  }
+}

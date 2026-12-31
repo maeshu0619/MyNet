@@ -1,0 +1,44 @@
+ROUTE9_NATIVE_READY {"ready": true, "contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "cpu", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": null, "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+CPU_DIAGNOSTIC_BASELINE loot q=1.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+ROUTE9_NATIVE_BUSY encode seconds=60.0
+ROUTE9_NATIVE_BUSY encode seconds=65.0
+ROUTE9_NATIVE_BUSY encode seconds=70.0
+ROUTE9_NATIVE_BUSY encode seconds=75.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.25
+Traceback (most recent call last):
+  File "reports/report41_route12_bd/baseline_cache_probe.py", line 13, in <module>
+    rows=c.native_curve('loot');r=dict(seconds=time.perf_counter()-t,new_actual=c.budget.used,rows=[{k:x[k] for k in ('voxel_size','bits','d1_psnr','d2_psnr','native_contract')} for x in rows]);Path('reports/report41_route12_bd/baseline_cache_probe.json').write_text(json.dumps(r,indent=2));print('cache probe',r['seconds'],r['new_actual'],len(rows))
+  File "reports/report41_route12_bd/baseline_cache_probe.py", line 10, in native_curve
+    install_reuse(self.envs.get(self.records[name]));return super().native_curve(name)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/cpu_diagnostic.py", line 25, in native_curve
+    row=env.encode(grid)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/integrated_training.py", line 34, in encode
+    return previous(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/runtime.py", line 107, in encode
+    return env.full_encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_integrated/run.py", line 106, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_stability/run.py", line 102, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_online/foundation.py", line 170, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_precision/study.py", line 74, in encode
+    return super().encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_environment.py", line 77, in encode
+    return self._encode_one(x,folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_precision/study.py", line 78, in _encode_one
+    self.budget.charge()
+  File "/home/maejima/MasterEx/myNet/experiments/route9_online/run.py", line 67, in charge
+    raise LimitReached(f"Actual上限に到達: {self.path}, {self.used}/{self.limit}")
+experiments.route9_online.run.LimitReached: Actual上限に到達: /data/maejima/log/independent_experiments/report41_cpu_baseline_cache/actual_budget.json, 1/1

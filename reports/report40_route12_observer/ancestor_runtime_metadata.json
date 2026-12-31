@@ -1,0 +1,46 @@
+{
+  "path": "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth.actor_critic_runtime.pth",
+  "top": {
+    "version": 1,
+    "network": {
+      "keys": [
+        "_den6_online_objective_baseline",
+        "_den6_online_actual_plan_memory",
+        "_den6_online_geometry_baseline",
+        "_den6_online_efficiency_baseline"
+      ],
+      "length": 4
+    },
+    "actuator": {
+      "keys": [
+        "_den6_factorized_group_counts",
+        "_den6_factorized_group_uncertainty",
+        "_den6_actual_action_evidence",
+        "_den6_actual_action_comparisons",
+        "_den6_actual_candidate_critic_quality",
+        "_den6_actual_candidate_critic_comparisons",
+        "_den6_matched_actual_pair_accuracy",
+        "_den6_matched_actual_pair_count",
+        "_den6_actual_group_stats",
+        "_den6_noop_actual_evidence",
+        "_den6_matched_anchor_plan_memory",
+        "_den6_pending_matched_groups",
+        "_den6_proposal_coverage_visits",
+        "_den6_completed_matched_pairs",
+        "_den6_fixed_rd_safe_authority",
+        "_den6_fixed_rd_authority_rejected",
+        "_den6_fixed_rd_reject_evidence"
+      ],
+      "length": 17
+    },
+    "autonomous_action_space": {
+      "keys": [
+        "schema",
+        "bins",
+        "max_operation_ratio",
+        "codec_context"
+      ],
+      "length": 4
+    }
+  }
+}

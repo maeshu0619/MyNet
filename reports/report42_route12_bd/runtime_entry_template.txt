@@ -1,0 +1,14 @@
+"""Recorded asset-root adapter. All checkpoint/content/source guards stay enabled."""
+import sys,runpy,hashlib,json
+from pathlib import Path
+codec_root=Path('/home/maejima/MasterEx/myNet')
+# Foundation's historical bundle signs checkpoint PATHS as well as bytes.
+# Restore the original verified asset root, not a different model or parameter.
+manifest=json.loads(Path('__SOURCE_RUN__/sources.json').read_text())
+for name in ('utils/bdrate/route5_actual.py','models/utils/loss/autonomous_codec_context.py','experiments/route9/fused_sopa.py','experiments/route9/native_compact.py','experiments/route5_spatial/sr_worker.py'):
+ if hashlib.sha256((codec_root/name).read_bytes()).hexdigest()!=manifest[name]:
+  raise ValueError('Live Codec source differs from the saved revision: '+name)
+import utils.bdrate.route5_actual as codec
+codec.ROOT=codec_root
+sys.argv[0]='train.py'
+runpy.run_path('train.py',run_name='__main__')

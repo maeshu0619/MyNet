@@ -1,0 +1,26 @@
+{
+  "created": "2027-01-01T00:01:08.753098",
+  "arms": [
+    "A joint",
+    "B fixed"
+  ],
+  "curves": 8,
+  "horizon": 32,
+  "seed": 247,
+  "epsilon": 0.26,
+  "floor": 0.08,
+  "validation_every": 4,
+  "actual_cap_each": 1000,
+  "reuse": "/data/maejima/log/20261231/MyNet_train/195607",
+  "initial": "inherited ORIGINAL + observations_42",
+  "source_hashes": {
+    "__init__.py": "0ee7fc5b4610a9790953ea5179bdfda0c6361766affefbab5f77b9d9afc547b7",
+    "entry.py": "5ee51defed7d67c520399d70eafae87a3f54d64571ceafe2eda31b741cfc5480",
+    "formal.py": "4bd3c5d7649d18fe3ba800ca3bf21a2b4c39dadb786ea48fc6227fec72f20f7e",
+    "formal_monitor.py": "f390e6058d37f303dd5db12f20370b7d31b433281c5ea06acba783f4ec78ddf4",
+    "formal_runtime.py": "f4f59d81e221bd9c9eca93218f406e02e9f8929c4bb38c6f9a9f154f332b47f5",
+    "learning.py": "71cadac6bbcee743f314c7bfb51a1c444f29c5b0df583c5b6093b229d4eaa0a1",
+    "protocol.py": "7f57b8b1da6cb4360b31553a61ded03c535f4897e0b844876b63492be5ddf9a7",
+    "tests.py": "04046a7aa43c628afd57c734d8521d816922a77e104dfd3a524d215502dd0c82"
+  }
+}

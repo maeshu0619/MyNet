@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "reports/report43_route12_full/forward_zero.py", line 49, in <module>
+    checks[k]=json_safe(da[k])==json_safe(db[k])
+RuntimeError: Boolean value of Tensor with more than one value is ambiguous

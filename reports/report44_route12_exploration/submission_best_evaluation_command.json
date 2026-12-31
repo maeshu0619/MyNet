@@ -1,0 +1,21 @@
+[
+  "/home/maejima/miniconda3/envs/myOA/bin/python",
+  "-B",
+  "/home/maejima/MasterEx/myNet/reports/report44_route12_exploration/formal.py",
+  "--run-root",
+  "/data/maejima/log/independent_experiments/report44_submission_final_checks/20261231/MyNet_train/184722",
+  "--mode",
+  "evaluate",
+  "--checkpoint",
+  "/data/maejima/log/independent_experiments/report44_submission_final_checks/20261231/MyNet_train/184722/best.pth",
+  "--series",
+  "development/8i_longdress_longdress_vox10_1301_59162967,development/8i_loot_loot_vox10_1152_9f7fd7c6,development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0,development/8i_soldier_soldier_vox10_0687_7a2d41df",
+  "--output",
+  "/data/maejima/log/independent_experiments/report44_submission_best_evaluation",
+  "--budget",
+  "240",
+  "--reuse-run",
+  "/data/maejima/log/independent_experiments/report43_cpu_development_initial",
+  "--reuse-run",
+  "/data/maejima/log/independent_experiments/report44_initial_cpu_v2"
+]

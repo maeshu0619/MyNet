@@ -26,6 +26,15 @@ INITIAL=REFERENCE/"frozen_candidate/route10_000016.pth"
 def main(argv=None):
     import sys
     options=list(sys.argv[1:] if argv is None else argv)
+    if '--full-bd-policy' in options:
+        from .full_run import main as full_main
+        return full_main([v for v in options if v!='--full-bd-policy'])
+    if '--bd-curve-policy' in options:
+        from .bd_run import main as bd_main
+        return bd_main([v for v in options if v!='--bd-curve-policy'])
+    if '--staged-joint-policy' in options:
+        from .joint_entry import main as joint_main
+        return joint_main([v for v in options if v!='--staged-joint-policy'])
     if '--broad-rd-policy' in options:
         from .shared_run import main as shared_main
         defaults=['--update-design','counterfactual','--cf-adapter','--cf-isolated-heads',

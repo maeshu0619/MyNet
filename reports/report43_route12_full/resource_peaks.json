@@ -1,0 +1,12 @@
+{
+  "sample_count": 1746,
+  "peak_process_tree_rss_mib": {
+    "/data/maejima/log/independent_experiments/report43_cpu_full_v4": 8095.91796875,
+    "/data/maejima/log/independent_experiments/report43_cpu_development_initial": 9881.51953125,
+    "/data/maejima/log/independent_experiments/report43_cpu_split_v4": 8204.0078125,
+    "/data/maejima/log/independent_experiments/report43_cpu_curve_control": 9290.1484375,
+    "/data/maejima/log/independent_experiments/report43_cpu_novel_ply": 1615.671875,
+    "/data/maejima/log/independent_experiments/report43_cpu_real_ply": 3098.51953125
+  },
+  "scope": "sampled process RSS, not summed CUDA memory; OS sharing/allocator effects apply"
+}

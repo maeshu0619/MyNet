@@ -1,0 +1,722 @@
+[
+  {
+    "curve": 1,
+    "q": 1.0,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 1,
+    "q": 1.25,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 1,
+    "q": 1.5,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 1,
+    "q": 1.75,
+    "prune_changed": false,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 111,
+    "n1_delta": 59,
+    "bits_delta": 88
+  },
+  {
+    "curve": 1,
+    "q": 2.0,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 1,
+    "q": 2.25,
+    "prune_changed": false,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 16
+  },
+  {
+    "curve": 1,
+    "q": 2.5,
+    "prune_changed": false,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 116,
+    "n1_delta": 3668,
+    "bits_delta": 136
+  },
+  {
+    "curve": 1,
+    "q": 3.0,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 1,
+    "q": 4.0,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 2,
+    "q": 1.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -47,
+    "n1_delta": -2,
+    "bits_delta": 0
+  },
+  {
+    "curve": 2,
+    "q": 1.25,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 2,
+    "q": 1.5,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 2,
+    "q": 1.75,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 2,
+    "q": 2.0,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 2,
+    "q": 2.25,
+    "prune_changed": false,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -6834,
+    "n1_delta": 23,
+    "bits_delta": 8
+  },
+  {
+    "curve": 2,
+    "q": 2.5,
+    "prune_changed": false,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 8
+  },
+  {
+    "curve": 2,
+    "q": 3.0,
+    "prune_changed": false,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": -16
+  },
+  {
+    "curve": 2,
+    "q": 4.0,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 3,
+    "q": 1.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 60,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 3,
+    "q": 1.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 32,
+    "n1_delta": 1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 3,
+    "q": 1.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 30,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 3,
+    "q": 1.75,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 3,
+    "q": 2.0,
+    "prune_changed": true,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 3,
+    "q": 2.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 8,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 3,
+    "q": 2.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -8,
+    "n1_delta": 0,
+    "bits_delta": 8
+  },
+  {
+    "curve": 3,
+    "q": 3.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -3957,
+    "n1_delta": -4,
+    "bits_delta": 8
+  },
+  {
+    "curve": 3,
+    "q": 4.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 1,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 4,
+    "q": 1.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 48,
+    "n1_delta": -1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 4,
+    "q": 1.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 26,
+    "n1_delta": 1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 4,
+    "q": 1.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 27,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 4,
+    "q": 1.75,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 9,
+    "n1_delta": 1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 4,
+    "q": 2.0,
+    "prune_changed": true,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 4,
+    "q": 2.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 70,
+    "n1_delta": -2627,
+    "bits_delta": 56
+  },
+  {
+    "curve": 4,
+    "q": 2.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 4,
+    "q": 3.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 1984,
+    "n1_delta": 20,
+    "bits_delta": 24
+  },
+  {
+    "curve": 4,
+    "q": 4.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 1,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 1.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 48,
+    "n1_delta": -1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 1.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 26,
+    "n1_delta": 1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 1.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 27,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 1.75,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 14,
+    "n1_delta": 1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 2.0,
+    "prune_changed": true,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 2.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -3347,
+    "n1_delta": -2618,
+    "bits_delta": 88
+  },
+  {
+    "curve": 5,
+    "q": 2.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 3.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 5,
+    "q": 4.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 1,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 6,
+    "q": 1.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 14,
+    "n1_delta": -2,
+    "bits_delta": 0
+  },
+  {
+    "curve": 6,
+    "q": 1.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 8,
+    "n1_delta": 1,
+    "bits_delta": 0
+  },
+  {
+    "curve": 6,
+    "q": 1.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 20,
+    "n1_delta": -1,
+    "bits_delta": 8
+  },
+  {
+    "curve": 6,
+    "q": 1.75,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 6,
+    "q": 2.0,
+    "prune_changed": true,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 6,
+    "q": 2.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -3250,
+    "n1_delta": 99,
+    "bits_delta": 200
+  },
+  {
+    "curve": 6,
+    "q": 2.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 6,
+    "q": 3.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 1,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 6,
+    "q": 4.0,
+    "prune_changed": false,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 7,
+    "q": 1.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -22,
+    "n1_delta": -3,
+    "bits_delta": 0
+  },
+  {
+    "curve": 7,
+    "q": 1.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -12,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 7,
+    "q": 1.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 8,
+    "n1_delta": -1,
+    "bits_delta": 8
+  },
+  {
+    "curve": 7,
+    "q": 1.75,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -5,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 7,
+    "q": 2.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": -16
+  },
+  {
+    "curve": 7,
+    "q": 2.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 7,
+    "q": 2.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -2,
+    "n1_delta": 0,
+    "bits_delta": 8
+  },
+  {
+    "curve": 7,
+    "q": 3.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -1,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 7,
+    "q": 4.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -1,
+    "n1_delta": 0,
+    "bits_delta": -24
+  },
+  {
+    "curve": 8,
+    "q": 1.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -22,
+    "n1_delta": -3,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 1.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -12,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 1.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": 28,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 1.75,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -5,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 2.0,
+    "prune_changed": true,
+    "plan_changed": false,
+    "physical_equal": true,
+    "n0_delta": 0,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 2.25,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 2.5,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -2,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 3.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -1,
+    "n1_delta": 0,
+    "bits_delta": 0
+  },
+  {
+    "curve": 8,
+    "q": 4.0,
+    "prune_changed": true,
+    "plan_changed": true,
+    "physical_equal": false,
+    "n0_delta": -1,
+    "n1_delta": 0,
+    "bits_delta": 0
+  }
+]

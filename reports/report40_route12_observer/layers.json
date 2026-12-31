@@ -1,0 +1,3609 @@
+[
+  {
+    "name": "",
+    "type": "Network",
+    "parameters": 8,
+    "shapes": {
+      "point_transformer_feature_gate": [
+        1,
+        8,
+        1
+      ]
+    },
+    "structure": "Network"
+  },
+  {
+    "name": "encoder.stem.0",
+    "type": "Conv1d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(1, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.stem.3",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn11.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn11.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn11.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn11.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn11.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn11.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn11.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn11.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn11.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn11.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn12.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn12.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn12.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn12.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn12.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn12.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn12.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn12.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn12.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn12.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn13.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn13.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn13.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn13.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn13.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn13.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn13.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn13.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn13.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn13.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.conv1.0",
+    "type": "Conv1d",
+    "parameters": 12352,
+    "shapes": {
+      "weight": [
+        64,
+        192,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(192, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.conv1.1",
+    "type": "BatchNorm1d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        64
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn21.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn21.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn21.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn21.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn21.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn21.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn21.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn21.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn21.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn21.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn22.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn22.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn22.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn22.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn22.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn22.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn22.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn22.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn22.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn22.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn23.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn23.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn23.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn23.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn23.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn23.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn23.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn23.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn23.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn23.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.conv2.0",
+    "type": "Conv1d",
+    "parameters": 12352,
+    "shapes": {
+      "weight": [
+        64,
+        192,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(192, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.conv2.1",
+    "type": "BatchNorm1d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        64
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn31.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn31.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn31.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn31.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn31.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn31.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn31.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn31.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn31.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn31.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn32.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn32.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn32.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn32.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn32.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn32.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn32.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn32.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn32.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn32.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn33.q_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn33.k_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn33.v_conv",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn33.geo_mlp.0",
+    "type": "Conv2d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        32,
+        3,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(3, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn33.geo_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn33.rel_mlp.0",
+    "type": "Conv2d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn33.rel_mlp.1",
+    "type": "BatchNorm2d",
+    "parameters": 64,
+    "shapes": {
+      "weight": [
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.attn33.rel_mlp.3",
+    "type": "Conv2d",
+    "parameters": 2112,
+    "shapes": {
+      "weight": [
+        64,
+        32,
+        1,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1))"
+  },
+  {
+    "name": "encoder.attn33.out_conv.0",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.attn33.out_conv.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.conv3.0",
+    "type": "Conv1d",
+    "parameters": 12352,
+    "shapes": {
+      "weight": [
+        64,
+        192,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(192, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.conv3.1",
+    "type": "BatchNorm1d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        64
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.global_mlp.0",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.global_mlp.3",
+    "type": "Conv1d",
+    "parameters": 8320,
+    "shapes": {
+      "weight": [
+        128,
+        64,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(64, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.fuse_mlp.0",
+    "type": "Conv1d",
+    "parameters": 49280,
+    "shapes": {
+      "weight": [
+        128,
+        384,
+        1
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "Conv1d(384, 128, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.fuse_mlp.1",
+    "type": "BatchNorm1d",
+    "parameters": 256,
+    "shapes": {
+      "weight": [
+        128
+      ],
+      "bias": [
+        128
+      ]
+    },
+    "structure": "BatchNorm1d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "encoder.fuse_mlp.3",
+    "type": "Conv1d",
+    "parameters": 8256,
+    "shapes": {
+      "weight": [
+        64,
+        128,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(128, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "encoder.fuse_mlp.4",
+    "type": "BatchNorm1d",
+    "parameters": 128,
+    "shapes": {
+      "weight": [
+        64
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)"
+  },
+  {
+    "name": "point_transformer_feature_adapter.0",
+    "type": "Conv1d",
+    "parameters": 2080,
+    "shapes": {
+      "weight": [
+        32,
+        64,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv1d(64, 32, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "point_transformer_feature_adapter.2",
+    "type": "Conv1d",
+    "parameters": 264,
+    "shapes": {
+      "weight": [
+        8,
+        32,
+        1
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Conv1d(32, 8, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "cost_attributor.net.0",
+    "type": "Conv1d",
+    "parameters": 10080,
+    "shapes": {
+      "weight": [
+        96,
+        104,
+        1
+      ],
+      "bias": [
+        96
+      ]
+    },
+    "structure": "Conv1d(104, 96, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "cost_attributor.net.2",
+    "type": "Conv1d",
+    "parameters": 9312,
+    "shapes": {
+      "weight": [
+        96,
+        96,
+        1
+      ],
+      "bias": [
+        96
+      ]
+    },
+    "structure": "Conv1d(96, 96, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "cost_attributor.net.4",
+    "type": "Conv1d",
+    "parameters": 776,
+    "shapes": {
+      "weight": [
+        8,
+        96,
+        1
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Conv1d(96, 8, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "cause_aggregator.refine.0",
+    "type": "Conv1d",
+    "parameters": 320,
+    "shapes": {
+      "weight": [
+        32,
+        9,
+        1
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Conv1d(9, 32, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "cause_aggregator.refine.2",
+    "type": "Conv1d",
+    "parameters": 264,
+    "shapes": {
+      "weight": [
+        8,
+        32,
+        1
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Conv1d(32, 8, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "policy_module.net.0",
+    "type": "Conv1d",
+    "parameters": 10944,
+    "shapes": {
+      "weight": [
+        96,
+        113,
+        1
+      ],
+      "bias": [
+        96
+      ]
+    },
+    "structure": "Conv1d(113, 96, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "policy_module.net.2",
+    "type": "Conv1d",
+    "parameters": 9312,
+    "shapes": {
+      "weight": [
+        96,
+        96,
+        1
+      ],
+      "bias": [
+        96
+      ]
+    },
+    "structure": "Conv1d(96, 96, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "policy_module.net.4",
+    "type": "Conv1d",
+    "parameters": 679,
+    "shapes": {
+      "weight": [
+        7,
+        96,
+        1
+      ],
+      "bias": [
+        7
+      ]
+    },
+    "structure": "Conv1d(96, 7, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator",
+    "type": "VoxelEditController",
+    "parameters": 3,
+    "shapes": {
+      "candidate_local_utility_gate_logits": [
+        3
+      ]
+    },
+    "structure": "VoxelEditController"
+  },
+  {
+    "name": "actuator.move_voxel_head.0",
+    "type": "Conv1d",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(56, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.move_voxel_head.2",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.move_voxel_head.4",
+    "type": "Conv1d",
+    "parameters": 1690,
+    "shapes": {
+      "weight": [
+        26,
+        64,
+        1
+      ],
+      "bias": [
+        26
+      ]
+    },
+    "structure": "Conv1d(64, 26, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.drop_head.0",
+    "type": "Conv1d",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(56, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.drop_head.2",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.drop_head.4",
+    "type": "Conv1d",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64,
+        1
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Conv1d(64, 1, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.add_head.0",
+    "type": "Conv1d",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(56, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.add_head.2",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.add_head.4",
+    "type": "Conv1d",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64,
+        1
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Conv1d(64, 1, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.add_voxel_head.0",
+    "type": "Conv1d",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(56, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.add_voxel_head.2",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.add_voxel_head.4",
+    "type": "Conv1d",
+    "parameters": 1690,
+    "shapes": {
+      "weight": [
+        26,
+        64,
+        1
+      ],
+      "bias": [
+        26
+      ]
+    },
+    "structure": "Conv1d(64, 26, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.operation_gate_head.0",
+    "type": "Conv1d",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(56, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.operation_gate_head.2",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.operation_gate_head.4",
+    "type": "Conv1d",
+    "parameters": 195,
+    "shapes": {
+      "weight": [
+        3,
+        64,
+        1
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Conv1d(64, 3, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.subtree_move_source_head.0",
+    "type": "Conv1d",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(56, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.subtree_move_source_head.2",
+    "type": "Conv1d",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(64, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.subtree_move_source_head.4",
+    "type": "Conv1d",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64,
+        1
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Conv1d(64, 1, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.den6_candidate_actor",
+    "type": "Sequential",
+    "parameters": 6,
+    "shapes": {
+      "native_context_preference": [],
+      "exploration_log_scales": [
+        5
+      ]
+    },
+    "structure": "Sequential"
+  },
+  {
+    "name": "actuator.den6_candidate_actor.0",
+    "type": "Linear",
+    "parameters": 256,
+    "shapes": {
+      "weight": [
+        32,
+        7
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Linear(in_features=7, out_features=32, bias=True)"
+  },
+  {
+    "name": "actuator.den6_candidate_actor.2",
+    "type": "Linear",
+    "parameters": 33,
+    "shapes": {
+      "weight": [
+        1,
+        32
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=32, out_features=1, bias=True)"
+  },
+  {
+    "name": "actuator.den6_candidate_critic.0",
+    "type": "Linear",
+    "parameters": 256,
+    "shapes": {
+      "weight": [
+        32,
+        7
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Linear(in_features=7, out_features=32, bias=True)"
+  },
+  {
+    "name": "actuator.den6_candidate_critic.2",
+    "type": "Linear",
+    "parameters": 66,
+    "shapes": {
+      "weight": [
+        2,
+        32
+      ],
+      "bias": [
+        2
+      ]
+    },
+    "structure": "Linear(in_features=32, out_features=2, bias=True)"
+  },
+  {
+    "name": "actuator.den6_candidate_proxy_critic.0",
+    "type": "Linear",
+    "parameters": 256,
+    "shapes": {
+      "weight": [
+        32,
+        7
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Linear(in_features=7, out_features=32, bias=True)"
+  },
+  {
+    "name": "actuator.den6_candidate_proxy_critic.2",
+    "type": "Linear",
+    "parameters": 66,
+    "shapes": {
+      "weight": [
+        2,
+        32
+      ],
+      "bias": [
+        2
+      ]
+    },
+    "structure": "Linear(in_features=32, out_features=2, bias=True)"
+  },
+  {
+    "name": "actuator.den6_candidate_proposal.0",
+    "type": "Linear",
+    "parameters": 256,
+    "shapes": {
+      "weight": [
+        32,
+        7
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Linear(in_features=7, out_features=32, bias=True)"
+  },
+  {
+    "name": "actuator.den6_candidate_proposal.2",
+    "type": "Linear",
+    "parameters": 33,
+    "shapes": {
+      "weight": [
+        1,
+        32
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=32, out_features=1, bias=True)"
+  },
+  {
+    "name": "actuator.den6_plan_critic.0",
+    "type": "Linear",
+    "parameters": 608,
+    "shapes": {
+      "weight": [
+        32,
+        18
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Linear(in_features=18, out_features=32, bias=True)"
+  },
+  {
+    "name": "actuator.den6_plan_critic.2",
+    "type": "Linear",
+    "parameters": 1056,
+    "shapes": {
+      "weight": [
+        32,
+        32
+      ],
+      "bias": [
+        32
+      ]
+    },
+    "structure": "Linear(in_features=32, out_features=32, bias=True)"
+  },
+  {
+    "name": "actuator.den6_plan_critic.4",
+    "type": "Linear",
+    "parameters": 66,
+    "shapes": {
+      "weight": [
+        2,
+        32
+      ],
+      "bias": [
+        2
+      ]
+    },
+    "structure": "Linear(in_features=32, out_features=2, bias=True)"
+  },
+  {
+    "name": "actuator.drop_amount_head",
+    "type": "Conv1d",
+    "parameters": 57,
+    "shapes": {
+      "weight": [
+        1,
+        56,
+        1
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Conv1d(56, 1, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.algorithmic_amount_selector_head.0",
+    "type": "Conv1d",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56,
+        1
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Conv1d(56, 64, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.algorithmic_amount_selector_head.2",
+    "type": "Conv1d",
+    "parameters": 1040,
+    "shapes": {
+      "weight": [
+        16,
+        64,
+        1
+      ],
+      "bias": [
+        16
+      ]
+    },
+    "structure": "Conv1d(64, 16, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.algorithmic_amount_residual_head",
+    "type": "Conv1d",
+    "parameters": 57,
+    "shapes": {
+      "weight": [
+        1,
+        56,
+        1
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Conv1d(56, 1, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.add_amount_head",
+    "type": "Conv1d",
+    "parameters": 57,
+    "shapes": {
+      "weight": [
+        1,
+        56,
+        1
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Conv1d(56, 1, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "actuator.move_amount_head",
+    "type": "Conv1d",
+    "parameters": 57,
+    "shapes": {
+      "weight": [
+        1,
+        56,
+        1
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Conv1d(56, 1, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_only_codec_policy.local_trunk.0",
+    "type": "Conv1d",
+    "parameters": 3024,
+    "shapes": {
+      "weight": [
+        48,
+        62,
+        1
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Conv1d(62, 48, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_only_codec_policy.local_trunk.2",
+    "type": "Conv1d",
+    "parameters": 2352,
+    "shapes": {
+      "weight": [
+        48,
+        48,
+        1
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Conv1d(48, 48, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_only_codec_policy.local_cost_head",
+    "type": "Conv1d",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48,
+        1
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Conv1d(48, 21, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_only_codec_policy.direction_field_head",
+    "type": "Conv1d",
+    "parameters": 392,
+    "shapes": {
+      "weight": [
+        8,
+        48,
+        1
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Conv1d(48, 8, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_only_codec_policy.global_trunk.0",
+    "type": "Linear",
+    "parameters": 6336,
+    "shapes": {
+      "weight": [
+        48,
+        131
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=131, out_features=48, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.global_trunk.2",
+    "type": "Linear",
+    "parameters": 2352,
+    "shapes": {
+      "weight": [
+        48,
+        48
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=48, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.global_trunk.4",
+    "type": "LayerNorm",
+    "parameters": 96,
+    "shapes": {
+      "weight": [
+        48
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "LayerNorm((48,), eps=1e-05, elementwise_affine=True)"
+  },
+  {
+    "name": "network_only_codec_policy.coefficient_head",
+    "type": "Linear",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=21, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.coefficient_scale_head",
+    "type": "Linear",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=21, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.amount_head",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.amount_scale_head",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.share_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.share_scale_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.gate_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.priority_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.threshold_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.temperature_head",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.interaction_head.0",
+    "type": "Linear",
+    "parameters": 3552,
+    "shapes": {
+      "weight": [
+        48,
+        73
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=73, out_features=48, bias=True)"
+  },
+  {
+    "name": "network_only_codec_policy.interaction_head.2",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy",
+    "type": "NetworkKProposalPolicy",
+    "parameters": 544,
+    "shapes": {
+      "plan_tokens": [
+        8,
+        48
+      ],
+      "slot_ratio_bias": [
+        8,
+        5
+      ],
+      "slot_share_bias": [
+        8,
+        3
+      ],
+      "slot_order_bias": [
+        8,
+        6
+      ],
+      "slot_variant_bias": [
+        8,
+        6
+      ]
+    },
+    "structure": "NetworkKProposalPolicy"
+  },
+  {
+    "name": "network_k_proposal_policy.shared_local_trunk.0",
+    "type": "Conv1d",
+    "parameters": 3024,
+    "shapes": {
+      "weight": [
+        48,
+        62,
+        1
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Conv1d(62, 48, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_k_proposal_policy.shared_local_trunk.2",
+    "type": "Conv1d",
+    "parameters": 2352,
+    "shapes": {
+      "weight": [
+        48,
+        48,
+        1
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Conv1d(48, 48, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_k_proposal_policy.shared_basis_head",
+    "type": "Conv1d",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48,
+        1
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Conv1d(48, 21, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_k_proposal_policy.fixed_codec_basis_head",
+    "type": "Conv1d",
+    "parameters": 357,
+    "shapes": {
+      "weight": [
+        21,
+        17,
+        1
+      ]
+    },
+    "structure": "Conv1d(17, 21, kernel_size=(1,), stride=(1,), bias=False)"
+  },
+  {
+    "name": "network_k_proposal_policy.shared_direction_head",
+    "type": "Conv1d",
+    "parameters": 392,
+    "shapes": {
+      "weight": [
+        8,
+        48,
+        1
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Conv1d(48, 8, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "network_k_proposal_policy.shared_global_trunk.0",
+    "type": "Linear",
+    "parameters": 6336,
+    "shapes": {
+      "weight": [
+        48,
+        131
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=131, out_features=48, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.shared_global_trunk.2",
+    "type": "Linear",
+    "parameters": 2352,
+    "shapes": {
+      "weight": [
+        48,
+        48
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=48, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.shared_global_trunk.4",
+    "type": "LayerNorm",
+    "parameters": 96,
+    "shapes": {
+      "weight": [
+        48
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "LayerNorm((48,), eps=1e-05, elementwise_affine=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.token_mixer.0",
+    "type": "Linear",
+    "parameters": 4656,
+    "shapes": {
+      "weight": [
+        48,
+        96
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=96, out_features=48, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.token_mixer.2",
+    "type": "LayerNorm",
+    "parameters": 96,
+    "shapes": {
+      "weight": [
+        48
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "LayerNorm((48,), eps=1e-05, elementwise_affine=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.coefficient_head",
+    "type": "Linear",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=21, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.amount_head",
+    "type": "Linear",
+    "parameters": 245,
+    "shapes": {
+      "weight": [
+        5,
+        48
+      ],
+      "bias": [
+        5
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=5, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.share_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.order_head",
+    "type": "Linear",
+    "parameters": 294,
+    "shapes": {
+      "weight": [
+        6,
+        48
+      ],
+      "bias": [
+        6
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=6, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.variant_head",
+    "type": "Linear",
+    "parameters": 294,
+    "shapes": {
+      "weight": [
+        6,
+        48
+      ],
+      "bias": [
+        6
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=6, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.direction_delta_head",
+    "type": "Linear",
+    "parameters": 294,
+    "shapes": {
+      "weight": [
+        6,
+        48
+      ],
+      "bias": [
+        6
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=6, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.confidence_head",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.critic.0",
+    "type": "Linear",
+    "parameters": 3744,
+    "shapes": {
+      "weight": [
+        48,
+        77
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=77, out_features=48, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.critic.2",
+    "type": "Linear",
+    "parameters": 1176,
+    "shapes": {
+      "weight": [
+        24,
+        48
+      ],
+      "bias": [
+        24
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=24, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.critic_gain_head",
+    "type": "Linear",
+    "parameters": 25,
+    "shapes": {
+      "weight": [
+        1,
+        24
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=24, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.critic_geometry_head",
+    "type": "Linear",
+    "parameters": 25,
+    "shapes": {
+      "weight": [
+        1,
+        24
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=24, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.critic_interaction_head",
+    "type": "Linear",
+    "parameters": 25,
+    "shapes": {
+      "weight": [
+        1,
+        24
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=24, out_features=1, bias=True)"
+  },
+  {
+    "name": "network_k_proposal_policy.critic_uncertainty_head",
+    "type": "Linear",
+    "parameters": 25,
+    "shapes": {
+      "weight": [
+        1,
+        24
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=24, out_features=1, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.local_trunk.0",
+    "type": "Conv1d",
+    "parameters": 3552,
+    "shapes": {
+      "weight": [
+        48,
+        73,
+        1
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Conv1d(73, 48, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "single_plan_student.policy.local_trunk.2",
+    "type": "Conv1d",
+    "parameters": 2352,
+    "shapes": {
+      "weight": [
+        48,
+        48,
+        1
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Conv1d(48, 48, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "single_plan_student.policy.local_cost_head",
+    "type": "Conv1d",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48,
+        1
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Conv1d(48, 21, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "single_plan_student.policy.direct_where_head",
+    "type": "Conv1d",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48,
+        1
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Conv1d(48, 3, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "single_plan_student.policy.direction_field_head",
+    "type": "Conv1d",
+    "parameters": 392,
+    "shapes": {
+      "weight": [
+        8,
+        48,
+        1
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Conv1d(48, 8, kernel_size=(1,), stride=(1,))"
+  },
+  {
+    "name": "single_plan_student.policy.global_trunk.0",
+    "type": "Linear",
+    "parameters": 7392,
+    "shapes": {
+      "weight": [
+        48,
+        153
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=153, out_features=48, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.global_trunk.2",
+    "type": "Linear",
+    "parameters": 2352,
+    "shapes": {
+      "weight": [
+        48,
+        48
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=48, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.global_trunk.4",
+    "type": "LayerNorm",
+    "parameters": 96,
+    "shapes": {
+      "weight": [
+        48
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "LayerNorm((48,), eps=1e-05, elementwise_affine=True)"
+  },
+  {
+    "name": "single_plan_student.policy.coefficient_head",
+    "type": "Linear",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=21, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.coefficient_scale_head",
+    "type": "Linear",
+    "parameters": 1029,
+    "shapes": {
+      "weight": [
+        21,
+        48
+      ],
+      "bias": [
+        21
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=21, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.amount_head",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.amount_scale_head",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.share_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.share_scale_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.gate_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.priority_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.threshold_head",
+    "type": "Linear",
+    "parameters": 147,
+    "shapes": {
+      "weight": [
+        3,
+        48
+      ],
+      "bias": [
+        3
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=3, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.temperature_head",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.interaction_head.0",
+    "type": "Linear",
+    "parameters": 3552,
+    "shapes": {
+      "weight": [
+        48,
+        73
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=73, out_features=48, bias=True)"
+  },
+  {
+    "name": "single_plan_student.policy.interaction_head.2",
+    "type": "Linear",
+    "parameters": 49,
+    "shapes": {
+      "weight": [
+        1,
+        48
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=1, bias=True)"
+  },
+  {
+    "name": "single_plan_student.utility_head.0",
+    "type": "Linear",
+    "parameters": 1440,
+    "shapes": {
+      "weight": [
+        48,
+        29
+      ],
+      "bias": [
+        48
+      ]
+    },
+    "structure": "Linear(in_features=29, out_features=48, bias=True)"
+  },
+  {
+    "name": "single_plan_student.utility_head.2",
+    "type": "Linear",
+    "parameters": 196,
+    "shapes": {
+      "weight": [
+        4,
+        48
+      ],
+      "bias": [
+        4
+      ]
+    },
+    "structure": "Linear(in_features=48, out_features=4, bias=True)"
+  },
+  {
+    "name": "algorithmic_proposal_selector.trunk.0",
+    "type": "Linear",
+    "parameters": 832,
+    "shapes": {
+      "weight": [
+        64,
+        12
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Linear(in_features=12, out_features=64, bias=True)"
+  },
+  {
+    "name": "algorithmic_proposal_selector.trunk.2",
+    "type": "Linear",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=64, bias=True)"
+  },
+  {
+    "name": "algorithmic_proposal_selector.subtree_select_logit",
+    "type": "Linear",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=1, bias=True)"
+  },
+  {
+    "name": "algorithmic_proposal_selector.subtree_predicted_delta",
+    "type": "Linear",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=1, bias=True)"
+  },
+  {
+    "name": "algorithmic_proposal_selector.amount_bin_logits",
+    "type": "Linear",
+    "parameters": 520,
+    "shapes": {
+      "weight": [
+        8,
+        64
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=8, bias=True)"
+  },
+  {
+    "name": "algorithmic_proposal_selector.amount_residual_raw",
+    "type": "Linear",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=1, bias=True)"
+  },
+  {
+    "name": "algorithmic_proposal_selector.predicted_delta_per_amount",
+    "type": "Linear",
+    "parameters": 520,
+    "shapes": {
+      "weight": [
+        8,
+        64
+      ],
+      "bias": [
+        8
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=8, bias=True)"
+  },
+  {
+    "name": "full_cloud_amount_selector.trunk.0",
+    "type": "Linear",
+    "parameters": 3648,
+    "shapes": {
+      "weight": [
+        64,
+        56
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Linear(in_features=56, out_features=64, bias=True)"
+  },
+  {
+    "name": "full_cloud_amount_selector.trunk.2",
+    "type": "Linear",
+    "parameters": 4160,
+    "shapes": {
+      "weight": [
+        64,
+        64
+      ],
+      "bias": [
+        64
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=64, bias=True)"
+  },
+  {
+    "name": "full_cloud_amount_selector.amount_bin_logits",
+    "type": "Linear",
+    "parameters": 390,
+    "shapes": {
+      "weight": [
+        6,
+        64
+      ],
+      "bias": [
+        6
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=6, bias=True)"
+  },
+  {
+    "name": "full_cloud_amount_selector.amount_residual_raw",
+    "type": "Linear",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=1, bias=True)"
+  },
+  {
+    "name": "full_cloud_amount_selector.predicted_delta",
+    "type": "Linear",
+    "parameters": 65,
+    "shapes": {
+      "weight": [
+        1,
+        64
+      ],
+      "bias": [
+        1
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=1, bias=True)"
+  },
+  {
+    "name": "full_cloud_amount_selector.predicted_delta_per_amount",
+    "type": "Linear",
+    "parameters": 390,
+    "shapes": {
+      "weight": [
+        6,
+        64
+      ],
+      "bias": [
+        6
+      ]
+    },
+    "structure": "Linear(in_features=64, out_features=6, bias=True)"
+  }
+]

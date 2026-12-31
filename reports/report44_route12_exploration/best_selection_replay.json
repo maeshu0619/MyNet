@@ -1,0 +1,34 @@
+{
+  "scope": "Read-only replay of the unchanged actual best-selection rule on saved greedy development measurements; not a newly run automatic Validation training",
+  "events": [
+    {
+      "epsilon": 0.26,
+      "curves": 8,
+      "accepted": true,
+      "input": "/data/maejima/log/independent_experiments/report44_e26_development8_cpu/evaluation.json",
+      "sha256": "8eaa62d2655e8dfee792bd1c6707099f0c9671f4cdd0dcff81d864f773d9dd1d"
+    },
+    {
+      "epsilon": 0.26,
+      "curves": 16,
+      "accepted": false,
+      "input": "/data/maejima/log/independent_experiments/report44_e26_development16_cpu/evaluation.json",
+      "sha256": "9e73819eb07333588b4c5069b37610139ef2ce5b215c2936ae3c15b4683c6c1f"
+    },
+    {
+      "epsilon": 0.45,
+      "curves": 8,
+      "accepted": false,
+      "input": "/data/maejima/log/independent_experiments/report44_e45_development8_cpu/evaluation.json",
+      "sha256": "41d73ab26e9de22b26e81051a23877ff23519a2c193825517a91b68e62d45122"
+    },
+    {
+      "epsilon": 0.6,
+      "curves": 8,
+      "accepted": false,
+      "input": "/data/maejima/log/independent_experiments/report44_e60_development8_cpu/evaluation.json",
+      "sha256": "a9fe83415d6d806393b47fce525d472f8ceb9aa45d9080862868991c096fe8d6"
+    }
+  ],
+  "all_pass": true
+}

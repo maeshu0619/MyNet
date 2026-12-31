@@ -1,0 +1,296 @@
+{
+  "changed_source_files": [
+    "experiments/route12/joint_run.py",
+    "experiments/route12/joint_ply.py",
+    "experiments/route12/joint_trace.py",
+    "experiments/route12/joint_training.py",
+    "experiments/route12/JOINT_README.md"
+  ],
+  "unexpected_changes": [],
+  "protected_source_count": 51,
+  "checkpoints": [
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_sr_checkpoint.pth",
+      "exists": true,
+      "sha256": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+      "expected": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_checkpoint.pth",
+      "exists": true,
+      "sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "expected": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/actor64.pth",
+      "exists": true,
+      "sha256": "a6a933458874dc59b8e9c14245b34844726e8d8e653c36ceb9f1d90fb5148def",
+      "expected": "a6a933458874dc59b8e9c14245b34844726e8d8e653c36ceb9f1d90fb5148def",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/root.pth",
+      "exists": true,
+      "sha256": "6c443ebd128eb5c1ede21f712eebccb243eb720d2beec6ae8ef4aee076024ce1",
+      "expected": "6c443ebd128eb5c1ede21f712eebccb243eb720d2beec6ae8ef4aee076024ce1",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/top.pth",
+      "exists": true,
+      "sha256": "1b1f55174563bf48c3354b382fce79beb9291c883efb8ee4c26abe8b1c823e8a",
+      "expected": "1b1f55174563bf48c3354b382fce79beb9291c883efb8ee4c26abe8b1c823e8a",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/observations_42.pth",
+      "exists": true,
+      "sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+      "expected": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/step64.pth",
+      "exists": true,
+      "sha256": "a6a933458874dc59b8e9c14245b34844726e8d8e653c36ceb9f1d90fb5148def",
+      "expected": "a6a933458874dc59b8e9c14245b34844726e8d8e653c36ceb9f1d90fb5148def",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/selector64.pth",
+      "exists": true,
+      "sha256": "d1e9e9f80f8eb9e1396cf563f441ac85cf72c0c29edd1b6bfcea9458a1e430d8",
+      "expected": "d1e9e9f80f8eb9e1396cf563f441ac85cf72c0c29edd1b6bfcea9458a1e430d8",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/fine.pth",
+      "exists": true,
+      "sha256": "82205ea832d1b15d3d019035b4798797fa2aa8c27482fda6bf94c9ec0ead23eb",
+      "expected": "82205ea832d1b15d3d019035b4798797fa2aa8c27482fda6bf94c9ec0ead23eb",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/prune.pth",
+      "exists": true,
+      "sha256": "bcf0dfe7a5772224fa14e20dc4465d7726d91647d4d661cdc1a002e71dbb3f97",
+      "expected": "bcf0dfe7a5772224fa14e20dc4465d7726d91647d4d661cdc1a002e71dbb3f97",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/native_sp_ae_checkpoint.pth",
+      "exists": true,
+      "sha256": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "expected": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "equal": true
+    },
+    {
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/route10_initial.pth",
+      "exists": true,
+      "sha256": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+      "expected": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+      "equal": true
+    }
+  ],
+  "pngs": [
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/actions.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/compression.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/epi_loss.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/exploration.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/geometry.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/gradients.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/learning_losses.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/measured_rd.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/step_loss.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/time.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/total_loss.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_latest_resume/validation.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/actions.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/compression.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/epi_loss.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/exploration.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/geometry.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/gradients.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/learning_losses.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/measured_rd.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/step_loss.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/time.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/total_loss.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    },
+    {
+      "path": "/data/maejima/log/independent_experiments/report38_final_replot/validation.png",
+      "decoded": true,
+      "size": [
+        1400,
+        560
+      ]
+    }
+  ],
+  "episode_end_steps": [
+    2,
+    4
+  ],
+  "note": "Checks immutable archived checkpoints only; running logs/checkpoints may progress naturally. Existing user process not stopped or resumed."
+}

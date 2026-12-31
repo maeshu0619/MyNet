@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "reports/report41_route12_bd/observer_zero.py", line 13, in <module>
+    w=PruneWhere(m);w.attach(m)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/bd_observer.py", line 37, in attach
+    if len(found)!=1:raise RuntimeError('Observer source contract changed')
+RuntimeError: Observer source contract changed

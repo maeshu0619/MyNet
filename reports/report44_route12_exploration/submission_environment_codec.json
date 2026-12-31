@@ -1,0 +1,11 @@
+{
+  "python": "3.8.20",
+  "packages": {
+    "torch": "1.10.0+cu113",
+    "numpy": "1.23.5",
+    "scipy": "1.10.1",
+    "MinkowskiEngine": "0.5.4",
+    "torchac": "0.9.3",
+    "open3d": "0.19.0"
+  }
+}

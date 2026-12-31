@@ -1,0 +1,115 @@
+{
+  "report43_cpu_full_v4": {
+    "sources": {
+      "experiments/route12/full_control.py": "f796a3426d8bbe63730a3812833cf2397572bdb188e8651fc469102b86da012c",
+      "experiments/route12/full_credit.py": "8937baa79450bbe2ef2360ac4ab9b38cce62158d115e00686d398e15f3dcb1ee",
+      "experiments/route12/full_monitor.py": "4ce03a04a9b1c43aa1c79e6e30b038e2cb1bc24c73d74e272e7918ee993bedf8",
+      "experiments/route12/full_objective.py": "f49d76c0f4aa85bef2d27c5c89806fc1dc6e71e0b2e067efd4ce031166c14867",
+      "experiments/route12/full_observer.py": "d6eb772ddd6ea329591144c859c1c4d86f4c304a496cf6c4b110c24858ea4ad7",
+      "experiments/route12/full_point.py": "0f1576b1c236e45c080ce1702bedf712b8c3e39aaf4bf74fb7d5c00e70391120",
+      "experiments/route12/full_replay.py": "91277474455e25c69e93cc51d56db69c2d927b89c43949773f8b435b2ce39c66",
+      "experiments/route12/full_run.py": "64495b9dd4277f5022231d73e85b18a586c921359e55df6a3e5889056da2c28c"
+    },
+    "checkpoint_sha256": {
+      "curve_000004.pth": "d6e31ffab42eb0ca31a0ce499bd5c2486524e199e3dd70516edc9e30b27f8144",
+      "curve_000008.pth": "490d0521961960b18f26f7cf5cf984572a36d980ae91c18e291f5dea6a6fe2f7",
+      "latest.pth": "490d0521961960b18f26f7cf5cf984572a36d980ae91c18e291f5dea6a6fe2f7",
+      "stage3_best.pth": "f1c4ddee614ed52433f5c52848019e4043fa2d9b0b767ec184c37b279a5cfef8",
+      "curve_000002.pth": "f079a856e7207c340654ab68de2e245991b224df9485229b4a2774c3f2ef1f5f",
+      "curve_000006.pth": "6285c94514131b98251835a146b1f2e1d95a51058ddef586cd263010633c2288",
+      "initial.pth": "f1c4ddee614ed52433f5c52848019e4043fa2d9b0b767ec184c37b279a5cfef8",
+      "best.pth": "f1c4ddee614ed52433f5c52848019e4043fa2d9b0b767ec184c37b279a5cfef8"
+    },
+    "actual_budget_used": 146
+  },
+  "report43_cpu_curve_control": {
+    "sources": {
+      "experiments/route12/full_control.py": "f796a3426d8bbe63730a3812833cf2397572bdb188e8651fc469102b86da012c",
+      "experiments/route12/full_credit.py": "8937baa79450bbe2ef2360ac4ab9b38cce62158d115e00686d398e15f3dcb1ee",
+      "experiments/route12/full_monitor.py": "4ce03a04a9b1c43aa1c79e6e30b038e2cb1bc24c73d74e272e7918ee993bedf8",
+      "experiments/route12/full_objective.py": "f49d76c0f4aa85bef2d27c5c89806fc1dc6e71e0b2e067efd4ce031166c14867",
+      "experiments/route12/full_observer.py": "d6eb772ddd6ea329591144c859c1c4d86f4c304a496cf6c4b110c24858ea4ad7",
+      "experiments/route12/full_point.py": "0f1576b1c236e45c080ce1702bedf712b8c3e39aaf4bf74fb7d5c00e70391120",
+      "experiments/route12/full_replay.py": "91277474455e25c69e93cc51d56db69c2d927b89c43949773f8b435b2ce39c66",
+      "experiments/route12/full_run.py": "64495b9dd4277f5022231d73e85b18a586c921359e55df6a3e5889056da2c28c"
+    },
+    "checkpoint_sha256": {
+      "curve_000004.pth": "e325163fd5a06cc29671b314b746ef68c1e3d9ae9acb9d936870b25de78032db",
+      "curve_000008.pth": "1af1c92b5b3bd19f8482d53c60c14fe9ee6014cdfb475a7c68a22c1fb1aa9632",
+      "latest.pth": "1af1c92b5b3bd19f8482d53c60c14fe9ee6014cdfb475a7c68a22c1fb1aa9632",
+      "stage3_best.pth": "bd37f16871010471712dd5e30f04d7bd74cbb3210e94fda0980bf1533f244fd5",
+      "curve_000002.pth": "5fbc336f4a749d1b33abd2c39ed44c2656b51530d7304e0f5332d5f72b8e2d0d",
+      "curve_000006.pth": "86f745fc2280efc3a36202021cc6c1443b08503c784143df5cb8c661ee391075",
+      "initial.pth": "bd37f16871010471712dd5e30f04d7bd74cbb3210e94fda0980bf1533f244fd5",
+      "best.pth": "bd37f16871010471712dd5e30f04d7bd74cbb3210e94fda0980bf1533f244fd5"
+    },
+    "actual_budget_used": 112
+  },
+  "report43_cpu_auto_v5": {
+    "sources": {
+      "experiments/route12/full_codec_guard.py": "e636ce7ea4155e04c9b03a3fe9c337e6db69a17925a325157de7ccbcaa02cea6",
+      "experiments/route12/full_control.py": "f796a3426d8bbe63730a3812833cf2397572bdb188e8651fc469102b86da012c",
+      "experiments/route12/full_credit.py": "8937baa79450bbe2ef2360ac4ab9b38cce62158d115e00686d398e15f3dcb1ee",
+      "experiments/route12/full_monitor.py": "fca641815166139473677b6a7098b4a4f714af71c7c8f4bb9c16219f0c9354bd",
+      "experiments/route12/full_objective.py": "f49d76c0f4aa85bef2d27c5c89806fc1dc6e71e0b2e067efd4ce031166c14867",
+      "experiments/route12/full_observer.py": "6c96738fa378e98a3e2cf87d26bdae20cd13ed620242d53b86efec25060245b8",
+      "experiments/route12/full_point.py": "0f1576b1c236e45c080ce1702bedf712b8c3e39aaf4bf74fb7d5c00e70391120",
+      "experiments/route12/full_replay.py": "91277474455e25c69e93cc51d56db69c2d927b89c43949773f8b435b2ce39c66",
+      "experiments/route12/full_run.py": "ef40340c024a71cb310f27957fc6a85e0fff5f58dcad9160c219465f210725f0"
+    },
+    "checkpoint_sha256": {
+      "curve_000004.pth": "34d77c708b535592eb5e1fa088c0363ad2b76f9301780425576cb52a1dbe2405",
+      "latest.pth": "7e6e6702ecc00fd2217abeb151475cec9a36371866184d3a3fbab63eedec1c63",
+      "stage3_entry.pth": "34d77c708b535592eb5e1fa088c0363ad2b76f9301780425576cb52a1dbe2405",
+      "curve_000002.pth": "e44d0763735f8363e3d7a893fda23072b2503f3353e0a3403e9dbb7e631a288a",
+      "stage2_entry.pth": "e44d0763735f8363e3d7a893fda23072b2503f3353e0a3403e9dbb7e631a288a",
+      "curve_000006.pth": "7e6e6702ecc00fd2217abeb151475cec9a36371866184d3a3fbab63eedec1c63",
+      "stage1_best.pth": "5c27f2e14b331f7292efefcf24a645086ddbe0f33729b2a474e6ba211d2b3aa6",
+      "initial.pth": "5c27f2e14b331f7292efefcf24a645086ddbe0f33729b2a474e6ba211d2b3aa6",
+      "best.pth": "5c27f2e14b331f7292efefcf24a645086ddbe0f33729b2a474e6ba211d2b3aa6"
+    },
+    "actual_budget_used": 93
+  },
+  "report43_cpu_v5_continuous": {
+    "sources": {
+      "experiments/route12/full_codec_guard.py": "e636ce7ea4155e04c9b03a3fe9c337e6db69a17925a325157de7ccbcaa02cea6",
+      "experiments/route12/full_control.py": "f796a3426d8bbe63730a3812833cf2397572bdb188e8651fc469102b86da012c",
+      "experiments/route12/full_credit.py": "8937baa79450bbe2ef2360ac4ab9b38cce62158d115e00686d398e15f3dcb1ee",
+      "experiments/route12/full_monitor.py": "fca641815166139473677b6a7098b4a4f714af71c7c8f4bb9c16219f0c9354bd",
+      "experiments/route12/full_objective.py": "f49d76c0f4aa85bef2d27c5c89806fc1dc6e71e0b2e067efd4ce031166c14867",
+      "experiments/route12/full_observer.py": "6c96738fa378e98a3e2cf87d26bdae20cd13ed620242d53b86efec25060245b8",
+      "experiments/route12/full_point.py": "0f1576b1c236e45c080ce1702bedf712b8c3e39aaf4bf74fb7d5c00e70391120",
+      "experiments/route12/full_replay.py": "91277474455e25c69e93cc51d56db69c2d927b89c43949773f8b435b2ce39c66",
+      "experiments/route12/full_run.py": "ef40340c024a71cb310f27957fc6a85e0fff5f58dcad9160c219465f210725f0"
+    },
+    "checkpoint_sha256": {
+      "latest.pth": "3cf4a3c82659bcbc2af8c3ebfe23a13803bd746062e8eefae01bf1cdbea19fbf",
+      "stage3_best.pth": "a16a9590c7c850c46dc579f2ab1bf9c62ce94d963959e68ac2aa1f2a469ab85b",
+      "curve_000002.pth": "3cf4a3c82659bcbc2af8c3ebfe23a13803bd746062e8eefae01bf1cdbea19fbf",
+      "initial.pth": "a16a9590c7c850c46dc579f2ab1bf9c62ce94d963959e68ac2aa1f2a469ab85b",
+      "best.pth": "a16a9590c7c850c46dc579f2ab1bf9c62ce94d963959e68ac2aa1f2a469ab85b"
+    },
+    "actual_budget_used": 48
+  },
+  "report43_cpu_v5_split": {
+    "sources": {
+      "experiments/route12/full_codec_guard.py": "e636ce7ea4155e04c9b03a3fe9c337e6db69a17925a325157de7ccbcaa02cea6",
+      "experiments/route12/full_control.py": "f796a3426d8bbe63730a3812833cf2397572bdb188e8651fc469102b86da012c",
+      "experiments/route12/full_credit.py": "8937baa79450bbe2ef2360ac4ab9b38cce62158d115e00686d398e15f3dcb1ee",
+      "experiments/route12/full_monitor.py": "fca641815166139473677b6a7098b4a4f714af71c7c8f4bb9c16219f0c9354bd",
+      "experiments/route12/full_objective.py": "f49d76c0f4aa85bef2d27c5c89806fc1dc6e71e0b2e067efd4ce031166c14867",
+      "experiments/route12/full_observer.py": "6c96738fa378e98a3e2cf87d26bdae20cd13ed620242d53b86efec25060245b8",
+      "experiments/route12/full_point.py": "0f1576b1c236e45c080ce1702bedf712b8c3e39aaf4bf74fb7d5c00e70391120",
+      "experiments/route12/full_replay.py": "91277474455e25c69e93cc51d56db69c2d927b89c43949773f8b435b2ce39c66",
+      "experiments/route12/full_run.py": "ef40340c024a71cb310f27957fc6a85e0fff5f58dcad9160c219465f210725f0"
+    },
+    "checkpoint_sha256": {
+      "latest.pth": "5deb10a58c30e64d669b8658834d18dc825089d27a56829cca913dd7501309a2",
+      "stage3_best.pth": "9dbe69e6f88040c66a77cf2fdc79b1921bacd04fbb4a6208d99b7806afdb76ce",
+      "curve_000002.pth": "5deb10a58c30e64d669b8658834d18dc825089d27a56829cca913dd7501309a2",
+      "initial.pth": "9dbe69e6f88040c66a77cf2fdc79b1921bacd04fbb4a6208d99b7806afdb76ce",
+      "best.pth": "9dbe69e6f88040c66a77cf2fdc79b1921bacd04fbb4a6208d99b7806afdb76ce"
+    },
+    "actual_budget_used": 48
+  }
+}

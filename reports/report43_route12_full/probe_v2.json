@@ -1,0 +1,30 @@
+{
+  "zero_equal": true,
+  "sampled_count": 278358,
+  "feature_gate_warmup": 1.0,
+  "gradient": {
+    "observer.encoder": {
+      "total": 432096,
+      "trainable": 432096,
+      "present": 432096,
+      "nonzero": 284763,
+      "finite": true
+    },
+    "observer.adapter": {
+      "total": 2344,
+      "trainable": 2344,
+      "present": 2344,
+      "nonzero": 1384,
+      "finite": true
+    },
+    "observer.heads": {
+      "total": 56064,
+      "trainable": 56064,
+      "present": 56064,
+      "nonzero": 27788,
+      "finite": true
+    }
+  },
+  "seconds": 6.875647516921163,
+  "rss_mib": 5216.546875
+}

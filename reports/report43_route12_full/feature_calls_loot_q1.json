@@ -1,0 +1,88 @@
+{
+  "count": 1,
+  "all_equal": true,
+  "scope": "CPU Forward on protected hybrid Native descriptors; no fresh hybrid Actual",
+  "rows": [
+    {
+      "raw_coarse_max_absolute_difference": 0.0,
+      "actual_coarse_features": {
+        "old": [
+          {
+            "shape": [
+              1,
+              64,
+              328
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b72ca47b123c20e1c50de12220b0870eb180efb7492e8b0d161e7f871d9fe385"
+          }
+        ],
+        "new": [
+          {
+            "shape": [
+              1,
+              64,
+              328
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b72ca47b123c20e1c50de12220b0870eb180efb7492e8b0d161e7f871d9fe385"
+          }
+        ]
+      },
+      "encoder_calls": {
+        "old/point_transformer_feature_adapter": 1,
+        "new/encoder": 1,
+        "new/point_transformer_feature_adapter": 1
+      },
+      "fused_feature_digests": {
+        "old/point_transformer_feature_adapter": [
+          {
+            "shape": [
+              1,
+              8,
+              328
+            ],
+            "dtype": "torch.float32",
+            "sha256": "57fc23a844d0b2603d9fd0e821d6fed2efb85810c0bf1c2e8be6ece0badc897d"
+          }
+        ],
+        "new/encoder": [
+          {
+            "shape": [
+              1,
+              64,
+              328
+            ],
+            "dtype": "torch.float32",
+            "sha256": "b72ca47b123c20e1c50de12220b0870eb180efb7492e8b0d161e7f871d9fe385"
+          }
+        ],
+        "new/point_transformer_feature_adapter": [
+          {
+            "shape": [
+              1,
+              8,
+              328
+            ],
+            "dtype": "torch.float32",
+            "sha256": "57fc23a844d0b2603d9fd0e821d6fed2efb85810c0bf1c2e8be6ece0badc897d"
+          }
+        ]
+      },
+      "name": "loot",
+      "q": 1.0,
+      "input_sha256": "af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd",
+      "checks": {
+        "full_output": true,
+        "prune_plan": true,
+        "encoder_features": true,
+        "adapter_features": true,
+        "_joint_amount_logits": true,
+        "_joint_replay_logits": true,
+        "_joint_candidate_ids": true,
+        "_joint_action": true
+      },
+      "all_equal": true
+    }
+  ]
+}

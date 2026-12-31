@@ -1,0 +1,810 @@
+  1052                                                                                            IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 35, 2026
+
+
+
+
+                 Deep G-PCC Geometry Preprocessing via
+                 Joint Optimization With a Differentiable
+                      Codec Surrogate for Enhanced
+                         Compression Efficiency
+    Wanhao Ma , Wei Zhang , Member, IEEE, Shuai Wan , Member, IEEE, and Fuzheng Yang , Member, IEEE
+
+
+     Abstract—Geometry-based point cloud compression (G-PCC),                       data volume with redundancy, leading to high storage and
+  an international standard designed by MPEG, provides a                            bandwidth demands. This drives the need for point cloud
+  generic framework for compressing diverse types of point clouds                   compression (PCC) techniques. Depending on the compression
+  while ensuring interoperability across applications and devices.
+  However, G-PCC underperforms compared to recent deep                              target, PCC methods can be categorized into point cloud
+  learning-based PCC methods despite its lower computational                        geometry compression (PCGC), which addresses redundancy
+  power consumption. To enhance the efficiency of G-PCC without                     in the geometry coordinates defining the structure of objects
+  sacrificing its interoperability or computational flexibility, we                 and scenes, and point cloud attribution compression (PCAC),
+  propose the first compression-oriented point cloud voxelization                   which focuses on the compression of the point cloud appear-
+  network jointly optimized with a differentiable G-PCC surrogate
+  model. The surrogate model mimics the rate-distortion behavior                    ance. In PCGC, advancements have been made with both
+  of the non-differentiable G-PCC codec, enabling end-to-end gra-                   traditional coding frameworks and learning-based compression
+  dient propagation. The versatile voxelization network adaptively                  pipelines. Notable examples include the G-PCC octree coding
+  transforms input point clouds using learning-based voxelization                   [1], [2], [3], a robust and broadly applicable framework
+  and effectively manipulates point clouds via global scaling,                      standardized by the Moving Picture Experts Group (MPEG),
+  fine-grained pruning, and point-level editing for rate-distortion
+  trade-off. During inference, only the lightweight voxelization                    and SparsePCGC [4], a learning-based codec that utilizes a
+  network is prepended to the G-PCC encoder, requiring no                           convolutional representation of multiscale sparse tensors to
+  modifications to the decoder, thus introducing no computational                   achieve state-of-the-art geometry compression performance.
+  overhead for end users. Extensive experiments demonstrate a                          In general, learning-based point cloud codecs [4], [5],
+  38.84% average BD-rate reduction over G-PCC. By bridging                          [6], [7], [8] leverage large datasets to accurately model the
+  classical codecs with deep learning, this work offers a practical
+  pathway to enhance legacy compression standards while preserv-                    point distribution pattern, achieving superior rate-distortion
+  ing their backward compatibility, making it ideal for real-world                  performance compared to traditional codecs. However, these
+  deployment.                                                                       methods are computationally intensive and rely on graph-
+     Index Terms—Point cloud preprocessing, point cloud compres-                    ics processing units (GPUs) for inference, imposing extra
+  sion, G-PCC surrogate, voxelization, joint optimization.                          hardware and computational demands on the decoder. More-
+                                                                                    over, reproducibility remains a challenge for learning-based
+                             I. I NTRODUCTION                                       codecs [9], as the same trained neural network may produce
+                                                                                    inconsistent or even undecodable [10] results across different
+
+  P    OINT clouds, as a fundamental three-dimensional visual
+       representation, find diverse applications in areas including
+  autonomous driving, virtual/augmented reality, and 3D recon-
+                                                                                    GPUs and software platforms. Ensuring consistent inference
+                                                                                    usually requires either strict hardware–software alignment or
+                                                                                    sacrificing compression performance, both of which hinder
+  struction. However, raw point clouds often exhibit significant                    the practical adoption of learning-based codecs. In contrast,
+    Received 26 August 2025; revised 26 December 2025 and 4 January 2026;           G-PCC offers a generic framework for compressing diverse
+  accepted 13 January 2026. Date of publication 28 January 2026; date of            types of point clouds while guaranteeing reproducibility
+  current version 4 February 2026. This work was supported by the National
+  Natural Science Foundation of China under Grant 62371358. The associate
+                                                                                    across applications and devices. However, despite its lower
+  editor coordinating the review of this article and approving it for publication   computational complexity, G-PCC lags behind recent deep
+  was Prof. Hui Yuan. (Corresponding author: Wei Zhang.)                            learning-based PCC methods in compression performance.
+     Wanhao Ma and Fuzheng Yang are with the School of Telecommu-
+  nications Engineering, Xidian University, Xi’an 710071, China (e-mail:
+                                                                                    To improve G-PCC compression efficiency, neural networks
+  whma24@stu.xidian.edu.cn; fzhyang@mail.xidian.edu.cn).                            [11], [12], [13], [14], [15], [16], [17] have been proposed as
+     Wei Zhang is with the School of Telecommunications Engineering, Xidian         post-processing modules after the G-PCC decoder to enhance
+  University, Xi’an 710071, China, and also with Pengcheng Laboratory,
+  Shenzhen 518055, China (e-mail: wzhang@xidian.edu.cn).
+                                                                                    reconstructed point cloud quality. While effective, these meth-
+     Shuai Wan is with the School of Electronics and Information, Northwestern      ods introduce additional GPU requirements and computational
+  Polytechnical University, Xi’an 710129, China, and also with the School of        burdens on resource-limited decoders.
+  Engineering, Royal Melbourne Institute of Technology, Melbourne, VIC 3001,
+  Australia (e-mail: swan@nwpu.edu.cn).
+                                                                                       Given these challenges, combining the strengths of
+     Digital Object Identifier 10.1109/TIP.2026.3655187                             G-PCC and learning-based methods is critical for the
+                1941-0042 © 2026 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence and
+                          similar technologies. Personal use is permitted, but republication/redistribution requires IEEE permission.
+                                        See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  MA et al.: DEEP G-PCC GEOMETRY PREPROCESSING VIA JOINT OPTIMIZATION                                                                             1053
+
+
+
+                                                                                • We propose a differentiable G-PCC surrogate model that
+                                                                                  mimics the behavior of G-PCC. This surrogate model
+                                                                                  can replace the non-differentiable G-PCC in gradient-
+                                                                                  based optimization, enabling joint optimizations with any
+                                                                                  point cloud-oriented tasks that require the compression
+                                                                                  module. Furthermore, when used alone, the surrogate
+                                                                                  model serves as a lossless PCC codec, achieving state-
+                                                                                  of-the-art performance.
+                                                                                • We present a practical paradigm that offers a deployable
+                                                                                  solution to enhance traditional G-PCC standards signifi-
+                                                                                  cantly. It features a user-friendly design that requires no
+                                                                                  modifications at the decoder side and introduces no addi-
+                                                                                  tional computational burden for end users. This approach
+                                                                                  maintains backward compatibility, reproducibility, and
+  Fig. 1. Advantages and disadvantages of different point cloud geometry          computational efficiency, providing a clear path toward
+  compression pipelines. Our proposed method combines the advantages of           real-world adoption.
+  G-PCC and learning-based codecs.
+
+                                                                                                      II. R ELATED W ORK
+  real-world deployment of PCC codecs. The superiority of                       This section provides a brief introduction and discussion
+  learning-based methods lies in the fact that all parts of                   of related research in point cloud geometry preprocessing,
+  the entire pipeline are jointly optimized, including analy-                 G-PCC geometry compression, and learning-based geometry
+  sis (e.g., preprocessing and latent representation), entropy                compression.
+  modelling, and synthesis (e.g., latent feature decoding and
+  enhancement). In contrast, the corresponding steps in G-                    A. Point Cloud Geometry Preprocessing
+  PCC octree coding, namely voxelization (i.e., quantization and                 We classify point cloud geometry preprocessing methods
+  octree representation), entropy coding, and reconstruction (i.e.,           in the literature into general-purpose methods, which are not
+  occupancy decoding and dequantization) work independently.                  specific to a particular downstream task, and compression-
+  We summarize the advantages and disadvantages of G-PCC                      oriented methods. The general-purpose methods are usually
+  and learning-based codecs in Fig. 1(a) and Fig. 1(b).                       point-based and process the point cloud for denoising, sim-
+     In this paper, we propose the first preprocessing-assisted               plification, and densification. For point cloud denoising,
+  compression solution that combines the advantages of G-PCC                  Alexa et al. [18] propose to approximate the point cloud with a
+  and learning-based methods, as shown in Fig. 1(c). Specifi-                 smooth surface using the moving least squares (MLS) method.
+  cally, we introduce a learning-based point cloud voxelization               Rakotosaona et al. [19] decompose the denoising task into
+  network placed before the G-PCC codec, enabling enhanced                    two subtasks: outlier removal and point position adjustment,
+  compression efficiency while preserving the reproducibility                 training two neural networks separately using noise-free point
+  of G-PCC and avoiding additional computational overhead                     clouds as ground truth. Zeng et al. [20] propose to use graph
+  at the decoder. The voxelization network is jointly opti-                   Laplacian regularization of a low-dimensional manifold model
+  mized with the proposed differentiable G-PCC surrogate                      for point cloud denoising. For point cloud simplification,
+  during training, enabling compression-oriented voxelization.                farthest point sampling (FPS) [21] is the most widely used
+  The network learns to optimize the point cloud distribution                 method, which selects the farthest points iteratively to reduce
+  by global scaling, local pruning, and point-level editing,                  density. For point cloud densification, Yu et al. [22] construct
+  ensuring that the processed point cloud can be compressed                   pairs of low-density and high-density point clouds to supervise
+  effectively by the G-PCC codec at optimal rate-distortion                   the training of the neural network, using a joint objective
+  trade-offs. To reduce computational cost, we introduce a                    function to ensure uniform density on the underlying surface.
+  dedicated back-loaded upsampling design that significantly                  Beyond supervised training, Li et al. [23] design a GAN-
+  lowers multiply–accumulate operations (MACs). Importantly,                  based network with a compound loss to enhance output point
+  this solution avoids the need for learned networks at the                   distribution uniformity.
+  decoder side, thus ensuring computational efficiency and                       Compression-oriented point cloud preprocessing methods
+  reproducibility across platforms. An overview of the proposed               are relatively scarce. In classical codecs, G-PCC employs
+  pipeline is shown in Fig. 2.                                                conventional voxelization [24], which involves quantizing
+     The contributions of this paper are summarized as follows:               point cloud coordinates before octree construction and occu-
+     • We propose a lightweight, versatile point cloud voxeliza-              pancy coding. While this approach reduces the resolution
+       tion network for preprocessing. When combined with                     of geometry coordinates for compression, it often introduces
+       G-PCC, this network can manipulate the point cloud                     noticeable distortion in reconstructed point clouds and lacks
+       at various granularities, ensuring the processed point                 optimal synergy between preprocessing and compression. In
+       cloud is compressed by the G-PCC codec at optimal                      learning-based codecs, Wang et al. [5] downsample voxel-
+       rate-distortion trade-offs.                                            based point clouds before encoding to reduce bit costs. Huang
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  1054                                                                                          IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 35, 2026
+
+
+
+
+  Fig. 2. Overview of the proposed preprocessing-compression joint optimization pipeline. The versatile voxelization network acts as a preprocessing module
+  for G-PCC. Through joint optimization with a differentiable G-PCC surrogate model during training, the network learns to manipulate point clouds via global
+  scaling, local pruning, and point editing (adding, removing, or adjusting) to optimize the rate-distortion trade-off for G-PCC compression.
+
+
+
+  and Liu [25] use FPS to identify local region centres and                      coder with Update on the Fly (dynamic OBUF) [34], and
+  extract features from their K-nearest neighbours for entropy                   arithmetic coding. In the first step, contextual information,
+  modelling. None of these methods is jointly optimized with                     termed as neighbour pattern, is derived by examining specific
+  the compression task, leaving significant room for improve-                    parent neighbours and already-coded sibling nodes of the
+  ment in achieving better rate-distortion performance. However,                 current node. To manage the exponential growth of contexts
+  there are some existing compression-oriented point cloud                       as the number of neighbours increases, dynamic OBUF is
+  post-processing works. Li et al. [26] propose a hierarchical                   employed. Dynamic OBUF is an entropy-coding enhancement
+  prior-based super-resolution method for point cloud geometry                   for octree occupancy bits: instead of relying on a small, fixed
+  compression. Borges et al. [27] present a method to super-                     set of occupancy contexts, it dynamically maps a large space of
+  resolve voxelized point clouds downsampled by a fractional                     neighbourhood-derived contexts into a compact set of binary
+  factor, using look-up tables (LUT) constructed from self-                      coders, updating this mapping online during coding. This
+  similarities from their own downsampled neighborhoods.                         tool maps numerous neighbour configurations to a smaller set
+                                                                                 of dynamically updated context probability models (CPMs),
+  B. G-PCC Octree Geometry Coding                                                effectively reducing context dimensionality. Finally, the occu-
+                                                                                 pancy bit is arithmetically encoded based on the mapped CPM.
+     G-PCC [1], [28], [29], [30], [31], developed by the MPEG,
+                                                                                    Apart from the above main octree coding process, G-PCC
+  is a state-of-the-art international standard for PCC. The 1st
+                                                                                 octree coding also incorporates specialised tools to address
+  Edition was published in 2023, with an enhanced version,
+                                                                                 specific scenarios. For point clouds with planar structures,
+  called E-G-PCC, slated for release in 2026. G-PCC tackles
+                                                                                 the planar mode activates a dedicated context model to code
+  the challenge of compressing diverse geometries through three
+                                                                                 the planar information. When dealing with sparse nodes
+  coding modes: octree coding [3], trisoup coding [32], and pre-
+                                                                                 containing isolated points, direct coding mode encodes the
+  dictive tree coding [33]. Trisoup coding is optimized for solid
+                                                                                 relative positions of the points, avoiding unnecessary octree
+  and dense point clouds where explicit surface reconstruction is
+                                                                                 subdivisions. These supplementary tools target edge cases in
+  required. Predictive tree coding is tailored for spinning LiDAR
+                                                                                 point cloud distributions, further boosting the overall coding
+  point clouds. Octree coding, on the other hand, serves as a
+                                                                                 efficiency of G-PCC.
+  versatile tool applicable to all types of point clouds.
+     In octree-based coding, a hierarchical octree structure is
+  created by recursively subdividing the 3D space occupied                       C. Learning-Based Point Cloud Geometry Coding
+  by the point cloud into eight smaller regions (octants). This                     While G-PCC leads in traditional PCC methods, it underper-
+  approach enables a compact and scalable representation of                      forms recent deep learning-based PCC frameworks. Existing
+  the point cloud geometry. The octree structure converts the                    learning-based geometry codecs [5], [36] typically consist of
+  geometry coordinates to a cascade of binary octree node                        three components: data representation, entropy coding, and
+  occupancy bits arranged in breadth-first order. These bits                     reconstruction. First, data representation transforms the point
+  are then arithmetically coded with contextual information.                     clouds into intermediate representations (e.g., latent codes).
+  The coding process can be divided into three main steps:                       Second, entropy coding exploits context information in inter-
+  neighbourhood pattern construction, dynamic Optimal Binary                     mediate representations and encodes them efficiently. Finally,
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  MA et al.: DEEP G-PCC GEOMETRY PREPROCESSING VIA JOINT OPTIMIZATION                                                                                     1055
+
+
+
+
+  Fig. 3. Some basic blocks of the proposed network architecture. Feature extraction (a) and feature aggregation (b) are basic modules of our method, which
+  are composed of SConvBlock (c) and SInceptionResNet (d). We combine an SConv module, a BatchNorm module, and a Relu module into the SConvBlock.
+  Sparse InceptionResNet, i.e., SInceptionResNet, is built by applying sparse convolution to the InceptionResNet [35].
+
+
+
+  the reconstruction module converts the decoded intermediate
+  representations back into point clouds. Quach et al. [36]
+  propose to use 3D convolutional layers to convert point clouds
+  to latent codes and back, adopting the factorized entropy
+  model [37] for entropy coding. PCGCv2 [5] introduces 3D
+  sparse convolutions that only operate on non-empty voxels. It
+  downsamples point clouds before converting them into latent
+  codes and upsamples them after transforming decoded latent
+  codes back into point clouds. In [38], Wang et al. propose to                 Fig. 4. Comparison of the existing upsampling module and the proposed back-
+                                                                                loaded upsampling module. Positioning the transposed sparse convolution
+  convert point clouds into two sets of intermediate representa-                (i.e., the upsampling module) to the end can significantly reduce computational
+  tions: downsampled point clouds and latent codes. The latent                  complexity.
+  codes act as sub-band information to aid upsampling during
+  reconstruction. SCP [39] transforms LiDAR point clouds from
+  Cartesian coordinates to Spherical coordinates, which are more                sparse tensor representation of the point cloud from [4], as
+  suitable for entropy coding.                                                  it enables the one-to-one mapping to the octree structure
+     Note that the data representation, entropy coding, and                     used in G-PCC. Specifically, modifying the occupancy code
+  reconstruction modules in learning-based compression models                   in the sparse tensor directly corresponds to manipulating
+  are jointly optimized in the training phase, enabling superior                nodes in the octree hierarchy, ensuring alignment between the
+  performance over traditional methods. However, this advan-                    learned and traditional coding processes. Figure 2 provides
+  tage comes at the cost of increased model complexity and                      an overview of the proposed framework. The differentiable
+  computational demands. A recent review highlights a critical                  surrogate model simulates the rate-distortion behaviors of the
+  limitation: learning-based codecs suffer from reproducibility                 non-differentiable G-PCC, enabling our versatile voxelization
+  challenges [9], [10], where hardware and software depen-                      network to be jointly optimized with G-PCC. The proposed
+  dencies during implementation introduce inconsistencies in                    voxelization network acts as a preprocessing module for
+  compression outcomes. Resolving this issue requires either                    G-PCC, manipulating point clouds via global scaling, local
+  strict alignment of hardware and software or at the cost                      pruning, and point editing. For clarity, the core modules of
+  of significant compromise in compression performance. To                      the proposed network architecture are assembled into basic
+  enable practical deployment, hybrid approaches that integrate                 functional units, as shown in Fig. 3.
+  the robustness of traditional codecs with the adaptability
+  of learning-based techniques may offer a viable path for-                     B. Versatile Voxelization Network
+  ward, particularly for applications requiring cross-platform                     The proposed versatile voxelization network aims to manip-
+  consistency.                                                                  ulate the point cloud with different granularity via global
+                                                                                scaling, local pruning, and point-level editing, such that the
+                   III. P ROPOSED A RCHITECTURE                                 processed point cloud can be compressed by the G-PCC
+                                                                                codec at optimal rate-distortion trade-offs. The network is built
+  A. Overview                                                                   on sparse convolutions with the point cloud represented as
+    This section introduces the proposed hybrid framework,                      multiscale sparse tensors.
+  which integrates a learning-based voxelization network with                      The network supports arbitrary point cloud geometry preci-
+  the traditional G-PCC codec. To enable joint optimization,                    sion by first scaling the input points at different quantization
+  we construct a differentiable surrogate model, which acts as a                steps. Then, to locally adjust the point distribution, the scaled
+  proxy of the non-differentiable G-PCC during training. Both                   point cloud is edited by a classification mechanism that
+  the voxelization and surrogate networks adopt the multiscale                  classifies the leaf nodes of the scaled point cloud as occupied
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  1056                                                                                           IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 35, 2026
+
+
+
+
+  Fig. 5. The workflow comparison of the non-differentiable G-PCC (top half) and the differentiable surrogate model (bottom half). The BCE is the abbreviation
+  for binary cross-entropy.
+
+
+
+  or unoccupied based on the parent-child spatial correlations.                  and the backward pass as
+  Specifically, a downsampling block, implemented as a sparse                                              ∂S (pc )
+  convolution layer with a kernel size of 2 and a stride of 2,                                                      = 1,                      (2)
+                                                                                                             ∂pc
+  downsamples the sparse tensor by a factor of 2, transition-
+  ing the leaf nodes to their parent nodes in the octree. The                    where S represents the STERound operator.
+  downsampled sparse tensor is then upsampled by a back-                             By applying the aforementioned differentiable design, the
+  loaded upsampling module, as shown in Fig. 4 (b), which                        versatile voxelization network dynamically adjusts the distri-
+  includes a series of feature extraction modules followed by                    bution of leaf nodes, enabling point adding (i.e., pc > 0.5),
+  a back-loaded transposed sparse convolution block, mapping                     point removing (i.e., pc < 0.5), and octree pruning (i.e.,
+  the sparse tensor back to the child node layer, thus achiev-                   pci < 0.5, ∀i ∈ R where R is the pruned region).
+  ing the upsampling. A detailed analysis of the back-loaded                         It is worth noting that the proposed versatile voxelization
+  upsampling module is provided in Sec. III-C.                                   network is not limited to joint optimization with traditional
+     Finally, the hidden features are classified as occu-                        G-PCC. It can also be seamlessly integrated into learning-
+  pied/unoccupied. They are passed through a Sigmoid function                    based PCC frameworks. Additionally, it can serve as a point
+  to compute the occupancy probabilities pc for all nodes in                     cloud manipulation module for other point cloud processing
+  the child layer. Based on these probabilities, the voxelization                tasks, such as classification and registration. This flexibility
+  network classifies the node as occupied if its occupancy                       highlights the broader applicability of our approach beyond
+  probability pc exceeds 0.5, and as unoccupied otherwise. To                    compression.
+  achieve joint optimization with the proposed differentiable
+                                                                                 C. Back-Loaded Upsampling Module
+  G-PCC surrogate, the STERound function [40] is employed
+  to enable gradients to be propagated. The forward pass of                         Compared with the existing upsampling process in sparse
+  STERound is described as                                                       tensor networks [4], [5], [41], [42], [43], [44], [45], [46], [47],
+                             (                                                   which positions the upsampling operation as an intermediate
+                               1, if pc ≥ 0.5                                    module among the feature extraction convolutional layers, we
+                    S (p ) =
+                        c
+                                                              (1)
+                               0, if pc < 0.5                                    propose an upsampling module that back-loads the upsampling
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  MA et al.: DEEP G-PCC GEOMETRY PREPROCESSING VIA JOINT OPTIMIZATION                                                                                                      1057
+
+
+
+                                                                                                                       TABLE I
+                                                                                     P ERFORMANCE G AINS ACHIEVED BY I NTEGRATING THE P ROPOSED
+                                                                                        VOXELIZATION N ETWORK AS A P REPROCESSING M ODULE FOR
+                                                                                                G-PCC (TMC13- V 23) AND S PARSE PCGC
+
+
+
+
+   Fig. 6. Visualizations of some samples in our training and testing datasets.
+
+
+
+  operation to reduce the number of MACs while maintaining
+  performance, leading to a lightweight voxelization network. A
+  clear illustration of the proposed structure against the existing               context concentration, and entropy modelling. Specifically, as
+  module is depicted in Fig. 4.                                                   child nodes bi are encoded one by one, the context information
+     In neural networks, due to the diversity of operators, pre-                  for coding bi expands from parent-level neighbour configu-
+  cisely counting MACs is complex. For simplicity, existing                       ration N to (N, b0 , b1 , . . . , bi−1 ), considering previously-coded
+  works [48], [49], [50], [51], [52] approximate MACs as the                      siblings. Then, to fully use the neighbour information while
+  number of multiplication operations. Adopting this convention,                  reducing the memory footprint of the obtained context infor-
+  the number of MACs, denoted as M, for a single sparse                           mation, Dynamic OBUF adaptively maps various contexts to a
+  convolution can be expressed as:                                                compact representation. Finally, bi is contextually encoded by
+                                M = NaCiCo ,                               (3)    the binary coder [54]. In essence, G-PCC is an autoregressive
+                                                                                  approach that uses previously encoded nodes as conditions
+  where Na represents the number of activated coordinates in                      when coding the current node. It decomposes the probability
+  the input sparse tensor, and Ci and Co denote the number of                     of an 8-bit occupancy byte into eight conditional probabilities
+  input and output channels, respectively. In contrast to existing                corresponding to each child node, converting an 8-bit non-
+  upsampling modules, the back-loaded upsampling operation                        binary coder into a cascade of eight binary coders, as described
+  is placed at the tail end and thus does not alter Ci and Co .                   by Eq. (4):
+  Consequently, M is linear with Na , i.e., O(M) = O(Na ).                                                                       7
+                                                                                                                                 Y
+  If the upsampling operation occurs in the middle of the                           H(b0 , b1 , . . . , b7 |N) = H(b0 |N)               H(bi |N, b0 , . . . , bi−1 ). (4)
+  network, the additional voxels generated from upsampling will                                                                   i=1
+  participate in subsequent operations, leading to increased Na
+                                                                                     To mimic G-PCC, the proposed G-PCC surrogate network
+  and, consequently, M. A performance comparison is conducted
+                                                                                  also contains the above three components with the same
+  between the existing upsampling module and the proposed
+                                                                                  functionality but replaces those non-differentiable operations
+  back-loaded upsampling module. When integrated with the
+                                                                                  with their corresponding differentiable alternatives. For context
+  existing voxelization network, the back-loaded structure incurs
+                                                                                  expansion, before encoding the first child node, the feature
+  only a slight 1.02% BD-rate loss but an 85.50% MACs
+                                                                                  extraction block, as shown in Fig. 3(a), extracts hidden features
+  reduction, demonstrating its ability to significantly reduce
+                                                                                   fN from nodes at the parent level, replacing the hand-crafted
+  MACs while minimizing performance degradation.
+                                                                                  neighbourhood pattern configuration N in G-PCC. As child
+                                                                                  nodes bi are encoded one by one, the extracted hidden features
+  D. Differentiable G-PCC Surrogate                                               ( fN , fb0 , fb1 , . . . , fbi ) aggregate gradually. For context concen-
+     The differentiable G-PCC surrogate model aims to mimic                       tration, the feature aggregation block, as shown in Fig. 3(b),
+  the coding behaviors of G-PCC [1]. When jointly training the                    is designed to achieve the aggregation of hidden features and
+  compression-oriented versatile voxelization network together                    outputs the occupancy probability of the node. As such, the
+  with G-PCC, it replaces the non-differentiable G-PCC to                         surrogate network, represented as Eq. (5), is a differentiable
+  enable backward propagation.                                                    relaxation of G-PCC:
+     The design of the G-PCC surrogate aligns with the octree                                                                   7
+                                                                                                                                Y
+  coding pipeline in G-PCC. Figure 5 illustrates the detailed                       H(b0 , b1 , . . . , b7 | fN)= H(b0 | fN )         H(bi | fN , fb0 , . . . , fbi−1 ),   (5)
+  modules of the proposed G-PCC surrogate and its correspon-                                                                    i=1
+
+  dence with each G-PCC octree coding module. According to                        where fbi corresponds to the feature of bi . It can be seen that
+  the codec description [53] of G-PCC, G-PCC octree coding                        Eq. 4 and Eq. 5 are the same in their format, indicating that
+  can be mainly divided into three stages: context expansion,                     the proposed surrogate can be used as a proxy for G-PCC.
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  1058                                                                                       IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 35, 2026
+
+
+
+
+                                     Fig. 7. RD curves of G-PCC with and without the proposed voxelization network.
+
+
+
+
+                                  Fig. 8. RD curves of SparsePCGC with and without the proposed voxelization network.
+
+
+
+  The difference between them is that the discrete dependencies                 For surrogate model pretraining, we minimize the BCE loss
+  (N, b0 , . . . , bi ) used by non-differentiable G-PCC are changed          between the occupancy bit bvj of the voxelized point cloud
+  into continuous hidden features ( fN , fb0 , . . . , fbi ) generated        and the predicted occupancy probability p sj from the surrogate
+  from neural networks.                                                       model. The loss function for pretraining is as follows:
+     It should be noted that in addition to serving as the G-PCC
+                                                                                                              Nv
+  surrogate for joint optimization, the proposed network can also                                             X
+                                                                                                       Lp =         B(bvj , p sj ).                (7)
+  be used alone as a lossless point cloud geometry codec.
+                                                                                                              j=1
+
+  E. Loss Function                                                              For joint optimization of the proposed versatile voxelization
+    To introduce the loss function, let N s and Nv denote the                 network and the G-PCC surrogate model, we adopt L = D+λR
+  number of points in the scaled point cloud and the voxelized                as the loss function [37], where D represents distortion and
+  point cloud, respectively. We define B as the BCE loss                      R represents rate. Distortion D is measured by the binary
+  described in Eq. (6), i.e.,                                                 cross entropy (BCE) loss between the occupancy bit bis of
+                                                                              the scaled point cloud and its corresponding classification
+              B(b, p) = −b · log(p) − (1 − b) · log(1 − p),            (6)
+                                                                              probability pci from our voxelization network. The rate term
+  where b represents occupancy bit, and p represents occupancy                R is estimated as the average coding length, derived from the
+  probability.                                                                predicted occupancy probability p sj generated by the surrogate
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  MA et al.: DEEP G-PCC GEOMETRY PREPROCESSING VIA JOINT OPTIMIZATION                                                                             1059
+
+
+
+
+                                  Fig. 9. Visual comparisons between compression pipelines (Please zoom in for more details).
+
+
+
+  model with fixed parameters. The overall loss for joint training               As SparsePCGC accepts point clouds already pruned by the
+  is defined as:                                                                 MinkowskiPruning function in the Minkowski Engine, we thus
+                       Ns
+                       X                          Nv
+                                                  X                              slightly modified SparsePCGC to accept point clouds without
+                  L=          B(bis , pci ) + λ         B(bvj , p sj ).   (8)    pruning. All other experimental configurations were the same
+                        i=1                       j=1                            as described in the original paper.
+                                                                                    All experiments were conducted on a computer equipped
+                              IV. E XPERIMENTS                                   with the 13th Gen Intel(R) Core(TM) i5-13600KF CPU and
+                                                                                 the Nvidia RTX 3090 24 GB GPU.
+  A. Implementation Details
+     For training, we use the ShapeNet dataset [55]. We densely
+  sample points on raw meshes to generate point clouds, and                      B. Versatile Voxelization Network as Preprocessing Module
+  then randomly rotate and quantize them with 8-bit geom-                           This subsection evaluates the performance gain achieved by
+  etry precision at each dimension. For testing, we select                       integrating the proposed voxelization network as a preprocess-
+  three widely adopted point cloud datasets: Microsoft Vox-                      ing module for G-PCC [1] (TMC13-v23) and SparsePCGC.
+  elized Upper Bodies (MVUB) including andrew frame0000,                            As presented in Table I, integrating our voxelization net-
+  david frame0000, phil frame0139, sarah frame0023, 8i                           work with G-PCC achieves an average BD-Rate gain of
+  Voxelized Full Bodies (8iVFB) including longdress 1300,                        38.84% in D1 PSNR and 27.90% in D2 PSNR. When com-
+  loot 1200, redandblack vox10 1550, soldier 0690, Owlii                         bined with SparsePCGC, it achieves an average BD-Rate
+  Dynamic Human Textured Mesh Sequence Dataset (Owlii)                           gain of 2.24% in D1 PSNR and 2.90% in D2 PSNR. Rate-
+  including basketball player 00000200, dancer 00000001,                         distortion curves for individual point clouds are shown in
+  exercise 00000001, model 00000001. Owlii, 8iVFB, and                           Fig. 7 and Fig. 8. These results demonstrate that our vox-
+  MVUB were set to 11-bit, 10-bit, and 9-bit to adequately cover                 elization network consistently improves the rate-distortion
+  the point clouds with different bit depth precisions. Addition-                performance of both G-PCC and SparsePCGC across datasets
+  ally, we included the 10-bit point cloud queen (queen 0200)                    with different precision levels. For G-PCC, through joint opti-
+  as an extra test case. Some samples of the training and                        mization with the surrogate model, the proposed voxelization
+  testing datasets are visualized in Fig. 6 for an intuitive                     network learns to adjust the point cloud distribution to better
+  observation. The distortions were measured using the point-                    match G-PCC’s rate–distortion behavior, thereby improv-
+  to-point PSNR (D1 PSNR) and the point-to-plane PSNR                            ing compression performance. The effect on SparsePCGC
+  (D2 PSNR) [56]. Rate-distortion efficiency was quantified                      is less straightforward due to its two-branch architec-
+  using the Bjøntegaard-Delta (BD) rate metric.                                  ture: SparseCNN-based Occupancy Probability Approximation
+     For joint optimization with the G-PCC surrogate model,                      (SOPA) and SparseCNN-based Local Neighborhood Embed-
+  the Adam optimizer was adopted with a batch size of 8.                         ding (SLNE). SOPA aggressively downsamples the input point
+  We first trained the surrogate model for 10 epochs. Then,                      cloud at the encoder (via max pooling) and encodes the
+  the parameters of the surrogate model were fixed, and the                      downsampled point cloud as the main bitstream, followed by
+  voxelization network was trained for 30 epochs. The initial                    upsampling-based reconstruction at the decoder; consequently,
+  learning rate was set to 0.0001, decaying by a factor of 0.5                   distribution changes introduced by the voxelization network
+  every 5 epochs.                                                                are largely suppressed, leading to negligible influence on the
+     To further prove the generalization of the proposed vox-                    SOPA main bitstream. In contrast, SLNE extracts auxiliary
+  elization network for learning-based codecs, SparsePCGC was                    information from the original point cloud and encodes it
+  chosen to be jointly optimized with our voxelization method.                   into a side bitstream to refine SOPA’s upsampling, making it
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  1060                                                                                              IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 35, 2026
+
+
+
+
+  Fig. 10. Visualizations of the Chamfer Distance (CD) for traditional voxelization and the proposed method. The three subfigures from left to right are the
+  original point cloud without voxelization, the point cloud processed with traditional voxelization, and the point cloud processed with our voxelization network.
+  The colour of the point cloud indicates the magnitude of the error.
+
+
+
+
+  Fig. 11. Visualizations of the local details for traditional voxelization and our voxelization network. Points are highlighted in blue for convenient comparison.
+
+
+
+  more sensitive to distribution changes. With joint optimization,
+  the voxelization network encourages SLNE to generate more
+  compact and informative side information, reducing the side
+  bitstream size with minimal impact on reconstruction quality.
+     Regarding the perceptual quality of the reconstructed point
+  clouds, Figure 9 illustrates the impact of our voxelization
+  network on the baseline codecs. As shown in Fig. 9, the
+  visual quality of the G-PCC-decoded point cloud can be sig-
+  nificantly improved when the proposed voxelization network
+  is applied. As for SparsePCGC, the voxelization network has
+  less impact. This is because the voxelization network improves
+  SparsePCGC primarily by reducing the bitrate while preserv-
+  ing reconstruction quality.
+     To provide a visual comparison of the proposed voxelization
+  network against the widely-used voxelization in G-PCC [24],
+  Figure 10 illustrates the comparison of the Chamfer Distance
+                                                                                    Fig. 12. MACs of Decoder (G) vs. BD-Rate Gain (%) vs. Number of
+  (CD) for both approaches. The colour of the point cloud                           Parameters (M). The BD-rate gain is calculated using the G-PCC as the
+  indicates the magnitude of the error. Objective D1 PSNR,                          anchor.
+  number of points, and the G-PCC-compressed bit size are
+  also provided. The proposed voxelization introduces smaller                       adjusts the point density—either reducing or increasing it—to
+  errors, resulting in higher PSNR. Figure 11 further highlights                    optimize coding performance. As shown in Fig. 10 (a) and
+  localized details of the voxelized point clouds. These details                    Fig. 10 (b), our method produces point clouds with more
+  demonstrate that our approach better preserves structural fea-                    points than traditional voxelization while requiring fewer bits
+  tures compared to traditional voxelization.                                       for encoding, further underscoring its efficiency.
+     Additionally, while traditional voxelization can only reduce                      Following the standard MACs metric for compu-
+  the number of points, our voxelization network adaptively                         tational complexity evaluation [48], [49], [52], our
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  MA et al.: DEEP G-PCC GEOMETRY PREPROCESSING VIA JOINT OPTIMIZATION                                                                             1061
+
+
+
+                                                                        TABLE II
+                                              VOXELIZATION T IME , E NCODING T IME , AND D ECODING T IME
+
+
+
+
+                                                                  TABLE III
+                           P ERFORMANCE C OMPARISON B ETWEEN O UR G-PCC S URROGATE M ODEL AND I TS C OUNTERPARTS
+                                                      IN T ERMS OF B ITS P ER P OINT ( BPP )
+
+
+
+
+  preprocessing-compression       framework      improves    the              gain of our surrogate model. The CR gain is measured by
+  performance of G-PCC with minimal additional parameters                     the BPP (Bits per Point) improvement over a counterpart as
+  and no extra MACs on the decoder side, as shown in                          (BPP1 − BPP2 )/BPP1 . A negative CR gain indicates better
+  Fig. 12. Although its BD-rate gain is lower than some                       performance relative to the anchor. These results demonstrate
+  learning-based methods (Yu et al., PCGCv2, SparsePCGC),                     that our surrogate model is highly competitive as a lossless
+  our method significantly reduces parameter count and                        codec.
+  decoding complexity. Moreover, runtimes of our voxelization
+  network and baseline codecs are presented in Table II as an
+  additional complexity indicator. The results demonstrate that
+  the voxelization time is significantly shorter compared to the              D. Consistency Between the Surrogate Model and G-PCC
+  coding times, underscoring the efficiency of our approach.                     We use the RWTT dataset [59] to assess the consistency
+                                                                              between the proposed surrogate model and G-PCC. Specif-
+  C. G-PCC Surrogate as Standalone Lossless Codec                             ically, we partition RWTT into 11,482 samples via kd-tree
+     Our G-PCC surrogate model is capable of predicting the                   splitting [60] and then randomly select 2,000 samples for
+  occupancy probabilities of nodes in the octree. This enables                evaluation. For each selected sample, we compute two bits-
+  its direct application as a lossless point cloud codec. In                  per-point (bpp) values: (i) the bpp predicted by our surrogate
+  this section, we compare the performance of our surro-                      model and (ii) the bpp obtained by encoding the sample with
+  gate model against several state-of-the-art methods, including              G-PCC. We perform linear regression on the two bpp sets and
+  V-PCC (TMC2-v24), G-PCC (TMC13-v23), Liu et al. [58],                       visualize the correlation via a scatter plot (Fig. 13). Moreover,
+  SparsePCGC [4], and Unicorn [38].                                           the Pearson and Spearman correlation coefficients are 0.88 and
+     The performance comparison is presented in Table III                     0.84, respectively, indicating a strong correlation between the
+  and IV. In Table IV, we show the Compression Ratio (CR)                     surrogate model and G-PCC.
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  1062                                                                                          IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 35, 2026
+
+
+
+                                                                          TABLE IV
+             P ERFORMANCE C OMPARISON B ETWEEN O UR G-PCC S URROGATE M ODEL AND I TS C OUNTERPARTS IN T ERMS OF C OMPRESSION
+                      R ATIO (CR) G AIN . T HE C OMPRESSION R ATIO I S M EASURED BY THE B PP G AIN OVER E ACH C OUNTERPART
+
+
+
+
+     Fig. 13. Correlation analysis between the surrogate model and G-PCC.
+
+
+
+                                                                                 Fig. 15. Rate-distortion performance of applying the voxelization network on
+                                                                                 PCGCv2 [5].
+
+
+                                                                                 latest G-PCC reference software (TMC13-v31). The mandate
+                                                                                 is to evaluate the robustness of the surrogate model across dif-
+                                                                                 ferent versions of G-PCC. The resulting rate–distortion (RD)
+                                                                                 curves are shown in Fig. 14. Relative to G-PCC (TMC13-v31),
+                                                                                 our approach achieves average BD-rate reductions of 38.8%
+                                                                                 for D1 PSNR and 27.9% for D2 PSNR. These results indicate
+                                                                                 that the proposed voxelization network remains effective when
+                                                                                 combined with the most recent G-PCC tools. Furthermore, we
+                                                                                 integrate the voxelization network into PCGCv2 [5] and also
+                                                                                 observe consistent RD performance improvements, as shown
+                                                                                 in Fig. 15. The per-sequence BD-rate reductions on our test set
+                                                                                 for both G-PCC (TMC13-v31) and PCGCv2 are summarized
+                                                                                 in Table V.
+  Fig. 14. Rate-distortion performance of applying the voxelization network to
+  the latest G-PCC tools.                                                           2) The Impact of Submodules in the Voxelization Network:
+                                                                                 As shown in Fig. 2, the proposed voxelization network
+                                                                                 comprises two components: a global scaling module and a
+  E. Ablation Study                                                              local re-classification module. We analyze and validate the
+     1) Integrating the Voxelization Network to Additional Base-                 individual contributions of these two components. Figure 16
+  line Codecs: We perform additional experiments using the                       reports the rate–distortion (RD) performance without the re-
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  MA et al.: DEEP G-PCC GEOMETRY PREPROCESSING VIA JOINT OPTIMIZATION                                                                             1063
+
+
+
+                                  TABLE V
+     P ERFORMANCE G AINS ACHIEVED BY I NTEGRATING THE P ROPOSED
+        VOXELIZATION N ETWORK AS A P REPROCESSING M ODULE FOR
+                  G-PCC (TMC13- V 31) AND PCGC V 2
+
+
+
+
+                                                                              Fig. 17. Rate-distortion performance of the voxelization network without
+                                                                              global scaling (w/o GS).
+
+
+                                                                                                             TABLE VI
+                                                                                    D ETAILED BD-R ATE (BD-PSNR) R ESULTS W HEN R EMOVING
+                                                                                               I NDIVIDUAL S UBMODULES F ROM THE
+                                                                                                     VOXELIZATION N ETWORK
+
+
+
+
+  Fig. 16. Rate-distortion performance of the voxelization network without
+  re-classification (w/o RC).
+
+
+
+  classification module (w/o RC), and Figure 17 reports the
+  RD performance without the global scaling module (w/o
+  GS). Table VI reports the detailed BD-Rate (BD-PSNR) for
+                                                                                                             TABLE VII
+  each sequence. Since the RD curves of applying the vox-
+                                                                                   C OMPARISON OF RUNTIME AND C OMPRESSION P ERFORMANCE
+  elization network (w/o GS) to G-PCC have no intersecting
+  regions, as shown in Fig. 17, BD-Rate cannot be calcu-
+  lated. Therefore, we provide BD-PSNR (dB) as a reference
+  metric.
+     Without the re-classification module, the global scaling
+  module applies a uniform scaling factor to the entire point
+  cloud, globally adjusting its distribution to achieve a more
+  optimal rate-distortion trade-off, as shown in Fig. 16. In
+  contrast, the local re-classification module adopts content-
+  adaptive resampling to perform point editing, leading to                    network integrates both modules in a complementary manner,
+  a more pronounced improvement in reconstruction quality,                    leveraging global distribution adjustment and local refinement
+  as shown in Fig 17. However, relying solely on the re-                      jointly.
+  classification module’s local point editing is insufficient for                3) Comparison of Runtime and Compression Performance:
+  G-PCC to reach low bitrates. Accordingly, our voxelization                  Table VII provides a direct comparison of runtime and
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  1064                                                                                              IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 35, 2026
+
+
+
+  compression performance against the baseline codecs. The                           [10] J. Zhang et al., [AI-GC][CfP-related] Improved Cross-Platform Repro-
+  voxelization preprocessing incurs an additional runtime over-                           ducibility for AI-Based Point Cloud Compression, Standard ISO/IEC
+                                                                                          JTC1/SC29/WG7 m70395, 2024.
+  head of 0.04s on the GPU, while yielding compression                               [11] J. Zhang, T. Chen, D. Ding, and Z. Ma, “G-PCC++: Enhanced
+  performance gains of 38.85% for G-PCC and 2.24% for                                     geometry-based point cloud compression,” in Proc. 31st ACM Int. Conf.
+  SparsePCGC. Since this overhead is confined to the encoder                              Multimedia, Oct. 2023, pp. 1352–1363, doi: 10.1145/3581783.3613827.
+                                                                                     [12] T. Guo, C. Chen, H. Yuan, X. Mao, R. Hamzaoui, and J. Hou, “CS-Net:
+  and does not affect end users on the decoder side, we consider                          Contribution-based sampling network for point cloud simplification,”
+  the trade-off of slightly increased encoding time for improved                          IEEE Trans. Vis. Comput. Graphics, vol. 31, no. 10, pp. 9154–9165,
+  compression efficiency to be reasonable.                                                Oct. 2025.
+                                                                                     [13] T. Guo, H. Yuan, Q. Liu, H. Su, R. Hamzaoui, and S. Kwong, “PCE-
+                                                                                          GAN: A generative adversarial network for point cloud attribute quality
+                                                                                          enhancement based on optimal transport,” IEEE Trans. Image Process.,
+                               V. C ONCLUSION                                             vol. 34, pp. 6138–6151, 2025.
+     This paper proposes a novel solution for point cloud com-                       [14] H. Liu, H. Yuan, R. Hamzaoui, and W. Yan, “PU-GSM: A
+                                                                                          latent geometry-guided self-similarity model for point cloud
+  pression by enhancing traditional and learning-based PCC                                upsampling,” IEEE Trans. Circuits Syst. Video Technol., vol. 35,
+  codecs with a voxelization network that preprocesses the point                          no. 11, pp. 11514–11526, Nov. 2025.
+  cloud in a jointly optimized manner. To enable end-to-end                          [15] X. Sheng, L. Li, D. Liu, and Z. Xiong, “Attribute artifacts removal for
+                                                                                          geometry-based point cloud compression,” IEEE Trans. Image Process.,
+  optimization with a two-sided gradient propagation pathway,                             vol. 31, pp. 3399–3413, 2022.
+  we introduced a differentiable G-PCC surrogate model, which                        [16] J. Xing, H. Yuan, R. Hamzaoui, H. Liu, and J. Hou, “GQE-Net: A graph-
+  also serves as an effective codec for lossless point cloud                              based quality enhancement network for point cloud color attribute,”
+                                                                                          IEEE Trans. Image Process., vol. 32, pp. 6303–6317, 2023.
+  compression. Our approach achieves significant improvements                        [17] X. Fan, G. Li, D. Li, Y. Ren, W. Gao, and T. H. Li, “Deep geometry
+  in rate-distortion efficiency, demonstrating competitive perfor-                        post-processing for decompressed point clouds,” in Proc. IEEE Int. Conf.
+  mance against state-of-the-art methods.                                                 Multimedia Expo (ICME), Jul. 2022, pp. 1–6.
+                                                                                     [18] M. Alexa, J. Behr, D. Cohen-Or, S. Fleishman, D. Levin, and C. T. Silva,
+     A key advantage of the proposed framework is its user-                               “Point set surfaces,” in Proc. Visualizat., 2001, pp. 21–29.
+  friendly design: it requires no decoder changes and introduces                     [19] M.-J. Rakotosaona, V. La Barbera, P. Guerrero, N. J. Mitra, and
+  no additional computational burden for end users. The pro-                              M. Ovsjanikov, “PointCleanNet: Learning to denoise and remove out-
+                                                                                          liers from dense point clouds,” Comput. Graph. Forum, vol. 39, no. 1,
+  posed framework brings no modification on the user side,                                pp. 185–203, Feb. 2020.
+  thus introducing no extra burden for end users. By combin-                         [20] J. Zeng, G. Cheung, M. Ng, J. Pang, and C. Yang, “3D point cloud
+  ing the high compression performance of jointly optimized                               denoising using graph Laplacian regularization of a low dimensional
+                                                                                          manifold model,” IEEE Trans. Image Process., vol. 29, pp. 3474–3489,
+  learning-based methods with the guaranteed reproducibility                              2020.
+  and computational efficiency of traditional G-PCC, our work                        [21] C. Moenning and N. A. Dodgson, “Fast Marching farthest point
+  paves the way for practical and deployable PCC codecs                                   sampling,” Dept. Computer Laboratory, University of Cambridge, Cam-
+                                                                                          bridge, U.K., Tech. Rep. UCAM-CL-TR-562, Apr. 2003. [Online].
+  suitable for real-world point cloud applications.                                       Available: https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-562.pdf
+                                                                                     [22] L. Yu, X. Li, C.-W. Fu, D. Cohen-Or, and P.-A. Heng, “PU-Net: Point
+                                                                                          cloud upsampling network,” in Proc. IEEE/CVF Conf. Comput. Vis.
+                                 R EFERENCES                                              Pattern Recognit., Jun. 2018, pp. 2790–2799.
+                                                                                     [23] R. Li, X. Li, C.-W. Fu, D. Cohen-Or, and P.-A. Heng, “PU-GAN: A
+  [1]    D. Graziosi, O. Nakagami, S. Kuma, A. Zaghetto, T. Suzuki, and                   point cloud upsampling adversarial network,” in Proc. IEEE/CVF Int.
+         A. Tabatabai, “An overview of ongoing point cloud compression                    Conf. Comput. Vis. (ICCV), Oct. 2019, pp. 7202–7211.
+         standardization activities: Video-based (V-PCC) and geometry-based (G-      [24] T. Hinks, H. Carr, L. Truong-Hong, and D. F. Laefer, “Point cloud data
+         PCC),” APSIPA Trans. Signal Inf. Process., vol. 9, no. 1, p. 13, 2020.           conversion into solid models via point-based voxelization,” J. Surveying
+  [2]    Y. Wei, Z. Wang, T. Guo, H. Liu, L. Shen, and H. Yuan, “High                     Eng., vol. 139, no. 2, pp. 72–83, May 2013.
+         efficiency Wiener filter-based point cloud quality enhancement for          [25] T. Huang and Y. Liu, “3D point cloud geometry compression on deep
+         MPEG G-PCC,” IEEE Trans. Circuits Syst. Video Technol., vol. 35,                 learning,” in Proc. 27th ACM Int. Conf. Multimedia, New York, NY,
+         no. 9, pp. 9475–9486, Sep. 2025.                                                 USA, Oct. 2019, pp. 890–898.
+  [3]    R. Schnabel and R. Klein, “Octree-based point-cloud compression,” in        [26] D. Li, K. Ma, J. Wang, and G. Li, “Hierarchical prior-based super
+         Proc. 3rd Eurographics/IEEE VGTC Conf. Point-Based Graph, Aug.                   resolution for point cloud geometry compression,” IEEE Trans. Image
+         2006, pp. 111–121.                                                               Process., vol. 33, pp. 1965–1976, 2024.
+  [4]    J. Wang, D. Ding, Z. Li, X. Feng, C. Cao, and Z. Ma, “Sparse tensor-        [27] T. M. Borges, D. C. Garcia, and R. L. de Queiroz, “Fractional super-
+         based multiscale representation for point cloud geometry compression,”           resolution of voxelized point clouds,” IEEE Trans. Image Process.,
+         IEEE Trans. Pattern Anal. Mach. Intell., vol. 45, no. 7, pp. 9055–9071,          vol. 31, pp. 1380–1390, 2022.
+         Jul. 2022.                                                                  [28] H. Liu, H. Yuan, Q. Liu, J. Hou, and J. Liu, “A comprehensive
+  [5]    J. Wang, D. Ding, Z. Li, and Z. Ma, “Multiscale point cloud geometry             study and comparison of core technologies for MPEG 3-D point cloud
+         compression,” in Proc. Data Compress. Conf. (DCC), Mar. 2021,                    compression,” IEEE Trans. Broadcast., vol. 66, no. 3, pp. 701–717, Sep.
+         pp. 73–82.                                                                       2020.
+  [6]    Z. Y. Wang, T. Guo, Z. Sun, Y. Wei, H. Liu, and H. Yuan, “Layer-based       [29] T. Guo, H. Yuan, R. Hamzaoui, X. Wang, and L. Wang, “Dependence-
+         rate-distortion optimized attribute coding for solid geometry-based point        based Coarse-to-Fine approach for reducing distortion accumulation in
+         cloud compression,” IEEE Trans. Circuits Syst. Video Technol., early             G-PCC attribute compression,” IEEE Trans. Ind. Informat., vol. 20,
+         access, Nov. 6, 2025, doi: 10.1109/TCSVT.2025.3629718.                           no. 9, pp. 11393–11403, Sep. 2024.
+  [7]    S. Gu, J. Hou, H. Zeng, H. Yuan, and K.-K. Ma, “3D point cloud              [30] Z. Wang, Y. Wei, H. Yuan, W. Zhang, and P. Li, “Rate-distortion opti-
+         attribute compression using geometry-guided sparse representation,”              mized skip coding of region adaptive hierarchical transform coefficients
+         IEEE Trans. Image Process., vol. 29, pp. 796–808, 2020.                          for MPEG G-PCC,” IEEE Trans. Circuits Syst. Video Technol., vol. 35,
+  [8]    X. Mao, H. Yuan, T. Guo, S. Jiang, R. Hamzaoui, and S. Kwong,                    no. 3, pp. 2844–2853, Mar. 2025.
+         “SPAC: Sampling-based progressive attribute compression for dense           [31] R. L. de Queiroz and P. A. Chou, “Compression of 3D point clouds using
+         point clouds,” IEEE Trans. Image Process., vol. 34, pp. 2939–2953,               a region-adaptive hierarchical transform,” IEEE Trans. Image Process.,
+         2025.                                                                            vol. 25, no. 8, pp. 3947–3956, Aug. 2016.
+  [9]    J. Pang, M. A. Lodhi, J. Ahn, Y. Huang, and D. Tian, “Towards               [32] S. Lasserre, [GPCC][TriSoup] Part 1–Improving TriSoup: Summary,
+         reproducible learning-based compression,” in Proc. IEEE 26th Int.                Results and Perspective, Standard ISO/IEC JTC1/SC29/WG7 m59288,
+         Workshop Multimedia Signal Process. (MMSP), Oct. 2024, pp. 1–6.                  2022.
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+  MA et al.: DEEP G-PCC GEOMETRY PREPROCESSING VIA JOINT OPTIMIZATION                                                                                        1065
+
+
+
+  [33] Z. Gao, D. Flynn, A. Tourapis, and K. Mammou, [G-PCC][New                   [57] K. Wang and W. Gao, “UniPCGC: Towards practical point cloud geom-
+       Proposal] Predictive Geometry Coding, Standard ISO/IEC                           etry compression via an efficient unified approach,” in Proc. AAAI Conf.
+       JTC1/SC29/WG11 MPEG2019/m51012, 2019.                                            Artif. Intell., Apr. 2025, vol. 39, no. 12, pp. 12721–12729. [Online].
+  [34] S. Lasserre, D. Flynn, and S. Qu, [PCC] An Overview of OBUF                      Available: https://ojs.aaai.org/index.php/AAAI/article/view/33387
+       and Neighbour Usage for Geometry Coding, Standard ISO/IEC                   [58] B. Liu, Y. Ma, A. Luo, L. Li, and D. Liu, “Voxel-based point
+       JTC1/SC29/WG11 MPEG2018/m45811, 2019.                                            cloud geometry compression with space-to-channel context,” 2025,
+  [35] C. Szegedy, S. Ioffe, V. Vanhoucke, and A. A. Alemi, “Inception-v4,              arXiv:2503.18283.
+       inception-ResNet and the impact of residual connections on learning,”       [59] A. Maggiordomo, F. Ponchio, P. Cignoni, and M. Tarini, “Real-
+       in Proc. AAAI Conf. Artif. Intell., Feb. 2017, vol. 31, no. 1, pp. 1–16.         world textured things: A repository of textured models generated
+  [36] M. Quach, G. Valenzise, and F. Dufaux, “Learning convolutional trans-            with modern photo-reconstruction tools,” Comput. Aided Geometric
+       forms for lossy point cloud geometry compression,” in Proc. IEEE Int.            Design, vol. 83, Nov. 2020, Art. no. 101943. [Online]. Available: https://
+       Conf. Image Process. (ICIP), Sep. 2019, pp. 4320–4324.                           www.sciencedirect.com/science/article/pii/S0167839620301308
+  [37] J. Ballé, V. Laparra, and E. P. Simoncelli, “End-to-end optimized image    [60] J. L. Bentley, “Multidimensional binary search trees used for associative
+       compression,” in Proc. Int. Conf. Learn. Represent., 2016.                       searching,” Commun. ACM, vol. 18, no. 9, pp. 509–517, Sep. 1975, doi:
+  [38] J. Wang, R. Xue, J. Li, D. Ding, Y. Lin, and Z. Ma, “A versatile point           10.1145/361002.361007.
+       cloud compressor using universal multiscale conditional coding—Part
+       I: Geometry,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 47, no. 1,
+       pp. 269–287, Jan. 2024.
+  [39] A. Luo et al., “SCP: Spherical-coordinate-based learned point
+                                                                                                            Wanhao Ma received the B.E. degree from Wuhan
+       cloud compression,” in Proc. AAAI Conf. Artif. Intell., Mar. 2023,
+                                                                                                            Institute of Technology, Wuhan, China, in 2022.
+       pp. 3954–3962.
+                                                                                                            He is currently pursuing the Ph.D. degree with the
+  [40] P. Yin, J. Lyu, S. Zhang, S. Osher, Y. Qi, and J. Xin, “Understanding                                School of Telecommunications Engineering, Xidian
+       straight-through estimator in training activation quantized neural nets,”                            University. His current research interests include
+       in Proc. Int. Conf. Learn. Represent., 2019.                                                         point cloud coding and processing.
+  [41] J. Xing, H. Yuan, W. Zhang, T. Guo, and C. Chen, “A small-scale image
+       U-Net-based color quality enhancement for dense point cloud,” IEEE
+       Trans. Consum. Electron., vol. 70, no. 1, pp. 669–683, Feb. 2024.
+  [42] Q. Liu et al., “PQA-Net: Deep no reference point cloud quality
+       assessment via multi-view projection,” IEEE Trans. Circuits Syst. Video
+       Technol., vol. 31, no. 12, pp. 4645–4660, Dec. 2021.
+  [43] Q. Liu, H. Yuan, R. Hamzaoui, H. Su, J. Hou, and H. Yang, “Reduced
+       reference perceptual quality model with application to rate control for
+       video-based point cloud compression,” IEEE Trans. Image Process.,                                    Wei Zhang (Member, IEEE) received the B.Sc.
+       vol. 30, pp. 6623–6636, 2021.                                                                        and M.Sc. degrees from Xidian University, Xi’an,
+                                                                                                            China, in 2011 and 2014, respectively, and the Ph.D.
+  [44] H. Su, Y. Liu, Q. Liu, H. Yuan, and R. Hamzaoui, “Progressive knowl-
+                                                                                                            degree from Cardiff University, Cardiff, U.K., in
+       edge transfer network based on human visual perception mechanism for
+                                                                                                            2017. He is currently a Professor with the School
+       no-reference point cloud quality assessment,” IEEE Trans. Vis. Comput.
+                                                                                                            of Telecommunications Engineering, Xidian Uni-
+       Graphics, vol. 31, no. 10, pp. 6915–6929, Oct. 2025.
+                                                                                                            versity. His research interests include visual media
+  [45] H. Liu, H. Yuan, Q. Liu, J. Hou, H. Zeng, and S. Kwong, “A hybrid com-
+                                                                                                            analysis/process and human visual perception.
+       pression framework for color attributes of static 3D point clouds,” IEEE
+       Trans. Circuits Syst. Video Technol., vol. 32, no. 3, pp. 1564–1577, Mar.
+       2022.
+  [46] H. Liu, H. Yuan, J. Hou, R. Hamzaoui, and W. Gao, “PUFA-GAN:
+       A frequency-aware generative adversarial network for 3D point cloud
+       upsampling,” IEEE Trans. Image Process., vol. 31, pp. 7389–7402,
+       2022.                                                                                                Shuai Wan (Member, IEEE) received the B.E.
+  [47] J. Zhang, J. Wang, D. Ding, and Z. Ma, “Scalable point cloud attribute                               degree in telecommunication engineering and the
+       compression,” IEEE Trans. Multimedia, vol. 27, pp. 889–899, 2025.                                    M.E. degree in communication and information sys-
+  [48] C.-Y. Wang, I.-H. Yeh, and H.-Y. M. Liao, “YOLOv9: Learning what                                     tem from Xidian University, Xi’an, China, in 2001
+       you want to learn using programmable gradient information,” 2024,                                    and 2004, respectively, and the Ph.D. degree in elec-
+       arXiv:2402.13616.                                                                                    tronic engineering from the Queen Mary University
+  [49] X. Kong, H. Zhao, Y. Qiao, and C. Dong, “ClassSR: A general frame-                                   of London in 2007. She is currently a Professor with
+       work to accelerate super-resolution networks by data characteristic,” in                             Northwestern Polytechnical University, Xi’an. Her
+       Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun.                                     research interests include scalable/multiview video
+       2021, pp. 12011–12020.                                                                               coding, video quality assessment, and hyperspectral
+                                                                                                            image compression.
+  [50] M. Tan and Q. V. Le, “EfficientNet: Rethinking model scaling for
+       convolutional neural networks,” in Proc. 36th Int. Conf. Mach. Learn.,
+       Jun. 2019, pp. 6105–6114.
+  [51] X. Zhang, X. Zhou, M. Lin, and J. Sun, “ShuffleNet: An extremely
+       efficient convolutional neural network for mobile devices,” in
+       Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit., Jun. 2018,                                     Fuzheng Yang (Member, IEEE) received the B.E.
+       pp. 6848–6856.                                                                                      degree in telecommunication engineering and the
+  [52] X. Ma, X. Dai, Y. Bai, Y. Wang, and Y. Fu, “Rewrite the stars,” in Proc.                            M.E. and Ph.D. degrees in communication and
+       IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR), Jun. 2024,                                    information system from Xidian University, Xi’an,
+       pp. 5694–5703.                                                                                      China, in 2000, 2003, and 2005, respectively. He
+  [53] G-PCC Codec Description, Standard ISO/IEC JTC1/SC29/WG7                                             was a Lecturer and an Associate Professor with
+       N00271, 2022.                                                                                       Xidian University in 2005 and 2006, respectively.
+  [54] D. Marpe, H. Schwarz, and T. Wiegand, “Context-based adaptive binary                                From 2006 to 2007, he was a Visiting Scholar and
+       arithmetic coding in the H.264/AVC video compression standard,” IEEE                                a Postdoctoral Researcher with the Department of
+       Trans. Circuits Syst. Video Technol., vol. 13, no. 7, pp. 620–636, Jul.                             Electronic Engineering, Queen Mary University of
+       2003.                                                                                               London. He has been a Professor of communications
+  [55] A. X. Chang, “Shapenet: An information-rich 3D model repository,”           engineering with Xidian University since 2012. He is currently an Adjunct
+       2015, arXiv:1512.03012.                                                     Professor with the School of Engineering, RMIT University. His research
+  [56] Common Test Conditions for G-PCC, Standard ISO/IEC                          interests include video quality assessment, video coding, and multimedia
+       JTC1/SC29/WG7 N650, 2023.                                                   communication.
+
+
+Authorized licensed use limited to: UNIVERSITY OF ELECTRO COMMUNICATIONS. Downloaded on May 08,2026 at 10:21:26 UTC from IEEE Xplore. Restrictions apply.
+

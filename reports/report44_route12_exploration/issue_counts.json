@@ -1,0 +1,20 @@
+{
+  "total": 97,
+  "counts": {
+    "6": 4,
+    "2": 14,
+    "3": 65,
+    "4": 9,
+    "5": 3,
+    "1": 2
+  },
+  "categories": {
+    "1": "\u5b8c\u5168\u89e3\u6c7a",
+    "2": "\u30b3\u30fc\u30c9/\u8a2d\u8a08\u5b9f\u88c5\u30fb\u8ffd\u52a0\u5b9f\u9a13/\u672c\u6587\u6574\u5408\u304c\u5fc5\u8981",
+    "3": "\u8ad6\u6587\u672c\u6587\u4fee\u6b63\u304c\u5fc5\u8981",
+    "4": "\u5916\u90e8\u4f9d\u5b58/\u6a29\u5229/\u7b2c\u4e09\u8005\u518d\u73fe\u6027",
+    "5": "\u672a\u89e3\u6c7a\u30fb\u8457\u8005\u624b\u7d9a\u304d",
+    "6": "\u8a3c\u62e0\u4e0d\u8db3"
+  },
+  "latest_integration_verified": true
+}

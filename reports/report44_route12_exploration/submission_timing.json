@@ -1,0 +1,36 @@
+{
+  "backend": "CPU only; no fresh hybrid timing",
+  "completed_curves": 16,
+  "training_seconds_mean": 441.3443973023968,
+  "training_seconds_median": 448.6836181555409,
+  "training_seconds_p95": 746.9252999611199,
+  "actual_training": 450,
+  "peak_main_rss_mib": 7116.359375,
+  "measured_development_seconds": [
+    3492.4316615182906,
+    3483.8175531439483,
+    3164.7306808074936,
+    2620.631383205764
+  ],
+  "forecast": {
+    "32": {
+      "training_hours": 3.9230613093546385,
+      "periodic_development_hours": 3.5448920218543045,
+      "with_measured_report43_cold_initial_hours": 8.629897775653388,
+      "planned_training_steps": 288
+    },
+    "64": {
+      "training_hours": 7.846122618709277,
+      "periodic_development_hours": 7.089784043708609,
+      "with_measured_report43_cold_initial_hours": 16.09785110686233,
+      "planned_training_steps": 576
+    },
+    "128": {
+      "training_hours": 15.692245237418554,
+      "periodic_development_hours": 14.179568087417218,
+      "with_measured_report43_cold_initial_hours": 31.033757769280218,
+      "planned_training_steps": 1152
+    }
+  },
+  "limits": "Observed concurrent-server/cache mixture, not cold/hybrid benchmark; add scheduling/contention margin. Initial 4183s is Report43 cold CPU evidence, not a new measurement."
+}

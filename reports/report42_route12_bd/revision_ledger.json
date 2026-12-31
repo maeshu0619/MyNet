@@ -1,0 +1,126 @@
+[
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_compare_A_8_v2",
+    "source_tree_sha256": "11eb7ed55a0b47c44bbb90a87129a276eac55e2a0e87cc3068ffd1f0bcb1424c",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_features.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [
+      "experiments/route12/bd_inputs.py",
+      "experiments/route12/bd_preview.py"
+    ],
+    "configuration": "/data/maejima/log/independent_experiments/report42_compare_A_8_v2/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_compare_B_8_v2",
+    "source_tree_sha256": "e11d0e426dbd2a444d6f4cd907c3542b86cf05020280ccd695b2154b68c1812a",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_features.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [
+      "experiments/route12/bd_inputs.py",
+      "experiments/route12/bd_preview.py"
+    ],
+    "configuration": "/data/maejima/log/independent_experiments/report42_compare_B_8_v2/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_compare_C_8_v2",
+    "source_tree_sha256": "c2c8520d8cd8d11c124b3121f61ac3dc6acc984e362d16727e02c6882116e445",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_features.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [
+      "experiments/route12/bd_inputs.py",
+      "experiments/route12/bd_preview.py"
+    ],
+    "configuration": "/data/maejima/log/independent_experiments/report42_compare_C_8_v2/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2",
+    "source_tree_sha256": "ab2ff62530d30e515c4dcaea2c7a721b0e39d622ead5b4fb0124380073d6d6e0",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [
+      "experiments/route12/bd_preview.py"
+    ],
+    "configuration": "/data/maejima/log/independent_experiments/report42_continuous2_fusion_v2/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_hybrid18_final",
+    "source_tree_sha256": "4a9296bb373153826725ed290c13673351c106f09c6f241bd55c63ef5cf6669a",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_features.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [
+      "experiments/route12/bd_inputs.py",
+      "experiments/route12/bd_preview.py",
+      "initial_checkpoint"
+    ],
+    "configuration": "/data/maejima/log/independent_experiments/report42_hybrid18_final/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_hybrid18_current",
+    "source_tree_sha256": "098f250dd23675c83b39989a90baccb120117dd0d1eb0a297aa02e6e891db4c2",
+    "changed_from_final": [
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [
+      "initial_checkpoint"
+    ],
+    "configuration": "/data/maejima/log/independent_experiments/report42_hybrid18_current/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_preview_pair_producer",
+    "source_tree_sha256": "c670dfad954c664f84482462d8c76b32f074dc6f184837968fc2e2fc25489121",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [],
+    "configuration": "/data/maejima/log/independent_experiments/report42_preview_pair_producer/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_preview_pair_consumer",
+    "source_tree_sha256": "92ab9263a580436537601cd0f00aa61278c4535dafdc93b5e553b42e55acb664",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [],
+    "configuration": "/data/maejima/log/independent_experiments/report42_preview_pair_consumer/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_auto10",
+    "source_tree_sha256": "92ab9263a580436537601cd0f00aa61278c4535dafdc93b5e553b42e55acb664",
+    "changed_from_final": [
+      "experiments/route12/bd_control.py",
+      "experiments/route12/bd_run.py"
+    ],
+    "final_files_absent_in_run": [],
+    "configuration": "/data/maejima/log/independent_experiments/report42_auto10/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_current_cont2",
+    "source_tree_sha256": "1dceafaa2c84396afbd9e441c8a899787b76641493fd74dfde9223d4ee689743",
+    "changed_from_final": [],
+    "final_files_absent_in_run": [],
+    "configuration": "/data/maejima/log/independent_experiments/report42_current_cont2/config.json"
+  },
+  {
+    "run": "/data/maejima/log/independent_experiments/report42_current_split2",
+    "source_tree_sha256": "1dceafaa2c84396afbd9e441c8a899787b76641493fd74dfde9223d4ee689743",
+    "changed_from_final": [],
+    "final_files_absent_in_run": [],
+    "configuration": "/data/maejima/log/independent_experiments/report42_current_split2/config.json"
+  }
+]

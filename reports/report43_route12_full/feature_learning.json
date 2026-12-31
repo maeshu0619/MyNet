@@ -1,0 +1,41 @@
+{
+  "scope": "Greedy CPU observation Forward, loot q1.75 training geometry and fixed Native descriptor; not final nine-point performance",
+  "feature_changes": {
+    "coarse": {
+      "max_abs": 790.525634765625,
+      "relative_l2": 0.029782472178339958
+    },
+    "adapted": {
+      "max_abs": 0.0057228682562708855,
+      "relative_l2": 0.021546389907598495
+    }
+  },
+  "operations": {
+    "Add": {
+      "logit_max_abs": 0.0006314516067504883,
+      "attempted_prefix_changed": true,
+      "amount_index_initial": 5,
+      "amount_index_trained": 5,
+      "mean_delta": -0.0006248205900192261
+    },
+    "Prune": {
+      "logit_max_abs": 0.0006040334701538086,
+      "attempted_prefix_changed": true,
+      "amount_index_initial": 5,
+      "amount_index_trained": 5,
+      "mean_delta": 0.02249664394184947
+    },
+    "Adjust": {
+      "logit_max_abs": 0.0008268356323242188,
+      "attempted_prefix_changed": true,
+      "amount_index_initial": 5,
+      "amount_index_trained": 5,
+      "mean_delta": -0.0034238100051879883
+    }
+  },
+  "prune_changed": true,
+  "prune_counts": [
+    560,
+    573
+  ]
+}

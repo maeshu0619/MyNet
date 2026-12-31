@@ -1,0 +1,74 @@
+{
+  "input": "/home/maejima/MasterEx/myNet/reports/report37_route12_joint/unregistered_fixture.ply",
+  "width": 1.0,
+  "peak": 1023.0,
+  "teacher_used": false,
+  "geometry_reference": "input geometry only; no quality measurement",
+  "first": {
+    "root": {
+      "kind": "NoEdit",
+      "family": "Stop",
+      "n0": 0,
+      "n1": 0,
+      "ratio0": 1.0,
+      "ratio1": 1.0
+    },
+    "root_family_probability": {
+      "Count": 0.049632832407951355,
+      "StartGT": 0.36565855145454407,
+      "StartPrune": 0.11201705038547516,
+      "Stop": 0.4726915657520294
+    },
+    "root_probability": 0.47269150614738464,
+    "shortlist": [],
+    "selected": {
+      "family": "Stop"
+    }
+  },
+  "chosen": "Keep",
+  "remove": [],
+  "add": [],
+  "bits": 2240,
+  "actual": {
+    "streams": [
+      "/data/maejima/log/independent_experiments/report37_custom_input/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/18ba7980c2581ffb59fceb286c184ee1148ed26e9d4c06ab9709b75c63b45a6c/1.0/91097268fe1b0f4b1237da3ff4b37b4e14dfb347ea448b365df269073bbd0d30/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/codec/payload/occupancy.bin",
+      "/data/maejima/log/independent_experiments/report37_custom_input/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/18ba7980c2581ffb59fceb286c184ee1148ed26e9d4c06ab9709b75c63b45a6c/1.0/91097268fe1b0f4b1237da3ff4b37b4e14dfb347ea448b365df269073bbd0d30/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/codec/payload/geometry.side.bin"
+    ],
+    "decoded_path": "/data/maejima/log/independent_experiments/report37_custom_input/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/18ba7980c2581ffb59fceb286c184ee1148ed26e9d4c06ab9709b75c63b45a6c/1.0/91097268fe1b0f4b1237da3ff4b37b4e14dfb347ea448b365df269073bbd0d30/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/codec/payload/decoded.ply",
+    "low": "/data/maejima/log/independent_experiments/report37_custom_input/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/18ba7980c2581ffb59fceb286c184ee1148ed26e9d4c06ab9709b75c63b45a6c/1.0/91097268fe1b0f4b1237da3ff4b37b4e14dfb347ea448b365df269073bbd0d30/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/codec/payload/ordered_X2.npy",
+    "logits": "/data/maejima/log/independent_experiments/report37_custom_input/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/18ba7980c2581ffb59fceb286c184ee1148ed26e9d4c06ab9709b75c63b45a6c/1.0/91097268fe1b0f4b1237da3ff4b37b4e14dfb347ea448b365df269073bbd0d30/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/codec/payload/final_logits.npz",
+    "bits": 2240,
+    "sopa_main_bits": 1656,
+    "wrapper_bits": 584,
+    "slne_side_bits": 0,
+    "scale_ae": 0,
+    "scale_sr": 2,
+    "serialized_output_voxel_size": 1.0,
+    "route": 4,
+    "encode_count": 1,
+    "decode_count": 1,
+    "checkpoint_sha256": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+    "timing": {
+      "load_downscale": 0.0026791770942509174,
+      "SOPA_encode": 0.04192856512963772,
+      "SOPA_decode_compact": 0.062332967761904,
+      "SR": 0.09018736705183983,
+      "save": 0.0008918698877096176
+    },
+    "coordinate_manager_compacted": true,
+    "sopa_fused": true,
+    "sopa_exact_cache_hit": false,
+    "native_context": "/data/maejima/log/independent_experiments/report37_custom_input/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/18ba7980c2581ffb59fceb286c184ee1148ed26e9d4c06ab9709b75c63b45a6c/1.0/91097268fe1b0f4b1237da3ff4b37b4e14dfb347ea448b365df269073bbd0d30/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/codec/payload/native_context.npz",
+    "CNN_passes_shared": true,
+    "arithmetic_decoded_symbols": 864,
+    "seconds": 0.20167216705158353,
+    "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+    "backend": "cpu",
+    "peak_GPU_MiB": 0,
+    "native_weight_sha256": {
+      "sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"
+    }
+  }
+}

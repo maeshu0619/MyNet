@@ -1,0 +1,12 @@
+[
+  {
+    "file": "/home/maejima/MasterEx/reference/最新の修士論文.pdf",
+    "sha256": "8a161011a9d8bd4c6bc16da4520e9ca0cf9e3e9e9b42a1cd3cb4c71cdb3bf36c",
+    "pdfinfo": "Creator:         TeX output 2026.12.24:1826\nProducer:       dvipdfmx (20260317)\nCreationDate:   Fri Dec 25 03:26:19 2026 JST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          68\nEncrypted:      no\nPage size:      595.28 x 841.89 pts (A4)\nPage rot:       0\nFile size:      4280449 bytes\nOptimized:      yes\nPDF version:    1.7\n"
+  },
+  {
+    "file": "/home/maejima/MasterEx/reference/修士論文チェック報告.pdf",
+    "sha256": "f2df059232cb25f94b94228213a7cab67e2f2b6ea4be63bc3da8465a97c65462",
+    "pdfinfo": "Title:          修士論文チェック報告（SparsePCGC 向け点群前処理）\nCreator:        Claude Docs\nProducer:       Claude Docs\nTagged:         yes\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          18\nEncrypted:      no\nPage size:      595.92 x 842.88 pts (A4)\nPage rot:       0\nFile size:      491798 bytes\nOptimized:      no\nPDF version:    1.7\n"
+  }
+]

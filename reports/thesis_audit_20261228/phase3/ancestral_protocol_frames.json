@@ -1,0 +1,174 @@
+{
+  "train": [
+    {
+      "index": 0,
+      "id": "8i_longdress_longdress_vox10_1126_27b6edd4",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1126.ply",
+      "hash": "27b6edd42f92dc343496f266fe61c6e4edccdb3e599a267a7871d74f42438824"
+    },
+    {
+      "index": 1,
+      "id": "8i_loot_loot_vox10_1075_2f11215f",
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1075.ply",
+      "hash": "2f11215febb19f6d1e54e4b54215b84a812697b2f1c7c407d2c9301d8cd3c691"
+    },
+    {
+      "index": 2,
+      "id": "8i_redandblack_redandblack_vox10_1525_292c5b51",
+      "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1525.ply",
+      "hash": "292c5b5197d14549556fa3b8e70c2fd4a6267c5333a4be34075a8f546b9d2d80"
+    },
+    {
+      "index": 3,
+      "id": "8i_soldier_soldier_vox10_0611_713632ad",
+      "source": "/data/maejima/data/ground/8i/soldier/soldier_vox10_0611.ply",
+      "hash": "713632adbcd9680d059735d14a0f67669371f99a58169b67543bb9ad574a566d"
+    },
+    {
+      "index": 4,
+      "id": "8i_longdress_longdress_vox10_1156_304a9312",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1156.ply",
+      "hash": "304a9312208d248366b50996d07598c1ee2783bf6a1958a10f12e56b1d818f23"
+    },
+    {
+      "index": 5,
+      "id": "8i_longdress_longdress_vox10_1251_977114fd",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1251.ply",
+      "hash": "977114fd4a6ff90d75be863160b356f89a2c63f93d2546e153f24eadc071f69a"
+    },
+    {
+      "index": 6,
+      "id": "8i_loot_loot_vox10_1102_af0df96b",
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1102.ply",
+      "hash": "af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd"
+    },
+    {
+      "index": 7,
+      "id": "8i_loot_loot_vox10_1202_59030e80",
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1202.ply",
+      "hash": "59030e8036e81ab6d59cfdcc32f2bad0739e510c252d22990651611079b3c414"
+    },
+    {
+      "index": 8,
+      "id": "8i_redandblack_redandblack_vox10_1552_5056b1d1",
+      "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1552.ply",
+      "hash": "5056b1d139d3601ccb6ba01db430a41131273ccf2fcfd69737238ed666499a4d"
+    },
+    {
+      "index": 9,
+      "id": "8i_redandblack_redandblack_vox10_1650_ad13fd7e",
+      "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1650.ply",
+      "hash": "ad13fd7e989b9c251c0ffc50fde9dae9e312e1cce0bd002aa47849a4ed0d7906"
+    },
+    {
+      "index": 10,
+      "id": "8i_soldier_soldier_vox10_0638_2eb66676",
+      "source": "/data/maejima/data/ground/8i/soldier/soldier_vox10_0638.ply",
+      "hash": "2eb666767fb9711312222850d52bd27dbf946c94dbf9d37e030a5e6bda1ffa5d"
+    },
+    {
+      "index": 11,
+      "id": "8i_soldier_soldier_vox10_0737_cd54a4d9",
+      "source": "/data/maejima/data/ground/8i/soldier/soldier_vox10_0737.ply",
+      "hash": "cd54a4d92c7fe071b701dd3a8b30df8ddd9bf179df76bcdf59e386bdb36a5ad4"
+    },
+    {
+      "index": 12,
+      "id": "8i_longdress_longdress_vox10_1301_59162967",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1301.ply",
+      "hash": "59162967decef45775a069aa7087c3eccdf4b8f51bdb2d47ee9eb4e18455139a"
+    },
+    {
+      "index": 13,
+      "id": "8i_loot_loot_vox10_1152_9f7fd7c6",
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1152.ply",
+      "hash": "9f7fd7c604745bfacaf05bc1df639e637b6f418d7f50f5ef857a75ae3a40d4ee"
+    },
+    {
+      "index": 14,
+      "id": "8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+      "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1602.ply",
+      "hash": "ea4dfeb00d78f71891422e908e54dda36e46cbbade59d55b0ee391801c259897"
+    },
+    {
+      "index": 15,
+      "id": "8i_soldier_soldier_vox10_0687_7a2d41df",
+      "source": "/data/maejima/data/ground/8i/soldier/soldier_vox10_0687.ply",
+      "hash": "7a2d41dff49d2ddf25ba3c33b3fddcf1e24e6140b9937632d322e73c8e716ea3"
+    },
+    {
+      "index": 16,
+      "id": "MVUB_andrew_frame0079_3bac0c8c",
+      "source": "/data/maejima/data/ground/MVUB/andrew/frame0079.ply",
+      "hash": "3bac0c8c3a5a9115c3d4e8a721c3cdfe2e5610a4cb645904374dc6ea80caaf26"
+    },
+    {
+      "index": 17,
+      "id": "MVUB_andrew_frame0238_4c75a53b",
+      "source": "/data/maejima/data/ground/MVUB/andrew/frame0238.ply",
+      "hash": "4c75a53b848e22716be6d1211f8acefcd9986ba5693926724500781d717271f9"
+    },
+    {
+      "index": 18,
+      "id": "MVUB_david_frame0054_977e35f8",
+      "source": "/data/maejima/data/ground/MVUB/david/frame0054.ply",
+      "hash": "977e35f8269410f56592686c618161301eee0ee27b99fac0f352ec2599d851e7"
+    },
+    {
+      "index": 19,
+      "id": "MVUB_david_frame0161_6f7e12bf",
+      "source": "/data/maejima/data/ground/MVUB/david/frame0161.ply",
+      "hash": "6f7e12bf1375acfc8da7ee654467bca22327ad868a570c465f4f3e9b1f9aa102"
+    },
+    {
+      "index": 20,
+      "id": "MVUB_phil_frame0061_b93ee99e",
+      "source": "/data/maejima/data/ground/MVUB/phil/frame0061.ply",
+      "hash": "b93ee99e6fa74d8f5b2025b87369ab4a2aec0e46843a88082eacdbeb025d4ebb"
+    },
+    {
+      "index": 21,
+      "id": "MVUB_phil_frame0183_87ca7f3b",
+      "source": "/data/maejima/data/ground/MVUB/phil/frame0183.ply",
+      "hash": "87ca7f3b192683ac81f952f0aba1710c7ffb50ec3cfc7b4bd8da1a169d269539"
+    },
+    {
+      "index": 22,
+      "id": "UVG_BlueBackpack_BlueBackpack_UVG_vox9_25_0_250_0125_44d413d1",
+      "source": "/data/maejima/data/ground/UVG/BlueBackpack/BlueBackpack_UVG_vox9_25_0_250_0125.ply",
+      "hash": "44d413d1c3889512fcf7825539e7df789afc3778dce04df90da640713b72c503"
+    },
+    {
+      "index": 23,
+      "id": "UVG_ElegantDance_ElegantDance_UVG_vox9_25_0_250_0125_97a2aa13",
+      "source": "/data/maejima/data/ground/UVG/ElegantDance/ElegantDance_UVG_vox9_25_0_250_0125.ply",
+      "hash": "97a2aa132ec336c4ba17ad317d7e55efa380c94a51ba28f073a550024f8f64dd"
+    }
+  ],
+  "validation": [
+    {
+      "index": 0,
+      "id": "8i_longdress_longdress_vox10_1246_056db547",
+      "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1246.ply",
+      "hash": "056db54756f5803c46f3197c02ec4424d92827d5a6808b712917f2212411241b"
+    },
+    {
+      "index": 1,
+      "id": "8i_loot_loot_vox10_1195_04cb1da9",
+      "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1195.ply",
+      "hash": "04cb1da92acc777010108df56a855eb202a400417b39a2f46ffe6e6a4ace056b"
+    },
+    {
+      "index": 2,
+      "id": "8i_redandblack_redandblack_vox10_1645_8d25fb67",
+      "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1645.ply",
+      "hash": "8d25fb67bfd657b95bfa267302f58517739aa93c97cba56990ae431f6fa51188"
+    },
+    {
+      "index": 3,
+      "id": "8i_soldier_soldier_vox10_0731_3858a6cd",
+      "source": "/data/maejima/data/ground/8i/soldier/soldier_vox10_0731.ply",
+      "hash": "3858a6cd8c70929b7a62eb28ec9b8cd06ee6f346db3235b3a627933aaff33821"
+    }
+  ]
+}

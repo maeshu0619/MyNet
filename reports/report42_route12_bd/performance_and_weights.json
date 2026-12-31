@@ -1,0 +1,191 @@
+{
+  "A": {
+    "collection_seconds": {
+      "mean": 70.11394035472767,
+      "median": 70.32511692889966,
+      "p95": 73.33314299129415,
+      "maximum": 73.7891216496937
+    },
+    "optimizer_transaction_seconds": {
+      "mean": 70.26512046612334
+    },
+    "gpu_device_sample_peak_mib": 6534,
+    "gpu_utilization_sample_mean": 2.331460674157303,
+    "main_peak_rss_mib": 6613.2734375,
+    "checkpoint_difference": {
+      "first.root": {
+        "elements": 9665,
+        "changed": 7007
+      },
+      "first.prune": {
+        "elements": 650,
+        "changed": 554
+      },
+      "first.fine": {
+        "elements": 1474,
+        "changed": 1282
+      },
+      "first.top": {
+        "elements": 1322,
+        "changed": 1009
+      },
+      "first.local_actor": {
+        "elements": 2717,
+        "changed": 2417
+      },
+      "first.selector": {
+        "elements": 1274,
+        "changed": 1042
+      },
+      "second.actor": {
+        "elements": 774,
+        "changed": 726
+      },
+      "second.scorer": {
+        "elements": 626,
+        "changed": 554
+      }
+    },
+    "new_actual": 106,
+    "measured_points": 72,
+    "point_timing_mean_seconds": {
+      "first_seconds": 2.275332073745732,
+      "candidate_features_seconds": 1.8726302861986268,
+      "candidate_actual_seconds": 3.4186434448864826,
+      "setup_seconds": 0.002165411366149783,
+      "native_seconds": 1.4492094213233537,
+      "backward_seconds": 1.6952011113365492e-07,
+      "optimizer_seconds": 0.0017751277450265156,
+      "observation_forward_seconds": 0.0,
+      "observation_total_seconds": 0.05411748703206993
+    }
+  },
+  "B": {
+    "collection_seconds": {
+      "mean": 69.59812836395577,
+      "median": 70.47491402784362,
+      "p95": 72.53807652876712,
+      "maximum": 72.59474043408409
+    },
+    "optimizer_transaction_seconds": {
+      "mean": 69.74704687768826
+    },
+    "gpu_device_sample_peak_mib": 6462,
+    "gpu_utilization_sample_mean": 1.7231638418079096,
+    "main_peak_rss_mib": 6571.7734375,
+    "checkpoint_difference": {
+      "first.root": {
+        "elements": 9665,
+        "changed": 7008
+      },
+      "first.prune": {
+        "elements": 650,
+        "changed": 554
+      },
+      "first.fine": {
+        "elements": 1474,
+        "changed": 1282
+      },
+      "first.top": {
+        "elements": 1322,
+        "changed": 1010
+      },
+      "first.local_actor": {
+        "elements": 2717,
+        "changed": 2476
+      },
+      "first.selector": {
+        "elements": 1274,
+        "changed": 1058
+      },
+      "second.actor": {
+        "elements": 774,
+        "changed": 726
+      },
+      "second.scorer": {
+        "elements": 626,
+        "changed": 554
+      }
+    },
+    "new_actual": 103,
+    "measured_points": 72,
+    "point_timing_mean_seconds": {
+      "first_seconds": 2.250029974979245,
+      "candidate_features_seconds": 1.7948954256717116,
+      "candidate_actual_seconds": 3.4684604748682535,
+      "setup_seconds": 0.002312699235820522,
+      "native_seconds": 1.4702260190582213,
+      "backward_seconds": 1.8515856936573982e-07,
+      "optimizer_seconds": 0.0018901654208699863,
+      "observation_forward_seconds": 0.0,
+      "observation_total_seconds": 0.0695200283985792
+    }
+  },
+  "C": {
+    "collection_seconds": {
+      "mean": 120.84269659424899,
+      "median": 121.06655255355872,
+      "p95": 131.7103952571284,
+      "maximum": 133.18809126410633
+    },
+    "optimizer_transaction_seconds": {
+      "mean": 121.16437323298305
+    },
+    "gpu_device_sample_peak_mib": 7332,
+    "gpu_utilization_sample_mean": 1.3732193732193732,
+    "main_peak_rss_mib": 7019.8125,
+    "checkpoint_difference": {
+      "first.root": {
+        "elements": 9665,
+        "changed": 7006
+      },
+      "first.prune": {
+        "elements": 650,
+        "changed": 554
+      },
+      "first.fine": {
+        "elements": 1474,
+        "changed": 1282
+      },
+      "first.top": {
+        "elements": 1322,
+        "changed": 914
+      },
+      "first.local_actor": {
+        "elements": 2717,
+        "changed": 2272
+      },
+      "first.selector": {
+        "elements": 1274,
+        "changed": 1026
+      },
+      "second.actor": {
+        "elements": 774,
+        "changed": 726
+      },
+      "second.scorer": {
+        "elements": 626,
+        "changed": 554
+      },
+      "observer.where": {
+        "elements": 584,
+        "changed": 322
+      }
+    },
+    "new_actual": 136,
+    "measured_points": 72,
+    "point_timing_mean_seconds": {
+      "first_seconds": 7.805462119221273,
+      "candidate_features_seconds": 1.872472607550056,
+      "candidate_actual_seconds": 3.501103257333549,
+      "setup_seconds": 0.0021385109414243037,
+      "native_seconds": 2.001189912637023,
+      "backward_seconds": 1.836128325925933e-07,
+      "optimizer_seconds": 0.0019736767798248264,
+      "observation_forward_seconds": 4.007713755657379,
+      "observation_compile_seconds": 0.32808310581215966,
+      "observation_native_seconds": 0.5049595302552916,
+      "observation_total_seconds": 5.299362811958417
+    }
+  }
+}

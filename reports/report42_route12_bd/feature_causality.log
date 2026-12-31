@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "reports/report42_route12_bd/feature_causality.py", line 27, in <module>
+    contexts=list((run/'observation_context'/source/str(q)).glob('*.npz'));assert len(contexts)==1
+AssertionError

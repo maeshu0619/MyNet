@@ -15,6 +15,21 @@ from utils.bdrate.io import read_vertices,sha256
 from .plan import Plan,compile_atomic
 from .projected import Space,OriginalGeometry
 from experiments.route10.data import State as LegacyState
+from experiments.route9_count_joint.collect import signature
+
+
+def complete_count_metadata(row,points):
+    """Normalize legacy baseline rows without altering streams or coordinates."""
+    counts=(len(points),len(unique_rows(points//2)),len(unique_rows(points//4)))
+    result=dict(row)
+    for key,value in zip(('n0','n1','n2'),counts):
+        if key in result and result[key]!=value:
+            raise ValueError('Actual '+key+' disagrees with the selected integer Plan')
+        result[key]=value
+    # Validate against the actual side header and total physical bytes, rather
+    # than silently trusting reconstructed metadata.
+    signature(result)
+    return result
 
 
 class State(LegacyState):
@@ -29,6 +44,22 @@ class State(LegacyState):
 class Corpus(LegacyCorpus):
     def state_from(self,name,q,seed,root,anchor):
         env=self.envs.get(self.records[name])
+        def normalize(row,plan):
+            missing=any(k not in row.get('actual',{}) for k in ('low','native_context'))
+            if missing:
+                # Legacy reference rows are not complete Native records. Obtain
+                # the canonical record through the existing exact-input cache.
+                full=env.encode(plan.apply(env.grid))
+                if full['bits']!=row['bits'] or any(sha256(a)!=sha256(b) for a,b in zip(row['actual']['streams'],full['actual']['streams'])):
+                    raise ValueError('Legacy baseline and Native physical streams differ')
+                return full
+            if any(k not in row for k in ('n0','n1','n2')):
+                return complete_count_metadata(row,plan.apply(env.grid))
+            return row
+        same=root is anchor
+        anchor=normalize(anchor,env.completed_plan)
+        if same:root=anchor
+        else:root=normalize(root,env.root_plan)
         state=State(name,self.records[name],q,dict(anchor=anchor,root=root),self.native_curve(name),seed)
         state.original=env.grid
         state.first_plan,state.root_plan=env.completed_plan,env.root_plan

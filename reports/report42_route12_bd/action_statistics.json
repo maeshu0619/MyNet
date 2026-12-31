@@ -1,0 +1,36 @@
+{
+  "A": {
+    "eligible_conditions": 48,
+    "selected_family": {
+      "Keep": 25,
+      "merge": 11,
+      "restore": 12
+    },
+    "generated_candidates": 96,
+    "unique_final_plans": 30,
+    "single_condition_both_axis_cost_improving_candidates": 33
+  },
+  "B": {
+    "eligible_conditions": 48,
+    "selected_family": {
+      "Keep": 22,
+      "merge": 13,
+      "restore": 13
+    },
+    "generated_candidates": 96,
+    "unique_final_plans": 32,
+    "single_condition_both_axis_cost_improving_candidates": 34
+  },
+  "C": {
+    "eligible_conditions": 48,
+    "selected_family": {
+      "restore": 10,
+      "Keep": 23,
+      "merge": 15
+    },
+    "generated_candidates": 96,
+    "unique_final_plans": 38,
+    "single_condition_both_axis_cost_improving_candidates": 41
+  },
+  "_scope": "Training sampled trajectories, additional q>=1.75 only. Both-axis count is SINGLE-CONDITION J axis gains vs base, not counterfactual whole-curve BD gains."
+}

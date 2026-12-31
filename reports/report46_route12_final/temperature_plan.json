@@ -1,0 +1,17 @@
+{
+  "created": "2027-01-01T01:01:40.171581",
+  "arm": "E",
+  "reason": "Isolate exploration width from frequency: old Report44 hot-temperature3 fixed-weight pilot showed diverse Plans but did not assess learning; compare D versus E with identical refits and epsilon.",
+  "curves": 8,
+  "horizon": 32,
+  "validation_every": 8,
+  "epsilon": 0.26,
+  "epsilon_floor": 0.08,
+  "temperature": 1.35,
+  "amount_sigma_scale": 1.0,
+  "scorer_steps": 8,
+  "seed": 247,
+  "budget_cap": 1000,
+  "selection": "greedy development both-axis nondegradation and objective; no Test; no early rejection on exploratory BD",
+  "source_sha256": "6109eef480a92f6ac5b03128440f812399423d7620fd4291f22a44e6f9a82cce"
+}

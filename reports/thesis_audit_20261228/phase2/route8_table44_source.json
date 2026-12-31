@@ -1,0 +1,25 @@
+{
+  "root": "/data/maejima/log/independent_experiments/route8_self_20261205_2120",
+  "checkpoint": "/data/maejima/log/independent_experiments/route8_self_20261205_2120/candidate_000078.pth",
+  "sha256": "d6f4a59a814ea424142084ffd1e7f1597bfa9ef85cda9fa2e28bc7aee778421b",
+  "selection_sources": [
+    {
+      "file": "/data/maejima/log/independent_experiments/route8_self_20261205_2120/selection_history/000030.json",
+      "step": 30,
+      "criterion": -0.8146468723801563,
+      "checkpoint": "/data/maejima/log/independent_experiments/route8_self_20261205_2120/candidate_000030.pth"
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route8_self_20261205_2120/selection_history/000054.json",
+      "step": 54,
+      "criterion": -1.0054014803296936,
+      "checkpoint": "/data/maejima/log/independent_experiments/route8_self_20261205_2120/candidate_000054.pth"
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route8_self_20261205_2120/selection_history/000078.json",
+      "step": 78,
+      "criterion": -1.528437383503501,
+      "checkpoint": "/data/maejima/log/independent_experiments/route8_self_20261205_2120/candidate_000078.pth"
+    }
+  ]
+}

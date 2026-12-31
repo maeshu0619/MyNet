@@ -1,0 +1,6 @@
+# Generated local replay assets; authoritative manifests/results remain in the report.
+eval_bundle_*/
+*cache/
+feature_causality_inputs/
+unregistered_real_input.ply
+__pycache__/

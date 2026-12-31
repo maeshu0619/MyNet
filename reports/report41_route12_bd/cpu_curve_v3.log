@@ -1,0 +1,54 @@
+ROUTE9_NATIVE_READY {"ready": true, "contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "cpu", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": null, "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+CPU_DIAGNOSTIC_BASELINE loot q=1.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.25
+CPU_DIAGNOSTIC_BASELINE loot q=1.5
+CPU_DIAGNOSTIC_BASELINE loot q=1.75
+CPU_DIAGNOSTIC_BASELINE loot q=2.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.25
+CPU_DIAGNOSTIC_BASELINE loot q=2.5
+CPU_DIAGNOSTIC_BASELINE loot q=3.0
+CPU_DIAGNOSTIC_BASELINE loot q=4.0
+CURVE_POINT 1 1.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+Traceback (most recent call last):
+  File "train.py", line 35, in <module>
+    _route12_main(_route12_args)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/run.py", line 31, in main
+    return bd_main([v for v in options if v!='--bd-curve-policy'])
+  File "/home/maejima/MasterEx/myNet/experiments/route12/bd_run.py", line 77, in main
+    result=_update(model,{k:v for k,v in opts.items() if k in ('first','second')},corpus,preview,a.series,q,a.seed,cfg,rng,{},0)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/bd_point.py", line 48, in _update
+    with torch.set_grad_enabled(train_first or sampled):root,anchor,first=model.first_forward(env,q,draw)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/integrated_policy.py", line 9, in first_forward
+    return first_forward(self,env,q,draw)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/first_planner.py", line 31, in first_forward
+    env.prepare(q)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_environment.py", line 53, in prepare
+    inp=self.frame.inputs(v);self.v=v
+  File "/home/maejima/MasterEx/myNet/experiments/route12/cpu_diagnostic.py", line 47, in <lambda>
+    env.frame.inputs=lambda q:self.observation(env,q)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/bd_run.py", line 52, in observation
+    with patch.object(planning_input,'forward',traced):return super().observation(env,q)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/planning_input.py", line 155, in observation
+    row = env.encode(pruned)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/integrated_training.py", line 34, in encode
+    return previous(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/runtime.py", line 120, in encode
+    return env._encode_one(points, folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route9_precision/study.py", line 79, in _encode_one
+    return super()._encode_one(rows, folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_environment.py", line 84, in _encode_one
+    t=time.perf_counter();raw=self.worker.request('encode',folder/'codec',source=str(source),voxel=self.v)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/inherited_input.py", line 46, in profiled_request
+    return request(*args, **kwargs)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/fast_worker.py", line 79, in request
+    try:reply=self.responses.get(timeout=5);break
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/queue.py", line 179, in get
+    self.not_empty.wait(remaining)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/threading.py", line 306, in wait
+    gotit = waiter.acquire(True, timeout)
+KeyboardInterrupt

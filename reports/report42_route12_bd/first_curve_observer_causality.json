@@ -1,0 +1,101 @@
+[
+  {
+    "q": 1.0,
+    "prune_same": false,
+    "first_plan_same": false,
+    "first_counts_same": false,
+    "first_bits_same": false,
+    "first_d1_cost_same": false,
+    "first_d2_cost_same": false,
+    "native_streams_same": false,
+    "where_stochastic": true
+  },
+  {
+    "q": 1.25,
+    "prune_same": true,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": false
+  },
+  {
+    "q": 1.5,
+    "prune_same": true,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": false
+  },
+  {
+    "q": 1.75,
+    "prune_same": true,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": false
+  },
+  {
+    "q": 2.0,
+    "prune_same": false,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": true
+  },
+  {
+    "q": 2.25,
+    "prune_same": true,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": false
+  },
+  {
+    "q": 2.5,
+    "prune_same": true,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": false
+  },
+  {
+    "q": 3.0,
+    "prune_same": true,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": false
+  },
+  {
+    "q": 4.0,
+    "prune_same": true,
+    "first_plan_same": true,
+    "first_counts_same": true,
+    "first_bits_same": true,
+    "first_d1_cost_same": true,
+    "first_d2_cost_same": true,
+    "native_streams_same": true,
+    "where_stochastic": false
+  }
+]

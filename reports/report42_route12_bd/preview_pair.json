@@ -1,0 +1,59 @@
+{
+  "curves": [
+    {
+      "curve": 1,
+      "equal": {
+        "d1": true,
+        "d2": true,
+        "j_bd": true,
+        "pg_loss": true,
+        "optimization_loss": true,
+        "aux_loss": true,
+        "scorer_loss": true,
+        "primary_pg_audit": true,
+        "gradient_audit": true,
+        "updates": true,
+        "plan_hashes": true,
+        "all_point_artifacts": true
+      },
+      "producer_seconds": 34.68415533006191,
+      "consumer_seconds": 17.094039218965918,
+      "reduction": 0.5071513474583611,
+      "producer_actual": 0,
+      "consumer_actual": 0
+    },
+    {
+      "curve": 2,
+      "equal": {
+        "d1": true,
+        "d2": true,
+        "j_bd": true,
+        "pg_loss": true,
+        "optimization_loss": true,
+        "aux_loss": true,
+        "scorer_loss": true,
+        "primary_pg_audit": true,
+        "gradient_audit": true,
+        "updates": true,
+        "plan_hashes": true,
+        "all_point_artifacts": true
+      },
+      "producer_seconds": 32.756255022250116,
+      "consumer_seconds": 15.940594479907304,
+      "reduction": 0.5133572360735545,
+      "producer_actual": 0,
+      "consumer_actual": 0
+    }
+  ],
+  "state": {
+    "model": true,
+    "optimizer": true,
+    "rng": true,
+    "observer_rng": true,
+    "torch_rng": true,
+    "numpy_rng": true,
+    "python_rng": true,
+    "baselines": true,
+    "stage": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "initial": {
+    "d1": -3.536262357367691,
+    "d2": -4.406931749679651,
+    "j_bd": -3.753929705445681
+  },
+  "candidate": {
+    "d1": -3.536097168065435,
+    "d2": -4.406853909943854,
+    "j_bd": -3.75378635353504
+  },
+  "both_axes_nondegraded": false,
+  "integrated_improved": false,
+  "eligible": false,
+  "retained": "initial",
+  "pilot_best_is_not_full_development_best": true
+}

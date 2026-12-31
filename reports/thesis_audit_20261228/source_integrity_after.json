@@ -1,0 +1,4 @@
+{
+  "changed_existing_sources": [],
+  "notes": "Active training logs/checkpoints may legitimately change due to the existing process. Copied episode_0010 is the fixed audit snapshot; no process was stopped."
+}

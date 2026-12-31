@@ -1,0 +1,19 @@
+{
+  "basis": "Completed greedy development4 after8, mean both axes nondegrading plus J improvement; preliminary research continuation, not formal adoption or superiority over incomplete epsilon60 evaluation",
+  "epsilon": 0.26,
+  "horizon_unchanged": 32,
+  "target": 16,
+  "initial": {
+    "d1": -3.536262357367691,
+    "d2": -4.406931749679651,
+    "j_bd": -3.753929705445681
+  },
+  "after8": {
+    "d1": -3.543678084856177,
+    "d2": -4.439478779267883,
+    "j_bd": -3.7676282584591037
+  },
+  "same_frozen_control": true,
+  "actual_budget_cap_each": 800,
+  "limits": "One seed, CPU; per-frame regressions retained. No automatic32 or long training."
+}

@@ -1,0 +1,31 @@
+{
+  "formal_go": false,
+  "reason": "Greedy development D1 nondegradation failed; no fresh hybrid allocation. Training-only improvement is insufficient.",
+  "trainable_elements": 508102,
+  "total_preprocessing_elements": 644062,
+  "tests_passed": 69,
+  "png_verified": 55,
+  "issue_count": 97,
+  "completed_issue_count": 2,
+  "greedy_training_both_improved": true,
+  "greedy_development_both_nondegrading": false,
+  "fresh_hybrid_performed": false,
+  "best_protection": {
+    "report43_cpu_full_v4": {
+      "best_records": 0,
+      "model_equal": true,
+      "observer_equal": true
+    },
+    "report43_cpu_curve_control": {
+      "best_records": 0,
+      "model_equal": true,
+      "observer_equal": true
+    },
+    "report43_cpu_auto_v5": {
+      "best_records": 0,
+      "model_equal": true,
+      "observer_equal": true
+    }
+  },
+  "scope": "Bounded CPU diagnostics only; no formal long training started"
+}

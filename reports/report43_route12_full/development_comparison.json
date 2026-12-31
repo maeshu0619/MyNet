@@ -1,0 +1,1107 @@
+{
+  "initial": {
+    "root": "/data/maejima/log/independent_experiments/report43_cpu_development_initial",
+    "d1": -3.536262357367691,
+    "d2": -4.406931749679651,
+    "j_bd": -3.753929705445681,
+    "valid": true,
+    "frames": [
+      {
+        "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+        "d1": -3.6223809138376786,
+        "d2": -3.8913718367524828,
+        "j_bd": -3.6896286445663797,
+        "pchip": [
+          -3.5847561171389986,
+          -3.8773292993725303
+        ],
+        "valid": true,
+        "seconds": 1051.2691734079272,
+        "new_actual": 45
+      },
+      {
+        "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+        "d1": -3.5261150597128905,
+        "d2": -5.541640589196413,
+        "j_bd": -4.029996442083771,
+        "pchip": [
+          -3.599428542378743,
+          -5.61656245713358
+        ],
+        "valid": true,
+        "seconds": 1005.1366196703166,
+        "new_actual": 46
+      },
+      {
+        "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+        "d1": -3.705295994591942,
+        "d2": -4.802386506446563,
+        "j_bd": -3.9795686225555977,
+        "pchip": [
+          -3.684889549253957,
+          -4.754774873947438
+        ],
+        "valid": true,
+        "seconds": 1374.57982584415,
+        "new_actual": 46
+      },
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2912574613282515,
+        "d2": -3.3923280663231443,
+        "j_bd": -3.316525112576975,
+        "pchip": [
+          -3.2764533326782717,
+          -3.3975325539093437
+        ],
+        "valid": true,
+        "seconds": 752.184884424787,
+        "new_actual": 43
+      }
+    ]
+  },
+  "rb8": {
+    "root": "/data/maejima/log/independent_experiments/report43_cpu_development_full8",
+    "d1": -3.521209482547982,
+    "d2": -4.421223020479133,
+    "j_bd": -3.7462128670307697,
+    "valid": true,
+    "frames": [
+      {
+        "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+        "d1": -3.617763664632286,
+        "d2": -3.9894856329534614,
+        "j_bd": -3.71069415671258,
+        "pchip": [
+          -3.5756876462575455,
+          -3.9842875811077594
+        ],
+        "valid": true,
+        "seconds": 766.449035119731,
+        "new_actual": 36
+      },
+      {
+        "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+        "d1": -3.5320370748717855,
+        "d2": -5.543766253265521,
+        "j_bd": -4.034969369470219,
+        "pchip": [
+          -3.6065586300132626,
+          -5.618221167036756
+        ],
+        "valid": true,
+        "seconds": 760.1781118917279,
+        "new_actual": 37
+      },
+      {
+        "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+        "d1": -3.6534624844482737,
+        "d2": -4.766326202825588,
+        "j_bd": -3.931678414042602,
+        "pchip": [
+          -3.627093018146674,
+          -4.717982928325641
+        ],
+        "valid": true,
+        "seconds": 1334.7359655681066,
+        "new_actual": 37
+      },
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.2815747062395824,
+        "d2": -3.3853139928719655,
+        "j_bd": -3.307509527897678,
+        "pchip": [
+          -3.2711868037698997,
+          -3.3947013112529074
+        ],
+        "valid": true,
+        "seconds": 677.9530318500474,
+        "new_actual": 34
+      }
+    ],
+    "delta_pp": {
+      "d1": 0.015052874819708961,
+      "d2": -0.014291270799482447,
+      "j_bd": 0.007716838414911109
+    },
+    "both_nondegrading": false,
+    "admissible_improvement": false,
+    "physical_changes": [
+      {
+        "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": 0.00039999999999906777,
+            "d2_psnr_delta": 0.00030000000000995897,
+            "n0_delta": -102,
+            "n1_delta": -7
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -24,
+            "d1_psnr_delta": -0.007000000000005002,
+            "d2_psnr_delta": -0.00539999999999452,
+            "n0_delta": -51,
+            "n1_delta": -11
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0002999999999957481,
+            "d2_psnr_delta": -9.99999999891088e-05,
+            "n0_delta": -24,
+            "n1_delta": -3
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 24,
+            "d1_psnr_delta": -0.0033000000000029672,
+            "d2_psnr_delta": 0.0002999999999957481,
+            "n0_delta": -1,
+            "n1_delta": -3
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0002999999999957481,
+            "d2_psnr_delta": 0.00010000000000331966,
+            "n0_delta": -39,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -16,
+            "d1_psnr_delta": -0.0062999999999959755,
+            "d2_psnr_delta": -0.006700000000002149,
+            "n0_delta": -5,
+            "n1_delta": -1
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0023999999999944066,
+            "d2_psnr_delta": -0.00280000000000058,
+            "n0_delta": 9,
+            "n1_delta": -1
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": 0.003400000000006287,
+            "d2_psnr_delta": 0.0035999999999987153,
+            "n0_delta": 8,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": 0.00019999999999953388,
+            "n0_delta": -2,
+            "n1_delta": 0
+          }
+        ]
+      },
+      {
+        "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -8,
+            "d1_psnr_delta": -0.0005000000000023874,
+            "d2_psnr_delta": -0.0007999999999981355,
+            "n0_delta": -75,
+            "n1_delta": -11
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.0011000000000080945,
+            "d2_psnr_delta": 0.0018000000000029104,
+            "n0_delta": -40,
+            "n1_delta": -5
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": -0.00909999999998945,
+            "d2_psnr_delta": 0.06520000000000437,
+            "n0_delta": -8118,
+            "n1_delta": -4
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": 0.006000000000000227,
+            "d2_psnr_delta": 0.007699999999999818,
+            "n0_delta": 48,
+            "n1_delta": 10
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0002999999999957481,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -16,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -16,
+            "d1_psnr_delta": 0.0029000000000038995,
+            "d2_psnr_delta": 0.00280000000000058,
+            "n0_delta": -8,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -8,
+            "d1_psnr_delta": -0.002600000000001046,
+            "d2_psnr_delta": -0.004100000000001103,
+            "n0_delta": -20,
+            "n1_delta": -1
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00010000000000331966,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -3,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.001799999999995805,
+            "d2_psnr_delta": -0.00010000000000331966,
+            "n0_delta": -1,
+            "n1_delta": 0
+          }
+        ]
+      },
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.0002000000000066393,
+            "d2_psnr_delta": 9.99999999891088e-05,
+            "n0_delta": -70,
+            "n1_delta": -3
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.00010000000000331966,
+            "d2_psnr_delta": -9.99999999891088e-05,
+            "n0_delta": -38,
+            "n1_delta": -2
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.0,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -1,
+            "n1_delta": 0
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00039999999999906777,
+            "d2_psnr_delta": 0.00039999999999906777,
+            "n0_delta": -14,
+            "n1_delta": -1
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -10,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0029000000000038995,
+            "d2_psnr_delta": -0.0031000000000034333,
+            "n0_delta": -7,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": 0.004400000000003956,
+            "d2_psnr_delta": 0.005000000000002558,
+            "n0_delta": -1,
+            "n1_delta": 0
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0007000000000019213,
+            "d2_psnr_delta": 0.00010000000000331966,
+            "n0_delta": -3,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -1,
+            "n1_delta": 0
+          }
+        ]
+      },
+      {
+        "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 8,
+            "d1_psnr_delta": -0.0002999999999957481,
+            "d2_psnr_delta": -0.0007999999999981355,
+            "n0_delta": -78,
+            "n1_delta": -8
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.00019999999999242846,
+            "d2_psnr_delta": 0.0002000000000066393,
+            "n0_delta": -28,
+            "n1_delta": 0
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": 0.0020999999999986585,
+            "d2_psnr_delta": 0.003299999999995862,
+            "n0_delta": 6,
+            "n1_delta": 8
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -32,
+            "d1_psnr_delta": -0.012100000000003774,
+            "d2_psnr_delta": -0.015000000000000568,
+            "n0_delta": -104,
+            "n1_delta": -12
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.0002000000000066393,
+            "d2_psnr_delta": 0.0005999999999986017,
+            "n0_delta": -19,
+            "n1_delta": -2
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -8,
+            "d1_psnr_delta": 0.0005000000000023874,
+            "d2_psnr_delta": 0.0016999999999995907,
+            "n0_delta": -8,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.00019999999999953388,
+            "d2_psnr_delta": -9.999999999621423e-05,
+            "n0_delta": -11,
+            "n1_delta": -1
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00019999999999953388,
+            "d2_psnr_delta": 0.00019999999999953388,
+            "n0_delta": -4,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": -9.999999999621423e-05,
+            "n0_delta": -1,
+            "n1_delta": 0
+          }
+        ]
+      }
+    ]
+  },
+  "curve8": {
+    "root": "/data/maejima/log/independent_experiments/report43_cpu_development_control8",
+    "d1": -3.5342062840909265,
+    "d2": -4.432049067274235,
+    "j_bd": -3.758666979886754,
+    "valid": true,
+    "frames": [
+      {
+        "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+        "d1": -3.617183506619212,
+        "d2": -3.9919439756869957,
+        "j_bd": -3.710873623886158,
+        "pchip": [
+          -3.573467240724847,
+          -3.9860678974453263
+        ],
+        "valid": true,
+        "seconds": 764.0232247090898,
+        "new_actual": 36
+      },
+      {
+        "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+        "d1": -3.5312030023301015,
+        "d2": -5.549444434703911,
+        "j_bd": -4.035763360423554,
+        "pchip": [
+          -3.6059469456567905,
+          -5.624434701549609
+        ],
+        "valid": true,
+        "seconds": 755.8644409347326,
+        "new_actual": 37
+      },
+      {
+        "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+        "d1": -3.700563565156213,
+        "d2": -4.79581894176298,
+        "j_bd": -3.974377409307905,
+        "pchip": [
+          -3.671618874775632,
+          -4.743928629417765
+        ],
+        "valid": true,
+        "seconds": 1332.224615778774,
+        "new_actual": 37
+      },
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "d1": -3.287875062258179,
+        "d2": -3.3909889169430536,
+        "j_bd": -3.3136535259293978,
+        "pchip": [
+          -3.2750820956852547,
+          -3.3982500433453975
+        ],
+        "valid": true,
+        "seconds": 683.2451667361893,
+        "new_actual": 34
+      }
+    ],
+    "delta_pp": {
+      "d1": 0.0020560732767642698,
+      "d2": -0.025117317594584243,
+      "j_bd": -0.0047372744410729695
+    },
+    "both_nondegrading": false,
+    "admissible_improvement": false,
+    "physical_changes": [
+      {
+        "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00010000000000331966,
+            "d2_psnr_delta": -9.99999999891088e-05,
+            "n0_delta": -85,
+            "n1_delta": -3
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -24,
+            "d1_psnr_delta": -0.007000000000005002,
+            "d2_psnr_delta": -0.00549999999999784,
+            "n0_delta": -42,
+            "n1_delta": -11
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -16,
+            "d1_psnr_delta": 0.0018000000000029104,
+            "d2_psnr_delta": -0.004599999999996385,
+            "n0_delta": -60,
+            "n1_delta": -10
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 8,
+            "d1_psnr_delta": -0.0009999999999976694,
+            "d2_psnr_delta": -0.0024999999999977263,
+            "n0_delta": 20,
+            "n1_delta": -3
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0002999999999957481,
+            "d2_psnr_delta": 0.00010000000000331966,
+            "n0_delta": -37,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": 0.0002999999999957481,
+            "n0_delta": -8,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -40,
+            "d1_psnr_delta": -0.0023999999999944066,
+            "d2_psnr_delta": -0.0027000000000043656,
+            "n0_delta": -6,
+            "n1_delta": 0
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": 0.003400000000006287,
+            "d2_psnr_delta": 0.0035999999999987153,
+            "n0_delta": 8,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": 0.00019999999999953388,
+            "n0_delta": -2,
+            "n1_delta": 0
+          }
+        ]
+      },
+      {
+        "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": -0.0002000000000066393,
+            "d2_psnr_delta": -0.0005000000000023874,
+            "n0_delta": -62,
+            "n1_delta": -6
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00039999999999906777,
+            "d2_psnr_delta": 0.0006000000000057071,
+            "n0_delta": -33,
+            "n1_delta": -3
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 16,
+            "d1_psnr_delta": -0.00919999999999277,
+            "d2_psnr_delta": 0.0653999999999968,
+            "n0_delta": -8138,
+            "n1_delta": -3
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 24,
+            "d1_psnr_delta": 0.012300000000003308,
+            "d2_psnr_delta": 0.016999999999995907,
+            "n0_delta": 58,
+            "n1_delta": 12
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.00019999999999953388,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -9,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -16,
+            "d1_psnr_delta": 0.0029000000000038995,
+            "d2_psnr_delta": 0.0029000000000038995,
+            "n0_delta": -7,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -8,
+            "d1_psnr_delta": -0.0009000000000014552,
+            "d2_psnr_delta": -0.00269999999999726,
+            "n0_delta": -5,
+            "n1_delta": 0
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00010000000000331966,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -3,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.001799999999995805,
+            "d2_psnr_delta": -0.00010000000000331966,
+            "n0_delta": -1,
+            "n1_delta": 0
+          }
+        ]
+      },
+      {
+        "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00039999999999906777,
+            "d2_psnr_delta": 0.0002999999999957481,
+            "n0_delta": -58,
+            "n1_delta": -2
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.0,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -31,
+            "n1_delta": -1
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.0,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": 2,
+            "n1_delta": 0
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00039999999999906777,
+            "d2_psnr_delta": 0.00039999999999906777,
+            "n0_delta": -12,
+            "n1_delta": -1
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -8,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.00010000000000331966,
+            "d2_psnr_delta": -0.00010000000000331966,
+            "n0_delta": -6,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 8,
+            "d1_psnr_delta": 0.002600000000001046,
+            "d2_psnr_delta": 0.0029000000000038995,
+            "n0_delta": -5,
+            "n1_delta": 0
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.0007000000000019213,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -2,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": 0.0,
+            "n0_delta": -1,
+            "n1_delta": 0
+          }
+        ]
+      },
+      {
+        "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+        "points": [
+          {
+            "q": 1.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 8,
+            "d1_psnr_delta": 0.0010000000000047748,
+            "d2_psnr_delta": 0.0006000000000057071,
+            "n0_delta": -65,
+            "n1_delta": -4
+          },
+          {
+            "q": 1.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.00019999999999242846,
+            "d2_psnr_delta": 0.0002000000000066393,
+            "n0_delta": -25,
+            "n1_delta": 0
+          },
+          {
+            "q": 1.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00019999999999242846,
+            "d2_psnr_delta": 0.0002999999999957481,
+            "n0_delta": -22,
+            "n1_delta": 0
+          },
+          {
+            "q": 1.75,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": -8,
+            "d1_psnr_delta": -0.00010000000000331966,
+            "d2_psnr_delta": 0.001999999999995339,
+            "n0_delta": -44,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00030000000000285354,
+            "d2_psnr_delta": -0.0002000000000066393,
+            "n0_delta": 14,
+            "n1_delta": -1
+          },
+          {
+            "q": 2.25,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.00010000000000331966,
+            "d2_psnr_delta": 9.999999999621423e-05,
+            "n0_delta": -6,
+            "n1_delta": 0
+          },
+          {
+            "q": 2.5,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -0.00019999999999953388,
+            "d2_psnr_delta": -9.999999999621423e-05,
+            "n0_delta": -10,
+            "n1_delta": -1
+          },
+          {
+            "q": 3.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": 0.0002999999999957481,
+            "d2_psnr_delta": 0.0002999999999957481,
+            "n0_delta": -3,
+            "n1_delta": 0
+          },
+          {
+            "q": 4.0,
+            "prune_changed": true,
+            "plan_changed": true,
+            "stream_changed": true,
+            "decoded_changed": true,
+            "bits_delta": 0,
+            "d1_psnr_delta": -9.999999999621423e-05,
+            "d2_psnr_delta": -9.999999999621423e-05,
+            "n0_delta": -1,
+            "n1_delta": 0
+          }
+        ]
+      }
+    ]
+  }
+}

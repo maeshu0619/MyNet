@@ -1,0 +1,61 @@
+{
+  "measured": {
+    "where_curve_mean_seconds": 120.84269659424899,
+    "fixed_warm_preview_mean_seconds": 16.51731684943661,
+    "four_frame_validation_seconds": 699.6841896721162,
+    "validation_interval": 8
+  },
+  "estimates": [
+    {
+      "curves": 32,
+      "training_steps": 288,
+      "optimizer_updates": 32,
+      "training_only_hours": 1.0741573030599911,
+      "development_validation_hours": 0.7774268774134624,
+      "training_plus_validation_hours": 1.8515841804734534,
+      "planning_hours_with_50pct_margin_and_20min_initialization": 3.110709604043514
+    },
+    {
+      "curves": 64,
+      "training_steps": 576,
+      "optimizer_updates": 64,
+      "training_only_hours": 2.1483146061199823,
+      "development_validation_hours": 1.5548537548269248,
+      "training_plus_validation_hours": 3.703168360946907,
+      "planning_hours_with_50pct_margin_and_20min_initialization": 5.888085874753694
+    },
+    {
+      "curves": 128,
+      "training_steps": 1152,
+      "optimizer_updates": 128,
+      "training_only_hours": 4.2966292122399645,
+      "development_validation_hours": 3.1097075096538496,
+      "training_plus_validation_hours": 7.406336721893814,
+      "planning_hours_with_50pct_margin_and_20min_initialization": 11.442838416174055
+    },
+    {
+      "curves": 256,
+      "training_steps": 2304,
+      "optimizer_updates": 256,
+      "training_only_hours": 8.593258424479929,
+      "development_validation_hours": 6.219415019307699,
+      "training_plus_validation_hours": 14.812673443787627,
+      "planning_hours_with_50pct_margin_and_20min_initialization": 22.552343499014775
+    },
+    {
+      "curves": 512,
+      "training_steps": 4608,
+      "optimizer_updates": 512,
+      "training_only_hours": 17.186516848959858,
+      "development_validation_hours": 12.438830038615398,
+      "training_plus_validation_hours": 29.625346887575255,
+      "planning_hours_with_50pct_margin_and_20min_initialization": 44.77135366469622
+    }
+  ],
+  "caveats": [
+    "Where/hybrid measured data, not fixed-warm 16s extrapolated to trainable observer",
+    "50pct margin and 20min initialization are explicit planning assumptions, not measurements",
+    "GPU lock waiting/other resource contention excluded",
+    "Different frames/stage4 novelty/Actual miss rates can change cost"
+  ]
+}

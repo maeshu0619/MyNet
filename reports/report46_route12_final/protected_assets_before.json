@@ -1,0 +1,9 @@
+{
+  "/data/maejima/log/20261231/MyNet_train/195607/initial.pth": "ee86a76e22d4062110d48c143fbf2573819b500cd7cec7f2e6ede485db9b4805",
+  "/data/maejima/log/20261231/MyNet_train/195607/best.pth": "25681d653689a83ca901146ed10586f34f03fa6dbc0d9e14bc0e028b1296969e",
+  "/data/maejima/log/20261231/MyNet_train/195607/latest.pth": "0f3004793c8e6a5190c94a153a58574b6a206220525b026441b3872569d74796",
+  "/data/maejima/log/20261231/MyNet_train/195607/history.json": "adbc6cc5b803c5fef09e546aed092e47f012db4d5ba7633fc2474ca28bf21a04",
+  "/data/maejima/log/20261231/MyNet_train/195607/validation_history.json": "e93da79917c089c535cedd38c0246ec3751f30d9f7dbb1a40a11331a2b84b430",
+  "/data/maejima/log/20261231/MyNet_train/195607/config.json": "8e6a745763ebceee299ed512e3e26662c1fd425c4825e33dcaed2cc7e04eba06",
+  "/data/maejima/log/20261231/MyNet_train/195607/sources.json": "307b59c341af08575283d474d88c6a46351da7fd2dfb96f0ab92292fb9f2fda7"
+}

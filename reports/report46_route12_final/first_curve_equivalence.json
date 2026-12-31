@@ -1,0 +1,17 @@
+{
+  "first_curve_physical_equal": true,
+  "first_curve_primary_gradient_hash_equal": {
+    "first.root": true,
+    "first.prune": true,
+    "first.fine": true,
+    "first.top": true,
+    "first.local_actor": true,
+    "first.selector": true,
+    "second.actor": true,
+    "second.scorer": true,
+    "observer.encoder": true,
+    "observer.adapter": true,
+    "observer.heads": true
+  },
+  "all_primary_equal": true
+}

@@ -1,0 +1,27 @@
+{
+  "source": "/data/maejima/log/independent_experiments/route9_allseries_20261218/observations/ricardo/frames/MVUB_ricardo_frame0108_086d8347/baseline_curve.json",
+  "rows": [
+    {
+      "voxel_size": 2.5,
+      "bits": 4560,
+      "bpp": 0.020873099792642232,
+      "d1_psnr": 54.9505,
+      "d2_psnr": 56.158,
+      "stream_bytes": [
+        497,
+        73
+      ]
+    },
+    {
+      "voxel_size": 3.0,
+      "bits": 4576,
+      "bpp": 0.02094633873928308,
+      "d1_psnr": 53.4639,
+      "d2_psnr": 54.3849,
+      "stream_bytes": [
+        499,
+        73
+      ]
+    }
+  ]
+}

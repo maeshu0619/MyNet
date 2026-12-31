@@ -1,0 +1,493 @@
+{
+  "train": {
+    "loot": {
+      "entry": {
+        "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1102.ply",
+        "source_sha256": "af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd",
+        "points": 782351,
+        "source_header_comments": [
+          "Version 2, Copyright 2017, 8i Labs, Inc.",
+          "frame_to_world_scale 0.181985",
+          "frame_to_world_translation -31.8478 1.0016 -32.6788",
+          "width 1023"
+        ],
+        "minimum": [
+          9.0,
+          6.0,
+          12.0
+        ],
+        "maximum": [
+          342.0,
+          1018.0,
+          360.0
+        ],
+        "extent": [
+          333.0,
+          1012.0,
+          348.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.006625525089235508,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "8i",
+        "sequence": "loot",
+        "role": "train_cached",
+        "peak": 1023.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "9 common relative factors times training-defined/supplied physical nearest-neighbor scale",
+        "id": "8i_loot_loot_vox10_1102_af0df96b"
+      },
+      "reuse": "/data/maejima/log/independent_experiments/route7_20261205_0025/teachers/train_02",
+      "folder": "/data/maejima/log/independent_experiments/route8_20261205_0700/frames/8i_loot_loot_vox10_1102_af0df96b"
+    },
+    "redandblack": {
+      "entry": {
+        "source": "/data/maejima/data/ground/8i/redandblack/redandblack_vox10_1650.ply",
+        "source_sha256": "ad13fd7e989b9c251c0ffc50fde9dae9e312e1cce0bd002aa47849a4ed0d7906",
+        "points": 743400,
+        "source_header_comments": [
+          "Version 2, Copyright 2017, 8i Labs, Inc.",
+          "frame_to_world_scale 0.182336",
+          "frame_to_world_translation -64.0349 6.9908 -35.3028",
+          "width 1023"
+        ],
+        "minimum": [
+          144.0,
+          8.0,
+          147.0
+        ],
+        "maximum": [
+          506.0,
+          956.0,
+          408.0
+        ],
+        "extent": [
+          362.0,
+          948.0,
+          261.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.008236608580737943,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "8i",
+        "sequence": "redandblack",
+        "role": "train_cached",
+        "peak": 1023.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "9 common relative factors times training-defined/supplied physical nearest-neighbor scale",
+        "id": "8i_redandblack_redandblack_vox10_1650_ad13fd7e"
+      },
+      "reuse": "/data/maejima/log/independent_experiments/route7_20261205_0025/teachers/train_05",
+      "folder": "/data/maejima/log/independent_experiments/route8_20261205_0700/frames/8i_redandblack_redandblack_vox10_1650_ad13fd7e"
+    },
+    "david": {
+      "entry": {
+        "source": "/data/maejima/data/ground/MVUB/david/frame0054.ply",
+        "source_sha256": "977e35f8269410f56592686c618161301eee0ee27b99fac0f352ec2599d851e7",
+        "points": 309527,
+        "minimum": [
+          64.0,
+          194.0,
+          0.0
+        ],
+        "maximum": [
+          431.0,
+          445.0,
+          458.0
+        ],
+        "extent": [
+          367.0,
+          251.0,
+          458.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.007271725786396148,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "MVUB",
+        "sequence": "david",
+        "role": "train_mixed",
+        "peak": 511.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "training-source median positive nearest-neighbor spacing times common 9 relative factors",
+        "id": "MVUB_david_frame0054_977e35f8"
+      },
+      "reuse": null,
+      "folder": "/data/maejima/log/independent_experiments/route8_20261205_0700/frames/MVUB_david_frame0054_977e35f8"
+    }
+  },
+  "calibration": {
+    "andrew": {
+      "entry": {
+        "source": "/data/maejima/data/ground/MVUB/andrew/frame0079.ply",
+        "source_sha256": "3bac0c8c3a5a9115c3d4e8a721c3cdfe2e5610a4cb645904374dc6ea80caaf26",
+        "points": 290240,
+        "minimum": [
+          20.0,
+          158.0,
+          0.0
+        ],
+        "maximum": [
+          342.0,
+          418.0,
+          365.0
+        ],
+        "extent": [
+          322.0,
+          260.0,
+          365.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.00940661025682211,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "MVUB",
+        "sequence": "andrew",
+        "role": "train_mixed",
+        "peak": 511.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "training-source median positive nearest-neighbor spacing times common 9 relative factors",
+        "id": "MVUB_andrew_frame0079_3bac0c8c"
+      },
+      "reuse": null,
+      "folder": "/data/maejima/log/independent_experiments/route8_20261205_0700/frames/MVUB_andrew_frame0079_3bac0c8c"
+    },
+    "phil": {
+      "entry": {
+        "source": "/data/maejima/data/ground/MVUB/phil/frame0061.ply",
+        "source_sha256": "b93ee99e6fa74d8f5b2025b87369ab4a2aec0e46843a88082eacdbeb025d4ebb",
+        "points": 337433,
+        "minimum": [
+          123.0,
+          146.0,
+          0.0
+        ],
+        "maximum": [
+          423.0,
+          378.0,
+          380.0
+        ],
+        "extent": [
+          300.0,
+          232.0,
+          380.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.012628162471806006,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "MVUB",
+        "sequence": "phil",
+        "role": "train_mixed",
+        "peak": 511.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "training-source median positive nearest-neighbor spacing times common 9 relative factors",
+        "id": "MVUB_phil_frame0061_b93ee99e"
+      },
+      "reuse": null,
+      "folder": "/data/maejima/log/independent_experiments/route8_20261205_0700/frames/MVUB_phil_frame0061_b93ee99e"
+    }
+  },
+  "internal": {
+    "longdress": {
+      "entry": {
+        "source": "/data/maejima/data/ground/8i/longdress/longdress_vox10_1251.ply",
+        "source_sha256": "977114fd4a6ff90d75be863160b356f89a2c63f93d2546e153f24eadc071f69a",
+        "points": 742565,
+        "source_header_comments": [
+          "Version 2, Copyright 2017, 8i Labs, Inc.",
+          "frame_to_world_scale 0.179523",
+          "frame_to_world_translation -45.2095 7.18301 -54.3561",
+          "width 1023"
+        ],
+        "minimum": [
+          134.0,
+          9.0,
+          79.0
+        ],
+        "maximum": [
+          367.0,
+          990.0,
+          415.0
+        ],
+        "extent": [
+          233.0,
+          981.0,
+          336.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.009589086346083209,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "8i",
+        "sequence": "longdress",
+        "role": "train_cached",
+        "peak": 1023.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "9 common relative factors times training-defined/supplied physical nearest-neighbor scale",
+        "id": "8i_longdress_longdress_vox10_1251_977114fd"
+      },
+      "reuse": "/data/maejima/log/independent_experiments/route7_20261205_0025/teachers/train_01",
+      "folder": "/data/maejima/log/independent_experiments/route8_20261205_0700/frames/8i_longdress_longdress_vox10_1251_977114fd"
+    },
+    "soldier": {
+      "entry": {
+        "source": "/data/maejima/data/ground/8i/soldier/soldier_vox10_0638.ply",
+        "source_sha256": "2eb666767fb9711312222850d52bd27dbf946c94dbf9d37e030a5e6bda1ffa5d",
+        "points": 1068891,
+        "source_header_comments": [
+          "Version 2, Copyright 2017, 8i Labs, Inc.",
+          "frame_to_world_scale 0.181731",
+          "frame_to_world_translation -39.1599 3.75652 -46.6228",
+          "width 1023"
+        ],
+        "minimum": [
+          24.0,
+          6.0,
+          37.0
+        ],
+        "maximum": [
+          423.0,
+          1021.0,
+          443.0
+        ],
+        "extent": [
+          399.0,
+          1015.0,
+          406.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.006462273162568438,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "8i",
+        "sequence": "soldier",
+        "role": "train_cached",
+        "peak": 1023.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "9 common relative factors times training-defined/supplied physical nearest-neighbor scale",
+        "id": "8i_soldier_soldier_vox10_0638_2eb66676"
+      },
+      "reuse": "/data/maejima/log/independent_experiments/route7_20261205_0025/teachers/train_06",
+      "folder": "/data/maejima/log/independent_experiments/route8_20261205_0700/frames/8i_soldier_soldier_vox10_0638_2eb66676"
+    },
+    "ricardo": {
+      "entry": {
+        "source": "/data/maejima/data/ground/MVUB/ricardo/frame0108.ply",
+        "source_sha256": "086d8347869531e8d8b69553d1c6274f54c4f1aa372618fb93c24b276da8bf90",
+        "points": 218463,
+        "source_header_comments": [],
+        "minimum": [
+          55.0,
+          253.0,
+          0.0
+        ],
+        "maximum": [
+          486.0,
+          410.0,
+          305.0
+        ],
+        "extent": [
+          431.0,
+          157.0,
+          305.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.010459613404668009,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "MVUB",
+        "sequence": "ricardo",
+        "role": "internal",
+        "peak": 511.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "9 common relative factors times training-defined/supplied physical nearest-neighbor scale",
+        "id": "MVUB_ricardo_frame0108_086d8347"
+      },
+      "folder": "/data/maejima/log/independent_experiments/route9_allseries_20261218/observations/ricardo",
+      "reuse": null
+    },
+    "sarah": {
+      "entry": {
+        "source": "/data/maejima/data/ground/MVUB/sarah/frame0103.ply",
+        "source_sha256": "48316a7a2df9963e50a07f591216b0c37d314aae108bc7a40970c3dcabf83761",
+        "points": 244689,
+        "source_header_comments": [],
+        "minimum": [
+          88.0,
+          225.0,
+          0.0
+        ],
+        "maximum": [
+          400.0,
+          394.0,
+          387.0
+        ],
+        "extent": [
+          312.0,
+          169.0,
+          387.0
+        ],
+        "nearest_median": 1.0,
+        "density": 0.011851940473168945,
+        "integer_coordinates": true,
+        "embedded_normals": false,
+        "unit": "local coordinate unit; physical acquisition calibration not assumed",
+        "dataset": "MVUB",
+        "sequence": "sarah",
+        "role": "internal",
+        "peak": 511.0,
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "voxels": [
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2.0,
+          2.25,
+          2.5,
+          3.0,
+          4.0
+        ],
+        "rd_rule": "9 common relative factors times training-defined/supplied physical nearest-neighbor scale",
+        "id": "MVUB_sarah_frame0103_48316a7a"
+      },
+      "folder": "/data/maejima/log/independent_experiments/route9_allseries_20261218/observations/sarah",
+      "reuse": null
+    }
+  }
+}

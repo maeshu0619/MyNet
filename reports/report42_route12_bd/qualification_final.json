@@ -1,0 +1,27 @@
+{
+  "formal_long_training": "NO-GO",
+  "reason": "No deterministic four-frame development improvement: A/B unchanged, C both axes slightly worse; retain original best.",
+  "long_training_started": false,
+  "tests": 54,
+  "hybrid_zero_update_conditions": 18,
+  "hybrid_zero_update_all_equal": true,
+  "resume_checks_all_equal": true,
+  "development_initial": {
+    "d1": -3.536262357367691,
+    "d2": -4.406931749679651,
+    "j_bd": -3.753929705445681
+  },
+  "development_where8": {
+    "d1": -3.536097168065435,
+    "d2": -4.406853909943854,
+    "j_bd": -3.75378635353504
+  },
+  "feature_layer_prune_changes_in_nine_point_ablation": 0,
+  "warm_fixed_preview_reduction_percent": [
+    50.71513474583611,
+    51.33572360735545
+  ],
+  "recommended_initial": "joint_run.ORIGINAL (Route10 frozen_candidate/route10_000016.pth)",
+  "full_long_configuration_end_to_end_verified": false,
+  "bounded_future_diagnostic_requires_user_approval": true
+}

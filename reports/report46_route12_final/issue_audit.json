@@ -1,0 +1,14 @@
+{
+  "count": 97,
+  "all_original_quotes_present": true,
+  "status_counts": {
+    "1": 2,
+    "2": 14,
+    "3": 65,
+    "4": 9,
+    "5": 3,
+    "6": 4
+  },
+  "source_review_text_sha256": "7138286cfecbe0cee73320ca4b2c887dfc567e53ce3e320b2731e76a82ec03c7",
+  "no_thesis_or_pdf_edit": true
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "train.py", line 35, in <module>
+    _route12_main(_route12_args)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/run.py", line 31, in main
+    return bd_main([v for v in options if v!='--bd-curve-policy'])
+  File "/home/maejima/MasterEx/myNet/experiments/route12/bd_run.py", line 133, in main
+    sources = source_manifest(); sources['initial_checkpoint'] = sha256(ORIGINAL)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/bd_run.py", line 101, in source_manifest
+    return {str(p.relative_to(repo)): sha256(p) for p in sorted(paths) if not p.name.endswith('_tests.py')}
+  File "/home/maejima/MasterEx/myNet/experiments/route12/bd_run.py", line 101, in <dictcomp>
+    return {str(p.relative_to(repo)): sha256(p) for p in sorted(paths) if not p.name.endswith('_tests.py')}
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 15, in sha256
+    with open(path, "rb") as handle:
+IsADirectoryError: [Errno 21] Is a directory: '/home/maejima/MasterEx/myNet/models/utils/logging_formatter.py'

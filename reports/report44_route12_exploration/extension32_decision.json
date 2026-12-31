@@ -1,0 +1,7 @@
+{
+  "launch32": false,
+  "reason": "16 is worse than8 on both development axes and J, so the predeclared research extension gate is not met. No automatic long training.",
+  "delta_d1_16_minus8": 0.0071518589335601845,
+  "delta_d2_16_minus8": 0.003473243263758974,
+  "delta_j_16_minus8": 0.006232205016110104
+}

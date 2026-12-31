@@ -1,0 +1,2 @@
+False 8.801189905963838 {'Add': 599, 'Prune': 560, 'Adjust': 344} 560 joint
+True 6.294632229022682 {'Add': 246, 'Prune': 3076, 'Adjust': 210} 3076 amount_clean_where

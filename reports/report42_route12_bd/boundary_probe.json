@@ -1,0 +1,34 @@
+{
+  "points": [
+    {
+      "label": "initial",
+      "pool": 16684,
+      "prefix": 560,
+      "prune": 560,
+      "boundary_margin": 1.500546932220459e-05,
+      "prune_hash": "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "where_kl": 0.0
+    },
+    {
+      "label": "after8",
+      "pool": 16684,
+      "prefix": 560,
+      "prune": 560,
+      "boundary_margin": 1.7717480659484863e-05,
+      "prune_hash": "df0a1695d08e1622969689a6063d5abcb45e47bf128f37004491c7cc096b6b4c",
+      "where_kl": -1.8823493519448675e-07
+    }
+  ],
+  "feature_dimension": 7,
+  "feature_rank": 2,
+  "varying_feature_columns": [
+    0,
+    3
+  ],
+  "logit_delta_min": -3.656744956970215e-05,
+  "logit_delta_max": 0.0002270340919494629,
+  "logit_delta_std": 5.542255166801624e-05,
+  "spearman": 0.9999999641466826,
+  "prune_symmetric_difference": 0,
+  "scope": "training loot q1.75 descriptor only; no new Actual"
+}

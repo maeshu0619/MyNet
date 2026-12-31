@@ -1,0 +1,2179 @@
+{
+  "A": {
+    "root": "/data/maejima/log/20270101/MyNet_train/000110",
+    "completed_curves": 8,
+    "training_steps": 72,
+    "validation": [
+      {
+        "curve": 0,
+        "training_step": 0,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      },
+      {
+        "curve": 4,
+        "training_step": 36,
+        "d1": -3.5326719091205327,
+        "d2": -4.404728093088634,
+        "j_bd": -3.7506859551125578,
+        "valid": true
+      },
+      {
+        "curve": 8,
+        "training_step": 72,
+        "d1": -3.5280833040198676,
+        "d2": -4.400944664174221,
+        "j_bd": -3.746298644058456,
+        "valid": true
+      }
+    ],
+    "mean_training_bd": {
+      "d1": -3.8292764083356032,
+      "d2": -4.173954808624215,
+      "j_bd": -3.9035505787323057
+    },
+    "actual": 156,
+    "training_seconds": 952.1335556209087,
+    "observer_sampled": 9,
+    "unique_plan_hashes": 68,
+    "eligible": 48,
+    "selected_edits": 24,
+    "candidates": 96,
+    "both_positive": 47,
+    "positives_missed_sign": 17,
+    "pairwise_correct": 110,
+    "pairwise_count": 144,
+    "modules": {
+      "first.fine": {
+        "trainable": 1474,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1879182366544803,
+        "clipped_curves": 1,
+        "max_relative_update": 8.230349943276755e-05
+      },
+      "first.local_actor": {
+        "trainable": 2717,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 11.482729066919948,
+        "clipped_curves": 5,
+        "max_relative_update": 8.618338556003255e-05
+      },
+      "first.prune": {
+        "trainable": 650,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.5723378514883756,
+        "clipped_curves": 0,
+        "max_relative_update": 6.601115799563559e-05
+      },
+      "first.root": {
+        "trainable": 8833,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 37.12691727303589,
+        "clipped_curves": 7,
+        "max_relative_update": 2.701158055449058e-05
+      },
+      "first.selector": {
+        "trainable": 1202,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1321630530069506,
+        "clipped_curves": 1,
+        "max_relative_update": 0.0001114005570704377
+      },
+      "first.top": {
+        "trainable": 1322,
+        "primary_active": 4,
+        "updated_curves": 4,
+        "max_raw_norm": 0.6446901608641221,
+        "clipped_curves": 0,
+        "max_relative_update": 6.674970334655695e-05
+      },
+      "observer.adapter": {
+        "trainable": 2344,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.003770275008545976,
+        "clipped_curves": 0,
+        "max_relative_update": 9.224906893828712e-06
+      },
+      "observer.encoder": {
+        "trainable": 432096,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 2.9600406553214254,
+        "clipped_curves": 1,
+        "max_relative_update": 4.988747288564695e-06
+      },
+      "observer.heads": {
+        "trainable": 56064,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 14608.657963417918,
+        "clipped_curves": 7,
+        "max_relative_update": 6.696034211119215e-06
+      },
+      "second.actor": {
+        "trainable": 774,
+        "primary_active": 5,
+        "updated_curves": 8,
+        "max_raw_norm": 0.18222866786033357,
+        "clipped_curves": 0,
+        "max_relative_update": 0.0006759730363128319
+      },
+      "second.scorer": {
+        "trainable": 626,
+        "primary_active": 0,
+        "updated_curves": 8,
+        "max_raw_norm": 0.08726085351809003,
+        "clipped_curves": 0,
+        "max_relative_update": 0.008339214867156181
+      }
+    },
+    "initial_equivalence": {
+      "count": 63,
+      "all_equal": true,
+      "checks": [
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 4.0,
+          "equal": true
+        }
+      ]
+    }
+  },
+  "B": {
+    "root": "/data/maejima/log/20270101/MyNet_train/000152",
+    "completed_curves": 8,
+    "training_steps": 72,
+    "validation": [
+      {
+        "curve": 0,
+        "training_step": 0,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      },
+      {
+        "curve": 4,
+        "training_step": 36,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      },
+      {
+        "curve": 8,
+        "training_step": 72,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      }
+    ],
+    "mean_training_bd": {
+      "d1": -3.673940891986024,
+      "d2": -3.8900740724177285,
+      "j_bd": -3.7197113232486982
+    },
+    "actual": 84,
+    "training_seconds": 731.9997016410343,
+    "observer_sampled": 9,
+    "unique_plan_hashes": 51,
+    "eligible": 48,
+    "selected_edits": 26,
+    "candidates": 96,
+    "both_positive": 46,
+    "positives_missed_sign": 12,
+    "pairwise_correct": 117,
+    "pairwise_count": 144,
+    "modules": {},
+    "initial_equivalence": {
+      "count": 63,
+      "all_equal": true,
+      "checks": [
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 4.0,
+          "equal": true
+        }
+      ]
+    }
+  },
+  "D": {
+    "root": "/data/maejima/log/20270101/MyNet_train/003649",
+    "completed_curves": 8,
+    "training_steps": 72,
+    "validation": [
+      {
+        "curve": 0,
+        "training_step": 0,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      },
+      {
+        "curve": 8,
+        "training_step": 72,
+        "d1": -3.53029050070456,
+        "d2": -4.401023734123419,
+        "j_bd": -3.747973809059275,
+        "valid": true
+      }
+    ],
+    "mean_training_bd": {
+      "d1": -3.8263603826242623,
+      "d2": -4.171253785861705,
+      "j_bd": -3.900230805064382
+    },
+    "actual": 0,
+    "training_seconds": 544.7200013510883,
+    "observer_sampled": 9,
+    "unique_plan_hashes": 69,
+    "eligible": 48,
+    "selected_edits": 28,
+    "candidates": 96,
+    "both_positive": 47,
+    "positives_missed_sign": 14,
+    "pairwise_correct": 110,
+    "pairwise_count": 144,
+    "modules": {
+      "first.fine": {
+        "trainable": 1474,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1880331582302275,
+        "clipped_curves": 1,
+        "max_relative_update": 8.230349943276755e-05
+      },
+      "first.local_actor": {
+        "trainable": 2717,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 11.48272918176774,
+        "clipped_curves": 5,
+        "max_relative_update": 8.618338556003255e-05
+      },
+      "first.prune": {
+        "trainable": 650,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.5723933123913494,
+        "clipped_curves": 0,
+        "max_relative_update": 6.601115799563559e-05
+      },
+      "first.root": {
+        "trainable": 8833,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 37.12689841629582,
+        "clipped_curves": 7,
+        "max_relative_update": 2.701158055449058e-05
+      },
+      "first.selector": {
+        "trainable": 1202,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1322727384017792,
+        "clipped_curves": 1,
+        "max_relative_update": 0.0001114005570704377
+      },
+      "first.top": {
+        "trainable": 1322,
+        "primary_active": 4,
+        "updated_curves": 4,
+        "max_raw_norm": 0.6446901668375553,
+        "clipped_curves": 0,
+        "max_relative_update": 6.674970334655695e-05
+      },
+      "observer.adapter": {
+        "trainable": 2344,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.0037700991652888883,
+        "clipped_curves": 0,
+        "max_relative_update": 9.345729559138978e-06
+      },
+      "observer.encoder": {
+        "trainable": 432096,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 4.131898449574957,
+        "clipped_curves": 1,
+        "max_relative_update": 5.029155370237416e-06
+      },
+      "observer.heads": {
+        "trainable": 56064,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 14608.246772387482,
+        "clipped_curves": 7,
+        "max_relative_update": 6.69621909801977e-06
+      },
+      "second.actor": {
+        "trainable": 774,
+        "primary_active": 5,
+        "updated_curves": 8,
+        "max_raw_norm": 0.1822286669951824,
+        "clipped_curves": 0,
+        "max_relative_update": 0.0006759715035596999
+      },
+      "second.scorer": {
+        "trainable": 626,
+        "primary_active": 0,
+        "updated_curves": 8,
+        "max_raw_norm": 0.08726085351809003,
+        "clipped_curves": 0,
+        "max_relative_update": 0.06393235375641829
+      }
+    },
+    "initial_equivalence": {
+      "count": 63,
+      "all_equal": true,
+      "checks": [
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 4.0,
+          "equal": true
+        }
+      ]
+    }
+  },
+  "E": {
+    "root": "/data/maejima/log/20270101/MyNet_train/010141",
+    "completed_curves": 8,
+    "training_steps": 72,
+    "validation": [
+      {
+        "curve": 0,
+        "training_step": 0,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      },
+      {
+        "curve": 8,
+        "training_step": 72,
+        "d1": -3.445790365850056,
+        "d2": -4.334420503001425,
+        "j_bd": -3.6679479001378983,
+        "valid": true
+      }
+    ],
+    "mean_training_bd": {
+      "d1": -3.6802804272740843,
+      "d2": -4.027382171693827,
+      "j_bd": -3.762734331508412
+    },
+    "actual": 133,
+    "training_seconds": 917.7308176574297,
+    "observer_sampled": 9,
+    "unique_plan_hashes": 67,
+    "eligible": 48,
+    "selected_edits": 28,
+    "candidates": 96,
+    "both_positive": 47,
+    "positives_missed_sign": 9,
+    "pairwise_correct": 118,
+    "pairwise_count": 144,
+    "modules": {
+      "first.fine": {
+        "trainable": 1474,
+        "primary_active": 6,
+        "updated_curves": 6,
+        "max_raw_norm": 0.5931184817226833,
+        "clipped_curves": 0,
+        "max_relative_update": 8.014443229327383e-05
+      },
+      "first.local_actor": {
+        "trainable": 2717,
+        "primary_active": 6,
+        "updated_curves": 6,
+        "max_raw_norm": 11.86366393351297,
+        "clipped_curves": 4,
+        "max_relative_update": 8.617207250287648e-05
+      },
+      "first.prune": {
+        "trainable": 650,
+        "primary_active": 6,
+        "updated_curves": 6,
+        "max_raw_norm": 0.17118836353170788,
+        "clipped_curves": 0,
+        "max_relative_update": 6.630707489403753e-05
+      },
+      "first.root": {
+        "trainable": 8833,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 37.05171051777552,
+        "clipped_curves": 7,
+        "max_relative_update": 2.701815520793525e-05
+      },
+      "first.selector": {
+        "trainable": 1202,
+        "primary_active": 6,
+        "updated_curves": 6,
+        "max_raw_norm": 0.8416277888348388,
+        "clipped_curves": 0,
+        "max_relative_update": 0.00011049983442997019
+      },
+      "first.top": {
+        "trainable": 1322,
+        "primary_active": 4,
+        "updated_curves": 4,
+        "max_raw_norm": 0.4735394845528139,
+        "clipped_curves": 0,
+        "max_relative_update": 6.705045664982574e-05
+      },
+      "observer.adapter": {
+        "trainable": 2344,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.003765706050423855,
+        "clipped_curves": 0,
+        "max_relative_update": 8.36926604778375e-06
+      },
+      "observer.encoder": {
+        "trainable": 432096,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.4260319057555572,
+        "clipped_curves": 0,
+        "max_relative_update": 4.702080452038925e-06
+      },
+      "observer.heads": {
+        "trainable": 56064,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 14072.121013714403,
+        "clipped_curves": 7,
+        "max_relative_update": 6.611104364139032e-06
+      },
+      "second.actor": {
+        "trainable": 774,
+        "primary_active": 5,
+        "updated_curves": 8,
+        "max_raw_norm": 0.12527491107758934,
+        "clipped_curves": 0,
+        "max_relative_update": 0.0006738502647917414
+      },
+      "second.scorer": {
+        "trainable": 626,
+        "primary_active": 0,
+        "updated_curves": 8,
+        "max_raw_norm": 0.05762655430114577,
+        "clipped_curves": 0,
+        "max_relative_update": 0.0633609697412275
+      }
+    },
+    "initial_equivalence": {
+      "count": 63,
+      "all_equal": true,
+      "checks": [
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 4.0,
+          "equal": true
+        }
+      ]
+    }
+  },
+  "F": {
+    "root": "/data/maejima/log/20270101/MyNet_train/012632",
+    "completed_curves": 8,
+    "training_steps": 72,
+    "validation": [
+      {
+        "curve": 0,
+        "training_step": 0,
+        "d1": -3.536262357367691,
+        "d2": -4.406931749679651,
+        "j_bd": -3.753929705445681,
+        "valid": true
+      },
+      {
+        "curve": 8,
+        "training_step": 72,
+        "d1": -3.526677271378677,
+        "d2": -4.398688881167203,
+        "j_bd": -3.7446801738258086,
+        "valid": true
+      }
+    ],
+    "mean_training_bd": {
+      "d1": -3.8263603826242623,
+      "d2": -4.171253785861705,
+      "j_bd": -3.900230805064382
+    },
+    "actual": 0,
+    "training_seconds": 536.9361323849298,
+    "observer_sampled": 9,
+    "unique_plan_hashes": 69,
+    "eligible": 48,
+    "selected_edits": 28,
+    "candidates": 96,
+    "both_positive": 47,
+    "positives_missed_sign": 14,
+    "pairwise_correct": 110,
+    "pairwise_count": 144,
+    "modules": {
+      "first.fine": {
+        "trainable": 1474,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1880331582302275,
+        "clipped_curves": 1,
+        "max_relative_update": 8.230349943276755e-05
+      },
+      "first.local_actor": {
+        "trainable": 2717,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 11.48272918176774,
+        "clipped_curves": 5,
+        "max_relative_update": 8.618338556003255e-05
+      },
+      "first.prune": {
+        "trainable": 650,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.5723933123913494,
+        "clipped_curves": 0,
+        "max_relative_update": 6.601115799563559e-05
+      },
+      "first.root": {
+        "trainable": 8833,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 37.12689841629582,
+        "clipped_curves": 7,
+        "max_relative_update": 2.701158055449058e-05
+      },
+      "first.selector": {
+        "trainable": 1202,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 1.1322727384017792,
+        "clipped_curves": 1,
+        "max_relative_update": 0.0001114005570704377
+      },
+      "first.top": {
+        "trainable": 1322,
+        "primary_active": 4,
+        "updated_curves": 4,
+        "max_raw_norm": 0.6446901668375553,
+        "clipped_curves": 0,
+        "max_relative_update": 6.674970334655695e-05
+      },
+      "observer.adapter": {
+        "trainable": 2344,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 0.0037700991652888883,
+        "clipped_curves": 0,
+        "max_relative_update": 9.345729559138978e-06
+      },
+      "observer.encoder": {
+        "trainable": 432096,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 4.131898449574957,
+        "clipped_curves": 1,
+        "max_relative_update": 5.029155370237416e-06
+      },
+      "observer.heads": {
+        "trainable": 56064,
+        "primary_active": 7,
+        "updated_curves": 7,
+        "max_raw_norm": 14608.246772387482,
+        "clipped_curves": 7,
+        "max_relative_update": 6.69621909801977e-06
+      },
+      "second.actor": {
+        "trainable": 774,
+        "primary_active": 5,
+        "updated_curves": 8,
+        "max_raw_norm": 0.1822286669951824,
+        "clipped_curves": 0,
+        "max_relative_update": 0.0006759715035596999
+      },
+      "second.scorer": {
+        "trainable": 626,
+        "primary_active": 0,
+        "updated_curves": 8,
+        "max_raw_norm": 0.07712865750084072,
+        "clipped_curves": 0,
+        "max_relative_update": 0.06388084728460973
+      }
+    },
+    "initial_equivalence": {
+      "count": 63,
+      "all_equal": true,
+      "checks": [
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_2d5a9f482b54.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_a48e2b41fd28.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_b1479ed33ec6.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_development_fbcb3ef1a4ff.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_07d046d5fac1.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_3cb556a5f6b0.json",
+          "q": 4.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 1.75,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.25,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 2.5,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 3.0,
+          "equal": true
+        },
+        {
+          "file": "initial_training_5c52b6deb363.json",
+          "q": 4.0,
+          "equal": true
+        }
+      ]
+    }
+  }
+}

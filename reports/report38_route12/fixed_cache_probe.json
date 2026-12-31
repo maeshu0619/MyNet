@@ -1,0 +1,10 @@
+{
+  "times": [
+    31.42489419411868,
+    0.2004088768735528
+  ],
+  "equal": true,
+  "hit": 1,
+  "scope": "same input/weights/backend, exact repeated observation after inputs_ready eviction; not full train Step benchmark",
+  "reduction": 0.9936226077441794
+}

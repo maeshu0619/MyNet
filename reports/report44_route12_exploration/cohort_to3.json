@@ -1,0 +1,38 @@
+[
+  {
+    "label": "e26_none",
+    "root": "/data/maejima/log/independent_experiments/report44_e26_none_cpu",
+    "exit_code": 0,
+    "wall_seconds": 1053.9355468479916
+  },
+  {
+    "label": "e26_joint",
+    "root": "/data/maejima/log/independent_experiments/report44_e26_joint_cpu",
+    "exit_code": 0,
+    "wall_seconds": 1230.2267450201325
+  },
+  {
+    "label": "e45_joint",
+    "root": "/data/maejima/log/independent_experiments/report44_e45_joint_cpu",
+    "exit_code": 0,
+    "wall_seconds": 1733.4402005621232
+  },
+  {
+    "label": "e45_none",
+    "root": "/data/maejima/log/independent_experiments/report44_e45_none_cpu",
+    "exit_code": 0,
+    "wall_seconds": 1379.8690626169555
+  },
+  {
+    "label": "e60_joint",
+    "root": "/data/maejima/log/independent_experiments/report44_e60_joint_cpu",
+    "exit_code": 0,
+    "wall_seconds": 1680.9477509041317
+  },
+  {
+    "label": "e60_none",
+    "root": "/data/maejima/log/independent_experiments/report44_e60_none_cpu",
+    "exit_code": 0,
+    "wall_seconds": 1285.0545197199099
+  }
+]

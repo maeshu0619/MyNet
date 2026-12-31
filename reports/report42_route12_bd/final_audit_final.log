@@ -1,0 +1,2 @@
+{'user_tracked_files': {'experiments/route12/run.py': True, 'experiments/route12/planning_input.py': True}, 'tracked_git_diff_unchanged': True, 'pngs_verified': 55, 'issue_count': 97, 'issue_ids_exact': True, 'cli_templates_parsed': 9, 'bash_syntax': True, 'source_current_training_roots_match': True}
+checkpoint hashes 13 / 13 legacy True

@@ -1,0 +1,20 @@
+{
+  "created": "2027-01-01T01:26:31.397027",
+  "arm": "F",
+  "reason": "D recall improved but false-accept costs outweighed gains; measured same-input one-q conditional choice delta sum+.0190566pp, ranking unchanged110/144. Replace equal-count sign/rank auxiliaries with actual gain-weighted ones; main BD-PG and sampler unchanged.",
+  "curves": 8,
+  "horizon": 32,
+  "validation_every": 8,
+  "epsilon": 0.26,
+  "floor": 0.08,
+  "temperature": 1.0,
+  "amount_sigma_scale": 1.0,
+  "scorer_steps": 8,
+  "budget_cap": 1000,
+  "seed": 247,
+  "sign_weight": "min(abs(actual_axis_gain)/.1,10)",
+  "pair_weight": "min(actual_min_gain_difference,1)",
+  "primary_rewards_untouched": true,
+  "source_sha256": "057965e84aec51b12eb39fb0321209332ea5a4aa400aac84f8903b110be341f3",
+  "study_bound": "A,D,E,F joint8 each plus B fixed8; no further blind extensions. Extend a promising arm only after greedy improvement."
+}

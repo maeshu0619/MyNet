@@ -1,0 +1,7 @@
+# Keep diagnostic evidence; exclude regenerable local feature caches only.
+# This does not delete files or alter already tracked historical experiments.
+/feature_learning_cache/
+/probe_cache/
+/forward_zero_new/
+/forward_zero_old/
+__pycache__/

@@ -1,0 +1,154 @@
+{
+  "scope": "four saved CPU update steps, pre-update predictions, not independent validation",
+  "candidates": 8,
+  "axis_mae": 0.24258740523514738,
+  "false_accepts": 1,
+  "greedy_harmful": 0,
+  "classifier_false_reject": 0,
+  "points": [
+    {
+      "step": 1,
+      "id": "06769595157e043e666fecb3a5200f8f451ea93c1898612897ec291939383067",
+      "pred": [
+        -0.07640354335308075,
+        -0.09947006404399872
+      ],
+      "truth": [
+        0.10519662858800086,
+        -0.056753292037253766
+      ],
+      "pred_accept": false,
+      "both_improve": false,
+      "selected": true,
+      "harmful": true,
+      "greedy_selected": false,
+      "selection_deviates": true
+    },
+    {
+      "step": 1,
+      "id": "1a714531833ae829f3f99a7dddc2cdf3ff5741c9d9920cd95f1ec93f07aef43f",
+      "pred": [
+        0.1060907244682312,
+        0.08281618356704712
+      ],
+      "truth": [
+        0.25735741330561446,
+        0.1689308386162644
+      ],
+      "pred_accept": true,
+      "both_improve": true,
+      "selected": false,
+      "harmful": false,
+      "greedy_selected": true,
+      "selection_deviates": true
+    },
+    {
+      "step": 2,
+      "id": "b694038b6f616c1380c5d98683139402c9ce8b8821af3634fa110397f0be6d10",
+      "pred": [
+        0.3317539691925049,
+        0.3146750330924988
+      ],
+      "truth": [
+        0.2889136341603933,
+        0.18792855101104067
+      ],
+      "pred_accept": true,
+      "both_improve": true,
+      "selected": true,
+      "harmful": false,
+      "greedy_selected": true,
+      "selection_deviates": false
+    },
+    {
+      "step": 2,
+      "id": "223cd55a8dd7107725b7ce4072b50a76a68828bf267de40fbda458a0e8863061",
+      "pred": [
+        -0.5283312201499939,
+        -0.5519870519638062
+      ],
+      "truth": [
+        -0.15247688698969766,
+        -0.06475842691271196
+      ],
+      "pred_accept": false,
+      "both_improve": false,
+      "selected": false,
+      "harmful": true,
+      "greedy_selected": false,
+      "selection_deviates": false
+    },
+    {
+      "step": 3,
+      "id": "89a1bd639e9c26c65180ec32d03d187c4b02bc9c04e74b66cfbe5c06ce808a4b",
+      "pred": [
+        0.06412673741579056,
+        0.06046908721327782
+      ],
+      "truth": [
+        0.05130209505441255,
+        0.060457985538642345
+      ],
+      "pred_accept": true,
+      "both_improve": true,
+      "selected": false,
+      "harmful": false,
+      "greedy_selected": false,
+      "selection_deviates": false
+    },
+    {
+      "step": 3,
+      "id": "ae32609f60b02e0995a6a969a311fb18b7f193fe2958d6a9e4e80eb53a2b6e67",
+      "pred": [
+        0.26827573776245117,
+        0.25223827362060547
+      ],
+      "truth": [
+        0.1674844276233053,
+        0.20724712755053604
+      ],
+      "pred_accept": true,
+      "both_improve": true,
+      "selected": true,
+      "harmful": false,
+      "greedy_selected": true,
+      "selection_deviates": false
+    },
+    {
+      "step": 4,
+      "id": "01cd525b53fbd9c744ce9314f760cd7b67e199321d33414e7042ec47b87e02ad",
+      "pred": [
+        -1.2339556217193604,
+        -1.266331672668457
+      ],
+      "truth": [
+        -0.33561549414794223,
+        -0.3370715113686834
+      ],
+      "pred_accept": false,
+      "both_improve": false,
+      "selected": false,
+      "harmful": true,
+      "greedy_selected": false,
+      "selection_deviates": false
+    },
+    {
+      "step": 4,
+      "id": "94e6043ce9c2da780206f4d54e4a327de8ba7559d447131f954a428e0f8e82f9",
+      "pred": [
+        0.40877437591552734,
+        0.38831931352615356
+      ],
+      "truth": [
+        0.19584405958106738,
+        0.20043769837406294
+      ],
+      "pred_accept": true,
+      "both_improve": true,
+      "selected": true,
+      "harmful": false,
+      "greedy_selected": true,
+      "selection_deviates": false
+    }
+  ]
+}

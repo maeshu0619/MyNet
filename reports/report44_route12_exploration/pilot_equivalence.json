@@ -1,0 +1,53 @@
+{
+  "26": {
+    "d1": true,
+    "d2": true,
+    "j_bd": true,
+    "prune_hashes": true,
+    "plan_hashes": true,
+    "stream_hashes": true,
+    "decoded_hashes": true,
+    "joint_initial_model_equal": true,
+    "joint_initial_observer_equal": true,
+    "none_initial_model_equal": true,
+    "none_initial_observer_equal": true,
+    "fixed_model_unchanged": true,
+    "fixed_observer_unchanged": true,
+    "fixed_optimizer_empty": true,
+    "fixed_updates_zero": true
+  },
+  "45": {
+    "d1": true,
+    "d2": true,
+    "j_bd": true,
+    "prune_hashes": true,
+    "plan_hashes": true,
+    "stream_hashes": true,
+    "decoded_hashes": true,
+    "joint_initial_model_equal": true,
+    "joint_initial_observer_equal": true,
+    "none_initial_model_equal": true,
+    "none_initial_observer_equal": true,
+    "fixed_model_unchanged": true,
+    "fixed_observer_unchanged": true,
+    "fixed_optimizer_empty": true,
+    "fixed_updates_zero": true
+  },
+  "60": {
+    "d1": true,
+    "d2": true,
+    "j_bd": true,
+    "prune_hashes": true,
+    "plan_hashes": true,
+    "stream_hashes": true,
+    "decoded_hashes": true,
+    "joint_initial_model_equal": true,
+    "joint_initial_observer_equal": true,
+    "none_initial_model_equal": true,
+    "none_initial_observer_equal": true,
+    "fixed_model_unchanged": true,
+    "fixed_observer_unchanged": true,
+    "fixed_optimizer_empty": true,
+    "fixed_updates_zero": true
+  }
+}

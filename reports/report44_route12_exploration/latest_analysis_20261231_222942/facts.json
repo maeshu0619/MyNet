@@ -1,0 +1,164 @@
+{
+  "run_root": "/data/maejima/log/20261231/MyNet_train/195607",
+  "complete_curves": 32,
+  "training_steps": 288,
+  "backend": "hybrid / NVIDIA RTX A6000",
+  "validation": [
+    {
+      "curve": 0,
+      "training_step": 0,
+      "d1": -3.536262357367691,
+      "d2": -4.406931749679651,
+      "j_bd": -3.753929705445681,
+      "valid": true
+    },
+    {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -3.543678084856177,
+      "d2": -4.439478779267883,
+      "j_bd": -3.7676282584591037,
+      "valid": true
+    },
+    {
+      "curve": 16,
+      "training_step": 144,
+      "d1": -3.536526225922617,
+      "d2": -4.436005536004124,
+      "j_bd": -3.7613960534429935,
+      "valid": true
+    },
+    {
+      "curve": 24,
+      "training_step": 216,
+      "d1": -3.5362242660097465,
+      "d2": -4.433387168982952,
+      "j_bd": -3.7605149917530483,
+      "valid": true
+    },
+    {
+      "curve": 32,
+      "training_step": 288,
+      "d1": -3.517404168647517,
+      "d2": -4.3795583513953265,
+      "j_bd": -3.7329427143344693,
+      "valid": true
+    }
+  ],
+  "modules": [
+    {
+      "module": "first.root",
+      "trainable": 8833,
+      "updated_curves": 20,
+      "primary_active_curves": 19,
+      "clipped_curves": 19,
+      "maximum_raw_norm": 99.44824929325304
+    },
+    {
+      "module": "first.prune",
+      "trainable": 650,
+      "updated_curves": 15,
+      "primary_active_curves": 15,
+      "clipped_curves": 0,
+      "maximum_raw_norm": 0.98275422447557
+    },
+    {
+      "module": "first.fine",
+      "trainable": 1474,
+      "updated_curves": 17,
+      "primary_active_curves": 17,
+      "clipped_curves": 1,
+      "maximum_raw_norm": 1.18920488320482
+    },
+    {
+      "module": "first.top",
+      "trainable": 1322,
+      "updated_curves": 6,
+      "primary_active_curves": 6,
+      "clipped_curves": 0,
+      "maximum_raw_norm": 0.6449840148776681
+    },
+    {
+      "module": "first.local_actor",
+      "trainable": 2717,
+      "updated_curves": 15,
+      "primary_active_curves": 15,
+      "clipped_curves": 12,
+      "maximum_raw_norm": 14.26671593679376
+    },
+    {
+      "module": "first.selector",
+      "trainable": 1202,
+      "updated_curves": 15,
+      "primary_active_curves": 15,
+      "clipped_curves": 1,
+      "maximum_raw_norm": 1.133379403688144
+    },
+    {
+      "module": "second.actor",
+      "trainable": 774,
+      "updated_curves": 32,
+      "primary_active_curves": 15,
+      "clipped_curves": 0,
+      "maximum_raw_norm": 0.2483787631641901
+    },
+    {
+      "module": "second.scorer",
+      "trainable": 626,
+      "updated_curves": 32,
+      "primary_active_curves": 0,
+      "clipped_curves": 0,
+      "maximum_raw_norm": 0.07694025754313241
+    },
+    {
+      "module": "observer.encoder",
+      "trainable": 432096,
+      "updated_curves": 19,
+      "primary_active_curves": 18,
+      "clipped_curves": 1,
+      "maximum_raw_norm": 2.9099669961756773
+    },
+    {
+      "module": "observer.adapter",
+      "trainable": 2344,
+      "updated_curves": 19,
+      "primary_active_curves": 18,
+      "clipped_curves": 0,
+      "maximum_raw_norm": 0.003895976402760842
+    },
+    {
+      "module": "observer.heads",
+      "trainable": 56064,
+      "updated_curves": 19,
+      "primary_active_curves": 18,
+      "clipped_curves": 19,
+      "maximum_raw_norm": 14810.739858481622
+    }
+  ],
+  "all_curves_valid": true,
+  "fixed_trainable_elements": [
+    508102
+  ],
+  "observer_explored_points": 26,
+  "new_actual": 1385,
+  "training_seconds": 4538.813710506074,
+  "main_peak_rss_mib": 11655.1640625,
+  "scorer_same_input": {
+    "greedy_changes": 2,
+    "points": 192,
+    "ranking_correct": 429,
+    "ranking_pairs": 575,
+    "initial_ranking_correct": 429,
+    "rmse": 0.46659073735566425,
+    "initial_rmse": 0.4687047717304727,
+    "both_positive_candidates": 193,
+    "missed_positive_threshold": 68
+  },
+  "source_hashes": {
+    "history.json": "adbc6cc5b803c5fef09e546aed092e47f012db4d5ba7633fc2474ca28bf21a04",
+    "validation_history.json": "e93da79917c089c535cedd38c0246ec3751f30d9f7dbb1a40a11331a2b84b430",
+    "config.json": "8e6a745763ebceee299ed512e3e26662c1fd425c4825e33dcaed2cc7e04eba06",
+    "sources.json": "307b59c341af08575283d474d88c6a46351da7fd2dfb96f0ab92292fb9f2fda7",
+    "console.log": "7cf0c0be3a2e6938906ecc8801756bdf2475ba98a8634a446f0d1adf8f7ee076"
+  }
+}

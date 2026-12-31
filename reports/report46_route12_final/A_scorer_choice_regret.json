@@ -1,0 +1,20 @@
+{
+  "changes": [
+    {
+      "curve": 8,
+      "q": 3.0,
+      "delta_j": 0.02053237116635387,
+      "current_index": 2,
+      "reference_index": 0
+    },
+    {
+      "curve": 7,
+      "q": 2.0,
+      "delta_j": -0.006742815653780987,
+      "current_index": 2,
+      "reference_index": 0
+    }
+  ],
+  "total_conditional_delta": 0.013789555512572882,
+  "scope": "One-q conditional diagnostic only, not summed formal BD-rate"
+}

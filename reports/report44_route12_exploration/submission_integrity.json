@@ -1,0 +1,26 @@
+{
+  "protected_files": {
+    "reports/report43_route12_full/Report43.md": true,
+    "reports/report43_route12_full/02_issue_plan.csv": true,
+    "reports/report43_route12_full/completion.json": true,
+    "reports/report43_route12_full/resume_v5_equality.json": true,
+    "reports/report43_route12_full/revision_equivalence.json": true,
+    "reports/report43_route12_full/development_comparison.json": true,
+    "reports/report43_route12_full/training_greedy_comparison.json": true,
+    "reports/report43_route12_full/plot_verification.json": true,
+    "experiments/route12/FULL_BD_README.md": true,
+    "experiments/route12/full_observer.py": true,
+    "experiments/route12/full_objective.py": true,
+    "experiments/route12/full_run.py": true,
+    "experiments/route12/full_replay.py": true,
+    "experiments/route12/full_codec_guard.py": true,
+    "experiments/route12/full_control.py": true,
+    "experiments/route12/full_monitor.py": true,
+    "experiments/route12/full_credit.py": true,
+    "experiments/route12/full_tests.py": true,
+    "experiments/route12/full_point.py": true
+  },
+  "all_protected_unchanged": true,
+  "preexisting_tracked_diff_preserved": true,
+  "new_changes_scope": "Report44 files and new root README; no old source/checkpoint overwrite"
+}

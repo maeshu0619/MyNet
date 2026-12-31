@@ -1,0 +1,65 @@
+usage: train.py [-h] --run-root RUN_ROOT [--cpu-diagnostic] [--resume]
+                [--horizon-curves HORIZON_CURVES] [--curves CURVES]
+                [--series SERIES]
+                [--observer-stage {fixed,where,adapter,fusion,auto}]
+                [--seed SEED] [--budget BUDGET] [--reuse-run REUSE_RUN]
+                [--epsilon EPSILON] [--epsilon-floor EPSILON_FLOOR]
+                [--learn {joint,first,second,none}] [--objective {bd,point-j}]
+                [--mode {train,initialize,evaluate,infer,plot}]
+                [--output OUTPUT] [--checkpoint CHECKPOINT]
+                [--validation-every VALIDATION_EVERY]
+                [--validation-series VALIDATION_SERIES]
+                [--minimum-stage-curves MINIMUM_STAGE_CURVES]
+                [--first-lr FIRST_LR] [--second-lr SECOND_LR]
+                [--observer-lr OBSERVER_LR] [--adapter-lr ADAPTER_LR]
+                [--fusion-lr FUSION_LR] [--clip CLIP]
+                [--observer-kl OBSERVER_KL] [--invalid-curve {stop,penalty}]
+                [--invalid-cost INVALID_COST] [--input-ply INPUT_PLY]
+                [--voxel-size VOXEL_SIZE] [--peak PEAK]
+
+On-policy physical nine-point BD learning with independent development gates.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --run-root RUN_ROOT
+  --cpu-diagnostic
+  --resume
+  --horizon-curves HORIZON_CURVES
+                        Fixed planned horizon, preserved on resume
+  --curves CURVES       Cumulative target; one curve=9 Training Steps=one
+                        optimizer update
+  --series SERIES       Comma-separated declared training IDs; evaluation also
+                        accepts registered development IDs
+  --observer-stage {fixed,where,adapter,fusion,auto}
+  --seed SEED
+  --budget BUDGET
+  --reuse-run REUSE_RUN
+  --epsilon EPSILON
+  --epsilon-floor EPSILON_FLOOR
+  --learn {joint,first,second,none}
+  --objective {bd,point-j}
+                        point-j is an explicitly labelled matched-budget
+                        control
+  --mode {train,initialize,evaluate,infer,plot}
+  --output OUTPUT
+  --checkpoint CHECKPOINT
+  --validation-every VALIDATION_EVERY
+                        Completed curves; 0 disables validation only for
+                        diagnostics
+  --validation-series VALIDATION_SERIES
+                        Empty means every declared development frame; never
+                        independent Test
+  --minimum-stage-curves MINIMUM_STAGE_CURVES
+  --first-lr FIRST_LR
+  --second-lr SECOND_LR
+  --observer-lr OBSERVER_LR
+  --adapter-lr ADAPTER_LR
+  --fusion-lr FUSION_LR
+  --clip CLIP
+  --observer-kl OBSERVER_KL
+  --invalid-curve {stop,penalty}
+  --invalid-cost INVALID_COST
+                        Explicit feasibility cost, never reported as BD
+  --input-ply INPUT_PLY
+  --voxel-size VOXEL_SIZE
+  --peak PEAK

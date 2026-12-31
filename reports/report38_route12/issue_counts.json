@@ -1,0 +1,26 @@
+{
+  "count": 97,
+  "primary": {
+    "H": 2,
+    "D": 50,
+    "E": 20,
+    "G": 17,
+    "F": 8
+  },
+  "work": {
+    "著者本人による対応": 5,
+    "論文のみ修正": 63,
+    "追加評価が必要": 16,
+    "公開環境の整備": 8,
+    "修正不要": 4,
+    "コードのみ修正": 1
+  },
+  "note": "primary/work are inherited phase2 classifications; report38_primary records R38 residual assessment. These are issue types, not completion counts.",
+  "report38_primary": {
+    "H": 2,
+    "E": 23,
+    "D": 46,
+    "G": 17,
+    "F": 9
+  }
+}

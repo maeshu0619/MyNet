@@ -1,0 +1,7 @@
+{
+  "exact_equal": true,
+  "gradient_test": "unit output sensitivity, not BD/Actual training",
+  "suffix_parameters": 57920,
+  "changed": 16132,
+  "cache_entries": 1
+}

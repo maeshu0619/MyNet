@@ -1,0 +1,104 @@
+{
+  "root": "/data/maejima/log/independent_experiments/report43_cpu_auto_v5",
+  "stage": {
+    "stage": 3,
+    "maximum": 3,
+    "minimum": 2,
+    "entered": 4,
+    "best": {},
+    "transitions": [
+      {
+        "curve": 2,
+        "training_step": 18,
+        "previous": 1,
+        "stage": 2,
+        "reason": "bounded_research_scope_expansion_not_model_adoption"
+      },
+      {
+        "curve": 4,
+        "training_step": 36,
+        "previous": 2,
+        "stage": 3,
+        "reason": "bounded_research_scope_expansion_not_model_adoption"
+      }
+    ],
+    "evidence": {
+      "first.root": true,
+      "first.prune": true,
+      "first.fine": true,
+      "first.local_actor": true,
+      "first.selector": true,
+      "second.actor": true,
+      "second.scorer": true,
+      "observer.encoder": true,
+      "observer.adapter": true,
+      "observer.heads": true
+    },
+    "entry_metric": {},
+    "observer_entry": [],
+    "confirmation_count": 0,
+    "confirmation_cycle": -1
+  },
+  "curves": [
+    {
+      "curve": 1,
+      "stage": 1,
+      "trainable": 17598,
+      "updated": 14232,
+      "j_bd": -3.3475636982173125,
+      "new_actual": 0,
+      "update_seconds": 24.77488827193156,
+      "main_peak_rss_mib": 5595.6328125
+    },
+    {
+      "curve": 2,
+      "stage": 1,
+      "trainable": 17598,
+      "updated": 14466,
+      "j_bd": -3.5759338988085094,
+      "new_actual": 6,
+      "update_seconds": 128.41933746496215,
+      "main_peak_rss_mib": 5595.6328125
+    },
+    {
+      "curve": 3,
+      "stage": 2,
+      "trainable": 73662,
+      "updated": 38281,
+      "j_bd": -3.2625626206665586,
+      "new_actual": 16,
+      "update_seconds": 375.4828401841223,
+      "main_peak_rss_mib": 7180.3828125
+    },
+    {
+      "curve": 4,
+      "stage": 2,
+      "trainable": 73662,
+      "updated": 39208,
+      "j_bd": -3.16849749089152,
+      "new_actual": 26,
+      "update_seconds": 546.8402632381767,
+      "main_peak_rss_mib": 7180.3828125
+    },
+    {
+      "curve": 5,
+      "stage": 3,
+      "trainable": 508102,
+      "updated": 320153,
+      "j_bd": -2.8148323215963034,
+      "new_actual": 20,
+      "update_seconds": 613.7506963871419,
+      "main_peak_rss_mib": 9309.09765625
+    },
+    {
+      "curve": 6,
+      "stage": 3,
+      "trainable": 508102,
+      "updated": 319854,
+      "j_bd": -3.4919993000184033,
+      "new_actual": 25,
+      "update_seconds": 719.974558996968,
+      "main_peak_rss_mib": 9309.09765625
+    }
+  ]
+}

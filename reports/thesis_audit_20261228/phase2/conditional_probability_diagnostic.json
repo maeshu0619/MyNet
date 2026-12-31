@@ -1,0 +1,14 @@
+{
+  "scope": "one saved conditional feature set, not a prior ablation or full inference",
+  "step": 1000,
+  "head": 1,
+  "choices": 4,
+  "inherited_argmax": 3,
+  "adapted_argmax": 3,
+  "KL": 0.07207706570625305,
+  "prior_span": 0.09000000357627869,
+  "residual_span": 1.0333411693572998,
+  "python": "3.8.18",
+  "torch": "1.11.0+cu113",
+  "cuda_build": "11.3"
+}

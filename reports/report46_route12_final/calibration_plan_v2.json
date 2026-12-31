@@ -1,0 +1,18 @@
+{
+  "created": "2027-01-01T00:36:47.372360",
+  "reason": "A4 both axes degraded; same-input scorer decisions0/24 changed, pair accuracy54/72 unchanged. Test improved use of already measured candidate experiences, not more random bad edits.",
+  "curves": 8,
+  "horizon": 32,
+  "validation_every": 8,
+  "scorer_steps": 8,
+  "epsilon": 0.26,
+  "floor": 0.08,
+  "seed": 247,
+  "budget": 1000,
+  "same_network_and_pg": true,
+  "extra_pg_replay": false,
+  "source_sha256": "6109eef480a92f6ac5b03128440f812399423d7620fd4291f22a44e6f9a82cce",
+  "previous_waiting_only_run": "/data/maejima/log/20270101/MyNet_train/003506",
+  "previous_completed_curves": 0,
+  "pretraining_fix": "Skip scorer refit if no measured valid labels; only our queued diagnostic stopped before any training; A/B and existing users unaffected"
+}

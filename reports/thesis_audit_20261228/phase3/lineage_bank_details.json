@@ -1,0 +1,297 @@
+[
+  {
+    "file": "root",
+    "keys": [
+      "schema",
+      "model",
+      "anchor",
+      "root_optimizer",
+      "follow_optimizer",
+      "step",
+      "config",
+      "baselines",
+      "curriculum",
+      "torch_rng",
+      "numpy_rng",
+      "python_rng",
+      "refine_variant",
+      "refine_config",
+      "native_contract",
+      "codec_condition",
+      "release_provenance"
+    ],
+    "history_length": 0,
+    "bank_evidence": []
+  },
+  {
+    "file": "prune",
+    "keys": [
+      "value",
+      "optimizer",
+      "step",
+      "bank",
+      "torch_rng",
+      "reference_sha256",
+      "compound",
+      "seed"
+    ],
+    "history_length": 0,
+    "bank_evidence": []
+  },
+  {
+    "file": "fine",
+    "keys": [
+      "model",
+      "optimizer",
+      "rng",
+      "update",
+      "phase",
+      "history",
+      "trial",
+      "bank_sha256",
+      "reference"
+    ],
+    "history_length": 40,
+    "bank_evidence": [
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/00_1.5.json",
+        "sha256_recorded": "7ed5738d4a89be57af02423bc3ab418c8f35aaf975277add08f64059cc3b34c0",
+        "exists": true,
+        "frame": "8i_longdress_longdress_vox10_1126_27b6edd4",
+        "voxel": 1.5
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/00_2.5.json",
+        "sha256_recorded": "d4a544658ce792dc8dbd7e0b9f4f4d6bf43b89488994c7eb43e6ee9720eb1e57",
+        "exists": true,
+        "frame": "8i_longdress_longdress_vox10_1126_27b6edd4",
+        "voxel": 2.5
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/01_1.75.json",
+        "sha256_recorded": "55c6c8ffe400c248c51dc4581e3e682c7fe45f55a323272cd30bccede44dfcfb",
+        "exists": true,
+        "frame": "8i_loot_loot_vox10_1075_2f11215f",
+        "voxel": 1.75
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/01_2.0.json",
+        "sha256_recorded": "b22a1eb43cfbec9af76c1d14532099a3bd71f2a89f102b705732474f88cde1a8",
+        "exists": true,
+        "frame": "8i_loot_loot_vox10_1075_2f11215f",
+        "voxel": 2.0
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/02_2.25.json",
+        "sha256_recorded": "0f7d9ebb9a9b72d2b62d0719c0d4d3388bb7422355b72439c7c857e64a7ce742",
+        "exists": true,
+        "frame": "8i_redandblack_redandblack_vox10_1525_292c5b51",
+        "voxel": 2.25
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/02_3.0.json",
+        "sha256_recorded": "c04e2ad8fd08e63ada00a4a19492292db771becd2469fe5cf8333aad6c446fc5",
+        "exists": true,
+        "frame": "8i_redandblack_redandblack_vox10_1525_292c5b51",
+        "voxel": 3.0
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/03_1.75.json",
+        "sha256_recorded": "8c25b837b64de4cac46a1cfe2f7c436c31f5fd30afe693f38bbbba7c73e020fb",
+        "exists": true,
+        "frame": "8i_soldier_soldier_vox10_0611_713632ad",
+        "voxel": 1.75
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/03_3.0.json",
+        "sha256_recorded": "a782a10db135341115bfa5ab530fbff7ef9446190d226278b0f92b923574662f",
+        "exists": true,
+        "frame": "8i_soldier_soldier_vox10_0611_713632ad",
+        "voxel": 3.0
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/04_3.0.json",
+        "sha256_recorded": "6f3cc44a52623814aa97864af22a6742d66367091c2aa56dd1eeb08a306437de",
+        "exists": true,
+        "frame": "8i_longdress_longdress_vox10_1156_304a9312",
+        "voxel": 3.0
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/06_2.5.json",
+        "sha256_recorded": "89b146454c97548425989ea3b34c9a478e84732864162e85e8a2fe49a40ff741",
+        "exists": true,
+        "frame": "8i_loot_loot_vox10_1102_af0df96b",
+        "voxel": 2.5
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/08_2.0.json",
+        "sha256_recorded": "1b03229c1c89407640dbf4544bb538018bf1628f90cb4f085dfcbf940570261c",
+        "exists": true,
+        "frame": "8i_redandblack_redandblack_vox10_1552_5056b1d1",
+        "voxel": 2.0
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank/10_4.0.json",
+        "sha256_recorded": "52e2c684118e0824747736e17bd2c3cc3ea8279906f9bf009d4b89ff572e185e",
+        "exists": true,
+        "frame": "8i_soldier_soldier_vox10_0638_2eb66676",
+        "voxel": 4.0
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank_fine_plus/00_1.5.json",
+        "sha256_recorded": "57c315de7a2775e3c666f5ac476510e7c9859d5df093c0aa50d28413bdb62cfb",
+        "exists": true,
+        "frame": "8i_longdress_longdress_vox10_1126_27b6edd4",
+        "voxel": 1.5
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank_fine_plus/01_1.75.json",
+        "sha256_recorded": "7ff9cb11e161c04ea33b471e635a4ab53e9be1bc89631ace56ead285ec40f589",
+        "exists": true,
+        "frame": "8i_loot_loot_vox10_1075_2f11215f",
+        "voxel": 1.75
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank_fine_plus/03_1.75.json",
+        "sha256_recorded": "7e6f6bcc490d26c1456b48ca0017fab7b44622d70b7d825f72e47cf8397074b9",
+        "exists": true,
+        "frame": "8i_soldier_soldier_vox10_0611_713632ad",
+        "voxel": 1.75
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_precision_20261210/bank_fine_plus/08_1.25.json",
+        "sha256_recorded": "a4c3ac602aa33b94621eabd6cb182aabd20b5073457b710170fa7d1ed4679d77",
+        "exists": true,
+        "frame": "8i_redandblack_redandblack_vox10_1552_5056b1d1",
+        "voxel": 1.25
+      }
+    ]
+  },
+  {
+    "file": "top",
+    "keys": [
+      "model",
+      "optimizer",
+      "rng",
+      "history",
+      "trial",
+      "base_hash",
+      "bank_hashes"
+    ],
+    "history_length": 45,
+    "bank_evidence": [
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/00_1.25.json",
+        "sha256_recorded": "3e7e4508a8d047f705c6ef4d5836342ddb06f98d6da937388055e31d7e38a462",
+        "exists": true,
+        "frame": "8i_longdress_longdress_vox10_1126_27b6edd4",
+        "voxel": 1.25
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/01_1.25.json",
+        "sha256_recorded": "f9a85007c5395c671f2cae92cdecd14073bb580b193fd0855a6b26b544ed22e9",
+        "exists": true,
+        "frame": "8i_loot_loot_vox10_1075_2f11215f",
+        "voxel": 1.25
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/02_1.5.json",
+        "sha256_recorded": "49fb5bf30a2bbcd0cd27b85391c938acc81a17273b1bd3a63033267b597e4674",
+        "exists": true,
+        "frame": "8i_redandblack_redandblack_vox10_1525_292c5b51",
+        "voxel": 1.5
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/03_1.5.json",
+        "sha256_recorded": "f2fe2a952a1329cc3b228ee6554de5a9e84d0004c43f96d6c7f9fccb1672fd7e",
+        "exists": true,
+        "frame": "8i_soldier_soldier_vox10_0611_713632ad",
+        "voxel": 1.5
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/04_1.75.json",
+        "sha256_recorded": "2194010c9fd4440d626a7fac893c18148dc3f54fc4a1c40c57580bb10725fc05",
+        "exists": true,
+        "frame": "8i_longdress_longdress_vox10_1156_304a9312",
+        "voxel": 1.75
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/06_1.75.json",
+        "sha256_recorded": "d6071983889e375fc79c6047263224e5c9734c5006ab54701b9379f2e5b82795",
+        "exists": true,
+        "frame": "8i_loot_loot_vox10_1102_af0df96b",
+        "voxel": 1.75
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/08_1.5.json",
+        "sha256_recorded": "a934abd5bf09fd7c6d3d2a7f8b11120efe2790834ba66568ef54627f252f0129",
+        "exists": true,
+        "frame": "8i_redandblack_redandblack_vox10_1552_5056b1d1",
+        "voxel": 1.5
+      },
+      {
+        "path": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/bank/10_1.25.json",
+        "sha256_recorded": "888550f91068d204c61611c1f6746f6d1efd50528c2b65217cf00809d8f0568f",
+        "exists": true,
+        "frame": "8i_soldier_soldier_vox10_0638_2eb66676",
+        "voxel": 1.25
+      }
+    ]
+  },
+  {
+    "file": "actor64",
+    "keys": [
+      "config",
+      "actor",
+      "value",
+      "opt_actor",
+      "opt_value",
+      "phase",
+      "history",
+      "archive",
+      "seen",
+      "replay",
+      "baseline",
+      "scheduler",
+      "rng",
+      "value_groups",
+      "offsets",
+      "rms2",
+      "visits",
+      "stability_version",
+      "integrated_version",
+      "base_sha256",
+      "spec",
+      "full_rng",
+      "bundle"
+    ],
+    "history_length": 64,
+    "bank_evidence": [],
+    "history_len": 64,
+    "baseline_len": -0.15318577759941013,
+    "value_groups_len": 121,
+    "phase_len": 3,
+    "seen_len": 222,
+    "replay_len": 0,
+    "scheduler_len": 4,
+    "optimizer_lrs": {
+      "opt_actor": [
+        0.00015
+      ],
+      "opt_value": [
+        0.0001
+      ]
+    }
+  },
+  {
+    "file": "selector64",
+    "keys": [
+      "spec",
+      "model",
+      "offsets",
+      "actor"
+    ],
+    "history_length": 0,
+    "bank_evidence": []
+  }
+]

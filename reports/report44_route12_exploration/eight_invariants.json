@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "26_joint": {
+      "source_equal": true,
+      "eight_complete": true,
+      "scope_consistent": true,
+      "curve_steps": true,
+      "eight_joint_updates": true
+    },
+    "26_none": {
+      "source_equal": true,
+      "eight_complete": true,
+      "scope_consistent": true,
+      "curve_steps": true,
+      "model_unchanged": true,
+      "observer_unchanged": true,
+      "optimizer_empty": true,
+      "zero_updates": true
+    },
+    "26_paired_upstream_coins": {
+      "all_equal": true
+    },
+    "45_joint": {
+      "source_equal": true,
+      "eight_complete": true,
+      "scope_consistent": true,
+      "curve_steps": true,
+      "eight_joint_updates": true
+    },
+    "45_none": {
+      "source_equal": true,
+      "eight_complete": true,
+      "scope_consistent": true,
+      "curve_steps": true,
+      "model_unchanged": true,
+      "observer_unchanged": true,
+      "optimizer_empty": true,
+      "zero_updates": true
+    },
+    "45_paired_upstream_coins": {
+      "all_equal": true
+    },
+    "60_joint": {
+      "source_equal": true,
+      "eight_complete": true,
+      "scope_consistent": true,
+      "curve_steps": true,
+      "eight_joint_updates": true
+    },
+    "60_none": {
+      "source_equal": true,
+      "eight_complete": true,
+      "scope_consistent": true,
+      "curve_steps": true,
+      "model_unchanged": true,
+      "observer_unchanged": true,
+      "optimizer_empty": true,
+      "zero_updates": true
+    },
+    "60_paired_upstream_coins": {
+      "all_equal": true
+    }
+  },
+  "all_pass": true,
+  "scope": "Does not assert downstream RNG consumption stays identical after learned actions change"
+}

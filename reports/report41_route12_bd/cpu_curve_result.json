@@ -1,0 +1,267 @@
+{
+  "summary": {
+    "curve": 1,
+    "training_step": 9,
+    "optimizer_updates": 1,
+    "d1": -2.2711082075485343,
+    "d2": -2.3654142450908604,
+    "j_bd": -2.294684716934116,
+    "pchip": [
+      -2.295908919176211,
+      -2.360154327310843
+    ],
+    "curves": {
+      "d1": {
+        "akima": {
+          "status": "ok",
+          "bd_rate_percent": -2.2711082075485343,
+          "method": "akima",
+          "warnings": [
+            "Curves cross; BD-rate averages gains and losses"
+          ],
+          "psnr_low": 55.7064,
+          "psnr_high": 69.8247,
+          "anchor_points": 9,
+          "mine_points": 9,
+          "common_psnr_fraction_of_union": 0.9875630416687075,
+          "mean_log10_rate_delta": -0.009977025931965934,
+          "crossings_psnr": [
+            61.5687617322323
+          ]
+        },
+        "pchip": {
+          "status": "ok",
+          "bd_rate_percent": -2.295908919176211,
+          "method": "pchip",
+          "warnings": [
+            "Curves cross; BD-rate averages gains and losses"
+          ],
+          "psnr_low": 55.7064,
+          "psnr_high": 69.8247,
+          "anchor_points": 9,
+          "mine_points": 9,
+          "common_psnr_fraction_of_union": 0.9875630416687075,
+          "mean_log10_rate_delta": -0.010087251054733218,
+          "crossings_psnr": [
+            61.56879999999983,
+            61.70115454517202
+          ]
+        }
+      },
+      "d2": {
+        "akima": {
+          "status": "ok",
+          "bd_rate_percent": -2.3654142450908604,
+          "method": "akima",
+          "warnings": [
+            "Curves cross; BD-rate averages gains and losses"
+          ],
+          "psnr_low": 56.0156,
+          "psnr_high": 71.8529,
+          "anchor_points": 9,
+          "mine_points": 9,
+          "common_psnr_fraction_of_union": 0.9883363912082979,
+          "mean_log10_rate_delta": -0.01039631202791591,
+          "crossings_psnr": [
+            63.0534999999993,
+            63.247826747497506
+          ]
+        },
+        "pchip": {
+          "status": "ok",
+          "bd_rate_percent": -2.360154327310843,
+          "method": "pchip",
+          "warnings": [
+            "Curves cross; BD-rate averages gains and losses"
+          ],
+          "psnr_low": 56.0156,
+          "psnr_high": 71.8529,
+          "anchor_points": 9,
+          "mine_points": 9,
+          "common_psnr_fraction_of_union": 0.9883363912082979,
+          "mean_log10_rate_delta": -0.010372915690249186,
+          "crossings_psnr": [
+            63.68950826527382
+          ]
+        }
+      }
+    },
+    "pg_loss": 122284.4921875,
+    "optimization_loss": 122284.5,
+    "scorer_bd_loss": 0.03404046222567558,
+    "seconds": 567.9693460613489,
+    "new_actual": 32,
+    "updates": {
+      "first.root.count.scorer.0.weight": 3744,
+      "first.root.count.scorer.0.bias": 48,
+      "first.root.count.scorer.2.weight": 2304,
+      "first.root.count.scorer.2.bias": 48,
+      "first.root.count.scorer.4.weight": 48,
+      "first.root.count.scorer.4.bias": 1,
+      "first.root.count.condition.weight": 576,
+      "first.root.count.condition.bias": 48,
+      "first.root.count.dual.weight": 0,
+      "first.root.structure.weight": 192,
+      "first.root.decision.weight": 0,
+      "first.prune.predict.0.weight": 456,
+      "first.prune.predict.0.bias": 24,
+      "first.prune.predict.2.weight": 48,
+      "first.prune.predict.2.bias": 2,
+      "first.fine.head.0.weight": 1120,
+      "first.fine.head.0.bias": 32,
+      "first.fine.head.2.weight": 64,
+      "first.fine.head.2.bias": 2,
+      "first.top.body.0.weight": 864,
+      "first.top.body.0.bias": 24,
+      "first.top.body.2.weight": 24,
+      "first.top.body.2.bias": 1,
+      "first.local_actor.context.0.weight": 144,
+      "first.local_actor.context.0.bias": 24,
+      "first.local_actor.families.weight": 144,
+      "first.local_actor.families.bias": 6,
+      "first.local_actor.amount.0.weight": 520,
+      "first.local_actor.amount.0.bias": 20,
+      "first.local_actor.amount.2.weight": 20,
+      "first.local_actor.amount.2.bias": 1,
+      "first.local_actor.where.0.weight": 912,
+      "first.local_actor.where.0.bias": 24,
+      "first.local_actor.where.2.weight": 24,
+      "first.local_actor.where.2.bias": 1,
+      "first.local_actor.layout.weight": 456,
+      "first.local_actor.layout.bias": 12,
+      "first.selector.model.0.weight": 960,
+      "first.selector.model.0.bias": 16,
+      "first.selector.model.2.weight": 32,
+      "first.selector.model.2.bias": 2,
+      "second.actor.trunk.0.weight": 268,
+      "second.actor.trunk.0.bias": 20,
+      "second.actor.head.weight": 140,
+      "second.actor.head.bias": 6,
+      "second.actor.delta.0": 24,
+      "second.actor.delta.1": 24,
+      "second.actor.delta.2": 24,
+      "second.actor.delta.3": 24,
+      "second.actor.delta.4": 24,
+      "second.actor.delta.5": 24,
+      "second.scorer.net.0.weight": 480,
+      "second.scorer.net.0.bias": 24,
+      "second.scorer.net.2.weight": 48,
+      "second.scorer.net.2.bias": 2
+    },
+    "observer_updates": {
+      "actor.native_context_preference": 0,
+      "actor.exploration_log_scales": 0,
+      "actor.0.weight": 96,
+      "actor.0.bias": 32,
+      "actor.2.weight": 32,
+      "actor.2.bias": 1,
+      "proposal.0.weight": 96,
+      "proposal.0.bias": 32,
+      "proposal.2.weight": 32,
+      "proposal.2.bias": 1
+    },
+    "gradient_audit": {
+      "first": {
+        "registered": 16198,
+        "present": 16198,
+        "nonzero": 12988,
+        "norm": 173.8008688811025
+      },
+      "second": {
+        "registered": 1400,
+        "present": 1400,
+        "nonzero": 1280,
+        "norm": 0.021537732958252967
+      },
+      "observer": {
+        "registered": 578,
+        "present": 578,
+        "nonzero": 322,
+        "norm": 241.7923279209844
+      }
+    }
+  },
+  "points": [
+    {
+      "q": 1.0,
+      "bits": 38184,
+      "d1_psnr": 69.8247,
+      "d2_psnr": 71.8529,
+      "measured_rd": -0.002278602730538742,
+      "new_actual": 1,
+      "final_plan_sha256": "0a44c83b6fe95f4c4f4d046a299f831bddb68a2b165eb4705041031f52afadb7"
+    },
+    {
+      "q": 1.25,
+      "bits": 26584,
+      "d1_psnr": 66.6351,
+      "d2_psnr": 68.8081,
+      "measured_rd": -0.005797316626209878,
+      "new_actual": 2,
+      "final_plan_sha256": "a2e2bf55f06ed042971aa111da88b08d1cd2bd7553ef0fc7cec5b19f806c2f68"
+    },
+    {
+      "q": 1.5,
+      "bits": 19992,
+      "d1_psnr": 64.9704,
+      "d2_psnr": 66.7288,
+      "measured_rd": -0.010003350310536927,
+      "new_actual": 2,
+      "final_plan_sha256": "29233cfaec9d5ece5a41937c829f2f052559ffa408ced42feaf8a99b018fe4b9"
+    },
+    {
+      "q": 1.75,
+      "bits": 15768,
+      "d1_psnr": 63.6941,
+      "d2_psnr": 64.9429,
+      "measured_rd": -0.008663340103464402,
+      "new_actual": 4,
+      "final_plan_sha256": "e9c75265c3e2aa7ee5862ec9d4e3d92cfb90e3ee26470a4453067bd006d6671b"
+    },
+    {
+      "q": 2.0,
+      "bits": 13136,
+      "d1_psnr": 61.5688,
+      "d2_psnr": 63.0535,
+      "measured_rd": 0.0,
+      "new_actual": 3,
+      "final_plan_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "q": 2.25,
+      "bits": 10920,
+      "d1_psnr": 61.409,
+      "d2_psnr": 62.2495,
+      "measured_rd": -0.03392538950209115,
+      "new_actual": 5,
+      "final_plan_sha256": "ef98ebc868e61c9eae78020d9b2b4bb6561454c92621362cd30708d522996311"
+    },
+    {
+      "q": 2.5,
+      "bits": 9608,
+      "d1_psnr": 60.3986,
+      "d2_psnr": 61.1374,
+      "measured_rd": -0.032076335693999286,
+      "new_actual": 5,
+      "final_plan_sha256": "61072b56b305ef383efb8f06b39b548917585b49b4adeb8775a288d1e29890e8"
+    },
+    {
+      "q": 3.0,
+      "bits": 7600,
+      "d1_psnr": 58.9331,
+      "d2_psnr": 59.4573,
+      "measured_rd": -0.05768864176047364,
+      "new_actual": 5,
+      "final_plan_sha256": "80978a207186795ffbf30b168c03e77f2e324b8a4de35e5594024eefbdffc648"
+    },
+    {
+      "q": 4.0,
+      "bits": 5464,
+      "d1_psnr": 55.7064,
+      "d2_psnr": 56.0156,
+      "measured_rd": -0.036571807571938356,
+      "new_actual": 5,
+      "final_plan_sha256": "56337b342135462da26d96834f62c60e63575b2055b6b1da72b4007f5e60fb43"
+    }
+  ]
+}

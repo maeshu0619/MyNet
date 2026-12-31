@@ -1,0 +1,30 @@
+Route12 shared-two-proposal logs=/data/maejima/log/independent_experiments/report37_joint_cache4 checkpoint=/data/maejima/log/independent_experiments/report37_joint_cache4/latest.pth
+{"cf_adapter": true, "cf_isolated_heads": true, "cf_basis": "trunk", "cf_core_trainable": true, "joint_boundaries": [0.2, 0.4], "joint_core_after": 0.1, "joint_second_kl": 0.02, "skip_initial_evaluation": true, "schema": "route12-staged-joint-v1", "reuse_roots": ["/data/maejima/log/independent_experiments/route12_unified_20261224/stage_joint8"], "native_backend": "hybrid", "learn": "joint", "seed": 247, "pipeline": "shared", "curriculum": "route10", "intermediate_quality": "deferred", "steps": 2, "horizon": 4, "widths": [1.75, 3.0], "exploration": 0.45, "exploration_mode": "stage", "first_lr": 5e-07, "first_credit": "anchored", "second_lr": 5e-05, "replay": 0.04, "root_anchor": 0.1, "clip": 1.0, "series": ["loot", "david"], "validate_every": 0, "formal": [-3.4318759593332624, -4.069208838952865, -3.536262357367818, -4.40693174967965], "observer_every": 0, "second_baseline": "state", "credit_estimator": "sampled", "basic_weight": 0.0, "clip_mode": "module", "freeze_observer": false, "update_design": "shared", "observer_lr_scale": 0.1}
+Phase starts (update)=[2, 3, 4] target_updates=4
+Route12 dated log=/data/maejima/log/20261229/MyNetwork_train/SparsePCGC/092440_route12_report37_joint_cache4.txt
+Traceback (most recent call last):
+  File "train.py", line 35, in <module>
+    _route12_main(_route12_args)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/run.py", line 31, in main
+    return joint_main([v for v in options if v!='--staged-joint-policy'])
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_entry.py", line 9, in main
+    return joint_run.main(argv)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_run.py", line 612, in main
+    train(args, cfg, model, corpus, preview, opts, rng, saved)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_run.py", line 262, in train
+    result = selected_update(model, opts, corpus, preview, name, q, cfg["seed"], cfg, rng,
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_training.py", line 228, in update
+    try:result=_update(model,activeopts,corpus,preview,name,q,seed,cfg,rng,bank,step)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/joint_training.py", line 58, in _update
+    options,decisions=proposals(corpus,preview,state,model.second['actor'],rng,0. if staged else epsilon,
+  File "/home/maejima/MasterEx/myNet/experiments/route12/shared_policy.py", line 24, in proposals
+    features=preview.features(state,points,identity),
+  File "/home/maejima/MasterEx/myNet/experiments/route12/cache_only.py", line 40, in features
+    try:row=env.encode(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/integrated_training.py", line 34, in encode
+    return previous(points)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/runtime.py", line 120, in encode
+    return env._encode_one(points, folder)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/cache_only.py", line 84, in cached
+    raise CacheMiss('Exact Native entry missing (before budget charge): '+str(folder))
+experiments.route12.cache_only.CacheMiss: Exact Native entry missing (before budget charge): /data/maejima/log/independent_experiments/report37_joint_cache4/actual_cache/b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/3.0/3f4237075b9d076fe827a929bd212a291ab1996ab0e5453b714024611e4d7b8d/native_only
