@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 116, in main
+    try:fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "reports/report47_route12_scratch/train.py", line 62, in <module>
+    raise SystemExit(main())
+  File "reports/report47_route12_scratch/train.py", line 58, in main
+    return formal.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 117, in main
+    except BlockingIOError:raise RuntimeError('This run already has an active submission process')
+RuntimeError: This run already has an active submission process

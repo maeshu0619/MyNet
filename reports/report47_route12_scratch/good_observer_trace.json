@@ -1,0 +1,27 @@
+{
+  "curve": 1,
+  "q": 4,
+  "explored_amount_bins": {
+    "Add": 5,
+    "Prune": 3,
+    "Adjust": 7
+  },
+  "first_credit": -0.015907302080994334,
+  "exogenous_coins": [
+    true,
+    false,
+    false
+  ],
+  "later_fixed_epsilon_amount_marginal": {
+    "q": 4.0,
+    "operation": "Adjust",
+    "initial_greedy_bin": 0,
+    "learned_greedy_bin": 7,
+    "greedy_bin_changed": true,
+    "initial_conditional_probability": 0.0625,
+    "learned_conditional_probability": 0.06266459891573722,
+    "initial_same_epsilon_probability": 0.0375,
+    "learned_same_epsilon_probability": 0.43759875934944237
+  },
+  "scope": "An Amount component of an independently recorded improving observer/basic block; not proof that bin7 alone or its entire Plan is optimal."
+}

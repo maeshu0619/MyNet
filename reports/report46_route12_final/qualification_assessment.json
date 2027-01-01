@@ -1,0 +1,54 @@
+{
+  "formal_go": false,
+  "reason": "All four new learning variants worsen both greedy development axes versus initialization; no evidence for late stability or target achievement.",
+  "initial": {
+    "d1": -3.536262357367691,
+    "d2": -4.406931749679651,
+    "j_bd": -3.753929705445681
+  },
+  "runs": {
+    "A": {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -3.5280833040198676,
+      "d2": -4.400944664174221,
+      "j_bd": -3.746298644058456,
+      "valid": true
+    },
+    "B": {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -3.536262357367691,
+      "d2": -4.406931749679651,
+      "j_bd": -3.753929705445681,
+      "valid": true
+    },
+    "D": {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -3.53029050070456,
+      "d2": -4.401023734123419,
+      "j_bd": -3.747973809059275,
+      "valid": true
+    },
+    "E": {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -3.445790365850056,
+      "d2": -4.334420503001425,
+      "j_bd": -3.6679479001378983,
+      "valid": true
+    },
+    "F": {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -3.526677271378677,
+      "d2": -4.398688881167203,
+      "j_bd": -3.7446801738258086,
+      "valid": true
+    }
+  },
+  "independent_test_used": false,
+  "existing_report44_best_used_for_new_initialization": false,
+  "initial_ancestor": "Route10 frozen_candidate/route10_000016.pth and observations_42.pth; inherited editing skill, not random initialization"
+}

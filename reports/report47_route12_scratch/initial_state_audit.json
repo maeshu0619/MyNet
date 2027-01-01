@@ -1,0 +1,11 @@
+{
+  "optimizer_state_entries": {
+    "first": 0,
+    "second": 0,
+    "observer": 0
+  },
+  "completed_records": 0,
+  "optimizer_updates": 0,
+  "observer_bn_buffers": 42,
+  "observer_bn_constructor_defaults": true
+}

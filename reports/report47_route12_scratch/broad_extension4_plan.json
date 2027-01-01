@@ -1,0 +1,11 @@
+{
+  "joint": "/data/maejima/log/20270101/MyNet_train/165701",
+  "frozen": "/data/maejima/log/20270101/MyNet_train/165702",
+  "previous_target": 2,
+  "target": 4,
+  "horizon": 8,
+  "actual_cap": 160,
+  "settings_unchanged": true,
+  "reason": "Actual Amount support changed and all11 groups show effective updates at curve1. Do not judge a fresh policy from only2 curves or poor initial exploratory BD. Complete a bounded matched4-curve prefix, preserving the declared8-curve schedule. Greedy after2 and4 are separate from exploration.",
+  "safety": "No automatic formal long training; stop on configured invalid curve/nonfinite gradient. No expert weights or target BD in loss."
+}

@@ -1,0 +1,17 @@
+{
+  "protected_before.json": {
+    "files": 108,
+    "changed": []
+  },
+  "protected_assets_before.json": {
+    "files": 7,
+    "changed": []
+  },
+  "tracked_diff_unchanged": false,
+  "current_git_head": "72c952c424970ca16a4414b90fdf5684f79c82e7",
+  "initial_equal_points": 315,
+  "additional_count_preservation_points": 360,
+  "all_curves_valid": 40,
+  "all_models_best_initial": true,
+  "uninterrupted_vs_resume_training_trajectory": "Not newly run; exact restored states verified separately"
+}

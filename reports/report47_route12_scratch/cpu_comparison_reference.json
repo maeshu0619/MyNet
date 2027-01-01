@@ -1,0 +1,92 @@
+{
+  "source": "reports/report41_route12_bd/cpu_after_v6_result.json",
+  "sha256": "168caa994f6294fe4bf921e78a0f62612474c8bab864e9f24b89d0a8c7072f61",
+  "label": "Report41 v6 one-update learned comparison, saved CPU greedy measurement; not a new evaluation",
+  "source_sha256": "af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd",
+  "d1": -3.489198322203404,
+  "d2": -3.4408111017200813,
+  "j_bd": -3.452907906840912,
+  "rows": [
+    {
+      "q": 1.0,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.0/ead7085d8796a4b116098a7d07321991c6f07c66dc147d20854194b1c1dd4df7/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "d78236edeef14fa72f0774e0de99181c7104df2a63ecb1402e2fcbc42e73696c",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 36952,
+      "old_point_bits": 36952
+    },
+    {
+      "q": 1.25,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.25/e0dcbe7332c3e3df74718dd639148639a079f37747ef4d481a6e20718051839a/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "4e800105d0f5eda6311943326073268a0623104457de9fc062dbf4c6dfc9d645",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 25888,
+      "old_point_bits": 25888
+    },
+    {
+      "q": 1.5,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.5/e5a1eb5d248c5fcf09f4f2182bcfe3e26db363c1701009562fd0bb7588957fc0/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "c948ca9cca0b98dcc5c0be39a6b15f144dc3248e23c74e8ca57839b8aac586b3",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 19456,
+      "old_point_bits": 19456
+    },
+    {
+      "q": 1.75,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/1.75/862c6af5d9f99ed00bcfc05cc46998c47727edd755ba15c8558f8886bc83bae7/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "b48a584cb8514c6eb4af5cd61bb7267525742d4014b660a52ef22e74707653f3",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 15288,
+      "old_point_bits": 15288
+    },
+    {
+      "q": 2.0,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v6/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/2.0/8e2f584064390c619b84908f1d6aacc8fa4dfc4f503ee728f403ba3269b3d16c/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "5fb7ee2cb524df22841fdb7b7bac82c6f3ad58acf4351ff81b606dcc0361f75a",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 13136,
+      "old_point_bits": 13136
+    },
+    {
+      "q": 2.25,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/2.25/a028a43795b1f216de2405b7d6831749f1625f20564e68eaf5ced61d4a96f485/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "1938b9cdd9f83f24b1b137d97503483c88495d7da26f719003ef9868be4f95b0",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 10640,
+      "old_point_bits": 10640
+    },
+    {
+      "q": 2.5,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/2.5/374b0042d9ad726267e195649eae71cb765b08f97a56bc1981b515aa85f89b2c/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "44e8f34f999153bb2b93d7ea5aaaa8c2806b5091afd291f59b769b7ec5456a02",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 9456,
+      "old_point_bits": 9456
+    },
+    {
+      "q": 3.0,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/3.0/eaf90fcad00b13fe8519f9513d99a06387563a28c0d762cac2ba3ea5d08b7fea/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "401bfb612bebadf0fac1f58674a9c99c3e72bfc350ca82e868655d76c0100a83",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 7552,
+      "old_point_bits": 7552
+    },
+    {
+      "q": 4.0,
+      "row": "/data/maejima/log/independent_experiments/report41_cpu_curve_v5/actual_cache/7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb/af0df96b52e6d082280c981a06ac69de70265f34cd71590cb1d40796bb2a89bd/4.0/058eb4e2f0ef6dd798dc27e6d1a6fc697b8139a2a268508e956fc3d043807c2d/dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7/row.json",
+      "sha256": "0b6cb2b4f9d476bb7a55b92c574dfda24ee3019424d0c5a23a62af3da0ee566e",
+      "native_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "quality_contract": "dd1665afa722d78494eade15a1736584a41d85fd5a32297eb82b21ad07cbc6f7",
+      "bits": 5400,
+      "old_point_bits": 5400
+    }
+  ]
+}

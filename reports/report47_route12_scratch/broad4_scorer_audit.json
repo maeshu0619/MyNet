@@ -1,0 +1,6 @@
+{
+  "valid_positive_candidates": 22,
+  "current_prediction_has_nonpositive_axis": 15,
+  "fresh_reference_prediction_has_nonpositive_axis": 16,
+  "scope": "same rollout states, descriptive prediction statistic; not final greedy acceptance or independent Test"
+}

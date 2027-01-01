@@ -1,0 +1,21 @@
+{
+  "seed": 247,
+  "series": [
+    "loot"
+  ],
+  "backend": "CPU",
+  "horizon_curves": 8,
+  "curves": 2,
+  "epsilon": 0.6,
+  "epsilon_floor": 0.08,
+  "temperature": 1.0,
+  "amount_sigma_scale": 1.0,
+  "actual_cap": 160,
+  "change": "Remove only frozen quadratic Amount prior centred at untrained NoOp; exact current and initial-reference categorical/KL both use zero locality prior. Keep legal bins, all508102 parameters and measured9-point BD.",
+  "reason": "17 sampled observations: Prune bins {0:16,1:1}, no bin>=2; largest bin probability about3e-196. Frequency increase alone cannot explore operation magnitude.",
+  "comparisons": [
+    "joint learning",
+    "same seed/schedule frozen control"
+  ],
+  "stopping": "First2 curves diagnose support and learning, not final capability. Preserve all invalid curves and stop on configured invalidity."
+}

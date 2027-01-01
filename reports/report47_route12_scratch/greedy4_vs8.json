@@ -1,0 +1,10 @@
+{
+  "plan_hashes": true,
+  "stream_hashes": true,
+  "decoded_hashes": true,
+  "d1": true,
+  "d2": true,
+  "j_bd": true,
+  "prune_hashes": true,
+  "point_j": true
+}

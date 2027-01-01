@@ -1,0 +1,14 @@
+{
+  "joint": "/data/maejima/log/20270101/MyNet_train/165701",
+  "frozen": "/data/maejima/log/20270101/MyNet_train/165702",
+  "horizon": 8,
+  "target_curves": 8,
+  "actual_cap_each": 220,
+  "gate": "Joint extension only after curve4 is valid/finite and greedy curve4 improves both D1/D2 over the untrained initial policy. Curve2 already improved both axes over the narrower exploration control. This is a bounded learning-capability milestone, not final convergence judgment.",
+  "joint_curve2_greedy": {
+    "d1": -0.6661731307084089,
+    "d2": -0.957434885876276
+  },
+  "settings": "Keep seed/data/epsilon law/temperature/sigma/LR and all508102 trainable elements unchanged. Extra budget cap is explicit; report actual consumption separately.",
+  "no_formal_long_training": true
+}

@@ -1,0 +1,310 @@
+{
+  "epsilon_held_fixed": 0.6,
+  "temperature_held_fixed": 1.0,
+  "changed_greedy_bins": 27,
+  "rows": [
+    {
+      "q": 1.0,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06315228825530494,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.437891372953183
+    },
+    {
+      "q": 1.0,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06314840118504096,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4378890407110246
+    },
+    {
+      "q": 1.0,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06315413879160203,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4378924832749612
+    },
+    {
+      "q": 1.25,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06302228669620336,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.437813372017722
+    },
+    {
+      "q": 1.25,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06301917902903982,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4378115074174239
+    },
+    {
+      "q": 1.25,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06302376247515437,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4378142574850926
+    },
+    {
+      "q": 1.5,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06293569196920815,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4377614151815249
+    },
+    {
+      "q": 1.5,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06293310242323807,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43775986145394286
+    },
+    {
+      "q": 1.5,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06293691940171538,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4377621516410293
+    },
+    {
+      "q": 1.75,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06287369829437672,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43772421897662606
+    },
+    {
+      "q": 1.75,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06287147888333475,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43772288733000086
+    },
+    {
+      "q": 1.75,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06287474884888355,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43772484930933014
+    },
+    {
+      "q": 2.0,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.0628270701903384,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43769624211420305
+    },
+    {
+      "q": 2.0,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06282512859870984,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43769507715922595
+    },
+    {
+      "q": 2.0,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06282798858464131,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4376967931507848
+    },
+    {
+      "q": 2.25,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06279097788593388,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43767458673156034
+    },
+    {
+      "q": 2.25,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06278925168999167,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.437673551013995
+    },
+    {
+      "q": 2.25,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06279179384089595,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4376750763045376
+    },
+    {
+      "q": 2.5,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06276216381214511,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4376572982872871
+    },
+    {
+      "q": 2.5,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06276060961221987,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4376563657673319
+    },
+    {
+      "q": 2.5,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06276289786692853,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4376577387201571
+    },
+    {
+      "q": 3.0,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06271842562766745,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4376310553766005
+    },
+    {
+      "q": 3.0,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06271713068647505,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43763027841188507
+    },
+    {
+      "q": 3.0,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06271903689600344,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4376314221376021
+    },
+    {
+      "q": 4.0,
+      "operation": "Add",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06266414028388712,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4375984841703323
+    },
+    {
+      "q": 4.0,
+      "operation": "Prune",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.0626631679813645,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.4375979007888187
+    },
+    {
+      "q": 4.0,
+      "operation": "Adjust",
+      "initial_greedy_bin": 0,
+      "learned_greedy_bin": 7,
+      "greedy_bin_changed": true,
+      "initial_conditional_probability": 0.0625,
+      "learned_conditional_probability": 0.06266459891573722,
+      "initial_same_epsilon_probability": 0.0375,
+      "learned_same_epsilon_probability": 0.43759875934944237
+    }
+  ],
+  "input_sha256": {
+    "/data/maejima/log/20270101/MyNet_train/165701/initial_training_5c52b6deb363.json": "1dac937c4a11e57dd5dd8cbd958af5f17332eb5d9289921562f8d40a576c5d36",
+    "/data/maejima/log/independent_experiments/report47_broad_cpu_greedy2/evaluation_5c52b6deb363.json": "c02abe3391df46eb3c3f10ed726dcc9906d0bd27b8cc36a5a8f6cedd076cea91"
+  },
+  "formula": "P(bin=k)=(1-epsilon)*1[greedy_bin=k]+epsilon*softmax(logits/temperature)[k]",
+  "scope": "Per-operation Amount-bin event on the same raw input/width, before Where/conflict/legality. Not a joint three-operation or final Plan probability; does not prove isolated causal BD gain of Amount. Same epsilon/temperature at both checkpoints separates weight effects from schedule decay."
+}

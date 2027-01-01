@@ -1,0 +1,12 @@
+{
+  "seed": 247,
+  "series": [
+    "loot"
+  ],
+  "horizon_curves": 8,
+  "curves": 4,
+  "backend": "cpu-diagnostic",
+  "learn": "none",
+  "actual_cap": 160,
+  "comparison": "Same fresh constructors, seed and schedule as the joint probe. Freeze weights only; retain sampling. A short one-frame diagnostic, not convergence or generalization evidence."
+}

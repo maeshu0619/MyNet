@@ -1,0 +1,95 @@
+{
+  "resume": {
+    "argv": [
+      "/home/maejima/miniconda3/envs/myOA/bin/python",
+      "-B",
+      "reports/report47_route12_scratch/train.py",
+      "--dry-run",
+      "--run-root",
+      "/data/maejima/log/20270101/MyNet_train/133948",
+      "--resume",
+      "--curves",
+      "8"
+    ],
+    "exit_code": 0,
+    "starts_training": false,
+    "error": null
+  },
+  "evaluate": {
+    "argv": [
+      "/home/maejima/miniconda3/envs/myOA/bin/python",
+      "-B",
+      "reports/report47_route12_scratch/train.py",
+      "--dry-run",
+      "--run-root",
+      "/data/maejima/log/20270101/MyNet_train/133948",
+      "--mode",
+      "evaluate",
+      "--cpu-diagnostic",
+      "--checkpoint",
+      "/data/maejima/log/20270101/MyNet_train/133948/curve_000008.pth",
+      "--series",
+      "loot",
+      "--output",
+      "/data/maejima/log/independent_experiments/report47_dryrun_evaluation"
+    ],
+    "exit_code": 0,
+    "starts_training": false,
+    "error": null
+  },
+  "infer": {
+    "argv": [
+      "/home/maejima/miniconda3/envs/myOA/bin/python",
+      "-B",
+      "reports/report47_route12_scratch/train.py",
+      "--dry-run",
+      "--run-root",
+      "/data/maejima/log/20270101/MyNet_train/133948",
+      "--mode",
+      "infer",
+      "--cpu-diagnostic",
+      "--checkpoint",
+      "/data/maejima/log/20270101/MyNet_train/133948/latest.pth",
+      "--input-ply",
+      "/data/maejima/log/independent_experiments/report46_unregistered_input_final/unregistered_4096.ply",
+      "--voxel-size",
+      "1.75",
+      "--peak",
+      "1023",
+      "--output",
+      "/data/maejima/log/independent_experiments/report47_dryrun_inference"
+    ],
+    "exit_code": 0,
+    "starts_training": false,
+    "error": null
+  },
+  "broad64": {
+    "argv": [
+      "/home/maejima/miniconda3/envs/myOA/bin/python",
+      "-B",
+      "reports/report47_route12_scratch/broad_amount.py",
+      "--dry-run",
+      "--cpu-diagnostic",
+      "--diagnostic",
+      "--series",
+      "loot,redandblack,david",
+      "--curves",
+      "64",
+      "--horizon-curves",
+      "64",
+      "--validation-every",
+      "8",
+      "--checkpoint-every",
+      "8",
+      "--budget",
+      "3000",
+      "--epsilon",
+      ".60",
+      "--epsilon-floor",
+      ".08"
+    ],
+    "exit_code": 0,
+    "starts_training": false,
+    "error": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "run": "/data/maejima/log/20270101/MyNet_train/132958",
+  "curves": 3,
+  "groups": {
+    "heads": {
+      "state_elements": 56064,
+      "below_adam_epsilon": 40422,
+      "fraction": 0.7209974315068494,
+      "epsilon": 1e-08,
+      "lr": 9.955323304900513e-07
+    },
+    "adapter": {
+      "state_elements": 2344,
+      "below_adam_epsilon": 2344,
+      "fraction": 1.0,
+      "epsilon": 1e-08,
+      "lr": 9.955323304900513e-07
+    },
+    "encoder": {
+      "state_elements": 432096,
+      "below_adam_epsilon": 432096,
+      "fraction": 1.0,
+      "epsilon": 1e-08,
+      "lr": 9.955323304900513e-07
+    }
+  }
+}

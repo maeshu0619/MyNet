@@ -1,0 +1,27 @@
+[
+  {
+    "curve": 1,
+    "epsilon": 0.26,
+    "observer_stochastic_qs": []
+  },
+  {
+    "curve": 2,
+    "epsilon": 0.23363961030678926,
+    "observer_stochastic_qs": [
+      1.0
+    ]
+  },
+  {
+    "curve": 3,
+    "epsilon": 0.16999999999999998,
+    "observer_stochastic_qs": [
+      1.75,
+      2.25
+    ]
+  },
+  {
+    "curve": 4,
+    "epsilon": 0.10636038969321072,
+    "observer_stochastic_qs": []
+  }
+]

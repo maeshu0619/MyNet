@@ -1,0 +1,29 @@
+ROUTE12_RUN_ROOT /data/maejima/log/20270101/MyNet_train/132432
+START_JST 2027-01-01T13:24:32.026039+09:00
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 135, in main
+    try:entry.main(inner)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py", line 61, in main
+    return namespace['main'](argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 39, in main
+    p.add_argument('--horizon-curves', type=int, default=1000, help='Fixed planned horizon, preserved on resume')
+  File "reports/report47_route12_scratch/train.py", line 44, in manifest
+    value[str(p.relative_to(repo))] = hashlib.sha256(p.read_bytes()).hexdigest()
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/pathlib.py", line 908, in relative_to
+    raise ValueError("{!r} does not start with {!r}"
+ValueError: 'reports/report47_route12_scratch/train.py' does not start with '/home/maejima/MasterEx/myNet'
+Traceback (most recent call last):
+  File "reports/report47_route12_scratch/train.py", line 56, in <module>
+    raise SystemExit(main())
+  File "reports/report47_route12_scratch/train.py", line 52, in main
+    return formal.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 135, in main
+    try:entry.main(inner)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py", line 61, in main
+    return namespace['main'](argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 39, in main
+  File "reports/report47_route12_scratch/train.py", line 44, in manifest
+    value[str(p.relative_to(repo))] = hashlib.sha256(p.read_bytes()).hexdigest()
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/pathlib.py", line 908, in relative_to
+    raise ValueError("{!r} does not start with {!r}"
+ValueError: 'reports/report47_route12_scratch/train.py' does not start with '/home/maejima/MasterEx/myNet'

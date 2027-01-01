@@ -1,0 +1,146 @@
+{
+  "C0": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_C0",
+    "manifest": {
+      "input_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20261231/MyNet_train/195607/initial_development_2d5a9f482b54.json": "3ae6b6eb06b71cb348eb8e8fec2eaa66ac47c137b62f1dd688bf7a574b6d2815",
+        "/data/maejima/log/20261231/MyNet_train/195607/initial_development_a48e2b41fd28.json": "4795309ccca6260650854255dc47c67d0153c326c0a2350538f472750920c432",
+        "/data/maejima/log/20261231/MyNet_train/195607/initial_development_b1479ed33ec6.json": "8b50eb8a35a0bd38d1750613cddd6aaab9a84d3de9b0cd38c241cbdcd28b2a7a",
+        "/data/maejima/log/20261231/MyNet_train/195607/initial_development_fbcb3ef1a4ff.json": "eb3d924579179e9e13b5fbe108da15bd891bec7094ea927f435dc5c6db181628"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  },
+  "C8": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_C8",
+    "manifest": {
+      "input_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000008_2d5a9f482b54.json": "0a9a999d838ae4e0c4a3713e79f41092962c00b6f4d4905b470031748f389d4f",
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000008_a48e2b41fd28.json": "4f98bf139c3addbdd88e91a4e7f6fd8d90af2f4abf218719852949cd8e81d2c7",
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000008_b1479ed33ec6.json": "c3c254044a28279b39e725caac6cbae7b144ab12dae286797b8a8b27d15ba27d",
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000008_fbcb3ef1a4ff.json": "90d6f2fa18a87e52edd0eab82cc2dcbbdd1840893e14286ca34a6bdce4c3a7b1"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  },
+  "C32": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_C32",
+    "manifest": {
+      "input_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000032_2d5a9f482b54.json": "b98a9480a02b0aae88a8e14ef237df07db296c2903a75129229b149e82792b76",
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000032_a48e2b41fd28.json": "a2adb55c1459fa1fd71d258c8c4b7abe44056cc7e4d34781fcecb6084ee04686",
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000032_b1479ed33ec6.json": "a0cb408f10ac1e26f5417f1d1341963b1f9ad866233e9ca34614f902f9ff75b3",
+        "/data/maejima/log/20261231/MyNet_train/195607/validation_000032_fbcb3ef1a4ff.json": "47a1758d3d57faa8bfcd45d6219b05551e2f41496e5b09a0d8af479030566549"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  },
+  "A8": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_A8",
+    "manifest": {
+      "input_root": "/data/maejima/log/20270101/MyNet_train/000110",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20270101/MyNet_train/000110/validation_000008_2d5a9f482b54.json": "32ba744c8c0be60727828923d00d33c2c2145d136d0ed06bcd18f46f661fca65",
+        "/data/maejima/log/20270101/MyNet_train/000110/validation_000008_a48e2b41fd28.json": "008a94d3ee9c9271750903700ad10987b88faaaa3b9ebeef36e1a7efe5914bb1",
+        "/data/maejima/log/20270101/MyNet_train/000110/validation_000008_b1479ed33ec6.json": "830f77707a1fdf57d173545c5bc8f87a029090b672d6a4628f231acad0fa9078",
+        "/data/maejima/log/20270101/MyNet_train/000110/validation_000008_fbcb3ef1a4ff.json": "b8b4fe465c84dff5f7bb42d7a61db78b39b08d8dbd4155bcc7318dfdf5b6256a"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  },
+  "B8": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_B8",
+    "manifest": {
+      "input_root": "/data/maejima/log/20270101/MyNet_train/000152",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20270101/MyNet_train/000152/validation_000008_2d5a9f482b54.json": "45cd06f35744a2523dbee714a16ccf3e234559deb43215ed538ae8ac73ec21a1",
+        "/data/maejima/log/20270101/MyNet_train/000152/validation_000008_a48e2b41fd28.json": "f9d3bbb602043dd723dcbfb152dc81e5b1cb000dd42de5f3ae432cf5a960f6eb",
+        "/data/maejima/log/20270101/MyNet_train/000152/validation_000008_b1479ed33ec6.json": "71b335690843199e2e59b5718523cc96256f64cc8a38271126e2f92250647dfb",
+        "/data/maejima/log/20270101/MyNet_train/000152/validation_000008_fbcb3ef1a4ff.json": "5bd470aeae6dfd8d13909e553a67e88d30b1e862906a864529cb7bf411b4fede"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  },
+  "D8": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_D8",
+    "manifest": {
+      "input_root": "/data/maejima/log/20270101/MyNet_train/003649",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20270101/MyNet_train/003649/validation_000008_2d5a9f482b54.json": "283cf25e06a8977e5c2039b85c1c1a1cf04c4724a75efa34232664609c2d49cd",
+        "/data/maejima/log/20270101/MyNet_train/003649/validation_000008_a48e2b41fd28.json": "568a529c281a9836847501081bd25e50dd4c9656ffb01ec3c65f74c97a8578f7",
+        "/data/maejima/log/20270101/MyNet_train/003649/validation_000008_b1479ed33ec6.json": "af5eb67c796e1896e52ff1e60fe17fe25c7cc3275e478518485045742d4bf215",
+        "/data/maejima/log/20270101/MyNet_train/003649/validation_000008_fbcb3ef1a4ff.json": "62bfc3dbf031ab383bb93d946c864d6e1c917edc0ea5fa883920a7a230270bd1"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  },
+  "E8": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_E8",
+    "manifest": {
+      "input_root": "/data/maejima/log/20270101/MyNet_train/010141",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20270101/MyNet_train/010141/validation_000008_2d5a9f482b54.json": "8ce3f8d6ccd882a6a805d41eecbb1db18c99e7d0600028701176d4f7b4f2f776",
+        "/data/maejima/log/20270101/MyNet_train/010141/validation_000008_a48e2b41fd28.json": "dda225f897cadf8c5142a6d2b69b0286bcd4f49d0cba5d899daaf4b1bbf5d2e4",
+        "/data/maejima/log/20270101/MyNet_train/010141/validation_000008_b1479ed33ec6.json": "3ba24a79e7ff2c22390e8e209fd91a341440d46ec8a8f541dff3b1b9086b48a4",
+        "/data/maejima/log/20270101/MyNet_train/010141/validation_000008_fbcb3ef1a4ff.json": "972d4cd7701b2eeede079675799b67cc82b73c6d4a53e355311ec486578a11c0"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  },
+  "F8": {
+    "path": "/data/maejima/log/independent_experiments/report46_rd_F8",
+    "manifest": {
+      "input_root": "/data/maejima/log/20270101/MyNet_train/012632",
+      "baseline_root": "/data/maejima/log/20261231/MyNet_train/195607",
+      "script_sha256": "5a57b70d9450752643ab48d5370a258a0104fd20e53157ef5acf5cc0c5ca4cf5",
+      "input_sha256": {
+        "/data/maejima/log/20270101/MyNet_train/012632/validation_000008_2d5a9f482b54.json": "418baedd08a8974e9f4e1ad5cdc472ff2e01edca2c775216d4ad5e57ff9e0617",
+        "/data/maejima/log/20270101/MyNet_train/012632/validation_000008_a48e2b41fd28.json": "d8052f13cdabf4e4ba18a9c585bb8700dd52e083f39d1c6b6502481d516abd0c",
+        "/data/maejima/log/20270101/MyNet_train/012632/validation_000008_b1479ed33ec6.json": "223f6f7244025e04a2cb7f575e8b0bf6c2ae356c7770444412bc87946392ac1f",
+        "/data/maejima/log/20270101/MyNet_train/012632/validation_000008_fbcb3ef1a4ff.json": "981fbbfd3777f665fad6450335b65dddd04afb430b6b8967413ef98203e73dae"
+      },
+      "curves": 4,
+      "points": 72,
+      "recomputed_equal": true,
+      "scope": "Read-only physical-row export, no fresh Actual; backend contracts retained"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "restored": {
+    "model": true,
+    "observer": true,
+    "optimizer": true,
+    "stage": true,
+    "records": true,
+    "validations": true,
+    "baselines": true,
+    "optimizer_updates": true,
+    "observer_reference": true,
+    "rng": true,
+    "torch_rng": true,
+    "numpy_rng": true,
+    "python_rng": true,
+    "observer_rng": true,
+    "cuda_rng": true
+  },
+  "all_equal": true,
+  "protected_training_assets_unchanged": true,
+  "additional_training_updates": 0,
+  "new_actual": 0,
+  "trajectory_equivalence": "not claimed"
+}

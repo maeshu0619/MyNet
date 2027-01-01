@@ -1,0 +1,21 @@
+{
+  "backend": "cpu-diagnostic only; not hybrid qualification",
+  "run": "/data/maejima/log/20270101/MyNet_train/132454",
+  "seed": 247,
+  "series": [
+    "loot"
+  ],
+  "planned_horizon": 8,
+  "maximum_probe_curves": 4,
+  "initial_target_curves": 1,
+  "actual_cap": 160,
+  "validation": "Disabled for CPU entrance diagnosis; separate greedy training-frame evaluation is required, not an independent Test.",
+  "stopping": "Stop on invalid physical curve or non-finite gradients. No automatic long training. Any extension to at most 4 keeps the original horizon/noise/LR laws.",
+  "initialization": "All preprocessing modules fresh; frozen external Codec remains pretrained",
+  "requirements_not_assumed": [
+    "matching historical hybrid BD",
+    "unknown-frame generalization",
+    "midpoint convergence",
+    "all97 resolved"
+  ]
+}

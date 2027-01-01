@@ -1,0 +1,22 @@
+{
+  "E": {
+    "sum_rss_mib_sample_max": 21645.87109375,
+    "sampled_gpu_mib_sample_max": 7240.0
+  },
+  "A": {
+    "sum_rss_mib_sample_max": 22553.96875,
+    "sampled_gpu_mib_sample_max": 7400.0
+  },
+  "B": {
+    "sum_rss_mib_sample_max": 21290.390625,
+    "sampled_gpu_mib_sample_max": 6796.0
+  },
+  "D": {
+    "sum_rss_mib_sample_max": 14282.97265625,
+    "sampled_gpu_mib_sample_max": 3282.0
+  },
+  "F": {
+    "sum_rss_mib_sample_max": 15498.6328125,
+    "sampled_gpu_mib_sample_max": 2144.0
+  }
+}

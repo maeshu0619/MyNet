@@ -1,0 +1,37 @@
+{
+  "syntax_checked": 11,
+  "sources": {
+    "reports/report47_route12_scratch/initialization.py": "2834624ea1d940740ca6024286141e504b816010d70b8c7b8819dcf886377ee4",
+    "reports/report47_route12_scratch/direct_scorer.py": "dcf13e666e71ff950c4dbc123b67bbc1c0ef99021127dff1a8ecbf1110925ccf",
+    "reports/report47_route12_scratch/analyze.py": "3eaed1d6bf73ecdf25410b1810d8772d199047f935da6886bf9fcf8b5e2514a1",
+    "reports/report47_route12_scratch/tests.py": "0dcabeef637afb768dc2e4be0ba4db39d8a047a653e6356110a21397bda3ee18",
+    "reports/report47_route12_scratch/direct_scorer_tests.py": "f7bd4ff560e0a65cbb9b8f9f216a6a7f6c0eec352cecd41c8a5ebccd71cdf83a",
+    "reports/report47_route12_scratch/candidate_learning_audit.py": "4c3d24e33b989b13a6ef2f3f83ff359df44298ea3a9dc95d73730e8a0c8a134a",
+    "reports/report47_route12_scratch/broad_amount.py": "67e02256ea5f51c292fa81a744012e11e7cc063ba2f675e448a06eaf11742891",
+    "reports/report47_route12_scratch/collect_results.py": "c14b978bbac5c9e5013a53f886deb3cca0d9f36d8c1b309e14c163c351a76293",
+    "reports/report47_route12_scratch/broad_amount_tests.py": "1072682965db1afdbd942e81d754e52db1e0ede017473ac35b47c1936e3a22c8",
+    "reports/report47_route12_scratch/train.py": "c313f20bd0ead7a9a571501dcbd1b3eb3dffdcfccbdad3e9e3bc8725886d8d05",
+    "reports/report47_route12_scratch/resume_audit.py": "acede933b00e67d727bb6ebee6f0a0c534da026bc3acf00b023f8de6f5a14aa2"
+  },
+  "saved_run_contracts": {
+    "132958": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true
+    },
+    "133948": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true
+    },
+    "165701": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true,
+      "reports/report47_route12_scratch/broad_amount.py": true
+    },
+    "165702": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true,
+      "reports/report47_route12_scratch/broad_amount.py": true
+    }
+  },
+  "all_saved_runtime_sources_match": true
+}

@@ -1,0 +1,85 @@
+............................../home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/torch_version.py:21: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+  from pkg_resources import packaging  # type: ignore[attr-defined]
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('mpl_toolkits')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/pkg_resources/__init__.py:3154: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('zope')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+.....usage: python -m unittest [-h] [--run-root RUN_ROOT] [--cpu-diagnostic]
+                          [--resume] [--horizon-curves HORIZON_CURVES]
+                          [--curves CURVES] [--series SERIES]
+                          [--observer-stage {fixed,heads,full,auto}]
+                          [--seed SEED] [--budget BUDGET]
+                          [--reuse-run REUSE_RUN] [--epsilon EPSILON]
+                          [--epsilon-floor EPSILON_FLOOR]
+                          [--learn {joint,first,second,none}]
+                          [--objective {bd,point-j}]
+                          [--mode {train,initialize,evaluate,infer,plot,plot-csv}]
+                          [--output OUTPUT] [--checkpoint CHECKPOINT]
+                          [--validation-every VALIDATION_EVERY]
+                          [--checkpoint-every CHECKPOINT_EVERY]
+                          [--validation-series VALIDATION_SERIES]
+                          [--minimum-stage-curves MINIMUM_STAGE_CURVES]
+                          [--first-lr FIRST_LR] [--second-lr SECOND_LR]
+                          [--observer-lr OBSERVER_LR]
+                          [--adapter-lr ADAPTER_LR] [--encoder-lr ENCODER_LR]
+                          [--credit {curve,replace,rb}]
+                          [--research-warmup RESEARCH_WARMUP]
+                          [--where-band WHERE_BAND]
+                          [--temperature TEMPERATURE] [--cache-only-hybrid]
+                          [--clip CLIP] [--observer-kl OBSERVER_KL]
+                          [--fresh-fixed-inputs]
+                          [--geometry-cache-size GEOMETRY_CACHE_SIZE]
+                          [--invalid-curve {stop,penalty}]
+                          [--invalid-cost INVALID_COST]
+                          [--input-ply INPUT_PLY] [--voxel-size VOXEL_SIZE]
+                          [--peak PEAK]
+                          [--exploration-profile {controlled,legacy}]
+                          [--amount-sigma-scale AMOUNT_SIGMA_SCALE]
+                          [--log-root LOG_ROOT] [--diagnostic] [--dry-run]
+python -m unittest: error: Formal training requires greedy development validation; disabling it requires --diagnostic
+./home/maejima/MasterEx/myNet/reports/report44_route12_exploration/formal_tests.py:42: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpvsfzp2vo/Episode_metrics.csv' mode='r' encoding='UTF-8'>
+  records=list(csv.DictReader((root/'Episode_metrics.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.usage: python -m unittest [-h] [--run-root RUN_ROOT] [--cpu-diagnostic]
+                          [--resume] [--horizon-curves HORIZON_CURVES]
+                          [--curves CURVES] [--series SERIES]
+                          [--observer-stage {fixed,heads,full,auto}]
+                          [--seed SEED] [--budget BUDGET]
+                          [--reuse-run REUSE_RUN] [--epsilon EPSILON]
+                          [--epsilon-floor EPSILON_FLOOR]
+                          [--learn {joint,first,second,none}]
+                          [--objective {bd,point-j}]
+                          [--mode {train,initialize,evaluate,infer,plot,plot-csv}]
+                          [--output OUTPUT] [--checkpoint CHECKPOINT]
+                          [--validation-every VALIDATION_EVERY]
+                          [--checkpoint-every CHECKPOINT_EVERY]
+                          [--validation-series VALIDATION_SERIES]
+                          [--minimum-stage-curves MINIMUM_STAGE_CURVES]
+                          [--first-lr FIRST_LR] [--second-lr SECOND_LR]
+                          [--observer-lr OBSERVER_LR]
+                          [--adapter-lr ADAPTER_LR] [--encoder-lr ENCODER_LR]
+                          [--credit {curve,replace,rb}]
+                          [--research-warmup RESEARCH_WARMUP]
+                          [--where-band WHERE_BAND]
+                          [--temperature TEMPERATURE] [--cache-only-hybrid]
+                          [--clip CLIP] [--observer-kl OBSERVER_KL]
+                          [--fresh-fixed-inputs]
+                          [--geometry-cache-size GEOMETRY_CACHE_SIZE]
+                          [--invalid-curve {stop,penalty}]
+                          [--invalid-cost INVALID_COST]
+                          [--input-ply INPUT_PLY] [--voxel-size VOXEL_SIZE]
+                          [--peak PEAK]
+                          [--exploration-profile {controlled,legacy}]
+                          [--amount-sigma-scale AMOUNT_SIGMA_SCALE]
+                          [--log-root LOG_ROOT] [--diagnostic] [--dry-run]
+python -m unittest: error: Saved configuration is immutable on resume: epsilon
+........
+----------------------------------------------------------------------
+Ran 45 tests in 3.517s
+
+OK

@@ -135,6 +135,26 @@
         "max_relative_update": 0.008339214867156181
       }
     },
+    "scorer_same_input": {
+      "curves": 8,
+      "candidates": 96,
+      "current_pairs": 110,
+      "reference_pairs": 110,
+      "pairs": 144,
+      "positive": 47,
+      "current_missed": 17,
+      "reference_missed": 18,
+      "current_false_positive": 5,
+      "reference_false_positive": 4,
+      "negative": 49,
+      "decisions_changed": 2,
+      "eligible": 48,
+      "current_squared_error": 38.642858199323875,
+      "reference_squared_error": 39.752076845990956,
+      "current_rmse": 0.44862555261020504,
+      "reference_rmse": 0.45501875445546514,
+      "scope": "valid counterfactual BD candidate teachers on training rollouts, not independent greedy Test"
+    },
     "initial_equivalence": {
       "count": 63,
       "all_equal": true,
@@ -455,7 +475,14 @@
           "equal": true
         }
       ]
-    }
+    },
+    "actual_total": 309,
+    "best_curve": 0,
+    "training_mean_seconds": 119.01669445261359,
+    "training_median_seconds": 113.23800709843636,
+    "training_p95_seconds": 179.19867441367822,
+    "scorer_extra_updates": 0,
+    "observer_logp_trials": 9
   },
   "B": {
     "root": "/data/maejima/log/20270101/MyNet_train/000152",
@@ -504,6 +531,26 @@
     "pairwise_correct": 117,
     "pairwise_count": 144,
     "modules": {},
+    "scorer_same_input": {
+      "curves": 8,
+      "candidates": 96,
+      "current_pairs": 117,
+      "reference_pairs": 117,
+      "pairs": 144,
+      "positive": 46,
+      "current_missed": 12,
+      "reference_missed": 12,
+      "current_false_positive": 2,
+      "reference_false_positive": 2,
+      "negative": 50,
+      "decisions_changed": 0,
+      "eligible": 48,
+      "current_squared_error": 38.745455000918604,
+      "reference_squared_error": 38.745455000918604,
+      "current_rmse": 0.44922070833439,
+      "reference_rmse": 0.44922070833439,
+      "scope": "valid counterfactual BD candidate teachers on training rollouts, not independent greedy Test"
+    },
     "initial_equivalence": {
       "count": 63,
       "all_equal": true,
@@ -824,7 +871,14 @@
           "equal": true
         }
       ]
-    }
+    },
+    "actual_total": 84,
+    "best_curve": 0,
+    "training_mean_seconds": 91.49996270512929,
+    "training_median_seconds": 106.74568899860606,
+    "training_p95_seconds": 120.51668939187657,
+    "scorer_extra_updates": 0,
+    "observer_logp_trials": 9
   },
   "D": {
     "root": "/data/maejima/log/20270101/MyNet_train/003649",
@@ -954,6 +1008,26 @@
         "max_relative_update": 0.06393235375641829
       }
     },
+    "scorer_same_input": {
+      "curves": 8,
+      "candidates": 96,
+      "current_pairs": 110,
+      "reference_pairs": 110,
+      "pairs": 144,
+      "positive": 47,
+      "current_missed": 14,
+      "reference_missed": 18,
+      "current_false_positive": 7,
+      "reference_false_positive": 4,
+      "negative": 49,
+      "decisions_changed": 7,
+      "eligible": 48,
+      "current_squared_error": 35.42969561771521,
+      "reference_squared_error": 39.75226649045818,
+      "current_rmse": 0.42956916169064097,
+      "reference_rmse": 0.45501983982877386,
+      "scope": "valid counterfactual BD candidate teachers on training rollouts, not independent greedy Test"
+    },
     "initial_equivalence": {
       "count": 63,
       "all_equal": true,
@@ -1274,7 +1348,14 @@
           "equal": true
         }
       ]
-    }
+    },
+    "actual_total": 4,
+    "best_curve": 0,
+    "training_mean_seconds": 68.09000016888604,
+    "training_median_seconds": 74.13848952995613,
+    "training_p95_seconds": 85.25220946851186,
+    "scorer_extra_updates": 56,
+    "observer_logp_trials": 9
   },
   "E": {
     "root": "/data/maejima/log/20270101/MyNet_train/010141",
@@ -1404,6 +1485,26 @@
         "max_relative_update": 0.0633609697412275
       }
     },
+    "scorer_same_input": {
+      "curves": 8,
+      "candidates": 96,
+      "current_pairs": 118,
+      "reference_pairs": 118,
+      "pairs": 144,
+      "positive": 47,
+      "current_missed": 9,
+      "reference_missed": 10,
+      "current_false_positive": 5,
+      "reference_false_positive": 2,
+      "negative": 49,
+      "decisions_changed": 9,
+      "eligible": 48,
+      "current_squared_error": 28.496889403474565,
+      "reference_squared_error": 32.26992551383294,
+      "current_rmse": 0.3852548493872985,
+      "reference_rmse": 0.40996649706760174,
+      "scope": "valid counterfactual BD candidate teachers on training rollouts, not independent greedy Test"
+    },
     "initial_equivalence": {
       "count": 63,
       "all_equal": true,
@@ -1724,7 +1825,14 @@
           "equal": true
         }
       ]
-    }
+    },
+    "actual_total": 245,
+    "best_curve": 0,
+    "training_mean_seconds": 114.71635220717872,
+    "training_median_seconds": 116.89682127139531,
+    "training_p95_seconds": 168.30106644541954,
+    "scorer_extra_updates": 56,
+    "observer_logp_trials": 9
   },
   "F": {
     "root": "/data/maejima/log/20270101/MyNet_train/012632",
@@ -1854,6 +1962,26 @@
         "max_relative_update": 0.06388084728460973
       }
     },
+    "scorer_same_input": {
+      "curves": 8,
+      "candidates": 96,
+      "current_pairs": 110,
+      "reference_pairs": 110,
+      "pairs": 144,
+      "positive": 47,
+      "current_missed": 14,
+      "reference_missed": 18,
+      "current_false_positive": 7,
+      "reference_false_positive": 4,
+      "negative": 49,
+      "decisions_changed": 7,
+      "eligible": 48,
+      "current_squared_error": 35.546609560123464,
+      "reference_squared_error": 39.75226649045818,
+      "current_rmse": 0.4302773424885121,
+      "reference_rmse": 0.45501983982877386,
+      "scope": "valid counterfactual BD candidate teachers on training rollouts, not independent greedy Test"
+    },
     "initial_equivalence": {
       "count": 63,
       "all_equal": true,
@@ -2174,6 +2302,13 @@
           "equal": true
         }
       ]
-    }
+    },
+    "actual_total": 0,
+    "best_curve": 0,
+    "training_mean_seconds": 67.11701654811623,
+    "training_median_seconds": 72.35836353013292,
+    "training_p95_seconds": 84.1426568043651,
+    "scorer_extra_updates": 56,
+    "observer_logp_trials": 9
   }
 }

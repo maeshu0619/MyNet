@@ -1,0 +1,10 @@
+q,initial_root,learned_root,initial_basic,learned_basic,initial_additional,learned_additional,initial_bits,learned_bits,delta_bits,initial_d1_psnr,learned_d1_psnr,initial_d2_psnr,learned_d2_psnr,plan_changed,decoded_changed
+1.0,StartPrune,StartPrune,Stop,Stop,Keep,Keep,38296,38296,0,69.8283,69.8283,71.8601,71.8601,False,False
+1.25,StartPrune,StartPrune,Stop,Stop,Keep,Keep,26960,26960,0,66.6674,66.6674,68.8832,68.8832,False,False
+1.5,StartPrune,StartPrune,Stop,Stop,Keep,Keep,20408,20408,0,65.0255,65.0255,66.8086,66.8086,False,False
+1.75,StartPrune,StartPrune,Stop,Stop,Keep,Keep,15992,15992,0,63.7388,63.7388,64.9896,64.9896,False,False
+2.0,StartPrune,StartPrune,Stop,Prune,Keep,merge,13136,12976,-160,61.5688,61.5333,63.0535,62.9967,True,True
+2.25,StartPrune,StartPrune,Stop,Prune,Keep,restore,11120,10968,-152,61.3736,61.3545,62.1542,62.1319,True,True
+2.5,StartPrune,StartPrune,Stop,Prune,Keep,Keep,9856,9720,-136,60.3497,60.2797,61.0607,60.9814,True,True
+3.0,StartPrune,StartPrune,Stop,Prune,merge,merge,7768,7648,-120,58.6747,58.6746,59.1091,59.1093,True,True
+4.0,StartPrune,StartPrune,Stop,Prune,Keep,Keep,5584,5456,-128,55.5322,55.4876,55.8359,55.7903,True,True

@@ -1,0 +1,18 @@
+{
+  "backend": "cpu-diagnostic",
+  "seed": 247,
+  "series": [
+    "loot"
+  ],
+  "curves": 2,
+  "horizon_curves": 8,
+  "epsilon": 0.6,
+  "epsilon_floor": 0.08,
+  "temperature": 1.0,
+  "amount_sigma_scale": 1.0,
+  "actual_cap": 120,
+  "controlled_noise": true,
+  "reason": "At epsilon .26 first curve no observer sampling, proposal sampling only at ineligible q1.5; primary observer/second-Actor gradients absent. Check increased sampling opportunities, not a long-term performance selection.",
+  "initialization": "same fresh constructors as low-frequency probe; no expert teacher",
+  "stopping": "At most 2 curves; no automatic extension or long training."
+}

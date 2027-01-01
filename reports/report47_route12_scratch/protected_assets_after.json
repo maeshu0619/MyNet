@@ -1,0 +1,105 @@
+{
+  "assets": [
+    {
+      "name": "root.pth",
+      "source": "/data/maejima/log/independent_experiments/route9_coverage_20261209/releases/51149d67522c/checkpoint.pth",
+      "expected": "6c443ebd128eb5c1ede21f712eebccb243eb720d2beec6ae8ef4aee076024ce1",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "prune.pth",
+      "source": "/data/maejima/log/independent_experiments/route9_joint_20261210/releases/bcf0dfe7a577/checkpoint.pth",
+      "expected": "bcf0dfe7a5772224fa14e20dc4465d7726d91647d4d661cdc1a002e71dbb3f97",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "fine.pth",
+      "source": "/data/maejima/log/independent_experiments/route9_precision_20261210/releases/82205ea832d1/checkpoint.pth",
+      "expected": "82205ea832d1b15d3d019035b4798797fa2aa8c27482fda6bf94c9ec0ead23eb",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "top.pth",
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/releases/1b1f55174563/checkpoint.pth",
+      "expected": "1b1f55174563bf48c3354b382fce79beb9291c883efb8ee4c26abe8b1c823e8a",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "protocol.json",
+      "source": "/data/maejima/log/independent_experiments/route9_20261209_130303/protocol.json",
+      "expected": "4d2d30ad90d3802ca81dbdcb19737783e392283d594b28cbf4c4e6c52ba6dca3",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "native_contract.json",
+      "source": "/data/maejima/log/independent_experiments/route9_20261209_130303/native_contract.json",
+      "expected": "7f8846639d35b51410db2bc9136b825e9aad0eea2776124811874a8b62af1fbd",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "selected_reference.json",
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/selected.json",
+      "expected": "a8c7ef01b3c473e9382ef5ddc2919d58144c42c3331b6190cab1436a3c26514c",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "fixed.json",
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/evaluation/fixed_huber_full_top_full_top_existing_top_seed/summary.json",
+      "expected": "5713028c6795ac1989edbb9f0c23662b55b4b02c3de9f011441cea0c23371b47",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "development.json",
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/evaluation/development_huber_full_top_full_top_existing_top_seed/summary.json",
+      "expected": "2dfcf8d40796173df3c2f353f32c0a9b93caba0eb6f4acc310c172cff651ebd3",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "native_sp_checkpoint.pth",
+      "source": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense/epoch_last.pth",
+      "expected": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "native_sp_ae_checkpoint.pth",
+      "source": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_slne/epoch_last.pth",
+      "expected": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "native_sp_sr_checkpoint.pth",
+      "source": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_1stage/epoch_last.pth",
+      "expected": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948",
+      "original_matches": true,
+      "protected_copy_matches": true
+    }
+  ],
+  "all_unchanged": true,
+  "preprocessing_usage": "Legacy assets verified for integrity; learned values discarded before Forward in fresh path; Codec remains fixed.",
+  "additional_assets": [
+    {
+      "name": "observer42",
+      "source": "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth",
+      "expected": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+      "original_matches": true,
+      "protected_copy_matches": true
+    },
+    {
+      "name": "route10_16",
+      "source": "/data/maejima/log/independent_experiments/route10_20261218/frozen_candidate/route10_000016.pth",
+      "expected": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+      "original_matches": true
+    }
+  ]
+}

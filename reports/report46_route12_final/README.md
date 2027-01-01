@@ -67,3 +67,7 @@ $PY -B "$ENTRY" --run-root "$RUN" --mode plot --output /absolute/NEW_plots
 新規Runは実JST日時の`/data/maejima/log/YYYYMMDD/MyNet_train/HHMMSS/`。`--log-root`か`ROUTE12_LOG_ROOT`で変更できる。resumeは同じRunへ追記する。元の9 PNG、Episode/Module/Action CSV、元の各9点のphysical/Plan/復号hash、主目的/補助/clip後勾配を維持する。Scorer群の実効LRはsecondの第2groupを記録する。PG値をBDそのものと説明しない。
 
 bestは探索なし開発平均で両軸初期非劣化かつ統合BD改善したモデルのみ。初期/best/最終、全系列別の悪化も残す。独立Testを選択に利用しない。祖先の全学習履歴、未知系列汎化、複数seed、個別寄与、権利、論文編集は未確認または別作業である。
+
+## 最終判定（更新）
+
+全5比較の8曲線を完了した。新学習4方式はいずれも探索なし開発D1/D2が初期より悪化し、正式長期訓練は**NO-GO**。上記設計・コマンドの存在を推奨設定や達成済み性能とは扱わない。確定結果は`Report46.md`、実行可否と検証範囲は`FINAL_COMMANDS.md`を優先する。既存best8は比較専用で、新規初期化・教師・途中置換には使用していない。ただし現初期値は歴史的Route10標準16更新を継承しており、ランダム初期ではない。

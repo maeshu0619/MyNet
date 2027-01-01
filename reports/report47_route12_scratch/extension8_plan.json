@@ -1,0 +1,9 @@
+{
+  "run": "/data/maejima/log/20270101/MyNet_train/133948",
+  "previous_curves": 4,
+  "target_curves": 8,
+  "horizon_curves": 8,
+  "unchanged_schedule": true,
+  "actual_cap": 220,
+  "reason": "User requested continued training after demonstrated teacher-free greedy gain; do not judge final capability at4. Full-horizon8 is an additional milestone, not a final convergence guarantee. All groups remain trainable; no weight replacement."
+}

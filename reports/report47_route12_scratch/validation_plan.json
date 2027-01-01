@@ -1,0 +1,20 @@
+{
+  "backend": "CPU only",
+  "initial_source": "/data/maejima/log/20270101/MyNet_train/134118/initial.pth",
+  "trained_source": {
+    "purpose": "read-only development evaluation, never training initialization",
+    "source_run": "/data/maejima/log/20270101/MyNet_train/133948",
+    "source_checkpoint": "/data/maejima/log/20270101/MyNet_train/133948/curve_000004.pth",
+    "sha256": "0e942608c490c04c382935412228acd9459b4b62c1b5b4d22bb653ca62e756a3",
+    "no_training": true
+  },
+  "development_frames": [
+    "longdress1301",
+    "loot1152",
+    "redandblack1602",
+    "soldier0687"
+  ],
+  "all_nine_widths": true,
+  "independent_test": false,
+  "criterion": "Compare measured initial vs learned D1/D2 on the identical four development frames. Never compare CPU mean directly to the historical hybrid mean."
+}

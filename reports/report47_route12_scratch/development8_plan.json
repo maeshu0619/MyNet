@@ -1,0 +1,7 @@
+{
+  "checkpoint": "/data/maejima/log/20270101/MyNet_train/133948/curve_000008.pth",
+  "purpose": "Verify whether development behavior, not only the training loot curve, is stable after4->8. Only run once after the4-curve development raw caches complete, reuse exactly matched physical/quality values. Never infer development equality from loot equality.",
+  "backend": "CPU diagnostic",
+  "source_weights_replacement": false,
+  "training_updates": 0
+}

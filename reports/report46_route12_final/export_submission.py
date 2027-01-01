@@ -13,11 +13,27 @@ def main():
         for path in (repo/'reports'/folder).glob('*'):
             if path.is_file() and path.suffix in ('.py','.md','.csv','.json','.png'):
                 files[str(path.relative_to(repo))]=path
+    for path in report.rglob('*'):
+        if path.is_file() and path.suffix in ('.py','.md','.csv','.json','.png','.svg'):
+            files[str(path.relative_to(repo))]=path
     for path in (repo/'experiments/route12').glob('*README*.md'):files[str(path.relative_to(repo))]=path
     files['README.md']=repo/'README.md';a.output.mkdir(parents=True,exist_ok=False);manifest={}
     for name,path in sorted(files.items()):
         out=a.output/name;out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,out)
         manifest[name]=hashlib.sha256(out.read_bytes()).hexdigest()
+    index=report/'rd_export_index.json'
+    if index.exists():
+        for label,info in json.loads(index.read_text()).items():
+            for name in ['rd_points.csv','bd_results.json','manifest.json']:
+                path=Path(info['path'])/name;relative='reports/report46_route12_final/rd_data/'+label+'/'+name
+                out=a.output/relative;out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,out)
+                manifest[relative]=hashlib.sha256(out.read_bytes()).hexdigest()
+    for label,run in dict(A='000110',B='000152',D='003649',E='010141',F='012632').items():
+        root=Path('/data/maejima/log/20270101/MyNet_train')/run
+        for path in list(root.glob('*.png'))+[root/n for n in ['Episode_metrics.csv','Module_updates.csv','Action_counts.csv','history.json','validation_history.json','config.json','sources.json']]:
+            relative='reports/report46_route12_final/run_artifacts/'+label+'/'+path.name
+            out=a.output/relative;out.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,out)
+            manifest[relative]=hashlib.sha256(out.read_bytes()).hexdigest()
     (a.output/'SUBMISSION_MANIFEST.json').write_text(json.dumps(dict(files=manifest,
         excluded=['Checkpoints','datasets','Codec binaries','actual_cache','Git history'],
         unresolved='Third-party assets/weights licenses and complete portability are not implied by this bundle.'),indent=2))

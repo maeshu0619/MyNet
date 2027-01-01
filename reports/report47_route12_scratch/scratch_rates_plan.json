@@ -1,0 +1,23 @@
+{
+  "seed": 247,
+  "series": [
+    "loot"
+  ],
+  "backend": "cpu-diagnostic",
+  "curves": 2,
+  "horizon_curves": 8,
+  "actual_cap": 120,
+  "epsilon": 0.6,
+  "epsilon_floor": 0.08,
+  "temperature": 1.0,
+  "amount_sigma_scale": 1.0,
+  "first_lr": 0.001,
+  "second_lr": 0.001,
+  "scorer_lr_scale": 1.0,
+  "observer_lr": 1e-05,
+  "adapter_lr": 0.0001,
+  "encoder_lr": 0.0001,
+  "reason": "Inherited fine-tuning rates: low curve3 observer PG norm 8.629e-8 and relative update 8.209e-8; high curve1 Root relative update .0001463. Rate-only pilot with unchanged Adam/clipping/objective/sampling. Scorer remains .001. No prior best, teacher or target weight.",
+  "comparison": "High .6 frozen control; same initialization/seed/noise. LR is non-operative for frozen weights.",
+  "stopping": "Last rate-only pilot, at most 2 curves. No blind extension."
+}

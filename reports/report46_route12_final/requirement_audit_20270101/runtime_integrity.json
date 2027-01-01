@@ -1,0 +1,13 @@
+{
+  "checked_runtime_source_files": 1073,
+  "changed_source_files": [],
+  "non_file_manifest_entries": [
+    "initial_checkpoint"
+  ],
+  "syntax_checked": [
+    "progress_audit.py",
+    "progress_audit_tests.py"
+  ],
+  "new_codec_evaluations": 0,
+  "new_training_updates": 0
+}

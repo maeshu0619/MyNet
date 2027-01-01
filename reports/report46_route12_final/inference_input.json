@@ -1,0 +1,6 @@
+{
+  "source": "/data/maejima/data/ground/8i/loot/loot_vox10_1102.ply",
+  "input_ply": "/data/maejima/log/independent_experiments/report46_unregistered_input_final/unregistered_4096.ply",
+  "points": 4096,
+  "scope": "Known training sequence subsample under an unregistered filename; functionality only, NOT independent Test/generalization"
+}

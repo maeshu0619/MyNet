@@ -1,0 +1,7 @@
+{
+  "total_points": 72,
+  "changed_prune_sets": 48,
+  "changed_final_plans": 48,
+  "changed_candidate_sets": 28,
+  "scope": "D/E same seed/horizon/epsilon; temperature-only treatment changes trajectories. Later weights also differ as an effect of training."
+}

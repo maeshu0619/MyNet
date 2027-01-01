@@ -1,0 +1,20 @@
+{
+  "curves": 8,
+  "candidates": 96,
+  "current_pairs": 117,
+  "reference_pairs": 117,
+  "pairs": 144,
+  "positive": 46,
+  "current_missed": 12,
+  "reference_missed": 12,
+  "current_false_positive": 2,
+  "reference_false_positive": 2,
+  "negative": 50,
+  "decisions_changed": 0,
+  "eligible": 48,
+  "current_squared_error": 38.745455000918604,
+  "reference_squared_error": 38.745455000918604,
+  "current_rmse": 0.44922070833439,
+  "reference_rmse": 0.44922070833439,
+  "scope": "valid counterfactual BD candidate teachers on training rollouts, not independent greedy Test"
+}

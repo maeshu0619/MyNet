@@ -1,0 +1,185 @@
+{
+  "learned": {
+    "root": "/data/maejima/log/20270101/MyNet_train/000110",
+    "source_manifest_sha256": "9474eb503575459e17607c836afb2a137db4979747a8286d68de646275fda6fa",
+    "completed_curves": 8,
+    "planned_horizon": 32,
+    "completed_fraction": 0.25,
+    "midpoint_reached": false,
+    "full_horizon_completed": false,
+    "valid_curves": 8,
+    "invalid_curves": 0,
+    "training_mean_j_bd": -3.9035505787323057,
+    "validation_delta_pp": {
+      "d1": 0.008179053347823206,
+      "d2": 0.00598708550542959,
+      "j_bd": 0.007631061387225024
+    },
+    "final_validation_both_non_degrading": false,
+    "gradients": {
+      "first.root": {
+        "observations": 8,
+        "clipped": 7,
+        "max_norm": 37.12691727303589
+      },
+      "first.prune": {
+        "observations": 8,
+        "clipped": 0,
+        "max_norm": 0.5723378514883756
+      },
+      "first.fine": {
+        "observations": 8,
+        "clipped": 1,
+        "max_norm": 1.1879182366544803
+      },
+      "first.top": {
+        "observations": 8,
+        "clipped": 0,
+        "max_norm": 0.6446901608641221
+      },
+      "first.local_actor": {
+        "observations": 8,
+        "clipped": 5,
+        "max_norm": 11.482729066919948
+      },
+      "first.selector": {
+        "observations": 8,
+        "clipped": 1,
+        "max_norm": 1.1321630530069506
+      },
+      "second.actor": {
+        "observations": 8,
+        "clipped": 0,
+        "max_norm": 0.18222866786033357
+      },
+      "second.scorer": {
+        "observations": 8,
+        "clipped": 0,
+        "max_norm": 0.08726085351809003
+      },
+      "observer.encoder": {
+        "observations": 8,
+        "clipped": 1,
+        "max_norm": 2.9600406553214254
+      },
+      "observer.adapter": {
+        "observations": 8,
+        "clipped": 0,
+        "max_norm": 0.003770275008545976
+      },
+      "observer.heads": {
+        "observations": 8,
+        "clipped": 7,
+        "max_norm": 14608.657963417918
+      }
+    },
+    "note": "Training 3 frames and development 4 frames are different populations; their absolute means are not a train-to-validation convergence test."
+  },
+  "frozen": {
+    "root": "/data/maejima/log/20270101/MyNet_train/000152",
+    "source_manifest_sha256": "9474eb503575459e17607c836afb2a137db4979747a8286d68de646275fda6fa",
+    "completed_curves": 8,
+    "planned_horizon": 32,
+    "completed_fraction": 0.25,
+    "midpoint_reached": false,
+    "full_horizon_completed": false,
+    "valid_curves": 8,
+    "invalid_curves": 0,
+    "training_mean_j_bd": -3.7197113232486982,
+    "validation_delta_pp": {
+      "d1": 0.0,
+      "d2": 0.0,
+      "j_bd": 0.0
+    },
+    "final_validation_both_non_degrading": true,
+    "gradients": {},
+    "note": "Training 3 frames and development 4 frames are different populations; their absolute means are not a train-to-validation convergence test."
+  },
+  "matched_pairs": [
+    {
+      "curve": 1,
+      "training_step": 9,
+      "series": "loot",
+      "valid_pair": true,
+      "learned_j_bd": -3.3475636982173125,
+      "frozen_j_bd": -3.3475636982173125,
+      "delta_pp": 0.0
+    },
+    {
+      "curve": 2,
+      "training_step": 18,
+      "series": "redandblack",
+      "valid_pair": true,
+      "learned_j_bd": -4.1964470186128136,
+      "frozen_j_bd": -3.758282558175374,
+      "delta_pp": -0.43816446043743973
+    },
+    {
+      "curve": 3,
+      "training_step": 27,
+      "series": "david",
+      "valid_pair": true,
+      "learned_j_bd": -3.9537370016213305,
+      "frozen_j_bd": -3.2490769583863397,
+      "delta_pp": -0.7046600432349908
+    },
+    {
+      "curve": 4,
+      "training_step": 36,
+      "series": "loot",
+      "valid_pair": true,
+      "learned_j_bd": -3.338964313229591,
+      "frozen_j_bd": -2.85420513881862,
+      "delta_pp": -0.48475917441097094
+    },
+    {
+      "curve": 5,
+      "training_step": 45,
+      "series": "redandblack",
+      "valid_pair": true,
+      "learned_j_bd": -4.332005524850844,
+      "frozen_j_bd": -4.318238351974945,
+      "delta_pp": -0.013767172875899014
+    },
+    {
+      "curve": 6,
+      "training_step": 54,
+      "series": "david",
+      "valid_pair": true,
+      "learned_j_bd": -4.082940810327287,
+      "frozen_j_bd": -4.230895017233896,
+      "delta_pp": 0.14795420690660954
+    },
+    {
+      "curve": 7,
+      "training_step": 63,
+      "series": "loot",
+      "valid_pair": true,
+      "learned_j_bd": -3.4863756420855587,
+      "frozen_j_bd": -3.4751434793221856,
+      "delta_pp": -0.011232162763373132
+    },
+    {
+      "curve": 8,
+      "training_step": 72,
+      "series": "redandblack",
+      "valid_pair": true,
+      "learned_j_bd": -4.4903706209137075,
+      "frozen_j_bd": -4.524285383860914,
+      "delta_pp": 0.03391476294720608
+    }
+  ],
+  "mean_matched_training_delta_pp": -0.18383925548360724,
+  "interpretation": "Descriptive one-seed, short-prefix comparison, not a convergence/generalization guarantee. Same seed does not guarantee identical downstream random draws after policy-dependent branches.",
+  "input_hashes_before": {
+    "/data/maejima/log/20270101/MyNet_train/000110/config.json": "dd352d390ceb381037549424c7d2a30fc619e028c8fb15ce931cb681165fd705",
+    "/data/maejima/log/20270101/MyNet_train/000110/sources.json": "9474eb503575459e17607c836afb2a137db4979747a8286d68de646275fda6fa",
+    "/data/maejima/log/20270101/MyNet_train/000110/history.json": "842450b3f38a5f7aee65e5160c977121c549c22fc7b67fb15e7b5043e685d170",
+    "/data/maejima/log/20270101/MyNet_train/000110/validation_history.json": "23809aad83912b1fa66ace4a3513a1e2034de739314cf891361d24331038bc2c",
+    "/data/maejima/log/20270101/MyNet_train/000152/config.json": "773fc4048647c2949d6f381434487413ee866ec340f896e758a364a920ae81aa",
+    "/data/maejima/log/20270101/MyNet_train/000152/sources.json": "9474eb503575459e17607c836afb2a137db4979747a8286d68de646275fda6fa",
+    "/data/maejima/log/20270101/MyNet_train/000152/history.json": "eb6e761e9a424c4af3879ed9fd35ae1fe9669b2cf523d7aa37a63537e891cde1",
+    "/data/maejima/log/20270101/MyNet_train/000152/validation_history.json": "007ba2dcc41f99cf83795ba8c293251d57b7cad25f0fcbdf253c0e9686744b42"
+  },
+  "input_files_unchanged": true
+}

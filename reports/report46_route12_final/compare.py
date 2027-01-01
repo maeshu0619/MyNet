@@ -22,12 +22,15 @@ def candidate_metrics(root,limit=None):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--a',type=Path,required=True);p.add_argument('--b',type=Path,required=True)
     p.add_argument('--c',type=Path,default=Path('/data/maejima/log/20261231/MyNet_train/195607'))
+    for name in ['d','e','f']:p.add_argument('--'+name,type=Path)
     p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
-    roots={'A':a.a,'B':a.b,'C':a.c};limit=min(len(read(a.a/'history.json')),len(read(a.b/'history.json')))
+    roots={'A':a.a,'B':a.b,'C':a.c}
+    roots.update({name.upper():getattr(a,name) for name in ['d','e','f'] if getattr(a,name) is not None})
+    limit=min(len(read(root/'history.json')) for label,root in roots.items() if label!='C')
     s={k:summarize(v,limit=limit) for k,v in roots.items()};s['matched_curve_budget']=limit
     s['C_full_history_context']=summarize(a.c)
     s['initial_A_C']=initial_equivalence(a.a,a.c);s['initial_B_C']=initial_equivalence(a.b,a.c)
-    for k in ('A','B'):
+    for k in roots.keys()-{'C'}:
         s[k]['candidate_probability_diagnostics']=candidate_metrics(roots[k],limit=limit)
         budget=roots[k]/'actual_budget.json'
         s[k]['actual_total_full_run_including_validation']=read(budget)['used'] if budget.exists() else 0
@@ -48,6 +51,6 @@ def main():
         ax.plot([r['training_step'] for r in rows],[r['j_bd'] for r in rows],'.-',label=label)
     ax.set_xlabel('Cumulative Training Step');ax.set_ylabel('Exploratory measured J_BD (%)');ax.legend()
     fig.tight_layout();fig.savefig(a.output/'Training_comparison.png');plt.close(fig)
-    print(json.dumps({k:s[k]['validation'] for k in ('A','B','C')},indent=2))
+    print(json.dumps({k:s[k]['validation'] for k in roots},indent=2))
 
 if __name__=='__main__':main()

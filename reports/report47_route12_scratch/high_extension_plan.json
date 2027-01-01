@@ -1,0 +1,17 @@
+{
+  "previous_cap": 2,
+  "new_cap": 4,
+  "unchanged_horizon": 8,
+  "unchanged_noise_and_rates": true,
+  "arms": [
+    "133948 joint",
+    "134118 frozen"
+  ],
+  "reason": "Measured greedy loot CPU improved both axes from -.013939/-.013150 to -.649228/-.627838 after2, with5/9 physical output changes. Extend only this demonstrated arm to4, preserving the original horizon and evaluated checkpoint bytes. This is adaptive training-frame development, not independent Test selection or proof of convergence.",
+  "still_not_qualified": [
+    "hybrid development4",
+    "historical performance nondegradation",
+    "late-horizon stability",
+    "unseen Test"
+  ]
+}

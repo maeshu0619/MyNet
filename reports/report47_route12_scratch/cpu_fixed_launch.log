@@ -1,0 +1,137 @@
+ROUTE12_RUN_ROOT /data/maejima/log/20270101/MyNet_train/133708
+START_JST 2027-01-01T13:37:08.092938+09:00
+ROUTE9_NATIVE_READY {"ready": true, "contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "cpu", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": null, "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+CPU_DIAGNOSTIC_BASELINE loot q=1.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+ROUTE9_NATIVE_BUSY encode seconds=40.0
+ROUTE9_NATIVE_BUSY encode seconds=45.0
+ROUTE9_NATIVE_BUSY encode seconds=50.0
+ROUTE9_NATIVE_BUSY encode seconds=55.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.25
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=35.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.5
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+CPU_DIAGNOSTIC_BASELINE loot q=1.75
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.25
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+CPU_DIAGNOSTIC_BASELINE loot q=2.5
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+CPU_DIAGNOSTIC_BASELINE loot q=3.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+CPU_DIAGNOSTIC_BASELINE loot q=4.0
+BD_POINT loot 1.0 deterministic
+BD_POINT loot 1.25 deterministic
+BD_POINT loot 1.5 deterministic
+BD_POINT loot 1.75 deterministic
+BD_POINT loot 2.0 deterministic
+BD_POINT loot 2.25 deterministic
+BD_POINT loot 2.5 deterministic
+BD_POINT loot 3.0 deterministic
+BD_POINT loot 4.0 deterministic
+BD_POINT loot 1.0 train
+BD_POINT loot 1.25 train
+BD_POINT loot 1.5 train
+BD_POINT loot 1.75 train
+BD_POINT loot 2.0 train
+BD_POINT loot 2.25 train
+BD_POINT loot 2.5 train
+BD_POINT loot 3.0 train
+BD_POINT loot 4.0 train
+CURVE_DONE 1 -0.02088498783635163 -0.021293994862440435 stage 3 updated 0
+BD_POINT loot 1.0 train
+BD_POINT loot 1.25 train
+BD_POINT loot 1.5 train
+BD_POINT loot 1.75 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+BD_POINT loot 2.0 train
+BD_POINT loot 2.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT loot 2.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 3.0 train
+BD_POINT loot 4.0 train
+CURVE_DONE 2 -0.1516828625445656 -0.17828410785997534 stage 3 updated 0
+BD_POINT loot 1.0 train
+BD_POINT loot 1.25 train
+BD_POINT loot 1.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+BD_POINT loot 1.75 train
+BD_POINT loot 2.0 train
+BD_POINT loot 2.25 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+BD_POINT loot 2.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+BD_POINT loot 3.0 train
+BD_POINT loot 4.0 train
+CURVE_DONE 3 -1.014456307007357 -1.178778014498207 stage 3 updated 0
+BD_POINT loot 1.0 train
+BD_POINT loot 1.25 train
+BD_POINT loot 1.5 train
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+ROUTE9_NATIVE_BUSY encode seconds=5.0
+ROUTE9_NATIVE_BUSY encode seconds=10.0
+ROUTE9_NATIVE_BUSY encode seconds=15.0
+ROUTE9_NATIVE_BUSY encode seconds=20.0
+ROUTE9_NATIVE_BUSY encode seconds=25.0
+ROUTE9_NATIVE_BUSY encode seconds=30.0
+BD_POINT loot 1.75 train
+BD_POINT loot 2.0 train
+BD_POINT loot 2.25 train
+BD_POINT loot 2.5 train
+BD_POINT loot 3.0 train
+BD_POINT loot 4.0 train
+CURVE_DONE 4 -0.034126651727487974 -0.03528137139993798 stage 3 updated 0
+FINISHED_JST 2027-01-01T13:53:42.172313+09:00

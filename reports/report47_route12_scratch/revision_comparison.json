@@ -1,0 +1,7 @@
+{
+  "earlier_run": "/data/maejima/log/20270101/MyNet_train/132454",
+  "current_run": "/data/maejima/log/20270101/MyNet_train/132958",
+  "model_initial_hash_equal": true,
+  "observer_initial_hash_equal": true,
+  "difference": "Exact equality guard for unchanged unused NaN sentinel; no parameter/forward change. Earlier run stopped at zero optimizer updates."
+}

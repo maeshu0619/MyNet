@@ -1,0 +1,104 @@
+{
+  "old_vs_broad": {
+    "count": 9,
+    "all_equal": true,
+    "checks": [
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.0,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.25,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.5,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.75,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 2.0,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 2.25,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 2.5,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 3.0,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 4.0,
+        "equal": true
+      }
+    ]
+  },
+  "broad_learning_vs_fixed": {
+    "count": 9,
+    "all_equal": true,
+    "checks": [
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.0,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.25,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.5,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 1.75,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 2.0,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 2.25,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 2.5,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 3.0,
+        "equal": true
+      },
+      {
+        "file": "initial_training_5c52b6deb363.json",
+        "q": 4.0,
+        "equal": true
+      }
+    ]
+  }
+}

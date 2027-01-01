@@ -1,0 +1,409 @@
+{
+  "count": 36,
+  "all_equal": false,
+  "checks": [
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 1.75,
+      "equal": false
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_b1479ed33ec6.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_2d5a9f482b54.json",
+      "q": 4.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 1.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 1.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 1.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 1.75,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 2.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 2.25,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 2.5,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 3.0,
+      "equal": true
+    },
+    {
+      "series_file": "evaluation_a48e2b41fd28.json",
+      "q": 4.0,
+      "equal": true
+    }
+  ],
+  "after8_new_actual": 1,
+  "details": [
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 1.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 1.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 1.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 1.75,
+      "plan_equal": false,
+      "physical_equal": true,
+      "removed_coordinates_equal": true,
+      "added_coordinates_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 2.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 2.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 2.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 3.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_b1479ed33ec6.json",
+      "q": 4.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 1.75,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 2.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 2.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 2.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 3.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_fbcb3ef1a4ff.json",
+      "q": 4.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 1.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 1.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 1.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 1.75,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 2.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 2.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 2.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 3.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_2d5a9f482b54.json",
+      "q": 4.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 1.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 1.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 1.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 1.75,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 2.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 2.25,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 2.5,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 3.0,
+      "plan_equal": true,
+      "physical_equal": true
+    },
+    {
+      "file": "evaluation_a48e2b41fd28.json",
+      "q": 4.0,
+      "plan_equal": true,
+      "physical_equal": true
+    }
+  ],
+  "physical_equal_count": 36,
+  "plan_equal_count": 35
+}
