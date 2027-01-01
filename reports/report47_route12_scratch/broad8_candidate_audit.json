@@ -1,0 +1,1846 @@
+{
+  "run": "/data/maejima/log/20270101/MyNet_train/165701",
+  "candidates": 96,
+  "positive_candidates": 38,
+  "positive_probability_increases": 21,
+  "positive_probability_decreases": 10,
+  "mean_positive_delta_log_probability": -1.1076006984327074e-05,
+  "invalid_counterfactuals": [],
+  "observations": [
+    {
+      "curve": 1,
+      "q": 1.75,
+      "candidate": "9385f2fb1af201681d65617a6550a47bb07c02f1618898a4c43a9091ed8b495f",
+      "both_improve": true,
+      "true_gains": [
+        0.012442835606634617,
+        0.015247423201799393
+      ],
+      "predicted_gains": [
+        0.13859426975250244,
+        0.13859426975250244
+      ],
+      "reference_predicted_gains": [
+        0.13859426975250244,
+        0.13859426975250244
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 1.75,
+      "candidate": "65c3b4c253d2f8f66e42046ac34e39a5e521eb4cd03683ecbb66c1335c92ce15",
+      "both_improve": false,
+      "true_gains": [
+        -0.000351080612745136,
+        -0.0010439419420436025
+      ],
+      "predicted_gains": [
+        -0.19250985980033875,
+        -0.19250985980033875
+      ],
+      "reference_predicted_gains": [
+        -0.19250985980033875,
+        -0.19250985980033875
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 2.0,
+      "candidate": "9f1337ecb47bfcc82ada6a5f537bdcb79e3cdc61a96d9b408c24b6ba41fa4096",
+      "both_improve": false,
+      "true_gains": [
+        -0.004924335516989231,
+        -0.009243632666766644
+      ],
+      "predicted_gains": [
+        -0.5086469650268555,
+        -0.5086469650268555
+      ],
+      "reference_predicted_gains": [
+        -0.5086469650268555,
+        -0.5086469650268555
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 2.0,
+      "candidate": "84e1b1983d4d51c7a303f7eb8f2095857ceacc86f575ef1653cfce0d27927aac",
+      "both_improve": false,
+      "true_gains": [
+        -0.0020933873020112514,
+        -0.003167365910485387
+      ],
+      "predicted_gains": [
+        -0.2189350426197052,
+        -0.2189350426197052
+      ],
+      "reference_predicted_gains": [
+        -0.2189350426197052,
+        -0.2189350426197052
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 2.25,
+      "candidate": "5a551cf09f9ee92b14bfe3cc5298fec366df8d2362fb74b2d5e5d7545c6e58e5",
+      "both_improve": false,
+      "true_gains": [
+        0.0006035796250216663,
+        -0.0002657513541635126
+      ],
+      "predicted_gains": [
+        -0.08137219399213791,
+        -0.08137219399213791
+      ],
+      "reference_predicted_gains": [
+        -0.08137219399213791,
+        -0.08137219399213791
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 2.25,
+      "candidate": "1bdc5d32adec7e68f7e480664179d8c593bc89c5e18a86fff2fa06559faba734",
+      "both_improve": true,
+      "true_gains": [
+        0.006359313614666462,
+        0.009201406501233578
+      ],
+      "predicted_gains": [
+        -0.37804940342903137,
+        -0.37804940342903137
+      ],
+      "reference_predicted_gains": [
+        -0.37804940342903137,
+        -0.37804940342903137
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 2.5,
+      "candidate": "df7f5b9823a75ecbeab8e1d521c37e2234817a0da73cb1221ba84da47edeea8f",
+      "both_improve": true,
+      "true_gains": [
+        0.003361165290698409,
+        0.0037413877435028553
+      ],
+      "predicted_gains": [
+        -0.4251517057418823,
+        -0.4251517057418823
+      ],
+      "reference_predicted_gains": [
+        -0.4251517057418823,
+        -0.4251517057418823
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 2.5,
+      "candidate": "393dabbf830e90b64f7f81abab13a0451c8db420f0b5177d6b772022ca6ae606",
+      "both_improve": true,
+      "true_gains": [
+        0.003762210253626108,
+        0.004072962794452906
+      ],
+      "predicted_gains": [
+        0.03781399130821228,
+        0.03781399130821228
+      ],
+      "reference_predicted_gains": [
+        0.03781399130821228,
+        0.03781399130821228
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 3.0,
+      "candidate": "2c628ab5ff1579f605f8d95ecfb7fc776055ced7382328b0609224fdad3a17e3",
+      "both_improve": true,
+      "true_gains": [
+        0.03648582845926285,
+        0.03047998808324337
+      ],
+      "predicted_gains": [
+        -0.15024173259735107,
+        -0.15024173259735107
+      ],
+      "reference_predicted_gains": [
+        -0.15024173259735107,
+        -0.15024173259735107
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 3.0,
+      "candidate": "960a633439d36a6578dfacb58cdc671ac87e6bd2de7ebbf40aecef2f1e72d0e0",
+      "both_improve": true,
+      "true_gains": [
+        0.04106432944536209,
+        0.034137383103370667
+      ],
+      "predicted_gains": [
+        -0.08344146609306335,
+        -0.08344146609306335
+      ],
+      "reference_predicted_gains": [
+        -0.08344146609306335,
+        -0.08344146609306335
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 4.0,
+      "candidate": "a81f9d4438c68245ee779b23fd68863e7364d52dc33d8fffa8c26cba20771797",
+      "both_improve": true,
+      "true_gains": [
+        0.0011521873530000448,
+        0.001130092772655189
+      ],
+      "predicted_gains": [
+        -0.6342231631278992,
+        -0.6342231631278992
+      ],
+      "reference_predicted_gains": [
+        -0.6342231631278992,
+        -0.6342231631278992
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 1,
+      "q": 4.0,
+      "candidate": "9798b11b91d0e03804ce3c928bfd2e1a8dff8372663cf2b4f131f8d13112a400",
+      "both_improve": false,
+      "true_gains": [
+        -0.016063019633293152,
+        -0.01514927763491869
+      ],
+      "predicted_gains": [
+        -0.621431827545166,
+        -0.621431827545166
+      ],
+      "reference_predicted_gains": [
+        -0.621431827545166,
+        -0.621431827545166
+      ],
+      "delta_log_probability": 0.0
+    },
+    {
+      "curve": 2,
+      "q": 1.75,
+      "candidate": "fd4c624ce8a4f5b735bcbc7200abaa11efaa54a9d6c0f70f224ca1ab7b033393",
+      "both_improve": true,
+      "true_gains": [
+        0.014964328147470951,
+        0.009765703231096268
+      ],
+      "predicted_gains": [
+        0.1795736849308014,
+        0.1795736849308014
+      ],
+      "reference_predicted_gains": [
+        0.17446501553058624,
+        0.17446501553058624
+      ],
+      "delta_log_probability": -0.0001989642838005068
+    },
+    {
+      "curve": 2,
+      "q": 1.75,
+      "candidate": "6c904465754ca9da4a4f6fa8203bfe1b66c77cd4603029f696c5642541d9159b",
+      "both_improve": false,
+      "true_gains": [
+        -0.010649017989635468,
+        -0.01586589403450489
+      ],
+      "predicted_gains": [
+        -0.13118022680282593,
+        -0.13118021190166473
+      ],
+      "reference_predicted_gains": [
+        -0.13486897945404053,
+        -0.13486897945404053
+      ],
+      "delta_log_probability": 8.052301517835758e-05
+    },
+    {
+      "curve": 2,
+      "q": 2.0,
+      "candidate": "c886ca9d7ffb637f8ccbe05b9fd365a714dfee85141f1dbbc35f8275e5f234f8",
+      "both_improve": false,
+      "true_gains": [
+        -0.0004003209760412574,
+        0.00011713926505763084
+      ],
+      "predicted_gains": [
+        -0.14561040699481964,
+        -0.14561040699481964
+      ],
+      "reference_predicted_gains": [
+        -0.14943695068359375,
+        -0.14943695068359375
+      ],
+      "delta_log_probability": -4.6015688162981405e-05
+    },
+    {
+      "curve": 2,
+      "q": 2.0,
+      "candidate": "7fa1694ba1e65fc10de5920ac162f29cfcc76f5d8acb07aa66cc983b2021c03e",
+      "both_improve": true,
+      "true_gains": [
+        0.0021350260358303785,
+        0.004803228657692671
+      ],
+      "predicted_gains": [
+        -0.11615116149187088,
+        -0.11615116894245148
+      ],
+      "reference_predicted_gains": [
+        -0.12126103043556213,
+        -0.12126103043556213
+      ],
+      "delta_log_probability": 0.00019657715913989904
+    },
+    {
+      "curve": 2,
+      "q": 2.25,
+      "candidate": "8aa63fe69445fbb6f9b756f22f3b272769c0617eca20c0ee5548c0cdcfa59173",
+      "both_improve": false,
+      "true_gains": [
+        -0.006413944531232119,
+        -0.007338692434132099
+      ],
+      "predicted_gains": [
+        -0.12382824718952179,
+        -0.12382825464010239
+      ],
+      "reference_predicted_gains": [
+        -0.12865537405014038,
+        -0.12865537405014038
+      ],
+      "delta_log_probability": 4.384960370806823e-05
+    },
+    {
+      "curve": 2,
+      "q": 2.25,
+      "candidate": "3ce7ba5497f3522a7845e71e050b3589127ecd09787f31f38e63ae8749059f41",
+      "both_improve": false,
+      "true_gains": [
+        -0.007660286501049995,
+        -0.0072534410282969475
+      ],
+      "predicted_gains": [
+        -0.08507312834262848,
+        -0.08507313579320908
+      ],
+      "reference_predicted_gains": [
+        -0.09018370509147644,
+        -0.09018370509147644
+      ],
+      "delta_log_probability": 0.00023607305690598324
+    },
+    {
+      "curve": 2,
+      "q": 2.5,
+      "candidate": "babb4a5eff2afd31c525c0a72a27671ea84ab2ec7bc7da34a58cc37e2e70115c",
+      "both_improve": false,
+      "true_gains": [
+        4.376766810310073e-05,
+        -0.003148265415802598
+      ],
+      "predicted_gains": [
+        -0.39515361189842224,
+        -0.39515361189842224
+      ],
+      "reference_predicted_gains": [
+        -0.40065765380859375,
+        -0.40065765380859375
+      ],
+      "delta_log_probability": -0.0010675143519947028
+    },
+    {
+      "curve": 2,
+      "q": 2.5,
+      "candidate": "70a508c492ea46501b814b48c6279dbe7a18a097e6ec1efcd185f00d9c70a55e",
+      "both_improve": false,
+      "true_gains": [
+        0.00030916836112737656,
+        -0.009995397180318832
+      ],
+      "predicted_gains": [
+        -0.551713764667511,
+        -0.5517138242721558
+      ],
+      "reference_predicted_gains": [
+        -0.558125376701355,
+        -0.558125376701355
+      ],
+      "delta_log_probability": 1.7820676994517726e-05
+    },
+    {
+      "curve": 2,
+      "q": 3.0,
+      "candidate": "8222475e9d056cf4ed7149821503ece1cb937825353c60248c00f325a1330046",
+      "both_improve": true,
+      "true_gains": [
+        0.043038323521614075,
+        0.036578238010406494
+      ],
+      "predicted_gains": [
+        -0.4053748846054077,
+        -0.4053748846054077
+      ],
+      "reference_predicted_gains": [
+        -0.4113159775733948,
+        -0.4113159775733948
+      ],
+      "delta_log_probability": 0.0007165947512408621
+    },
+    {
+      "curve": 2,
+      "q": 3.0,
+      "candidate": "8955359f9a272a231e42fb4dfb580ed836fcdd1f7c9e9e6b0f60f10c81fc55f1",
+      "both_improve": true,
+      "true_gains": [
+        0.05521940439939499,
+        0.04822443798184395
+      ],
+      "predicted_gains": [
+        -0.6914495825767517,
+        -0.6914495825767517
+      ],
+      "reference_predicted_gains": [
+        -0.698635458946228,
+        -0.698635458946228
+      ],
+      "delta_log_probability": 0.0002879840608649431
+    },
+    {
+      "curve": 2,
+      "q": 4.0,
+      "candidate": "580b1b81959d3116e9dd10ea5571c1e2f6c5a29a2ddbad737f523e02c6583d5a",
+      "both_improve": false,
+      "true_gains": [
+        -0.020567433908581734,
+        -0.020112769678235054
+      ],
+      "predicted_gains": [
+        -0.0918038859963417,
+        -0.0918038859963417
+      ],
+      "reference_predicted_gains": [
+        -0.09640219807624817,
+        -0.09640219807624817
+      ],
+      "delta_log_probability": -0.0008819070736230117
+    },
+    {
+      "curve": 2,
+      "q": 4.0,
+      "candidate": "275759f64279cb9fb9167d23a1251a50d02fe07a1f3f846c7ce99d955f74c4c1",
+      "both_improve": false,
+      "true_gains": [
+        -0.030390936881303787,
+        -0.030713334679603577
+      ],
+      "predicted_gains": [
+        -0.34308984875679016,
+        -0.34308984875679016
+      ],
+      "reference_predicted_gains": [
+        -0.3493158221244812,
+        -0.3493158221244812
+      ],
+      "delta_log_probability": -0.00016275495022100017
+    },
+    {
+      "curve": 3,
+      "q": 1.75,
+      "candidate": "b7255110f026c653f921ea846f9fb2a535d5daaf6c80e83ec4ad975ed0f3401d",
+      "both_improve": false,
+      "true_gains": [
+        -0.01348746195435524,
+        -0.01238182745873928
+      ],
+      "predicted_gains": [
+        -0.09954895079135895,
+        -0.09937869012355804
+      ],
+      "reference_predicted_gains": [
+        -0.10877887159585953,
+        -0.10877887159585953
+      ],
+      "delta_log_probability": 0.0015527672455259989
+    },
+    {
+      "curve": 3,
+      "q": 1.75,
+      "candidate": "f770570c28c8d60d393e2621a9c10a5017a74499025f16edc20eb31dda505c12",
+      "both_improve": false,
+      "true_gains": [
+        -0.0003641527146100998,
+        -0.00023906257410999388
+      ],
+      "predicted_gains": [
+        0.01568523608148098,
+        0.015881892293691635
+      ],
+      "reference_predicted_gains": [
+        0.00878040213137865,
+        0.00878040213137865
+      ],
+      "delta_log_probability": -0.0002994804101144055
+    },
+    {
+      "curve": 3,
+      "q": 2.0,
+      "candidate": "692d09a379be98e23a70251ab79c29252e284d7795a38a84093904b48ee046c1",
+      "both_improve": false,
+      "true_gains": [
+        -0.006531544961035252,
+        -0.006832453887909651
+      ],
+      "predicted_gains": [
+        -0.6457808017730713,
+        -0.6456849575042725
+      ],
+      "reference_predicted_gains": [
+        -0.6619386672973633,
+        -0.6619386672973633
+      ],
+      "delta_log_probability": -0.000117792728460131
+    },
+    {
+      "curve": 3,
+      "q": 2.0,
+      "candidate": "995e1b11a008db51a909f32c97eee714c8dab121b8546995c1691dd64c984128",
+      "both_improve": false,
+      "true_gains": [
+        -0.005567700602114201,
+        -0.004989065229892731
+      ],
+      "predicted_gains": [
+        -0.3163212537765503,
+        -0.31622105836868286
+      ],
+      "reference_predicted_gains": [
+        -0.3291587829589844,
+        -0.3291587829589844
+      ],
+      "delta_log_probability": 0.0007084075347503216
+    },
+    {
+      "curve": 3,
+      "q": 2.25,
+      "candidate": "4675a058eff22e10e17e35ad60bed8cdbadc4f181a11ded395de878886d8bc3c",
+      "both_improve": false,
+      "true_gains": [
+        -0.00361848552711308,
+        -0.005212436430156231
+      ],
+      "predicted_gains": [
+        -0.41473153233528137,
+        -0.4146139323711395
+      ],
+      "reference_predicted_gains": [
+        -0.4285065531730652,
+        -0.4285065531730652
+      ],
+      "delta_log_probability": 0.000969104469687565
+    },
+    {
+      "curve": 3,
+      "q": 2.25,
+      "candidate": "73086e8e252f14dca2c78bbe2a1cff7dcb68c2c063923cb754f9bda47ad47d87",
+      "both_improve": true,
+      "true_gains": [
+        0.005655291955918074,
+        0.010141473263502121
+      ],
+      "predicted_gains": [
+        0.22737285494804382,
+        0.22758258879184723
+      ],
+      "reference_predicted_gains": [
+        0.21857932209968567,
+        0.21857932209968567
+      ],
+      "delta_log_probability": -0.001173575092164647
+    },
+    {
+      "curve": 3,
+      "q": 2.5,
+      "candidate": "fd962b30e3b240267a5b51b5cdab7e85476aa240ca322f637ef8442bd531b0c4",
+      "both_improve": false,
+      "true_gains": [
+        -0.010403555817902088,
+        -0.012076272629201412
+      ],
+      "predicted_gains": [
+        -0.4162636697292328,
+        -0.4161055386066437
+      ],
+      "reference_predicted_gains": [
+        -0.42705926299095154,
+        -0.42705926299095154
+      ],
+      "delta_log_probability": -0.0011419217550598937
+    },
+    {
+      "curve": 3,
+      "q": 2.5,
+      "candidate": "501c72dbece867d4705d69070f23aa7e72e61ee47b0a760da6206e143e0816cf",
+      "both_improve": true,
+      "true_gains": [
+        0.0018673291197046638,
+        0.0021161255426704884
+      ],
+      "predicted_gains": [
+        -0.08421408385038376,
+        -0.08407960832118988
+      ],
+      "reference_predicted_gains": [
+        -0.094330333173275,
+        -0.094330333173275
+      ],
+      "delta_log_probability": 0.00029118165319275136
+    },
+    {
+      "curve": 3,
+      "q": 3.0,
+      "candidate": "3a83afbd9f2e8efcfae413d4dd61a85f3611b61a9bc8a2075659ee39e0501023",
+      "both_improve": false,
+      "true_gains": [
+        -0.04448917508125305,
+        -0.04067210480570793
+      ],
+      "predicted_gains": [
+        -0.13343681395053864,
+        -0.1332377940416336
+      ],
+      "reference_predicted_gains": [
+        -0.14467263221740723,
+        -0.14467263221740723
+      ],
+      "delta_log_probability": 0.00044941533208930906
+    },
+    {
+      "curve": 3,
+      "q": 3.0,
+      "candidate": "f7b35ed300fd76e05c6c67a329d1d90f5e2cdc4eeeb8d2c5ca99f0a895f22e44",
+      "both_improve": true,
+      "true_gains": [
+        0.08125342428684235,
+        0.07535836100578308
+      ],
+      "predicted_gains": [
+        -0.06261712312698364,
+        -0.06250204890966415
+      ],
+      "reference_predicted_gains": [
+        -0.07685446739196777,
+        -0.07685446739196777
+      ],
+      "delta_log_probability": 0.0006384179662388689
+    },
+    {
+      "curve": 3,
+      "q": 4.0,
+      "candidate": "211c0d84a784063722f37d058f504d1a84c97be04d59cb567f756cd7ea9d929a",
+      "both_improve": false,
+      "true_gains": [
+        -0.0007148178992792964,
+        -0.0006933398544788361
+      ],
+      "predicted_gains": [
+        0.016793806105852127,
+        0.016990747302770615
+      ],
+      "reference_predicted_gains": [
+        0.011672697961330414,
+        0.011672697961330414
+      ],
+      "delta_log_probability": 0.0006612302342148269
+    },
+    {
+      "curve": 3,
+      "q": 4.0,
+      "candidate": "54ff31926a36da31835cc201b5865adb3e0840871923409234d5dd6b1845d93e",
+      "both_improve": false,
+      "true_gains": [
+        -0.012628884054720402,
+        -0.011681021191179752
+      ],
+      "predicted_gains": [
+        -0.2139284312725067,
+        -0.21372589468955994
+      ],
+      "reference_predicted_gains": [
+        -0.22223594784736633,
+        -0.22223594784736633
+      ],
+      "delta_log_probability": -0.0004590514159410475
+    },
+    {
+      "curve": 4,
+      "q": 1.75,
+      "candidate": "f8ca882dd4352695b58793065d944b006dd562d8125910fe16fc18cff706f477",
+      "both_improve": true,
+      "true_gains": [
+        0.014780725352466106,
+        0.017116695642471313
+      ],
+      "predicted_gains": [
+        -0.13539184629917145,
+        -0.1348850131034851
+      ],
+      "reference_predicted_gains": [
+        -0.15374669432640076,
+        -0.15374669432640076
+      ],
+      "delta_log_probability": 0.0006285574038766839
+    },
+    {
+      "curve": 4,
+      "q": 1.75,
+      "candidate": "4d795d13af8133c8ac5cf6a775c8d1c2d5590688055c7da0a44dbe31346cc19b",
+      "both_improve": true,
+      "true_gains": [
+        0.012364381924271584,
+        0.016873305663466454
+      ],
+      "predicted_gains": [
+        0.09474971145391464,
+        0.0952625572681427
+      ],
+      "reference_predicted_gains": [
+        0.0825285017490387,
+        0.0825285017490387
+      ],
+      "delta_log_probability": 0.0023168763234373557
+    },
+    {
+      "curve": 4,
+      "q": 2.0,
+      "candidate": "1611c0925423ad5287f96823d317900aefbbfa538f57a45beace1e42fa3ded87",
+      "both_improve": true,
+      "true_gains": [
+        0.003525333944708109,
+        0.003862559562548995
+      ],
+      "predicted_gains": [
+        -1.2826465368270874,
+        -1.2822957038879395
+      ],
+      "reference_predicted_gains": [
+        -1.302992582321167,
+        -1.302992582321167
+      ],
+      "delta_log_probability": -0.0005638586399960843
+    },
+    {
+      "curve": 4,
+      "q": 2.0,
+      "candidate": "db0b29f5827f35e21bd8c08819a23cd529da3128ea3c95928fbf817f6454d35c",
+      "both_improve": true,
+      "true_gains": [
+        0.005605507176369429,
+        0.00584567803889513
+      ],
+      "predicted_gains": [
+        -1.19321608543396,
+        -1.1930112838745117
+      ],
+      "reference_predicted_gains": [
+        -1.2177187204360962,
+        -1.2177187204360962
+      ],
+      "delta_log_probability": 6.292720435219223e-05
+    },
+    {
+      "curve": 4,
+      "q": 2.25,
+      "candidate": "d4835962839f6cebda4fa9a637f928edf003791ca6e45dcfaa3f4d0b1c96215c",
+      "both_improve": false,
+      "true_gains": [
+        -0.004980938043445349,
+        -0.006619686260819435
+      ],
+      "predicted_gains": [
+        -0.18182438611984253,
+        -0.18134793639183044
+      ],
+      "reference_predicted_gains": [
+        -0.20028191804885864,
+        -0.20028191804885864
+      ],
+      "delta_log_probability": 0.001336624058066782
+    },
+    {
+      "curve": 4,
+      "q": 2.25,
+      "candidate": "98cdb0b749fe07736aa6588809a0b8ab1b268eb419874e39f4cb175992165aa0",
+      "both_improve": true,
+      "true_gains": [
+        0.005339888855814934,
+        0.010090725496411324
+      ],
+      "predicted_gains": [
+        -0.3649999797344208,
+        -0.36443936824798584
+      ],
+      "reference_predicted_gains": [
+        -0.3831416368484497,
+        -0.3831416368484497
+      ],
+      "delta_log_probability": -0.0015844842438061946
+    },
+    {
+      "curve": 4,
+      "q": 2.5,
+      "candidate": "2022f9c104c76108e2b2983cd5286efd7bdd7699fc589f9423faf6ef7be11674",
+      "both_improve": false,
+      "true_gains": [
+        -0.014575429260730743,
+        -0.016113566234707832
+      ],
+      "predicted_gains": [
+        -0.2030777633190155,
+        -0.20249250531196594
+      ],
+      "reference_predicted_gains": [
+        -0.21630649268627167,
+        -0.21630649268627167
+      ],
+      "delta_log_probability": -0.001423707700380028
+    },
+    {
+      "curve": 4,
+      "q": 2.5,
+      "candidate": "ea7e7232ea9af93e9ae61a3e1b421ca44a868cea1c6756c697748e838356621b",
+      "both_improve": true,
+      "true_gains": [
+        0.002361336490139365,
+        0.002686748281121254
+      ],
+      "predicted_gains": [
+        0.0034843208268284798,
+        0.003972834907472134
+      ],
+      "reference_predicted_gains": [
+        -0.008619946427643299,
+        -0.008619946427643299
+      ],
+      "delta_log_probability": 0.0006148524497078256
+    },
+    {
+      "curve": 4,
+      "q": 3.0,
+      "candidate": "841c761e4a7b22abb030fa1198dafb925fabdb8c8035eb732e4fea6193138170",
+      "both_improve": false,
+      "true_gains": [
+        -0.08116235584020615,
+        -0.07529421895742416
+      ],
+      "predicted_gains": [
+        -0.30894187092781067,
+        -0.3081957697868347
+      ],
+      "reference_predicted_gains": [
+        -0.3231867849826813,
+        -0.3231867849826813
+      ],
+      "delta_log_probability": 6.791625549951164e-05
+    },
+    {
+      "curve": 4,
+      "q": 3.0,
+      "candidate": "6ea405a6199993b2565fcfda72db11f4c74239e9ae69617eb59f040ff2e5d768",
+      "both_improve": true,
+      "true_gains": [
+        0.0028698330279439688,
+        0.0033989211078733206
+      ],
+      "predicted_gains": [
+        0.11872269213199615,
+        0.11927852034568787
+      ],
+      "reference_predicted_gains": [
+        0.10400416702032089,
+        0.10400416702032089
+      ],
+      "delta_log_probability": 0.0003885831269636597
+    },
+    {
+      "curve": 4,
+      "q": 4.0,
+      "candidate": "5e59c6ecb073f1c4508a72e1fc869cb56073d4baf44b702ae68ae41a14e399ad",
+      "both_improve": true,
+      "true_gains": [
+        0.008752001449465752,
+        0.008715393021702766
+      ],
+      "predicted_gains": [
+        -0.028312217444181442,
+        -0.027798863127827644
+      ],
+      "reference_predicted_gains": [
+        -0.042744170874357224,
+        -0.042744170874357224
+      ],
+      "delta_log_probability": 0.0011375315658517238
+    },
+    {
+      "curve": 4,
+      "q": 4.0,
+      "candidate": "453c1aa8c78c7ec9dc011d5b54e3fcd1a32cd78fb13b9baf6b3ec4b15631e2af",
+      "both_improve": false,
+      "true_gains": [
+        -0.005573504604399204,
+        -0.004400384146720171
+      ],
+      "predicted_gains": [
+        -0.1335221529006958,
+        -0.1328219622373581
+      ],
+      "reference_predicted_gains": [
+        -0.14652016758918762,
+        -0.14652016758918762
+      ],
+      "delta_log_probability": -0.0004510324147481981
+    },
+    {
+      "curve": 5,
+      "q": 1.75,
+      "candidate": "f3871cf7377e3c1467fd5eccd0e78f5c10019f001f22142152a0a85b227742a7",
+      "both_improve": false,
+      "true_gains": [
+        -0.017268575727939606,
+        -0.018238425254821777
+      ],
+      "predicted_gains": [
+        -0.17095939815044403,
+        -0.17023219168186188
+      ],
+      "reference_predicted_gains": [
+        -0.19214272499084473,
+        -0.19214272499084473
+      ],
+      "delta_log_probability": 0.002476629727106605
+    },
+    {
+      "curve": 5,
+      "q": 1.75,
+      "candidate": "85143d94b24c4eecd5ecd29094270bdc9b6f7496341a3fc2fd6eac19cba6d941",
+      "both_improve": false,
+      "true_gains": [
+        -0.02291327714920044,
+        -0.02086520940065384
+      ],
+      "predicted_gains": [
+        -0.1537744104862213,
+        -0.1529349386692047
+      ],
+      "reference_predicted_gains": [
+        -0.16761846840381622,
+        -0.16761846840381622
+      ],
+      "delta_log_probability": -0.0007103881939496404
+    },
+    {
+      "curve": 5,
+      "q": 2.0,
+      "candidate": "db49773ac73c795b883b5b7b45c23b592613ef23c0f587f024286255c250e94f",
+      "both_improve": false,
+      "true_gains": [
+        0.001775919459760189,
+        -0.000807550735771656
+      ],
+      "predicted_gains": [
+        0.002076289150863886,
+        0.0031481916084885597
+      ],
+      "reference_predicted_gains": [
+        0.0,
+        0.0
+      ],
+      "delta_log_probability": -0.0007412953611574125
+    },
+    {
+      "curve": 5,
+      "q": 2.0,
+      "candidate": "e0711a299f2b556348a075bc4192079d8ee7802c1c9babd58322fdfbf07334ad",
+      "both_improve": true,
+      "true_gains": [
+        0.0006830786005593836,
+        0.0005768066621385515
+      ],
+      "predicted_gains": [
+        -0.029600251466035843,
+        -0.028916770592331886
+      ],
+      "reference_predicted_gains": [
+        -0.04932588338851929,
+        -0.04932588338851929
+      ],
+      "delta_log_probability": 0.00017324675542784718
+    },
+    {
+      "curve": 5,
+      "q": 2.25,
+      "candidate": "8da8d73ead16df50f1672b9c564e8bab6a57841b4e6e6b9c87223d5f5b9fc03a",
+      "both_improve": true,
+      "true_gains": [
+        0.0004140443343203515,
+        0.0018504740437492728
+      ],
+      "predicted_gains": [
+        -0.04904976114630699,
+        -0.04833883419632912
+      ],
+      "reference_predicted_gains": [
+        -0.073087178170681,
+        -0.073087178170681
+      ],
+      "delta_log_probability": 0.001477425860118231
+    },
+    {
+      "curve": 5,
+      "q": 2.25,
+      "candidate": "fc96b9fb27de7f793d8b411b61226ed26bcf3414c35fc5fd7f0edb97795e79ec",
+      "both_improve": true,
+      "true_gains": [
+        0.004550574813038111,
+        0.009151125326752663
+      ],
+      "predicted_gains": [
+        -0.09367742389440536,
+        -0.09279057383537292
+      ],
+      "reference_predicted_gains": [
+        -0.1156027764081955,
+        -0.1156027764081955
+      ],
+      "delta_log_probability": -0.002226958140482349
+    },
+    {
+      "curve": 5,
+      "q": 2.5,
+      "candidate": "8a508ad89f9c6f124cbe429bed0fb1d93f57d46d5c92c68778ec187b6639d9da",
+      "both_improve": false,
+      "true_gains": [
+        -0.015105101279914379,
+        -0.01713065430521965
+      ],
+      "predicted_gains": [
+        -0.16927924752235413,
+        -0.16831977665424347
+      ],
+      "reference_predicted_gains": [
+        -0.1817001849412918,
+        -0.1817001849412918
+      ],
+      "delta_log_probability": -0.0017276023755359304
+    },
+    {
+      "curve": 5,
+      "q": 2.5,
+      "candidate": "d0751cefb0766de73e2f69a9f3419ed5d127296dadbd3b2fb27afe8fcd7d6751",
+      "both_improve": false,
+      "true_gains": [
+        -0.0037935494910925627,
+        -0.004264639690518379
+      ],
+      "predicted_gains": [
+        -0.06814351677894592,
+        -0.06741935014724731
+      ],
+      "reference_predicted_gains": [
+        -0.08233841508626938,
+        -0.08233841508626938
+      ],
+      "delta_log_probability": 0.0007791460000223793
+    },
+    {
+      "curve": 5,
+      "q": 3.0,
+      "candidate": "9b78b295ae8ae16c4e91168f4d5628f561050f469cc78678b4e16c7636d89fb7",
+      "both_improve": false,
+      "true_gains": [
+        -0.03800874948501587,
+        -0.03435508534312248
+      ],
+      "predicted_gains": [
+        -0.24567097425460815,
+        -0.24471387267112732
+      ],
+      "reference_predicted_gains": [
+        -0.26845023036003113,
+        -0.26845023036003113
+      ],
+      "delta_log_probability": 0.000870248575336241
+    },
+    {
+      "curve": 5,
+      "q": 3.0,
+      "candidate": "b0972875bb3a513dec316334df4ea2ba850a427ea366f2ec95a3ba8b0847273c",
+      "both_improve": true,
+      "true_gains": [
+        0.05593939870595932,
+        0.05216963589191437
+      ],
+      "predicted_gains": [
+        0.2688586711883545,
+        0.2695843577384949
+      ],
+      "reference_predicted_gains": [
+        0.2467869073152542,
+        0.2467869073152542
+      ],
+      "delta_log_probability": 0.001330921145283881
+    },
+    {
+      "curve": 5,
+      "q": 4.0,
+      "candidate": "cbcca9dc4fbee84c1deaf6b7d3bde88772da0d04f21d9730f5e3780362f6adc7",
+      "both_improve": true,
+      "true_gains": [
+        0.012282152660191059,
+        0.011261189356446266
+      ],
+      "predicted_gains": [
+        0.18155306577682495,
+        0.1824285089969635
+      ],
+      "reference_predicted_gains": [
+        0.16975437104701996,
+        0.16975437104701996
+      ],
+      "delta_log_probability": 0.001410864293515779
+    },
+    {
+      "curve": 5,
+      "q": 4.0,
+      "candidate": "36e613fbefd07c197ab20477a7d17dc78361f081f37d5257c51a4c42ab0d9ab8",
+      "both_improve": false,
+      "true_gains": [
+        -0.012921138666570187,
+        -0.011906344443559647
+      ],
+      "predicted_gains": [
+        -0.129945769906044,
+        -0.12894217669963837
+      ],
+      "reference_predicted_gains": [
+        -0.14630579948425293,
+        -0.14630579948425293
+      ],
+      "delta_log_probability": -0.0006083773526679437
+    },
+    {
+      "curve": 6,
+      "q": 1.75,
+      "candidate": "c835d0981481a7e4eca320cc17300105022b0fc247ed2ee524423a0b11af11ae",
+      "both_improve": false,
+      "true_gains": [
+        -0.022355159744620323,
+        -0.019702637568116188
+      ],
+      "predicted_gains": [
+        -0.16567236185073853,
+        -0.1648413985967636
+      ],
+      "reference_predicted_gains": [
+        -0.18905404210090637,
+        -0.18905404210090637
+      ],
+      "delta_log_probability": 0.0027526028363631383
+    },
+    {
+      "curve": 6,
+      "q": 1.75,
+      "candidate": "a52d887be7d8169ff5204a74440da8bd45479957feefb177707878ab78dcd823",
+      "both_improve": false,
+      "true_gains": [
+        -0.014637786895036697,
+        -0.01292657945305109
+      ],
+      "predicted_gains": [
+        -0.10013464093208313,
+        -0.09898729622364044
+      ],
+      "reference_predicted_gains": [
+        -0.11190258711576462,
+        -0.11190258711576462
+      ],
+      "delta_log_probability": -0.0008692970251269472
+    },
+    {
+      "curve": 6,
+      "q": 2.0,
+      "candidate": "ff9df29d12365c5abf2e084ed38f1d1dfe5c4d3def0a012b73602afd565723d2",
+      "both_improve": false,
+      "true_gains": [
+        -0.0016129299765452743,
+        0.0009087683283723891
+      ],
+      "predicted_gains": [
+        8.682161569595337e-05,
+        0.0012643411755561829
+      ],
+      "reference_predicted_gains": [
+        -0.011623851954936981,
+        -0.011623851954936981
+      ],
+      "delta_log_probability": -0.0009450076699080157
+    },
+    {
+      "curve": 6,
+      "q": 2.0,
+      "candidate": "cca33e1c7353bc8c2f1987feda821e0387d0fed6f33197ab90e7867ccb848b54",
+      "both_improve": false,
+      "true_gains": [
+        0.00026880166842602193,
+        -0.00022719400294590741
+      ],
+      "predicted_gains": [
+        0.005493424832820892,
+        0.006260208785533905
+      ],
+      "reference_predicted_gains": [
+        -0.016669444739818573,
+        -0.016669444739818573
+      ],
+      "delta_log_probability": 0.00015689940954910497
+    },
+    {
+      "curve": 6,
+      "q": 2.25,
+      "candidate": "e5edbceef91c96713853811e455b77439da64e5e115dd61fdc9e6a69da4a9a82",
+      "both_improve": false,
+      "true_gains": [
+        -0.004016792867332697,
+        -0.015577577985823154
+      ],
+      "predicted_gains": [
+        -0.12977606058120728,
+        -0.12887248396873474
+      ],
+      "reference_predicted_gains": [
+        -0.15230736136436462,
+        -0.15230736136436462
+      ],
+      "delta_log_probability": 0.002124565679990642
+    },
+    {
+      "curve": 6,
+      "q": 2.25,
+      "candidate": "3325dddb4df46cf4a3bf4681eb5f21d59ff2dde1dba8cf6386c86eeb9389161b",
+      "both_improve": true,
+      "true_gains": [
+        0.00044272697414271533,
+        0.003942360170185566
+      ],
+      "predicted_gains": [
+        -0.6790903210639954,
+        -0.6779864430427551
+      ],
+      "reference_predicted_gains": [
+        -0.7060246467590332,
+        -0.7060246467590332
+      ],
+      "delta_log_probability": -0.002090688111497485
+    },
+    {
+      "curve": 6,
+      "q": 2.5,
+      "candidate": "4319b56afff2c2d541635ab1e147a209105f6655796d9ee602f9fb953dfc31e9",
+      "both_improve": false,
+      "true_gains": [
+        -0.014297218061983585,
+        -0.016041766852140427
+      ],
+      "predicted_gains": [
+        -0.512951672077179,
+        -0.5120732188224792
+      ],
+      "reference_predicted_gains": [
+        -0.5387821197509766,
+        -0.5387821197509766
+      ],
+      "delta_log_probability": -0.0019255494620655789
+    },
+    {
+      "curve": 6,
+      "q": 2.5,
+      "candidate": "81cffc5654197e33eba1444df892b69b6c1cc582a27340f53b54d3ab9a1be0d4",
+      "both_improve": false,
+      "true_gains": [
+        -0.0031235713977366686,
+        -0.001699669985100627
+      ],
+      "predicted_gains": [
+        -0.13804101943969727,
+        -0.13732631504535675
+      ],
+      "reference_predicted_gains": [
+        -0.16019326448440552,
+        -0.16019326448440552
+      ],
+      "delta_log_probability": 0.000888532569397249
+    },
+    {
+      "curve": 6,
+      "q": 3.0,
+      "candidate": "9b78b295ae8ae16c4e91168f4d5628f561050f469cc78678b4e16c7636d89fb7",
+      "both_improve": false,
+      "true_gains": [
+        -0.03786304220557213,
+        -0.038414422422647476
+      ],
+      "predicted_gains": [
+        -0.1379215568304062,
+        -0.13688337802886963
+      ],
+      "reference_predicted_gains": [
+        -0.16650617122650146,
+        -0.16650617122650146
+      ],
+      "delta_log_probability": 0.0033300085575422855
+    },
+    {
+      "curve": 6,
+      "q": 3.0,
+      "candidate": "b0972875bb3a513dec316334df4ea2ba850a427ea366f2ec95a3ba8b0847273c",
+      "both_improve": true,
+      "true_gains": [
+        0.05572107806801796,
+        0.05860854685306549
+      ],
+      "predicted_gains": [
+        0.30608370900154114,
+        0.3069300949573517
+      ],
+      "reference_predicted_gains": [
+        0.28064459562301636,
+        0.28064459562301636
+      ],
+      "delta_log_probability": 0.0015148134078355469
+    },
+    {
+      "curve": 6,
+      "q": 4.0,
+      "candidate": "cbcca9dc4fbee84c1deaf6b7d3bde88772da0d04f21d9730f5e3780362f6adc7",
+      "both_improve": true,
+      "true_gains": [
+        0.012132969684898853,
+        0.011078287847340107
+      ],
+      "predicted_gains": [
+        0.1839165836572647,
+        0.1849556416273117
+      ],
+      "reference_predicted_gains": [
+        0.16973818838596344,
+        0.16973818838596344
+      ],
+      "delta_log_probability": 0.0015886952712778069
+    },
+    {
+      "curve": 6,
+      "q": 4.0,
+      "candidate": "36e613fbefd07c197ab20477a7d17dc78361f081f37d5257c51a4c42ab0d9ab8",
+      "both_improve": false,
+      "true_gains": [
+        -0.012751252390444279,
+        -0.01169960293918848
+      ],
+      "predicted_gains": [
+        -0.12564128637313843,
+        -0.12444248795509338
+      ],
+      "reference_predicted_gains": [
+        -0.14630579948425293,
+        -0.14630579948425293
+      ],
+      "delta_log_probability": -0.0007112826298989461
+    },
+    {
+      "curve": 7,
+      "q": 1.75,
+      "candidate": "a72b341e1427c73f5d40c7c734c8faa3aa6b2d0479f29f41d7caabbed3d391bb",
+      "both_improve": false,
+      "true_gains": [
+        -0.022267142310738564,
+        -0.019804656505584717
+      ],
+      "predicted_gains": [
+        -0.15245693922042847,
+        -0.15124821662902832
+      ],
+      "reference_predicted_gains": [
+        -0.17378486692905426,
+        -0.17378486692905426
+      ],
+      "delta_log_probability": 0.002909839693849392
+    },
+    {
+      "curve": 7,
+      "q": 1.75,
+      "candidate": "e57bae941cb9a40352178c40566b02eb4bffea0f60a487f3995ca7e455a6e0a6",
+      "both_improve": false,
+      "true_gains": [
+        -0.014578626491129398,
+        -0.012993334792554379
+      ],
+      "predicted_gains": [
+        -0.1151386946439743,
+        -0.11352928727865219
+      ],
+      "reference_predicted_gains": [
+        -0.12659165263175964,
+        -0.12659165263175964
+      ],
+      "delta_log_probability": -0.0009593020835758637
+    },
+    {
+      "curve": 7,
+      "q": 2.0,
+      "candidate": "ca008414b5ba3343a7247df3ac5fc9b099929eafe5d47cf84969069b732e026c",
+      "both_improve": false,
+      "true_gains": [
+        0.0018145685316994786,
+        -0.0008165829349309206
+      ],
+      "predicted_gains": [
+        0.006888625677675009,
+        0.008651312440633774
+      ],
+      "reference_predicted_gains": [
+        0.0,
+        0.0
+      ],
+      "delta_log_probability": -0.0009749868988482291
+    },
+    {
+      "curve": 7,
+      "q": 2.0,
+      "candidate": "3dac1f12866d6e92c2510c84d1cb2104399a2784c19c9a0b2658fe8dd4c02306",
+      "both_improve": true,
+      "true_gains": [
+        0.0005583635065704584,
+        0.00046660550287924707
+      ],
+      "predicted_gains": [
+        -0.12926876544952393,
+        -0.1284198760986328
+      ],
+      "reference_predicted_gains": [
+        -0.15657202899456024,
+        -0.15657202899456024
+      ],
+      "delta_log_probability": 0.0002334117188533824
+    },
+    {
+      "curve": 7,
+      "q": 2.25,
+      "candidate": "2d3882e017fe623dcd5f1109bc219ffbacfeb10bdf4488a8f053cb9bfe55c0bd",
+      "both_improve": false,
+      "true_gains": [
+        -0.0035554212518036366,
+        -0.00514703756198287
+      ],
+      "predicted_gains": [
+        -0.30709195137023926,
+        -0.3062354028224945
+      ],
+      "reference_predicted_gains": [
+        -0.3399951756000519,
+        -0.3399951756000519
+      ],
+      "delta_log_probability": 0.0021960029221705923
+    },
+    {
+      "curve": 7,
+      "q": 2.25,
+      "candidate": "44851cbf6538f25936bf054872319c2ea258b6fd760bd9b27e6ea63597b27866",
+      "both_improve": true,
+      "true_gains": [
+        0.005294907838106155,
+        0.010151560418307781
+      ],
+      "predicted_gains": [
+        0.23754969239234924,
+        0.23923152685165405
+      ],
+      "reference_predicted_gains": [
+        0.21857932209968567,
+        0.21857932209968567
+      ],
+      "delta_log_probability": -0.002308834065320564
+    },
+    {
+      "curve": 7,
+      "q": 2.5,
+      "candidate": "2d3f389695dbbd417d9d3cb474fb3a2ada9ad4bcbcaca2c8b622e5a5fd4c5105",
+      "both_improve": false,
+      "true_gains": [
+        -0.015813510864973068,
+        -0.017555048689246178
+      ],
+      "predicted_gains": [
+        -0.1527085155248642,
+        -0.15146401524543762
+      ],
+      "reference_predicted_gains": [
+        -0.176322802901268,
+        -0.176322802901268
+      ],
+      "delta_log_probability": 0.0002965880144789601
+    },
+    {
+      "curve": 7,
+      "q": 2.5,
+      "candidate": "e318c81a9403b101ba0196ce25f15cc0e25f20add6fa85628d93cd0a4ea15e06",
+      "both_improve": false,
+      "true_gains": [
+        -0.004172124899923801,
+        -0.004511927254498005
+      ],
+      "predicted_gains": [
+        -0.06834403425455093,
+        -0.06696128845214844
+      ],
+      "reference_predicted_gains": [
+        -0.08233841508626938,
+        -0.08233841508626938
+      ],
+      "delta_log_probability": -0.004440721678925286
+    },
+    {
+      "curve": 7,
+      "q": 3.0,
+      "candidate": "9b78b295ae8ae16c4e91168f4d5628f561050f469cc78678b4e16c7636d89fb7",
+      "both_improve": false,
+      "true_gains": [
+        -0.037816766649484634,
+        -0.03428389132022858
+      ],
+      "predicted_gains": [
+        -0.1920272707939148,
+        -0.19075363874435425
+      ],
+      "reference_predicted_gains": [
+        -0.22367863357067108,
+        -0.22367863357067108
+      ],
+      "delta_log_probability": 0.003549277260770367
+    },
+    {
+      "curve": 7,
+      "q": 3.0,
+      "candidate": "b0972875bb3a513dec316334df4ea2ba850a427ea366f2ec95a3ba8b0847273c",
+      "both_improve": true,
+      "true_gains": [
+        0.05593112111091614,
+        0.05229159817099571
+      ],
+      "predicted_gains": [
+        0.31558939814567566,
+        0.3166673481464386
+      ],
+      "reference_predicted_gains": [
+        0.2880924344062805,
+        0.2880924344062805
+      ],
+      "delta_log_probability": 0.0016193462045075435
+    },
+    {
+      "curve": 7,
+      "q": 4.0,
+      "candidate": "77e1ad3192ef7aee8124ca8cd25ec6e635fb81b62c40dbe077fec0363ecb4d03",
+      "both_improve": true,
+      "true_gains": [
+        0.008502881973981857,
+        0.008700024336576462
+      ],
+      "predicted_gains": [
+        0.07699675858020782,
+        0.07828745245933533
+      ],
+      "reference_predicted_gains": [
+        0.046446822583675385,
+        0.046446822583675385
+      ],
+      "delta_log_probability": -0.0057599254191966764
+    },
+    {
+      "curve": 7,
+      "q": 4.0,
+      "candidate": "1041c06ecd289e625504c01d5024e29457e005f0876ca584d0afd7ac1624e046",
+      "both_improve": true,
+      "true_gains": [
+        0.0030872856732457876,
+        0.003300244687125087
+      ],
+      "predicted_gains": [
+        -0.2650766968727112,
+        -0.2638228237628937
+      ],
+      "reference_predicted_gains": [
+        -0.29547032713890076,
+        -0.29547032713890076
+      ],
+      "delta_log_probability": -0.0021522632925616847
+    },
+    {
+      "curve": 8,
+      "q": 1.75,
+      "candidate": "a72b341e1427c73f5d40c7c734c8faa3aa6b2d0479f29f41d7caabbed3d391bb",
+      "both_improve": false,
+      "true_gains": [
+        -0.013692119158804417,
+        -0.01691146194934845
+      ],
+      "predicted_gains": [
+        -0.1514759361743927,
+        -0.15014247596263885
+      ],
+      "reference_predicted_gains": [
+        -0.17378486692905426,
+        -0.17378486692905426
+      ],
+      "delta_log_probability": 0.002971104101651356
+    },
+    {
+      "curve": 8,
+      "q": 1.75,
+      "candidate": "e57bae941cb9a40352178c40566b02eb4bffea0f60a487f3995ca7e455a6e0a6",
+      "both_improve": false,
+      "true_gains": [
+        -0.008991706185042858,
+        -0.011108392849564552
+      ],
+      "predicted_gains": [
+        -0.11450618505477905,
+        -0.11269842088222504
+      ],
+      "reference_predicted_gains": [
+        -0.12659165263175964,
+        -0.12659165263175964
+      ],
+      "delta_log_probability": -0.0009989706350337357
+    },
+    {
+      "curve": 8,
+      "q": 2.0,
+      "candidate": "c8da3e83ffccbb10fee7e492a6bde9b50a4ad6e86529991058a9007620dcc477",
+      "both_improve": false,
+      "true_gains": [
+        -0.005418628454208374,
+        -0.006489772815257311
+      ],
+      "predicted_gains": [
+        -0.32917657494544983,
+        -0.32783207297325134
+      ],
+      "reference_predicted_gains": [
+        -0.35307034850120544,
+        -0.35307034850120544
+      ],
+      "delta_log_probability": -0.0007431351284061805
+    },
+    {
+      "curve": 8,
+      "q": 2.0,
+      "candidate": "4fd3b865fc3bdf62768f76f47b136c57f93634d16938533dfaf3116261d8829a",
+      "both_improve": false,
+      "true_gains": [
+        -0.0041712368838489056,
+        -0.005675173830240965
+      ],
+      "predicted_gains": [
+        -0.7880132794380188,
+        -0.7875351905822754
+      ],
+      "reference_predicted_gains": [
+        -0.8261123299598694,
+        -0.8261123299598694
+      ],
+      "delta_log_probability": 0.000535984778183618
+    },
+    {
+      "curve": 8,
+      "q": 2.25,
+      "candidate": "2d3882e017fe623dcd5f1109bc219ffbacfeb10bdf4488a8f053cb9bfe55c0bd",
+      "both_improve": false,
+      "true_gains": [
+        -0.003665253520011902,
+        -0.005279764533042908
+      ],
+      "predicted_gains": [
+        -0.30554887652397156,
+        -0.3046218454837799
+      ],
+      "reference_predicted_gains": [
+        -0.3399951756000519,
+        -0.3399951756000519
+      ],
+      "delta_log_probability": 0.002262084813653864
+    },
+    {
+      "curve": 8,
+      "q": 2.25,
+      "candidate": "44851cbf6538f25936bf054872319c2ea258b6fd760bd9b27e6ea63597b27866",
+      "both_improve": true,
+      "true_gains": [
+        0.005427821539342403,
+        0.01039117295295
+      ],
+      "predicted_gains": [
+        0.23861975967884064,
+        0.2404727190732956
+      ],
+      "reference_predicted_gains": [
+        0.21857932209968567,
+        0.21857932209968567
+      ],
+      "delta_log_probability": -0.002369025984855888
+    },
+    {
+      "curve": 8,
+      "q": 2.5,
+      "candidate": "e580af7fb4b30f407bd9f2f97905117a4dd3b32b4d68c3327c1c30ee67494ca5",
+      "both_improve": false,
+      "true_gains": [
+        -0.011874602176249027,
+        -0.013343865051865578
+      ],
+      "predicted_gains": [
+        -0.1698295623064041,
+        -0.16820912063121796
+      ],
+      "reference_predicted_gains": [
+        -0.18803377449512482,
+        -0.18803377449512482
+      ],
+      "delta_log_probability": -0.0020852085664762043
+    },
+    {
+      "curve": 8,
+      "q": 2.5,
+      "candidate": "8b0d97e88b90f31529625d26c43d364193b6a31d8dff827d0406bd26802a445c",
+      "both_improve": false,
+      "true_gains": [
+        -0.002756415633484721,
+        -0.003113369457423687
+      ],
+      "predicted_gains": [
+        -0.06919009983539581,
+        -0.06783490628004074
+      ],
+      "reference_predicted_gains": [
+        -0.08233841508626938,
+        -0.08233841508626938
+      ],
+      "delta_log_probability": 0.000952097592967327
+    },
+    {
+      "curve": 8,
+      "q": 3.0,
+      "candidate": "9b78b295ae8ae16c4e91168f4d5628f561050f469cc78678b4e16c7636d89fb7",
+      "both_improve": false,
+      "true_gains": [
+        -0.03790680319070816,
+        -0.03431440144777298
+      ],
+      "predicted_gains": [
+        -0.19055905938148499,
+        -0.18915580213069916
+      ],
+      "reference_predicted_gains": [
+        -0.22367863357067108,
+        -0.22367863357067108
+      ],
+      "delta_log_probability": 0.003656460344974022
+    },
+    {
+      "curve": 8,
+      "q": 3.0,
+      "candidate": "b0972875bb3a513dec316334df4ea2ba850a427ea366f2ec95a3ba8b0847273c",
+      "both_improve": true,
+      "true_gains": [
+        0.05606435611844063,
+        0.05233960226178169
+      ],
+      "predicted_gains": [
+        0.3168509304523468,
+        0.31804394721984863
+      ],
+      "reference_predicted_gains": [
+        0.2880924344062805,
+        0.2880924344062805
+      ],
+      "delta_log_probability": 0.0016832721584529864
+    },
+    {
+      "curve": 8,
+      "q": 4.0,
+      "candidate": "cbcca9dc4fbee84c1deaf6b7d3bde88772da0d04f21d9730f5e3780362f6adc7",
+      "both_improve": true,
+      "true_gains": [
+        0.012365687638521194,
+        0.011398573406040668
+      ],
+      "predicted_gains": [
+        0.18572214245796204,
+        0.18723055720329285
+      ],
+      "reference_predicted_gains": [
+        0.16973818838596344,
+        0.16973818838596344
+      ],
+      "delta_log_probability": 0.0016956085281378819
+    },
+    {
+      "curve": 8,
+      "q": 4.0,
+      "candidate": "36e613fbefd07c197ab20477a7d17dc78361f081f37d5257c51a4c42ab0d9ab8",
+      "both_improve": false,
+      "true_gains": [
+        -0.013028240762650967,
+        -0.012069698423147202
+      ],
+      "predicted_gains": [
+        -0.12236534059047699,
+        -0.12068672478199005
+      ],
+      "reference_predicted_gains": [
+        -0.14630579948425293,
+        -0.14630579948425293
+      ],
+      "delta_log_probability": -0.0007883886632473747
+    }
+  ],
+  "input_sha256": {
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000001.json": "d7cf508327eabd79f7d6f2cc5efe90f14c90cb6b7cc3f16ff9c5a23bd21e55ed",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000002.json": "3abd01521f46a00d5fa96a31d182e2da8264941c747928ca885f89952f75add0",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000003.json": "e721744d1df88f4b4d91c40d5bee3e7d86cb7e9c4b508cd2e1966b6345044562",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000004.json": "901875b8deee241cbfddcc5f82ea2bbb5c7ba5e5e20287cee8b5e04e34d8e87f",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000005.json": "749add5fbd4d34d7d081a300f93b71c8d5b879e8baa4de4749425a005318dd7b",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000006.json": "34b699c5478331f906a6e3d63e69b0936889e79fe28a1e591f9f0edc02b5065c",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000007.json": "3bbf7ddbfe8d2cb47de3bec8b6d604787efcbf45233815f669fca3ec8e73262c",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000008.json": "2ce576be6814fc531716b9d2301f04eaec5bc2b42ee49c2be5d52cec4468fde6"
+  },
+  "scope": "Current versus fresh initial Actor on the SAME saved rollout states before each update. Candidate quality uses measured complete-curve counterfactual BD. Not final greedy Validation, not a guarantee for every action/update."
+}

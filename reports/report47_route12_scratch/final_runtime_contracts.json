@@ -1,0 +1,48 @@
+{
+  "165701": {
+    "checks": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true,
+      "reports/report47_route12_scratch/broad_amount.py": true
+    },
+    "all_match": true
+  },
+  "165702": {
+    "checks": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true,
+      "reports/report47_route12_scratch/broad_amount.py": true
+    },
+    "all_match": true
+  },
+  "181915": {
+    "checks": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true,
+      "reports/report47_route12_scratch/broad_amount.py": true
+    },
+    "all_match": true
+  },
+  "233419": {
+    "checks": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true,
+      "reports/report47_route12_scratch/fast_cpu.py": true,
+      "reports/report47_route12_scratch/blas_worker.py": true,
+      "reports/report47_route12_scratch/broad_amount.py": true
+    },
+    "all_match": true
+  },
+  "234858": {
+    "checks": {
+      "reports/report47_route12_scratch/train.py": true,
+      "reports/report47_route12_scratch/initialization.py": true,
+      "reports/report47_route12_scratch/cached_cpu.py": true,
+      "reports/report47_route12_scratch/cached_sr_worker.py": true,
+      "reports/report47_route12_scratch/fast_cpu.py": true,
+      "reports/report47_route12_scratch/blas_worker.py": true,
+      "reports/report47_route12_scratch/broad_amount.py": true
+    },
+    "all_match": true
+  }
+}

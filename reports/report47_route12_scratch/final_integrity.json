@@ -1,0 +1,150 @@
+{
+  "protected_source_count": 1073,
+  "changed": [],
+  "all_sources_unchanged": true,
+  "legacy_assets": [
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_coverage_20261209/releases/51149d67522c/checkpoint.pth",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_joint_20261210/releases/bcf0dfe7a577/checkpoint.pth",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_precision_20261210/releases/82205ea832d1/checkpoint.pth",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/releases/1b1f55174563/checkpoint.pth",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_20261209_130303/protocol.json",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_20261209_130303/native_contract.json",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/selected.json",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/evaluation/fixed_huber_full_top_full_top_existing_top_seed/summary.json",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/evaluation/development_huber_full_top_full_top_existing_top_seed/summary.json",
+      "matches": true
+    },
+    {
+      "source": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense/epoch_last.pth",
+      "matches": true
+    },
+    {
+      "source": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_slne/epoch_last.pth",
+      "matches": true
+    },
+    {
+      "source": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_1stage/epoch_last.pth",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/20261104/MyNetwork_train/pretrained/174041_SparsePCGC/42.pth",
+      "matches": true
+    },
+    {
+      "source": "/data/maejima/log/independent_experiments/route10_20261218/frozen_candidate/route10_000016.pth",
+      "matches": true
+    }
+  ],
+  "all_assets_unchanged": true,
+  "new_python_syntax_checked": [
+    {
+      "file": "reports/report47_route12_scratch/amount_learning_audit.py",
+      "sha256": "cc49977617942b67325da6ddd034f31c65ce2570ad0675041e6eba9e85c713f6"
+    },
+    {
+      "file": "reports/report47_route12_scratch/analyze.py",
+      "sha256": "3eaed1d6bf73ecdf25410b1810d8772d199047f935da6886bf9fcf8b5e2514a1"
+    },
+    {
+      "file": "reports/report47_route12_scratch/blas_worker.py",
+      "sha256": "7d1023ccfa7be28464fe3c31779c9f821c4c46e03df7c888905df5a313ef3c62"
+    },
+    {
+      "file": "reports/report47_route12_scratch/broad_amount.py",
+      "sha256": "67e02256ea5f51c292fa81a744012e11e7cc063ba2f675e448a06eaf11742891"
+    },
+    {
+      "file": "reports/report47_route12_scratch/broad_amount_tests.py",
+      "sha256": "1072682965db1afdbd942e81d754e52db1e0ede017473ac35b47c1936e3a22c8"
+    },
+    {
+      "file": "reports/report47_route12_scratch/cached_cpu.py",
+      "sha256": "894cf7eedbc33c899f7487f0455b88f193f0b7d97cb47917a141c1987314b6d4"
+    },
+    {
+      "file": "reports/report47_route12_scratch/cached_sr_worker.py",
+      "sha256": "a8ea4b41a9c389c4cee17c6043db6fc7726b4293d820731520c11f63993bf276"
+    },
+    {
+      "file": "reports/report47_route12_scratch/candidate_learning_audit.py",
+      "sha256": "c552aae0f2347a19e61191a56c05321f88a5cb3428921f15ce998d0548dbc6ca"
+    },
+    {
+      "file": "reports/report47_route12_scratch/codec_threads_benchmark.py",
+      "sha256": "977706984c29b7948a6fb9dd98959e5797edecdfa837cc97ec77a4b72a9cd053"
+    },
+    {
+      "file": "reports/report47_route12_scratch/collect_results.py",
+      "sha256": "7888183f45720879c3219a8c0da78c7d8011f28ad1f93be0dd03a255c5eb4589"
+    },
+    {
+      "file": "reports/report47_route12_scratch/direct_scorer.py",
+      "sha256": "dcf13e666e71ff950c4dbc123b67bbc1c0ef99021127dff1a8ecbf1110925ccf"
+    },
+    {
+      "file": "reports/report47_route12_scratch/direct_scorer_tests.py",
+      "sha256": "f7bd4ff560e0a65cbb9b8f9f216a6a7f6c0eec352cecd41c8a5ebccd71cdf83a"
+    },
+    {
+      "file": "reports/report47_route12_scratch/fast_cpu.py",
+      "sha256": "11c6b60eb4e0e9ef367503f7ebd2cae00630bd0d880b3f9d3c656a9a84c86432"
+    },
+    {
+      "file": "reports/report47_route12_scratch/finalize_evidence.py",
+      "sha256": "de8dfb17b69f3533d83fb4213eacd29a4d5d8cf751511e912a169336c09a0588"
+    },
+    {
+      "file": "reports/report47_route12_scratch/initialization.py",
+      "sha256": "2834624ea1d940740ca6024286141e504b816010d70b8c7b8819dcf886377ee4"
+    },
+    {
+      "file": "reports/report47_route12_scratch/resume_audit.py",
+      "sha256": "9bc14aa8dd36edf49b9430def4dbeca5473cdd9c2345ec4c364b186bdb37beb9"
+    },
+    {
+      "file": "reports/report47_route12_scratch/runtime_equivalence.py",
+      "sha256": "776585a8b8947ea91354ea31efd7cb55a42a89a4c683a7d0e278142f6b05427f"
+    },
+    {
+      "file": "reports/report47_route12_scratch/sr_cache_benchmark.py",
+      "sha256": "4895eb30854dbd4e40ad668d6c14d467bf42236e9f689793c64e676986172345"
+    },
+    {
+      "file": "reports/report47_route12_scratch/sr_cache_tests.py",
+      "sha256": "18daed6b4ccb3baabe3138473e48da318b2c9fc6f0a7348271bb9b527c25c665"
+    },
+    {
+      "file": "reports/report47_route12_scratch/tests.py",
+      "sha256": "0dcabeef637afb768dc2e4be0ba4db39d8a047a653e6356110a21397bda3ee18"
+    },
+    {
+      "file": "reports/report47_route12_scratch/train.py",
+      "sha256": "c313f20bd0ead7a9a571501dcbd1b3eb3dffdcfccbdad3e9e3bc8725886d8d05"
+    }
+  ]
+}

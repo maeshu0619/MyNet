@@ -1,0 +1,8 @@
+{
+  "native_calls": 209,
+  "distinct_exact_decoder_inputs": 165,
+  "repeat_calls": 44,
+  "total_SR_seconds": 3565.326495906338,
+  "potential_SR_seconds_saved_with_unbounded_exact_cache": 640.8407342317514,
+  "note": "Exact stream+side equality only; does not reuse different Codec inputs."
+}

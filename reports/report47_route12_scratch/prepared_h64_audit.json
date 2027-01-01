@@ -1,0 +1,23 @@
+{
+  "run": "/data/maejima/log/20270101/MyNet_train/181915",
+  "completed_curves": 0,
+  "optimizer_updates": 0,
+  "optimizer_state_entries": {
+    "first": 0,
+    "second": 0,
+    "observer": 0
+  },
+  "training_frames": [
+    "loot",
+    "redandblack",
+    "david"
+  ],
+  "initial_development": {
+    "d1": -0.03825958664772884,
+    "d2": -0.03505258211298526,
+    "j_bd": -0.03579136878544116,
+    "valid": true
+  },
+  "horizon": 64,
+  "initialized_only": true
+}

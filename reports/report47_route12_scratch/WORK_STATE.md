@@ -92,3 +92,14 @@ broad A4は完了（Actual94、curve1..4のnewActual84）。session81588でRun16
 amount_learning_audit.pyを追加。broad2の全27Amount binが0→7。初回q4探索Amount=(5,3,7)、first_credit−0.0159073、観測coinのみon。良い試行のAdjust bin7が同じepsilon.6/temp1で3.75%→43.7599%の周辺確率へ。探索内は6.25→6.26646%なので、argmax支流の変化を条件分布の鋭い収束と混同しない。good_observer_trace.json、broad2_amount_probability_audit.json。完成Plan全体の確率や単独bin最適性ではない。
 broad4_candidate_audit.json：22positive中11増加/4減少、平均Δlogp+.00017087。broad4_scorer_audit.json：positive22中予測非正15（初期16）。
 collect_results.pyを拡張：after4/8の通常とbroadの開発グラフも保存。最後にNEW出力dirで実行。runtime_source_check.jsonは補助スクリプト変更後に必要なら再生成（train/init/broadのsealed3sourceは変更なし）。
+
+
+## 最終回収 2027-01-02 JST
+- 上限8のbroad学習・固定対照・開発4の4/8評価を完了。稼働中の本作業の訓練/評価はない。
+- broad開発4：4曲線 D1=-0.49318777476763054 / D2=-0.6376735186538651 / J=-0.5293092107391892。8曲線 -0.48965142546779256 / -0.6317318923948263 / -0.525171542199551。選定は4曲線、development_selection.json。Run bestを書換えていない。
+- results_final/measurements.json と2枚の比較PNGを作成。Report47/README/COMMANDS/全97台帳を更新。
+- cached_cpu.py の独立1曲線（Run234858）は元broad1と全9点・勾配hash・モデル・Optimizer・RNG厳密一致（runtime_equivalence.json）。502.34秒、新Actual23。元496.31秒、新Actual10でwarm条件が違うため公平な全体速度比とは扱わない。
+- SR microbenchmarkはcold/warm全4件で出力厳密一致。q1 58.58→0.76秒、q1.75 21.10→0.34秒。全体50%以上短縮は未実証。
+- cached_cpu保存復元15状態一致、追加Actual0/更新0（cached_cpu_restored_state_audit.json）。全Run源コード契約一致（final_runtime_contracts.json）。旧1073源コード・14資産不変。
+- 正式モデル置換/所定性能/高速性を全て満たすGOは出していない。GPUは他ユーザー使用、CPU診断のみ。旧約−4%未到達、97件全解決ではない。
+- 次の追加研究用はcached_cpuの新Run、予定horizon64・まず16曲線上限・3訓練フレーム・Validation8。dry-run済み、自動開始していない。CPU2の初期化済みRun181915はbroad_amount.pyでのみ再開。入口/Native契約を混ぜない。

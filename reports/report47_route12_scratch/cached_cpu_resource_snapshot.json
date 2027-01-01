@@ -1,0 +1,26 @@
+{
+  "time": "2027-01-01T23:55:33.681959",
+  "processes": [
+    {
+      "pid": 2582255,
+      "fields": {
+        "Name": "python",
+        "VmHWM": "9400764 kB",
+        "VmRSS": "8620776 kB",
+        "Threads": "7"
+      },
+      "command": "/home/maejima/miniconda3/envs/myOA/bin/python -B reports/report47_route12_scratch/cached_cpu.py --cpu-diagnostic --diagnostic --series loot --curves 1 --horizon-curves 8 --validation-every 0 --checkpoint-every 1 --budget 160 --epsilon .60 --epsilon-floor .08 --reuse-run /data/maejima/log/20270101/MyNet_train/233419 "
+    },
+    {
+      "pid": 2582433,
+      "fields": {
+        "Name": "python",
+        "VmHWM": "2119432 kB",
+        "VmRSS": "921096 kB",
+        "Threads": "18"
+      },
+      "command": "/home/maejima/miniconda3/envs/sparsepcgc/bin/python -B /home/maejima/MasterEx/myNet/reports/report47_route12_scratch/cached_sr_worker.py --serve --backend cpu --threads 8 --memory-mib 1024 "
+    }
+  ],
+  "note": "Per-process high-water RSS so far; not summed peak, no GPU assigned."
+}

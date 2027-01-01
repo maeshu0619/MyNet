@@ -1,0 +1,2180 @@
+{
+  "backend": "CPU diagnostic only; no hybrid qualification",
+  "runs": {
+    "low": {
+      "run": "/data/maejima/log/20270101/MyNet_train/132958",
+      "complete_curves": 4,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -0.02088498783635163,
+          "d2": -0.021293994862440435,
+          "j_bd": -0.02098723959287383,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.13733101292958003,
+          "d2": -0.17531952415049212,
+          "j_bd": -0.14682814073480804,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 3,
+          "training_step": 27,
+          "d1": -1.076407575331366,
+          "d2": -1.245317776317778,
+          "j_bd": -1.1186351255779692,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.10417406695954294,
+          "d2": -0.12025943748055522,
+          "j_bd": -0.10819540958979601,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": -0.013939322961324614,
+        "d2": -0.013150110158106553,
+        "j_bd": -0.01334741335891107,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 77,
+      "primary_pg_curves": {
+        "first.fine": 3,
+        "first.local_actor": 3,
+        "first.prune": 3,
+        "first.root": 4,
+        "first.selector": 3,
+        "first.top": 1,
+        "observer.adapter": 1,
+        "observer.encoder": 1,
+        "observer.heads": 1,
+        "second.actor": 2,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 3,
+        "first.local_actor": 3,
+        "first.prune": 3,
+        "first.root": 4,
+        "first.selector": 3,
+        "first.top": 1,
+        "observer.adapter": 1,
+        "observer.encoder": 2,
+        "observer.heads": 2,
+        "second.actor": 4,
+        "second.scorer": 4
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 1186,
+        "first.local_actor": 2087,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 930,
+        "first.top": 50,
+        "observer.adapter": 1864,
+        "observer.encoder": 376571,
+        "observer.heads": 6059,
+        "second.actor": 726,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 1186,
+        "first.local_actor": 2088,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 946,
+        "first.top": 50,
+        "observer.adapter": 1187,
+        "observer.encoder": 132238,
+        "observer.heads": 24567,
+        "second.actor": 726,
+        "second.scorer": 554
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0.9304612548899323,
+        "first.local_actor": 1.5344955411343058,
+        "first.prune": 1.0638465748993782,
+        "first.root": 0.07428062672045899,
+        "first.selector": 0.2219000724007955,
+        "first.top": 0.006628402016971989,
+        "observer.adapter": 2.4903897293119764e-08,
+        "observer.encoder": 8.62904945083278e-08,
+        "observer.heads": 0.6142540604223823,
+        "second.actor": 0.03377556348018505,
+        "second.scorer": 0.07524604425400011
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0.9304612548899323,
+        "first.local_actor": 0.9999993173614273,
+        "first.prune": 0.9999990974611906,
+        "first.root": 0.07428062672045899,
+        "first.selector": 0.2219000724007955,
+        "first.top": 0.006628402016971989,
+        "observer.adapter": 2.4903897293119764e-08,
+        "observer.encoder": 8.62904945083278e-08,
+        "observer.heads": 0.6142540604223823,
+        "second.actor": 0.03377556348018505,
+        "second.scorer": 0.07524604425400011
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 1,
+        "first.prune": 1,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 6.216725268126575e-05,
+        "first.local_actor": 7.914827989585893e-05,
+        "first.prune": 4.4787061886478116e-05,
+        "first.root": 0.00013678820248221136,
+        "first.selector": 7.128253984131195e-05,
+        "first.top": 2.4552489340914155e-05,
+        "observer.adapter": 3.120975954274145e-07,
+        "observer.encoder": 8.20942178290617e-08,
+        "observer.heads": 4.6816643755854375e-06,
+        "second.actor": 0.000697845035551109,
+        "second.scorer": 0.006396904856775304
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 27,
+          "1": 9
+        },
+        "Prune": {
+          "0": 27,
+          "1": 9
+        },
+        "Adjust": {
+          "0": 27,
+          "1": 9
+        }
+      },
+      "completed_curve_wall_seconds": [
+        213.2173898331821,
+        421.37585448659956,
+        333.92669218499213,
+        556.1001082006842
+      ],
+      "mean_curve_seconds": 381.1550111763645,
+      "median_curve_seconds": 377.65127333579585,
+      "p95_curve_seconds": 535.8914701435715,
+      "recorded_main_peak_rss_mib": 8483.78515625,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {
+        "greedy_latest": {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.10928739715418215,
+          "d2": -0.11968519829304196,
+          "j_bd": -0.1118868474388971,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/132958/greedy_latest/evaluation.json"
+        }
+      }
+    },
+    "low_fixed": {
+      "run": "/data/maejima/log/20270101/MyNet_train/133708",
+      "complete_curves": 4,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -0.02088498783635163,
+          "d2": -0.021293994862440435,
+          "j_bd": -0.02098723959287383,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.1516828625445656,
+          "d2": -0.17828410785997534,
+          "j_bd": -0.15833317387341803,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 3,
+          "training_step": 27,
+          "d1": -1.014456307007357,
+          "d2": -1.178778014498207,
+          "j_bd": -1.0555367338800694,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.034126651727487974,
+          "d2": -0.03528137139993798,
+          "j_bd": -0.03441533164560047,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": -0.013939322961324614,
+        "d2": -0.013150110158106553,
+        "j_bd": -0.01334741335891107,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 27,
+      "primary_pg_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 36
+        },
+        "Prune": {
+          "0": 36
+        },
+        "Adjust": {
+          "0": 36
+        }
+      },
+      "completed_curve_wall_seconds": [
+        77.89244221942499,
+        180.25520242890343,
+        211.70110980188474,
+        150.36862294282764
+      ],
+      "mean_curve_seconds": 155.0543443482602,
+      "median_curve_seconds": 165.31191268586554,
+      "p95_curve_seconds": 206.98422369593754,
+      "recorded_main_peak_rss_mib": 6383.10546875,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {
+        "greedy_latest": {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.013939322961324614,
+          "d2": -0.013150110158106553,
+          "j_bd": -0.01334741335891107,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/133708/greedy_latest/evaluation.json"
+        }
+      }
+    },
+    "high": {
+      "run": "/data/maejima/log/20270101/MyNet_train/133948",
+      "complete_curves": 8,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0598389347291788,
+          "d2": -1.3044920248843856,
+          "j_bd": -1.1210022072679804,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.3488466189443435,
+          "d2": -0.6283632110062412,
+          "j_bd": -0.4187257669598179,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 3,
+          "training_step": 27,
+          "d1": -0.6946374224581232,
+          "d2": -0.6772659057655414,
+          "j_bd": -0.6816087849386868,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.4581309685007561,
+          "d2": -0.455828118681162,
+          "j_bd": -0.45640383113606053,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 5,
+          "training_step": 45,
+          "d1": -0.6135557867823896,
+          "d2": -0.7950209462480586,
+          "j_bd": -0.6589220766488069,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 6,
+          "training_step": 54,
+          "d1": -0.6255381914820991,
+          "d2": -0.5877097756694153,
+          "j_bd": -0.5971668796225862,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 7,
+          "training_step": 63,
+          "d1": -0.6492275510277558,
+          "d2": -0.6278384789146187,
+          "j_bd": -0.633185746942903,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 8,
+          "training_step": 72,
+          "d1": -0.5963988655385372,
+          "d2": -0.5857294464564968,
+          "j_bd": -0.5883968012270069,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": -0.013939322961324614,
+        "d2": -0.013150110158106553,
+        "j_bd": -0.01334741335891107,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 77,
+      "primary_pg_curves": {
+        "first.fine": 6,
+        "first.local_actor": 6,
+        "first.prune": 6,
+        "first.root": 7,
+        "first.selector": 6,
+        "first.top": 2,
+        "observer.adapter": 4,
+        "observer.encoder": 4,
+        "observer.heads": 5,
+        "second.actor": 5,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 6,
+        "first.local_actor": 6,
+        "first.prune": 6,
+        "first.root": 7,
+        "first.selector": 6,
+        "first.top": 2,
+        "observer.adapter": 6,
+        "observer.encoder": 7,
+        "observer.heads": 7,
+        "second.actor": 8,
+        "second.scorer": 8
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 1250,
+        "first.local_actor": 2258,
+        "first.prune": 530,
+        "first.root": 7009,
+        "first.selector": 946,
+        "first.top": 938,
+        "observer.adapter": 1928,
+        "observer.encoder": 382648,
+        "observer.heads": 16907,
+        "second.actor": 726,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 1250,
+        "first.local_actor": 2366,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 978,
+        "first.top": 889,
+        "observer.adapter": 1924,
+        "observer.encoder": 376887,
+        "observer.heads": 26787,
+        "second.actor": 726,
+        "second.scorer": 554
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0.3602906710154627,
+        "first.local_actor": 1.6171203611312999,
+        "first.prune": 0.40530721156913907,
+        "first.root": 0.06367282307807949,
+        "first.selector": 0.19490581483603855,
+        "first.top": 0.011019348417184112,
+        "observer.adapter": 0.0014560756705573005,
+        "observer.encoder": 0.0039010388173526226,
+        "observer.heads": 4554.189715086507,
+        "second.actor": 0.04827569143685165,
+        "second.scorer": 0.08094018890475259
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0.3602906710154627,
+        "first.local_actor": 0.9999994461173548,
+        "first.prune": 0.40530721156913907,
+        "first.root": 0.06367282307807949,
+        "first.selector": 0.19490581483603855,
+        "first.top": 0.011019348417184112,
+        "observer.adapter": 0.0014560756705573005,
+        "observer.encoder": 0.0039010388173526226,
+        "observer.heads": 1.000000721943181,
+        "second.actor": 0.04827569143685165,
+        "second.scorer": 0.08094018890475259
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 2,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 6,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 6.022850930521103e-05,
+        "first.local_actor": 8.115315473822129e-05,
+        "first.prune": 4.262463744911717e-05,
+        "first.root": 0.0001463330280030012,
+        "first.selector": 7.041649158213215e-05,
+        "first.top": 3.210301419577066e-05,
+        "observer.adapter": 8.353040455187426e-06,
+        "observer.encoder": 7.969756940938309e-06,
+        "observer.heads": 3.206937373878953e-06,
+        "second.actor": 0.0009409059179142627,
+        "second.scorer": 0.006066727423394459
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 69,
+          "1": 3
+        },
+        "Prune": {
+          "0": 71,
+          "1": 1
+        },
+        "Adjust": {
+          "0": 71,
+          "1": 1
+        }
+      },
+      "completed_curve_wall_seconds": [
+        400.6541061028838,
+        401.7558736219071,
+        317.0977402930148,
+        182.45263741910458,
+        213.6539766290225,
+        157.88956267386675,
+        127.47565053682774,
+        130.84600710915402
+      ],
+      "mean_curve_seconds": 241.47819429822266,
+      "median_curve_seconds": 198.05330702406354,
+      "p95_curve_seconds": 401.37025499024895,
+      "recorded_main_peak_rss_mib": 9541.16796875,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {
+        "greedy_4": {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.6492275510277558,
+          "d2": -0.6278384789146187,
+          "j_bd": -0.633185746942903,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/133948/greedy_4/evaluation.json"
+        },
+        "greedy_8": {
+          "curve": 8,
+          "training_step": 72,
+          "d1": -0.6492275510277558,
+          "d2": -0.6278384789146187,
+          "j_bd": -0.633185746942903,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/133948/greedy_8/evaluation.json"
+        },
+        "greedy_latest": {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.6492275510277558,
+          "d2": -0.6278384789146187,
+          "j_bd": -0.633185746942903,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/133948/greedy_latest/evaluation.json"
+        }
+      }
+    },
+    "high_fixed": {
+      "run": "/data/maejima/log/20270101/MyNet_train/134118",
+      "complete_curves": 4,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0598389347291788,
+          "d2": -1.3044920248843856,
+          "j_bd": -1.1210022072679804,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.09065150777268906,
+          "d2": -0.31966117636959784,
+          "j_bd": -0.14790392492191626,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 3,
+          "training_step": 27,
+          "d1": -0.479090093103574,
+          "d2": -0.44935252033160933,
+          "j_bd": -0.4567869135246005,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.18316110893764992,
+          "d2": -0.17531385086875484,
+          "j_bd": -0.1772756653859786,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": -0.013939322961324614,
+        "d2": -0.013150110158106553,
+        "j_bd": -0.01334741335891107,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 50,
+      "primary_pg_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 33,
+          "1": 3
+        },
+        "Prune": {
+          "0": 35,
+          "1": 1
+        },
+        "Adjust": {
+          "0": 35,
+          "1": 1
+        }
+      },
+      "completed_curve_wall_seconds": [
+        296.847883367911,
+        341.4893548185937,
+        208.41965816775337,
+        179.4718711208552
+      ],
+      "mean_curve_seconds": 256.5571918687783,
+      "median_curve_seconds": 252.63377076783217,
+      "p95_curve_seconds": 334.79313410099127,
+      "recorded_main_peak_rss_mib": 6334.19921875,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {}
+    },
+    "rates": {
+      "run": "/data/maejima/log/20270101/MyNet_train/135506",
+      "complete_curves": 2,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0598389347291788,
+          "d2": -1.3044920248843856,
+          "j_bd": -1.1210022072679804,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.34698712435633455,
+          "d2": -0.6219720192475787,
+          "j_bd": -0.41573334807914564,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": -0.013939322961324614,
+        "d2": -0.013150110158106553,
+        "j_bd": -0.01334741335891107,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 22,
+      "primary_pg_curves": {
+        "first.fine": 2,
+        "first.local_actor": 2,
+        "first.prune": 2,
+        "first.root": 2,
+        "first.selector": 2,
+        "first.top": 2,
+        "observer.adapter": 1,
+        "observer.encoder": 1,
+        "observer.heads": 2,
+        "second.actor": 2,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 2,
+        "first.local_actor": 2,
+        "first.prune": 2,
+        "first.root": 2,
+        "first.selector": 2,
+        "first.top": 2,
+        "observer.adapter": 2,
+        "observer.encoder": 2,
+        "observer.heads": 2,
+        "second.actor": 2,
+        "second.scorer": 2
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 1250,
+        "first.local_actor": 2234,
+        "first.prune": 530,
+        "first.root": 7009,
+        "first.selector": 946,
+        "first.top": 938,
+        "observer.adapter": 1896,
+        "observer.encoder": 382648,
+        "observer.heads": 16907,
+        "second.actor": 726,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 1250,
+        "first.local_actor": 2290,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 946,
+        "first.top": 938,
+        "observer.adapter": 1949,
+        "observer.encoder": 385590,
+        "observer.heads": 26803,
+        "second.actor": 726,
+        "second.scorer": 554
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0.3602906710154627,
+        "first.local_actor": 1.6171203611312999,
+        "first.prune": 0.4026314333788949,
+        "first.root": 0.06367282307807949,
+        "first.selector": 0.19490581483603855,
+        "first.top": 0.011019348417184112,
+        "observer.adapter": 0.001602674683702398,
+        "observer.encoder": 0.004124297591955099,
+        "observer.heads": 5043.509062951554,
+        "second.actor": 0.041141100823543095,
+        "second.scorer": 0.08094018890475259
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0.3602906710154627,
+        "first.local_actor": 0.9999994395560787,
+        "first.prune": 0.4026314333788949,
+        "first.root": 0.06367282307807949,
+        "first.selector": 0.19490581483603855,
+        "first.top": 0.011019348417184112,
+        "observer.adapter": 0.001602674683702398,
+        "observer.encoder": 0.004124297591955099,
+        "observer.heads": 1.0000000585253774,
+        "second.actor": 0.041141100823543095,
+        "second.scorer": 0.08094018890475259
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 1,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 2,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 0.007161722857269618,
+        "first.local_actor": 0.008115306118655964,
+        "first.prune": 0.0052079226425003206,
+        "first.root": 0.014633618421352195,
+        "first.selector": 0.008204589513316358,
+        "first.top": 0.006395609654427012,
+        "observer.adapter": 0.0008352335056768744,
+        "observer.encoder": 0.0007981561585736597,
+        "observer.heads": 3.614373932766764e-05,
+        "second.actor": 0.009409054749245492,
+        "second.scorer": 0.006049611569714749
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 16,
+          "1": 2
+        },
+        "Prune": {
+          "0": 17,
+          "1": 1
+        },
+        "Adjust": {
+          "0": 17,
+          "1": 1
+        }
+      },
+      "completed_curve_wall_seconds": [
+        198.33302080491558,
+        254.07851784257218
+      ],
+      "mean_curve_seconds": 226.20576932374388,
+      "median_curve_seconds": 226.20576932374388,
+      "p95_curve_seconds": 251.29124299068934,
+      "recorded_main_peak_rss_mib": 9833.5234375,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {
+        "greedy_latest": {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.6492275510277558,
+          "d2": -0.6278384789146187,
+          "j_bd": -0.633185746942903,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/135506/greedy_latest/evaluation.json"
+        }
+      }
+    },
+    "direct": {
+      "run": "/data/maejima/log/20270101/MyNet_train/142742",
+      "complete_curves": 2,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0598389347291788,
+          "d2": -1.3044920248843856,
+          "j_bd": -1.1210022072679804,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.2589899101725174,
+          "d2": -0.5336252373131918,
+          "j_bd": -0.327648741957686,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": 0.0,
+        "d2": 0.0,
+        "j_bd": 0.0,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best",
+        "scorer_mode": "direct measured BD gains; Native rate in Scorer-only slot18; no fixed proxy offset"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 17,
+      "primary_pg_curves": {
+        "first.fine": 2,
+        "first.local_actor": 2,
+        "first.prune": 2,
+        "first.root": 2,
+        "first.selector": 2,
+        "first.top": 2,
+        "observer.adapter": 1,
+        "observer.encoder": 1,
+        "observer.heads": 2,
+        "second.actor": 2,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 2,
+        "first.local_actor": 2,
+        "first.prune": 2,
+        "first.root": 2,
+        "first.selector": 2,
+        "first.top": 2,
+        "observer.adapter": 1,
+        "observer.encoder": 2,
+        "observer.heads": 2,
+        "second.actor": 2,
+        "second.scorer": 2
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 1250,
+        "first.local_actor": 2234,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 946,
+        "first.top": 938,
+        "observer.adapter": 1928,
+        "observer.encoder": 384209,
+        "observer.heads": 21282,
+        "second.actor": 726,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 1210,
+        "first.local_actor": 2290,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 906,
+        "first.top": 889,
+        "observer.adapter": 1926,
+        "observer.encoder": 377165,
+        "observer.heads": 20417,
+        "second.actor": 726,
+        "second.scorer": 578
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0.36489191489896283,
+        "first.local_actor": 1.6327897306281707,
+        "first.prune": 0.4075677116545471,
+        "first.root": 0.06450480996336914,
+        "first.selector": 0.1973232714420587,
+        "first.top": 0.011019348417184112,
+        "observer.adapter": 0.0013302258895438147,
+        "observer.encoder": 0.0036213934748876887,
+        "observer.heads": 3982.296274199083,
+        "second.actor": 0.03959539349110249,
+        "second.scorer": 0.018801963809496343
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0.36489191489896283,
+        "first.local_actor": 0.9999993504681092,
+        "first.prune": 0.4075677116545471,
+        "first.root": 0.06450480996336914,
+        "first.selector": 0.1973232714420587,
+        "first.top": 0.011019348417184112,
+        "observer.adapter": 0.0013302258895438147,
+        "observer.encoder": 0.0036213934748876887,
+        "observer.heads": 0.9999999833089037,
+        "second.actor": 0.03959539349110249,
+        "second.scorer": 0.018801963809496343
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 1,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 2,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 4.1453746877196914e-05,
+        "first.local_actor": 8.113715022513982e-05,
+        "first.prune": 3.863524346418375e-05,
+        "first.root": 0.00014633843954536094,
+        "first.selector": 4.908094342137459e-05,
+        "first.top": 3.2263093331407563e-05,
+        "observer.adapter": 8.341552184703549e-06,
+        "observer.encoder": 7.941626665965663e-06,
+        "observer.heads": 3.630002387995987e-06,
+        "second.actor": 0.0009403015794768451,
+        "second.scorer": 0.005908074607531128
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 16,
+          "1": 2
+        },
+        "Prune": {
+          "0": 17,
+          "1": 1
+        },
+        "Adjust": {
+          "0": 17,
+          "1": 1
+        }
+      },
+      "completed_curve_wall_seconds": [
+        183.17548917094246,
+        140.0581631618552
+      ],
+      "mean_curve_seconds": 161.61682616639882,
+      "median_curve_seconds": 161.61682616639882,
+      "p95_curve_seconds": 181.0196228704881,
+      "recorded_main_peak_rss_mib": 9617.16015625,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {
+        "greedy_latest": {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.526935396075344,
+          "d2": -0.5095752913198524,
+          "j_bd": -0.5139153175087252,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/142742/greedy_latest/evaluation.json"
+        }
+      }
+    },
+    "broad": {
+      "run": "/data/maejima/log/20270101/MyNet_train/165701",
+      "complete_curves": 8,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.33986849455614726,
+          "d2": -1.2083563645952162,
+          "j_bd": -0.5569904620659145,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 3,
+          "training_step": 27,
+          "d1": -0.8059126610510021,
+          "d2": -0.8594399039161748,
+          "j_bd": -0.8192944717672953,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.4884322146496302,
+          "d2": -0.8072767104029346,
+          "j_bd": -0.5681433385879563,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 5,
+          "training_step": 45,
+          "d1": -0.5759582140662063,
+          "d2": -1.0691217167675875,
+          "j_bd": -0.6992490897415515,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 6,
+          "training_step": 54,
+          "d1": -0.5857922821431353,
+          "d2": -1.065494391407891,
+          "j_bd": -0.7057178094593242,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 7,
+          "training_step": 63,
+          "d1": -0.6472184849394524,
+          "d2": -1.0995878238795462,
+          "j_bd": -0.7603108196744759,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 8,
+          "training_step": 72,
+          "d1": -0.6440317911421742,
+          "d2": -1.1727731368187844,
+          "j_bd": -0.7762171275613268,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": -0.013939322961324614,
+        "d2": -0.013150110158106553,
+        "j_bd": -0.01334741335891107,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best",
+        "amount_mode": "all existing legal bins; no initial-policy quadratic locality prior; same exact likelihood/KL"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 173,
+      "primary_pg_curves": {
+        "first.fine": 6,
+        "first.local_actor": 5,
+        "first.prune": 6,
+        "first.root": 7,
+        "first.selector": 5,
+        "first.top": 2,
+        "observer.adapter": 7,
+        "observer.encoder": 7,
+        "observer.heads": 7,
+        "second.actor": 5,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 6,
+        "first.local_actor": 5,
+        "first.prune": 6,
+        "first.root": 7,
+        "first.selector": 5,
+        "first.top": 2,
+        "observer.adapter": 7,
+        "observer.encoder": 7,
+        "observer.heads": 7,
+        "second.actor": 8,
+        "second.scorer": 8
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 1282,
+        "first.local_actor": 2340,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 1010,
+        "first.top": 938,
+        "observer.adapter": 1960,
+        "observer.encoder": 393692,
+        "observer.heads": 31707,
+        "second.actor": 726,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 1276,
+        "first.local_actor": 2396,
+        "first.prune": 530,
+        "first.root": 7057,
+        "first.selector": 1041,
+        "first.top": 901,
+        "observer.adapter": 1960,
+        "observer.encoder": 393414,
+        "observer.heads": 25825,
+        "second.actor": 726,
+        "second.scorer": 554
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0.4452653150080927,
+        "first.local_actor": 11.76324483627753,
+        "first.prune": 0.5063469872832875,
+        "first.root": 0.06342583395271201,
+        "first.selector": 0.19418307077764546,
+        "first.top": 0.04037388098935346,
+        "observer.adapter": 1.5045269623116666,
+        "observer.encoder": 3.845956528757653,
+        "observer.heads": 2575619.355571103,
+        "second.actor": 0.04877615362967973,
+        "second.scorer": 0.08841484789005379
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0.4452653150080927,
+        "first.local_actor": 0.9999999243668193,
+        "first.prune": 0.5063469872832875,
+        "first.root": 0.06342583395271201,
+        "first.selector": 0.19418307077764546,
+        "first.top": 0.04037388098935346,
+        "observer.adapter": 0.9999995707031546,
+        "observer.encoder": 1.0000023023874764,
+        "observer.heads": 1.000000253589407,
+        "second.actor": 0.04877615362967973,
+        "second.scorer": 0.08841484789005379
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 4,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 1,
+        "observer.encoder": 4,
+        "observer.heads": 7,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 5.888404059244345e-05,
+        "first.local_actor": 8.115656813649464e-05,
+        "first.prune": 4.31315192541656e-05,
+        "first.root": 0.00014667975150338365,
+        "first.selector": 7.84368685337863e-05,
+        "first.top": 4.5105763872288905e-05,
+        "observer.adapter": 1.20662132677821e-05,
+        "observer.encoder": 1.1999374369784604e-05,
+        "observer.heads": 7.145667669887131e-06,
+        "second.actor": 0.0009401528906866076,
+        "second.scorer": 0.006670207888784478
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 6,
+          "10": 3,
+          "6": 3,
+          "5": 1,
+          "3": 3,
+          "14": 5,
+          "1": 2,
+          "8": 34,
+          "7": 13,
+          "9": 1,
+          "13": 1
+        },
+        "Prune": {
+          "12": 1,
+          "0": 4,
+          "3": 3,
+          "9": 1,
+          "10": 1,
+          "1": 2,
+          "14": 6,
+          "11": 3,
+          "7": 14,
+          "2": 2,
+          "8": 35
+        },
+        "Adjust": {
+          "9": 4,
+          "0": 6,
+          "10": 2,
+          "14": 6,
+          "3": 1,
+          "7": 14,
+          "12": 1,
+          "8": 34,
+          "13": 1,
+          "4": 1,
+          "6": 1,
+          "2": 1
+        }
+      },
+      "completed_curve_wall_seconds": [
+        496.31139614759013,
+        656.778071586974,
+        774.5303539289162,
+        568.5987810888328,
+        558.0631394078955,
+        479.8475479208864,
+        529.02050749911,
+        228.09357805503532
+      ],
+      "mean_curve_seconds": 536.405421954405,
+      "median_curve_seconds": 543.5418234535027,
+      "p95_curve_seconds": 733.3170551092363,
+      "recorded_main_peak_rss_mib": 9883.1171875,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {
+        "greedy_4": {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.6416914494993714,
+          "d2": -1.0891582714295964,
+          "j_bd": -0.7535581549819277,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/165701/greedy_4/evaluation.json"
+        },
+        "greedy_8": {
+          "curve": 8,
+          "training_step": 72,
+          "d1": -0.652333907867534,
+          "d2": -1.1010102900328353,
+          "j_bd": -0.7645030034088593,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/20270101/MyNet_train/165701/greedy_8/evaluation.json"
+        },
+        "read_only_source_after2": {
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.6661731307084089,
+          "d2": -0.957434885876276,
+          "j_bd": -0.7389885695003757,
+          "valid": true,
+          "invalid_reason": null,
+          "path": "/data/maejima/log/independent_experiments/report47_broad_cpu_greedy2/evaluation.json"
+        }
+      }
+    },
+    "broad_fixed": {
+      "run": "/data/maejima/log/20270101/MyNet_train/165702",
+      "complete_curves": 8,
+      "history": [
+        {
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 2,
+          "training_step": 18,
+          "d1": 0.10908950513476032,
+          "d2": -0.31350273646879895,
+          "j_bd": 0.003441444733870501,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 3,
+          "training_step": 27,
+          "d1": -0.4876908507164996,
+          "d2": -0.49042939284374976,
+          "j_bd": -0.4883754862483122,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.20364230802569364,
+          "d2": -0.19851408298345413,
+          "j_bd": -0.19979613924401401,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 5,
+          "training_step": 45,
+          "d1": 0.06791108465031513,
+          "d2": -0.35174250574987315,
+          "j_bd": -0.037002312949731934,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 6,
+          "training_step": 54,
+          "d1": 0.07589044805035512,
+          "d2": -0.05986992623000679,
+          "j_bd": 0.04195035448026464,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 7,
+          "training_step": 63,
+          "d1": -0.016085269447887768,
+          "d2": -0.01777163173071029,
+          "j_bd": -0.0165068600185934,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "curve": 8,
+          "training_step": 72,
+          "d1": -0.04049002832376524,
+          "d2": -0.1365016164548129,
+          "j_bd": -0.06449292535652716,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ],
+      "training_initial": {
+        "curve": null,
+        "training_step": null,
+        "d1": -0.013939322961324614,
+        "d2": -0.013150110158106553,
+        "j_bd": -0.01334741335891107,
+        "valid": true,
+        "invalid_reason": null
+      },
+      "initial_receipt": {
+        "initialization": "fresh constructors; no pretrained preprocessing weights",
+        "seed": 247,
+        "editing_parameters": 18270,
+        "observer_parameters": 625792,
+        "model_sha256": "3213603099b8dd9f88f1c093fb789475dabf7de9333fe763d02c39805263790d",
+        "observer_sha256": "a989907cb3b50e43f2187feb488aaf5a25228039759581356a2bb6fc47fdbf2a",
+        "module_sha256": {
+          "first.root": "528a5ebc20ca98ba7baf4f6b073cf14baea7e62a396978e35b06b8fc918f3422",
+          "first.prune": "b84084f23838f8afef3580c8547c72970a2ce54c047d1660a15760016cc98428",
+          "first.fine": "a30fa88418a3eee195d2cb097c7edec0327133bca89d517c4cc13f4b2bc888e9",
+          "first.top": "9e3b92834519f64dce149f15e0f098ea5af5dad410a0f491db35de75c3f46cdc",
+          "first.local_actor": "1d953bc68c257b6c7be1cec2ff9d68b778ecc900019921f213d5b72091f6a67c",
+          "first.selector": "aa29c7be913167720b48801b2c2b6070d8a7aa5ac0b75b67082cd5f8eb5bbeb1",
+          "second.actor": "759020dbf1ab49e64843bbf5a079c11153f1d6cd2fdd5ef18146dacd95a366c6",
+          "second.scorer": "2484623b946300577e233fb37cf7f19c2a50cfa169d1c7c75630c65e0af47125"
+        },
+        "selector_offset": [
+          0.0,
+          0.0
+        ],
+        "top_gate": 0.08,
+        "historical_dependencies": "Corpus metadata, architecture, fixed rules and frozen Codec remain inherited; legacy Corpus construction loads temporary models that are replaced before any Forward.",
+        "teacher": "none; reference KL/diagnostics use the fresh initial policy, never a historical best",
+        "amount_mode": "all existing legal bins; no initial-policy quadratic locality prior; same exact likelihood/KL"
+      },
+      "physical_contract": "7fd3e06761030276894be046c832d00a88b6d5feff11b73da7035033167ffffb",
+      "new_actual": 55,
+      "primary_pg_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "updated_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "max_primary_pg_elements": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "max_updated_elements": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "pre_clip_norm_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "post_clip_norm_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "clipped_curves": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "relative_update_max": {
+        "first.fine": 0,
+        "first.local_actor": 0,
+        "first.prune": 0,
+        "first.root": 0,
+        "first.selector": 0,
+        "first.top": 0,
+        "observer.adapter": 0,
+        "observer.encoder": 0,
+        "observer.heads": 0,
+        "second.actor": 0,
+        "second.scorer": 0
+      },
+      "amount_bins": {
+        "Add": {
+          "0": 57,
+          "10": 3,
+          "6": 3,
+          "5": 1,
+          "3": 3,
+          "1": 2,
+          "8": 1,
+          "9": 1,
+          "13": 1
+        },
+        "Prune": {
+          "12": 1,
+          "0": 55,
+          "3": 3,
+          "9": 1,
+          "10": 1,
+          "1": 2,
+          "11": 3,
+          "7": 1,
+          "2": 2,
+          "8": 2,
+          "14": 1
+        },
+        "Adjust": {
+          "9": 4,
+          "0": 57,
+          "10": 2,
+          "14": 1,
+          "3": 1,
+          "7": 1,
+          "12": 1,
+          "8": 1,
+          "13": 1,
+          "4": 1,
+          "6": 1,
+          "2": 1
+        }
+      },
+      "completed_curve_wall_seconds": [
+        402.17121248319745,
+        407.9028439410031,
+        354.9753904431127,
+        176.38155954005197,
+        175.64574076607823,
+        144.9093021871522,
+        117.42853066604584,
+        104.97817413508892
+      ],
+      "mean_curve_seconds": 235.5490942702163,
+      "median_curve_seconds": 176.0136501530651,
+      "p95_curve_seconds": 405.89677293077114,
+      "recorded_main_peak_rss_mib": 6438.9921875,
+      "memory_note": "Main Python process only; excludes separate Codec workers and other users. GPU diagnostic use is zero.",
+      "timing_note": "update_seconds starts BEFORE rollout; includes curve construction and backward. Do not add seconds to it.",
+      "greedy": {}
+    }
+  },
+  "development": {
+    "initial": {
+      "curve": 0,
+      "training_step": 0,
+      "d1": -0.03825958664772884,
+      "d2": -0.03505258211298526,
+      "j_bd": -0.03579136878544116,
+      "valid": true,
+      "invalid_reason": null,
+      "path": "/data/maejima/log/independent_experiments/report47_cpu_dev4_initial/evaluation.json",
+      "frames": [
+        {
+          "name": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.0011779154001795693,
+          "d2": -0.0016816310900195429,
+          "j_bd": -0.0013038443226395628,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.019078496566445845,
+          "d2": -0.016769134613536654,
+          "j_bd": -0.01734647510176395,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.11993399592253741,
+          "d2": -0.11060836368869514,
+          "j_bd": -0.1129397717471557,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.01284793870175254,
+          "d2": -0.01115119905968971,
+          "j_bd": -0.011575383970205418,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ]
+    },
+    "after4": {
+      "curve": 4,
+      "training_step": 36,
+      "d1": -0.26394725827274734,
+      "d2": -0.26468075169494343,
+      "j_bd": -0.26002602281601256,
+      "valid": true,
+      "invalid_reason": null,
+      "path": "/data/maejima/log/independent_experiments/report47_cpu_dev4_after4/evaluation.json",
+      "frames": [
+        {
+          "name": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.11605021263195485,
+          "d2": -0.12013132685056588,
+          "j_bd": -0.11707049118660762,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.2766622522230605,
+          "d2": -0.24382538172479012,
+          "j_bd": -0.2520345993493577,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.462000536021934,
+          "d2": -0.48458417948633836,
+          "j_bd": -0.46764644688803514,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.20107603221403986,
+          "d2": -0.21018211871807932,
+          "j_bd": -0.20335255384004972,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ]
+    },
+    "after8": {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -0.26394725827274734,
+      "d2": -0.26468075169494343,
+      "j_bd": -0.26002602281601256,
+      "valid": true,
+      "invalid_reason": null,
+      "path": "/data/maejima/log/independent_experiments/report47_cpu_dev4_after8/evaluation.json",
+      "frames": [
+        {
+          "name": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.11605021263195485,
+          "d2": -0.12013132685056588,
+          "j_bd": -0.11707049118660762,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.2766622522230605,
+          "d2": -0.24382538172479012,
+          "j_bd": -0.2520345993493577,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.462000536021934,
+          "d2": -0.48458417948633836,
+          "j_bd": -0.46764644688803514,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.20107603221403986,
+          "d2": -0.21018211871807932,
+          "j_bd": -0.20335255384004972,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ]
+    },
+    "broad_after4": {
+      "curve": 4,
+      "training_step": 36,
+      "d1": -0.49318777476763054,
+      "d2": -0.6376735186538651,
+      "j_bd": -0.5293092107391892,
+      "valid": true,
+      "invalid_reason": null,
+      "path": "/data/maejima/log/independent_experiments/report47_broad_cpu_dev4_after4/evaluation.json",
+      "frames": [
+        {
+          "name": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.3091305273490026,
+          "d2": -0.44389347250757705,
+          "j_bd": -0.3428212636386462,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.6059810275240716,
+          "d2": -0.7323293279992119,
+          "j_bd": -0.6375681026428567,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.7803099820656458,
+          "d2": -0.868547749668189,
+          "j_bd": -0.8023694239662816,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.27732956213180227,
+          "d2": -0.5059235244404825,
+          "j_bd": -0.33447805270897235,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ]
+    },
+    "broad_after8": {
+      "curve": 8,
+      "training_step": 72,
+      "d1": -0.48965142546779256,
+      "d2": -0.6317318923948263,
+      "j_bd": -0.525171542199551,
+      "valid": true,
+      "invalid_reason": null,
+      "path": "/data/maejima/log/independent_experiments/report47_broad_cpu_dev4_after8/evaluation.json",
+      "frames": [
+        {
+          "name": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.3093517747300506,
+          "d2": -0.44419241636158,
+          "j_bd": -0.3430619351379329,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.607982601455,
+          "d2": -0.7339658443583765,
+          "j_bd": -0.6394784121808441,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.7573324311370361,
+          "d2": -0.8434453002749845,
+          "j_bd": -0.7788606484215232,
+          "valid": true,
+          "invalid_reason": null
+        },
+        {
+          "name": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.2839388945490835,
+          "d2": -0.5053240085843643,
+          "j_bd": -0.33928517305790373,
+          "valid": true,
+          "invalid_reason": null
+        }
+      ]
+    }
+  },
+  "interpretation": "One seed/one training frame. Development is not independent Test. Unmeasured values are absent; exploratory curves are not greedy validation."
+}

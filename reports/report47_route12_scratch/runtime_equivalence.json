@@ -1,0 +1,459 @@
+{
+  "reference": "/data/maejima/log/20270101/MyNet_train/165701",
+  "candidate": "/data/maejima/log/20270101/MyNet_train/234858",
+  "inputs": {
+    "/data/maejima/log/20270101/MyNet_train/165701/initial_training_5c52b6deb363.json": "1dac937c4a11e57dd5dd8cbd958af5f17332eb5d9289921562f8d40a576c5d36",
+    "/data/maejima/log/20270101/MyNet_train/234858/initial_training_5c52b6deb363.json": "ad6b2af80f769cceee58de294f48fa6a31ca2679398f227fa8104dab3487634f",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000001.json": "d7cf508327eabd79f7d6f2cc5efe90f14c90cb6b7cc3f16ff9c5a23bd21e55ed",
+    "/data/maejima/log/20270101/MyNet_train/234858/curve_000001.json": "db9e340e176730492f0e8467cfc953a5484269bf63bf2532cc6f51711695d018",
+    "/data/maejima/log/20270101/MyNet_train/165701/curve_000001.pth": "84ff904a04c7f25233d1b5b431f5e46f82bc48662601f28aca9ceb2b31611052",
+    "/data/maejima/log/20270101/MyNet_train/234858/curve_000001.pth": "dcc3565aceca3a22eb53b7c7632f3525dd0fe0b1b2824c4ea880cb8835f0cb9c"
+  },
+  "initial_points": [
+    {
+      "q": 1.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 1.25,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 1.5,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 1.75,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 2.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 2.25,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 2.5,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 3.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 4.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    }
+  ],
+  "initial_bd": {
+    "d1": true,
+    "d2": true,
+    "j_bd": true,
+    "pchip": true,
+    "valid": true
+  },
+  "sampled_points": [
+    {
+      "q": 1.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 1.25,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 1.5,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 1.75,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 2.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 2.25,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 2.5,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 3.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    },
+    {
+      "q": 4.0,
+      "checks": {
+        "q": true,
+        "observer_candidate_order_sha256": true,
+        "prune_hash": true,
+        "first_plan_hash": true,
+        "final_plan_sha256": true,
+        "streams_sha256": true,
+        "decoded_sha256": true,
+        "bits": true,
+        "d1_psnr": true,
+        "d2_psnr": true,
+        "observer_amount": true,
+        "observer_log_probability": true,
+        "proposal_log_probability": true,
+        "first_log_probability": true,
+        "first_action": true,
+        "family": true,
+        "second_selected": true
+      }
+    }
+  ],
+  "learning": {
+    "d1": true,
+    "d2": true,
+    "j_bd": true,
+    "pg_loss": true,
+    "aux_loss": true,
+    "optimization_loss": true,
+    "primary_pg_audit": true,
+    "gradient_audit": true,
+    "post_clip_audit": true,
+    "updates": true,
+    "relative_updates": true,
+    "learning_rates": true
+  },
+  "updated_state": {
+    "model": true,
+    "observer": true,
+    "optimizer": true,
+    "rng": true,
+    "torch_rng": true,
+    "numpy_rng": true,
+    "python_rng": true,
+    "observer_rng": true
+  },
+  "timing": {
+    "reference": {
+      "seconds": 402.7022999902256,
+      "update_seconds": 496.31139614759013,
+      "new_actual": 10,
+      "main_peak_rss_mib": 9566.19921875
+    },
+    "candidate": {
+      "seconds": 436.58569386880845,
+      "update_seconds": 502.3368234890513,
+      "new_actual": 23,
+      "main_peak_rss_mib": 9320.15625
+    }
+  },
+  "all_exact": true,
+  "scope": "Same seed and policy, paired saved measurements. Runtime contracts remain distinct. Matching optimizer moments and updated tensors does not prove long-run convergence or equal wall time."
+}

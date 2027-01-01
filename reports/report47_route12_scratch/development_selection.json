@@ -1,0 +1,50 @@
+{
+  "initial": "/data/maejima/log/independent_experiments/report47_cpu_dev4_initial/evaluation.json",
+  "initial_sha256": "d6949bdd522fc37de519165ab6d2c39dc2d8c0115ee5e8b98826c932843d9270",
+  "candidates": [
+    {
+      "curve": 4,
+      "training_step": 36,
+      "path": "/data/maejima/log/independent_experiments/report47_broad_cpu_dev4_after4/evaluation.json",
+      "sha256": "a48cf876dc22a3e68e69583514e3d2c5baca10cf0386e6f32643c00dd485ac71",
+      "checkpoint": "/data/maejima/log/20270101/MyNet_train/165701/curve_000004.pth",
+      "checkpoint_sha256": "88a308b4287db88a2a65ccc52a55b00e222073a8244c879f1664e94aaedf15cd",
+      "valid": true,
+      "d1": -0.49318777476763054,
+      "d2": -0.6376735186538651,
+      "j_bd": -0.5293092107391892,
+      "both_non_degraded_vs_initial": true,
+      "selected_when_seen": true
+    },
+    {
+      "curve": 8,
+      "training_step": 72,
+      "path": "/data/maejima/log/independent_experiments/report47_broad_cpu_dev4_after8/evaluation.json",
+      "sha256": "58fcb2a0196bc4dcf69910f5a44bd756c9d3422439131898bd19fa9d3d319b64",
+      "checkpoint": "/data/maejima/log/20270101/MyNet_train/165701/curve_000008.pth",
+      "checkpoint_sha256": "85b5b64ef25c373043931f34d8f50c50ecf01c6f1d4bdfc8f853baca6491ebd7",
+      "valid": true,
+      "d1": -0.48965142546779256,
+      "d2": -0.6317318923948263,
+      "j_bd": -0.525171542199551,
+      "both_non_degraded_vs_initial": true,
+      "selected_when_seen": false
+    }
+  ],
+  "selected": {
+    "curve": 4,
+    "training_step": 36,
+    "path": "/data/maejima/log/independent_experiments/report47_broad_cpu_dev4_after4/evaluation.json",
+    "sha256": "a48cf876dc22a3e68e69583514e3d2c5baca10cf0386e6f32643c00dd485ac71",
+    "checkpoint": "/data/maejima/log/20270101/MyNet_train/165701/curve_000004.pth",
+    "checkpoint_sha256": "88a308b4287db88a2a65ccc52a55b00e222073a8244c879f1664e94aaedf15cd",
+    "valid": true,
+    "d1": -0.49318777476763054,
+    "d2": -0.6376735186538651,
+    "j_bd": -0.5293092107391892,
+    "both_non_degraded_vs_initial": true,
+    "selected_when_seen": true
+  },
+  "rule": "valid; both axes non-degraded versus fresh initial; smallest mean per-frame J_BD; earlier checkpoint wins ties",
+  "scope": "Separate development selection only. No Test used. No Run checkpoint/history overwritten. Run best.pth remains initial because its automatic Validation was disabled."
+}

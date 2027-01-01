@@ -71,3 +71,42 @@ $PY -B "$ENTRY" --run-root "$RUN" --mode plot --output /absolute/NEW_plots
 新しいRunは`/data/maejima/log/YYYYMMDD/MyNet_train/HHMMSS/`、JST実日時で自動作成。resumeは同一ディレクトリを使う。CLIは既存のformal parserを継承し、`--initial-checkpoint`など未実装の引数は存在しない。
 
 GPUは他ユーザーが使用中のため今回の新規検証はCPUのみ。`--cpu-diagnostic`を外したhybridは今回の未学習revisionで未認定であり、正式hybridコマンドとして紹介しない。CPUとhybridの数値を直接比較して同等性を主張しない。
+
+## 既に初期化を完了した研究Runの再開
+
+`181915`は訓練0曲線・Optimizer更新0回で、3訓練フレームと開発4初期評価を保存した。これはCPU2の元runtimeであり、高速runtimeへ途中変更しない。以下は`prepared_resume16_dry_run.json`で構文と復元設定を確認した追加研究用コマンドで、自動実行していない。
+
+```bash
+/home/maejima/miniconda3/envs/myOA/bin/python -B \
+  reports/report47_route12_scratch/broad_amount.py \
+  --run-root /data/maejima/log/20270101/MyNet_train/181915 \
+  --resume --mode train --curves 16 --budget 3000
+```
+
+## 固定SRキャッシュを使う新規CPU Run
+
+`cached_cpu.py`は同じ学習方式で、CodecのBLAS1設定と厳密SRキャッシュだけを独立runtimeとして追加する。既存CPU2 Runのresumeには使わない。9点・学習範囲・行動確率・主目的を減らして速度を演出しない。別Native契約の物理キャッシュも流用しない。
+
+```bash
+cd /home/maejima/MasterEx/myNet
+PY=/home/maejima/miniconda3/envs/myOA/bin/python
+ENTRY=reports/report47_route12_scratch/cached_cpu.py
+
+# dry-run済み。まず16曲線までに上限を置く追加研究用で、到達性能を認定した正式設定ではない。
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$PY" -B "$ENTRY" \
+  --cpu-diagnostic --diagnostic --series loot,redandblack,david \
+  --curves 16 --horizon-curves 64 \
+  --validation-every 8 --checkpoint-every 8 --budget 3000 \
+  --epsilon .60 --epsilon-floor .08
+
+# 開始時に表示された新Runの実パスを指定。horizonは開始時から64のまま。
+RUN=/data/maejima/log/YYYYMMDD/MyNet_train/HHMMSS
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$PY" -B "$ENTRY" \
+  --run-root "$RUN" --resume --mode train --curves 16 --budget 3000
+
+# 開発BD・Actual・時間予算を確認し、承認後にだけ64曲線へ延長。
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 "$PY" -B "$ENTRY" \
+  --run-root "$RUN" --resume --mode train --curves 64 --budget 3000
+```
+
+同じENTRY/RUNで上記evaluate/infer/plotのCLIを使用する。`best.pth`は探索なし開発評価に基づく。訓練中の別プロセスで同じRunへ書き込まない。初期化・Validation・coldな未知編集のSR計算はなお必要であり、duplicate SRの98%以上短縮を全体速度へ適用しない。長期実行や既存約−4%への到達は未検証。正式モデル置換はNO-GOのままである。

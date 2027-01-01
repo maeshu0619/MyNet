@@ -58,7 +58,7 @@ $PY -B "$ENTRY" --run-root "$RUN" --mode evaluate --cpu-diagnostic \
 
 ## 損失過程の所在
 
-代表的な8曲線Runは`/data/maejima/log/20270101/MyNet_train/133948/`。
+操作量の探索幅を修正した8曲線Runは`/data/maejima/log/20270101/MyNet_train/165701/`。従来の狭い操作量の対照は`133948/`。
 
 - 総最適化Loss：`Loss.png`。元データは`Episode_metrics.csv`と`history.json`。
 - 構成Loss：`Loss_components.png`。
@@ -67,3 +67,15 @@ $PY -B "$ENTRY" --run-root "$RUN" --mode evaluate --cpu-diagnostic \
 - 曲線ごとの生データ・勾配・更新：`curve_000001.json`等、`Module_updates.csv`、`Action_counts.csv`。
 
 1曲線=9 Training Steps、9点収集後に共同更新を最大1回。横軸は実完了Stepで9、18…、PNGはEpisode終了時に更新する。PG LossはBD-rateとは異なり、単調減少を保証しない。診断で`validation_every=0`のRunの`best.pth`は初期のままであり、学習後候補は`curve_000002.pth`等の固定Checkpointから明示して評価する。
+
+## 計算結果を変えないCPU高速化
+
+`fast_cpu.py`はCodecのOpenMP8/BLAS1を明示し、`cached_cpu.py`はさらに固定SRの完全入力キャッシュを使う。Network・508102要素・BD目的・学習率は`broad_amount.py`と同じ。旧Codecファイルや既存Runは編集しない。学習するEncoder/Adapter/Headの出力は再計算する。
+
+SRキャッシュのキーは入力の座標**順序**、特徴、dtype/shape、stride、N0/N1、origin、voxel、profileと固定モデルを含む。異なる入力の品質を流用しない。上限128件はartifactのpathのみを保持する。キャッシュのsource hashをRun manifestに記録し、既存Runの入口変更は拒否する。OpenMP/BLAS条件が異なるNative物理キャッシュの契約を付け替えない。
+
+同一入力のSR再利用ではq1の58.58→0.76秒、q1.75の21.10→0.34秒を確認し、符号列・復号・SR logits・SOPA context等は厳密一致した。ただしcoldな新規候補には同じ短縮は得られず、**訓練全体50%以上短縮は未実証**。他ユーザーのGPUが使用中のためhybrid新revisionの検証も未実施。速度と性能の全要件を満たした正式モデルとして扱わない。
+
+`runtime_equivalence.json`は新runtimeの実点群1曲線について、標本化行動・BD/Loss・勾配hash・モデル/Optimizer/RNGの厳密一致を確認。`cached_cpu_restored_state_audit.json`は同入口の15状態復元一致を記録する。1曲線全体は502.34秒（新Actual23）、対照496.31秒（新Actual10）でキャッシュ条件が違うため、公平な全体短縮率には使わない。
+
+今回のCPU開発候補は`165701/curve_000004.pth`、開発4平均D1−0.493188%/D2−0.637674%。8曲線後は少し悪化したため4曲線を候補とした（`development_selection.json`）。自動Validationなしの診断Run内`best.pth`を後から書き換えない。開発推移の図と再集計データは`results_final/`へ保存した。

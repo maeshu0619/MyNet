@@ -4,7 +4,7 @@ Run only after the experiment has stopped. The Run console is appended by its
 normal resume entry; weights and training/validation histories are not rewritten.
 This verifies restored state, not an unperformed uninterrupted training trajectory.
 """
-import argparse,dataclasses,hashlib,inspect,json,random,sys
+import argparse,dataclasses,hashlib,importlib,inspect,json,random,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 import numpy as np
@@ -19,7 +19,8 @@ def equal(a,b):
     return a==b
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--run-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--run-root',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--entry',choices=('train','broad_amount','cached_cpu'),default='train');a=p.parse_args()
     if a.output.exists():p.error('Audit output must be NEW')
     root=a.run_root.resolve();saved=torch.load(root/'latest.pth',map_location='cpu')
     protected={n:hashlib.sha256((root/n).read_bytes()).hexdigest() for n in ['initial.pth','latest.pth','best.pth','history.json','validation_history.json']}
@@ -47,7 +48,7 @@ def main():
             if not all(receipt.values()):raise RuntimeError('Restoration state mismatch: '+str(receipt))
         return result
     full_run.atomic_json=atomic
-    from reports.report47_route12_scratch.train import main as entry
+    entry=importlib.import_module('reports.report47_route12_scratch.'+a.entry).main
     entry(['--run-root',str(root),'--resume','--mode','initialize','--curves',str(len(saved['records']))])
     for name,h in protected.items():
         if hashlib.sha256((root/name).read_bytes()).hexdigest()!=h:raise RuntimeError('Resume audit changed '+name)
