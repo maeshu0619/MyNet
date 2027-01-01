@@ -1,0 +1,66 @@
+{
+  "protected_source_count": 1094,
+  "changed_protected_sources": [],
+  "protected_assets": [
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_coverage_20261209/releases/51149d67522c/checkpoint.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_joint_20261210/releases/bcf0dfe7a577/checkpoint.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_precision_20261210/releases/82205ea832d1/checkpoint.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/releases/1b1f55174563/checkpoint.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_20261209_130303/protocol.json",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_20261209_130303/native_contract.json",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/selected.json",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/evaluation/fixed_huber_full_top_full_top_existing_top_seed/summary.json",
+      "unchanged": true
+    },
+    {
+      "file": "/data/maejima/log/independent_experiments/route9_toprefine_20261210/evaluation/development_huber_full_top_full_top_existing_top_seed/summary.json",
+      "unchanged": true
+    },
+    {
+      "file": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense/epoch_last.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_slne/epoch_last.pth",
+      "unchanged": true
+    },
+    {
+      "file": "/home/maejima/MasterEx/compress/octree/SparsePCGC/ckpts/dense_1stage/epoch_last.pth",
+      "unchanged": true
+    }
+  ],
+  "pdf_checks": [
+    {
+      "file": "/home/maejima/MasterEx/reference/\u6700\u65b0\u306e\u4fee\u58eb\u8ad6\u6587.pdf",
+      "same_as_phase2": true
+    },
+    {
+      "file": "/home/maejima/MasterEx/reference/\u4fee\u58eb\u8ad6\u6587\u30c1\u30a7\u30c3\u30af\u5831\u544a.pdf",
+      "same_as_phase2": true
+    }
+  ],
+  "all_sources_unchanged": true,
+  "all_assets_unchanged": true
+}

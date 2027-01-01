@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 247,
+    "indices_equal": true,
+    "samples_equal": true,
+    "rng_equal": true,
+    "likelihood_close": true,
+    "gradient_close": true
+  },
+  {
+    "seed": 438,
+    "indices_equal": true,
+    "samples_equal": true,
+    "rng_equal": true,
+    "likelihood_close": true,
+    "gradient_close": true
+  },
+  {
+    "seed": 1001,
+    "indices_equal": true,
+    "samples_equal": true,
+    "rng_equal": true,
+    "likelihood_close": true,
+    "gradient_close": true
+  }
+]

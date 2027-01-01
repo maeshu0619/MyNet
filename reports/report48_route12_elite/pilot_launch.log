@@ -1,0 +1,49 @@
+ROUTE12_RUN_ROOT /data/maejima/log/20270102/MyNet_train/015311
+START_JST 2027-01-02T01:53:11.474037+09:00
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 135, in main
+    try:entry.main(inner)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py", line 61, in main
+    return namespace['main'](argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 39, in main
+    p.add_argument('--horizon-curves', type=int, default=1000, help='Fixed planned horizon, preserved on resume')
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/broad_amount.py", line 44, in manifest
+    value = previous()
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/fast_cpu.py", line 23, in manifest
+    result=old_manifest()
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/cached_cpu.py", line 18, in manifest
+    value=before()
+  File "reports/report48_route12_elite/train.py", line 62, in manifest
+    path=Path(__file__).with_name(name);value[str(path.relative_to(repo))]=hashlib.sha256(path.read_bytes()).hexdigest()
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/pathlib.py", line 908, in relative_to
+    raise ValueError("{!r} does not start with {!r}"
+ValueError: 'reports/report48_route12_elite/train.py' does not start with '/home/maejima/MasterEx/myNet'
+Traceback (most recent call last):
+  File "reports/report48_route12_elite/train.py", line 75, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+  File "reports/report48_route12_elite/train.py", line 72, in main
+    return cached_cpu.main(options)
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/cached_cpu.py", line 25, in main
+    return fast_cpu.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/fast_cpu.py", line 32, in main
+    return broad_amount.main(options)
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/broad_amount.py", line 50, in main
+    return base.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/train.py", line 58, in main
+    return formal.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 135, in main
+    try:entry.main(inner)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py", line 61, in main
+    return namespace['main'](argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 39, in main
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/broad_amount.py", line 44, in manifest
+    value = previous()
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/fast_cpu.py", line 23, in manifest
+    result=old_manifest()
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/cached_cpu.py", line 18, in manifest
+    value=before()
+  File "reports/report48_route12_elite/train.py", line 62, in manifest
+    path=Path(__file__).with_name(name);value[str(path.relative_to(repo))]=hashlib.sha256(path.read_bytes()).hexdigest()
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/pathlib.py", line 908, in relative_to
+    raise ValueError("{!r} does not start with {!r}"
+ValueError: 'reports/report48_route12_elite/train.py' does not start with '/home/maejima/MasterEx/myNet'

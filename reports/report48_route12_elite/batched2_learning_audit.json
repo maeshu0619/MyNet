@@ -1,0 +1,927 @@
+{
+  "run": "/data/maejima/log/20270102/MyNet_train/073239",
+  "curves": 2,
+  "measured_candidates": 24,
+  "positive_candidates": 11,
+  "positive_probability_increases": 9,
+  "positive_probability_decreases": 2,
+  "positive_mean_delta_log_probability": 0.012070487846027721,
+  "scorer_false_negative_initial": 8,
+  "scorer_false_negative_latest": 4,
+  "scorer_rank_initial": {
+    "correct": 26,
+    "total": 36
+  },
+  "scorer_rank_latest": {
+    "correct": 26,
+    "total": 36
+  },
+  "observer_replay_steps": [
+    {
+      "curve": 1,
+      "kind": "observer",
+      "q": 4.0,
+      "source_curve": 1,
+      "updated": true,
+      "before": {
+        "amount_nll": 0.5248206853866577,
+        "where_nll": 5.0704264640808105,
+        "where": [
+          {
+            "operation": "Add",
+            "attempted": 119,
+            "behavior_temperature": 5.1927015495797e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -580.74267578125,
+            "behavior_log_probability": -235.75799560546875,
+            "mean_nll": 4.880190849304199
+          },
+          {
+            "operation": "Prune",
+            "attempted": 51,
+            "behavior_temperature": 0.00046654030059774715,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -238.61314392089844,
+            "behavior_log_probability": -213.96568298339844,
+            "mean_nll": 4.678689479827881
+          },
+          {
+            "operation": "Adjust",
+            "attempted": 283,
+            "behavior_temperature": 3.2192678190767765e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -1599.628662109375,
+            "behavior_log_probability": -680.4531860351562,
+            "mean_nll": 5.652398109436035
+          }
+        ],
+        "behavior_log_probability": -1131.7513265609741,
+        "amount_categorical_entropy": 8.317764282226562,
+        "actual_calls": 0,
+        "scope": "Teacher-forced supervised self-imitation, not stale PG",
+        "imitation_log_probability": -1131.7513427734375,
+        "imitation_nll": 2.4819109439849854,
+        "normalization": 456,
+        "loss_type": "exact recorded behavior joint NLL / fixed teacher decision count",
+        "softened_diagnostics_only": true
+      },
+      "after": {
+        "amount_nll": 0.5021144151687622,
+        "where_nll": 5.06562614440918,
+        "where": [
+          {
+            "operation": "Add",
+            "attempted": 119,
+            "behavior_temperature": 5.1927015495797e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -576.3231811523438,
+            "behavior_log_probability": -236.59515380859375,
+            "mean_nll": 4.843052387237549
+          },
+          {
+            "operation": "Prune",
+            "attempted": 51,
+            "behavior_temperature": 0.00046654030059774715,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -239.48020935058594,
+            "behavior_log_probability": -213.59217834472656,
+            "mean_nll": 4.695690631866455
+          },
+          {
+            "operation": "Adjust",
+            "attempted": 283,
+            "behavior_temperature": 3.2192678190767765e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -1601.252197265625,
+            "behavior_log_probability": -669.24951171875,
+            "mean_nll": 5.658134937286377
+          }
+        ],
+        "behavior_log_probability": -1120.9431869983673,
+        "amount_categorical_entropy": 8.31774616241455,
+        "actual_calls": 0,
+        "scope": "Teacher-forced supervised self-imitation, not stale PG",
+        "imitation_log_probability": -1120.943115234375,
+        "imitation_nll": 2.4582085609436035,
+        "normalization": 456,
+        "loss_type": "exact recorded behavior joint NLL / fixed teacher decision count",
+        "softened_diagnostics_only": true
+      },
+      "optimizer_loss": 0.12409555166959763,
+      "after_loss": 2.4582085609436035,
+      "raw_gradient": {
+        "observer.encoder": 0.0004207608439847758,
+        "observer.adapter": 0.00014635209426671012,
+        "observer.heads": 276.94389512593915
+      },
+      "post_clip_gradient": {
+        "observer.encoder": 0.0004207608439847758,
+        "observer.adapter": 0.00014635209426671012,
+        "observer.heads": 0.999999917113371
+      },
+      "nonzero_gradient": {
+        "observer.encoder": 374397,
+        "observer.adapter": 1896,
+        "observer.heads": 31265
+      },
+      "updates": {
+        "observer.encoder": 374357,
+        "observer.adapter": 1896,
+        "observer.heads": 29976
+      },
+      "relative_updates": {
+        "observer.encoder": 2.933940117504558e-05,
+        "observer.adapter": 2.9717770493378104e-05,
+        "observer.heads": 2.1724045782173544e-05
+      },
+      "accepted_scale": 0.25,
+      "trials": [
+        {
+          "scale": 1.0,
+          "nll": 4.633682727813721,
+          "accepted": false
+        },
+        {
+          "scale": 0.5,
+          "nll": 2.8302724361419678,
+          "accepted": false
+        },
+        {
+          "scale": 0.25,
+          "nll": 2.4582085609436035,
+          "accepted": true
+        }
+      ],
+      "learning_rates": [
+        9.999999999999999e-06
+      ],
+      "optimizer": "current-gradient sign SGD; backtracking against THIS pre-step iterate only",
+      "seconds": 0.8594514993019402,
+      "new_actual": 0
+    },
+    {
+      "curve": 2,
+      "kind": "observer",
+      "q": 4.0,
+      "source_curve": 1,
+      "updated": true,
+      "before": {
+        "amount_nll": 0.5022780299186707,
+        "where_nll": 5.064340591430664,
+        "where": [
+          {
+            "operation": "Add",
+            "attempted": 119,
+            "behavior_temperature": 5.1927015495797e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -576.5765991210938,
+            "behavior_log_probability": -233.5717010498047,
+            "mean_nll": 4.845181941986084
+          },
+          {
+            "operation": "Prune",
+            "attempted": 51,
+            "behavior_temperature": 0.00046654030059774715,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -239.15098571777344,
+            "behavior_log_probability": -213.48118591308594,
+            "mean_nll": 4.689235210418701
+          },
+          {
+            "operation": "Adjust",
+            "attempted": 283,
+            "behavior_temperature": 3.2192678190767765e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -1601.384765625,
+            "behavior_log_probability": -671.7874755859375,
+            "mean_nll": 5.658603668212891
+          }
+        ],
+        "behavior_log_probability": -1120.3471965789795,
+        "amount_categorical_entropy": 8.317740440368652,
+        "actual_calls": 0,
+        "scope": "Teacher-forced supervised self-imitation, not stale PG",
+        "imitation_log_probability": -1120.34716796875,
+        "imitation_nll": 2.456901788711548,
+        "normalization": 456,
+        "loss_type": "exact recorded behavior joint NLL / fixed teacher decision count",
+        "softened_diagnostics_only": true
+      },
+      "after": {
+        "amount_nll": 0.49213528633117676,
+        "where_nll": 5.070947647094727,
+        "where": [
+          {
+            "operation": "Add",
+            "attempted": 119,
+            "behavior_temperature": 5.1927015495797e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -578.9683837890625,
+            "behavior_log_probability": -225.4875946044922,
+            "mean_nll": 4.865280628204346
+          },
+          {
+            "operation": "Prune",
+            "attempted": 51,
+            "behavior_temperature": 0.00046654030059774715,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -238.88943481445312,
+            "behavior_log_probability": -213.4345703125,
+            "mean_nll": 4.684106826782227
+          },
+          {
+            "operation": "Adjust",
+            "attempted": 283,
+            "behavior_temperature": 3.2192678190767765e-05,
+            "aux_temperature": 0.001,
+            "conditional_log_probability": -1602.7578125,
+            "behavior_log_probability": -661.10107421875,
+            "mean_nll": 5.663455009460449
+          }
+        ],
+        "behavior_log_probability": -1101.4996449947357,
+        "amount_categorical_entropy": 8.317718505859375,
+        "actual_calls": 0,
+        "scope": "Teacher-forced supervised self-imitation, not stale PG",
+        "imitation_log_probability": -1101.4996337890625,
+        "imitation_nll": 2.415569305419922,
+        "normalization": 456,
+        "loss_type": "exact recorded behavior joint NLL / fixed teacher decision count",
+        "softened_diagnostics_only": true
+      },
+      "optimizer_loss": 0.12284509092569351,
+      "after_loss": 2.415569305419922,
+      "raw_gradient": {
+        "observer.encoder": 0.0005666381898847146,
+        "observer.adapter": 0.00019409056715675034,
+        "observer.heads": 258.1770771253612
+      },
+      "post_clip_gradient": {
+        "observer.encoder": 0.0005666381898847146,
+        "observer.adapter": 0.00019409056715675034,
+        "observer.heads": 1.0000000425108373
+      },
+      "nonzero_gradient": {
+        "observer.encoder": 374417,
+        "observer.adapter": 1896,
+        "observer.heads": 31267
+      },
+      "updates": {
+        "observer.encoder": 374349,
+        "observer.adapter": 1896,
+        "observer.heads": 30681
+      },
+      "relative_updates": {
+        "observer.encoder": 1.46775554775184e-05,
+        "observer.adapter": 1.487123954412618e-05,
+        "observer.heads": 1.1090814323286496e-05
+      },
+      "accepted_scale": 0.125,
+      "trials": [
+        {
+          "scale": 1.0,
+          "nll": 3.681434154510498,
+          "accepted": false
+        },
+        {
+          "scale": 0.5,
+          "nll": 2.7585294246673584,
+          "accepted": false
+        },
+        {
+          "scale": 0.25,
+          "nll": 2.4697818756103516,
+          "accepted": false
+        },
+        {
+          "scale": 0.125,
+          "nll": 2.415569305419922,
+          "accepted": true
+        }
+      ],
+      "learning_rates": [
+        9.999999999999999e-06
+      ],
+      "optimizer": "current-gradient sign SGD; backtracking against THIS pre-step iterate only",
+      "seconds": 1.119941920042038,
+      "new_actual": 0
+    }
+  ],
+  "observations": [
+    {
+      "curve": 1,
+      "q": 1.75,
+      "id": "9385f2fb1af201681d65617a6550a47bb07c02f1618898a4c43a9091ed8b495f",
+      "both_improve": true,
+      "true_gains": [
+        0.012442835606634617,
+        0.015247423201799393
+      ],
+      "initial": {
+        "log_probability": -6.4800519943237305,
+        "prediction": [
+          0.13859426975250244,
+          0.13859426975250244
+        ]
+      },
+      "latest": {
+        "log_probability": -6.473398685455322,
+        "prediction": [
+          0.2766905128955841,
+          0.2558482587337494
+        ]
+      },
+      "delta_log_probability": 0.006653308868408203
+    },
+    {
+      "curve": 1,
+      "q": 1.75,
+      "id": "65c3b4c253d2f8f66e42046ac34e39a5e521eb4cd03683ecbb66c1335c92ce15",
+      "both_improve": false,
+      "true_gains": [
+        -0.000351080612745136,
+        -0.0010439419420436025
+      ],
+      "initial": {
+        "log_probability": -8.961536347866058,
+        "prediction": [
+          -0.19250985980033875,
+          -0.19250985980033875
+        ]
+      },
+      "latest": {
+        "log_probability": -8.957602143287659,
+        "prediction": [
+          0.005187869071960449,
+          -0.0023093819618225098
+        ]
+      },
+      "delta_log_probability": 0.003934204578399658
+    },
+    {
+      "curve": 1,
+      "q": 2.0,
+      "id": "9f1337ecb47bfcc82ada6a5f537bdcb79e3cdc61a96d9b408c24b6ba41fa4096",
+      "both_improve": false,
+      "true_gains": [
+        -0.004924335516989231,
+        -0.009243632666766644
+      ],
+      "initial": {
+        "log_probability": -13.59273213148117,
+        "prediction": [
+          -0.5086469650268555,
+          -0.5086469650268555
+        ]
+      },
+      "latest": {
+        "log_probability": -13.589331030845642,
+        "prediction": [
+          -0.18705344200134277,
+          -0.18310049176216125
+        ]
+      },
+      "delta_log_probability": 0.0034011006355285645
+    },
+    {
+      "curve": 1,
+      "q": 2.0,
+      "id": "84e1b1983d4d51c7a303f7eb8f2095857ceacc86f575ef1653cfce0d27927aac",
+      "both_improve": false,
+      "true_gains": [
+        -0.0020933873020112514,
+        -0.003167365910485387
+      ],
+      "initial": {
+        "log_probability": -13.781162321567535,
+        "prediction": [
+          -0.2189350426197052,
+          -0.2189350426197052
+        ]
+      },
+      "latest": {
+        "log_probability": -13.80621188879013,
+        "prediction": [
+          0.009721964597702026,
+          -0.002350926399230957
+        ]
+      },
+      "delta_log_probability": -0.025049567222595215
+    },
+    {
+      "curve": 1,
+      "q": 2.25,
+      "id": "5a551cf09f9ee92b14bfe3cc5298fec366df8d2362fb74b2d5e5d7545c6e58e5",
+      "both_improve": false,
+      "true_gains": [
+        0.0006035796250216663,
+        -0.0002657513541635126
+      ],
+      "initial": {
+        "log_probability": -9.405220746994019,
+        "prediction": [
+          -0.08137219399213791,
+          -0.08137219399213791
+        ]
+      },
+      "latest": {
+        "log_probability": -9.397760450839996,
+        "prediction": [
+          0.0488210991024971,
+          0.020754948258399963
+        ]
+      },
+      "delta_log_probability": 0.007460296154022217
+    },
+    {
+      "curve": 1,
+      "q": 2.25,
+      "id": "1bdc5d32adec7e68f7e480664179d8c593bc89c5e18a86fff2fa06559faba734",
+      "both_improve": true,
+      "true_gains": [
+        0.006359313614666462,
+        0.009201406501233578
+      ],
+      "initial": {
+        "log_probability": -6.591285705566406,
+        "prediction": [
+          -0.37804940342903137,
+          -0.37804940342903137
+        ]
+      },
+      "latest": {
+        "log_probability": -6.573449611663818,
+        "prediction": [
+          -0.013297051191329956,
+          -0.012710601091384888
+        ]
+      },
+      "delta_log_probability": 0.01783609390258789
+    },
+    {
+      "curve": 1,
+      "q": 2.5,
+      "id": "df7f5b9823a75ecbeab8e1d521c37e2234817a0da73cb1221ba84da47edeea8f",
+      "both_improve": true,
+      "true_gains": [
+        0.003361165290698409,
+        0.0037413877435028553
+      ],
+      "initial": {
+        "log_probability": -22.43506646156311,
+        "prediction": [
+          -0.4251517057418823,
+          -0.4251517057418823
+        ]
+      },
+      "latest": {
+        "log_probability": -22.446239471435547,
+        "prediction": [
+          -0.058865487575531006,
+          -0.054777443408966064
+        ]
+      },
+      "delta_log_probability": -0.011173009872436523
+    },
+    {
+      "curve": 1,
+      "q": 2.5,
+      "id": "393dabbf830e90b64f7f81abab13a0451c8db420f0b5177d6b772022ca6ae606",
+      "both_improve": true,
+      "true_gains": [
+        0.003762210253626108,
+        0.004072962794452906
+      ],
+      "initial": {
+        "log_probability": -22.4884130358696,
+        "prediction": [
+          0.03781399130821228,
+          0.03781399130821228
+        ]
+      },
+      "latest": {
+        "log_probability": -22.454910576343536,
+        "prediction": [
+          0.06180150806903839,
+          0.02320054918527603
+        ]
+      },
+      "delta_log_probability": 0.03350245952606201
+    },
+    {
+      "curve": 1,
+      "q": 3.0,
+      "id": "2c628ab5ff1579f605f8d95ecfb7fc776055ced7382328b0609224fdad3a17e3",
+      "both_improve": true,
+      "true_gains": [
+        0.03648582845926285,
+        0.03047998808324337
+      ],
+      "initial": {
+        "log_probability": -5.67974716424942,
+        "prediction": [
+          -0.15024173259735107,
+          -0.15024173259735107
+        ]
+      },
+      "latest": {
+        "log_probability": -5.667253315448761,
+        "prediction": [
+          0.12314176559448242,
+          0.11937019228935242
+        ]
+      },
+      "delta_log_probability": 0.01249384880065918
+    },
+    {
+      "curve": 1,
+      "q": 3.0,
+      "id": "960a633439d36a6578dfacb58cdc671ac87e6bd2de7ebbf40aecef2f1e72d0e0",
+      "both_improve": true,
+      "true_gains": [
+        0.04106432944536209,
+        0.034137383103370667
+      ],
+      "initial": {
+        "log_probability": -5.652815639972687,
+        "prediction": [
+          -0.08344146609306335,
+          -0.08344146609306335
+        ]
+      },
+      "latest": {
+        "log_probability": -5.641990780830383,
+        "prediction": [
+          0.21032294631004333,
+          0.200702965259552
+        ]
+      },
+      "delta_log_probability": 0.010824859142303467
+    },
+    {
+      "curve": 1,
+      "q": 4.0,
+      "id": "a81f9d4438c68245ee779b23fd68863e7364d52dc33d8fffa8c26cba20771797",
+      "both_improve": true,
+      "true_gains": [
+        0.0011521873530000448,
+        0.001130092772655189
+      ],
+      "initial": {
+        "log_probability": -5.075698673725128,
+        "prediction": [
+          -0.6342231631278992,
+          -0.6342231631278992
+        ]
+      },
+      "latest": {
+        "log_probability": -5.06110155582428,
+        "prediction": [
+          -0.2633100152015686,
+          -0.25105270743370056
+        ]
+      },
+      "delta_log_probability": 0.014597117900848389
+    },
+    {
+      "curve": 1,
+      "q": 4.0,
+      "id": "9798b11b91d0e03804ce3c928bfd2e1a8dff8372663cf2b4f131f8d13112a400",
+      "both_improve": false,
+      "true_gains": [
+        -0.016063019633293152,
+        -0.01514927763491869
+      ],
+      "initial": {
+        "log_probability": -4.932961821556091,
+        "prediction": [
+          -0.621431827545166,
+          -0.621431827545166
+        ]
+      },
+      "latest": {
+        "log_probability": -4.932614326477051,
+        "prediction": [
+          -0.2856963872909546,
+          -0.2832859754562378
+        ]
+      },
+      "delta_log_probability": 0.00034749507904052734
+    },
+    {
+      "curve": 2,
+      "q": 1.75,
+      "id": "efc49b13f758c249afcf239f276f6b5268f22aa921a3a0351edf024333f7cf3c",
+      "both_improve": true,
+      "true_gains": [
+        0.02894880808889866,
+        0.01541614718735218
+      ],
+      "initial": {
+        "log_probability": -24.65843802690506,
+        "prediction": [
+          -0.34588703513145447,
+          -0.34588703513145447
+        ]
+      },
+      "latest": {
+        "log_probability": -24.66015088558197,
+        "prediction": [
+          -0.011360853910446167,
+          -0.00686994194984436
+        ]
+      },
+      "delta_log_probability": -0.0017128586769104004
+    },
+    {
+      "curve": 2,
+      "q": 1.75,
+      "id": "c96da27701555c3db3ae14d347ac7dffca6235104dfa2ab5b9747eefaf35b596",
+      "both_improve": false,
+      "true_gains": [
+        -0.0007788723451085389,
+        -0.0016496513271704316
+      ],
+      "initial": {
+        "log_probability": -7.888339936733246,
+        "prediction": [
+          -0.6299296021461487,
+          -0.6299296021461487
+        ]
+      },
+      "latest": {
+        "log_probability": -7.892906665802002,
+        "prediction": [
+          -0.2906253933906555,
+          -0.2813131511211395
+        ]
+      },
+      "delta_log_probability": -0.0045667290687561035
+    },
+    {
+      "curve": 2,
+      "q": 2.0,
+      "id": "c886ca9d7ffb637f8ccbe05b9fd365a714dfee85141f1dbbc35f8275e5f234f8",
+      "both_improve": false,
+      "true_gains": [
+        -0.00054357317276299,
+        0.00011582861770875752
+      ],
+      "initial": {
+        "log_probability": -4.907977521419525,
+        "prediction": [
+          -0.166260227560997,
+          -0.166260227560997
+        ]
+      },
+      "latest": {
+        "log_probability": -4.901780724525452,
+        "prediction": [
+          0.053885653614997864,
+          0.04664711654186249
+        ]
+      },
+      "delta_log_probability": 0.006196796894073486
+    },
+    {
+      "curve": 2,
+      "q": 2.0,
+      "id": "7fa1694ba1e65fc10de5920ac162f29cfcc76f5d8acb07aa66cc983b2021c03e",
+      "both_improve": true,
+      "true_gains": [
+        0.002174017485231161,
+        0.004748523700982332
+      ],
+      "initial": {
+        "log_probability": -3.5374900698661804,
+        "prediction": [
+          -0.12126103043556213,
+          -0.12126103043556213
+        ]
+      },
+      "latest": {
+        "log_probability": -3.5309868454933167,
+        "prediction": [
+          0.05822226405143738,
+          0.04388648271560669
+        ]
+      },
+      "delta_log_probability": 0.0065032243728637695
+    },
+    {
+      "curve": 2,
+      "q": 2.25,
+      "id": "8aa63fe69445fbb6f9b756f22f3b272769c0617eca20c0ee5548c0cdcfa59173",
+      "both_improve": false,
+      "true_gains": [
+        -0.002423446625471115,
+        -0.005445091985166073
+      ],
+      "initial": {
+        "log_probability": -7.379984378814697,
+        "prediction": [
+          -0.12865537405014038,
+          -0.12865537405014038
+        ]
+      },
+      "latest": {
+        "log_probability": -7.374388813972473,
+        "prediction": [
+          -0.07240911573171616,
+          -0.11001341044902802
+        ]
+      },
+      "delta_log_probability": 0.005595564842224121
+    },
+    {
+      "curve": 2,
+      "q": 2.25,
+      "id": "3ce7ba5497f3522a7845e71e050b3589127ecd09787f31f38e63ae8749059f41",
+      "both_improve": false,
+      "true_gains": [
+        -0.0037472068797796965,
+        -0.005254590883851051
+      ],
+      "initial": {
+        "log_probability": -2.731817603111267,
+        "prediction": [
+          -0.09018370509147644,
+          -0.09018370509147644
+        ]
+      },
+      "latest": {
+        "log_probability": -2.7214925289154053,
+        "prediction": [
+          -0.039413563907146454,
+          -0.08289173245429993
+        ]
+      },
+      "delta_log_probability": 0.010325074195861816
+    },
+    {
+      "curve": 2,
+      "q": 2.5,
+      "id": "05066eaf78d1a0e1ab1caadecb9f690d98843e343ec358083f5759b98ff6eed1",
+      "both_improve": false,
+      "true_gains": [
+        -0.01031732652336359,
+        -0.012063201516866684
+      ],
+      "initial": {
+        "log_probability": -9.345160007476807,
+        "prediction": [
+          -0.42296308279037476,
+          -0.42296308279037476
+        ]
+      },
+      "latest": {
+        "log_probability": -9.353455662727356,
+        "prediction": [
+          -0.18235942721366882,
+          -0.18865838646888733
+        ]
+      },
+      "delta_log_probability": -0.008295655250549316
+    },
+    {
+      "curve": 2,
+      "q": 2.5,
+      "id": "e0efc6a1b656c399f8adcf58d3cfa0fac97b11170b7856a49a496c9e56ff6eca",
+      "both_improve": false,
+      "true_gains": [
+        -0.007698222529143095,
+        -0.009284211322665215
+      ],
+      "initial": {
+        "log_probability": -14.170864701271057,
+        "prediction": [
+          -0.11714524030685425,
+          -0.11714524030685425
+        ]
+      },
+      "latest": {
+        "log_probability": -14.16275006532669,
+        "prediction": [
+          0.039477407932281494,
+          0.01870831847190857
+        ]
+      },
+      "delta_log_probability": 0.008114635944366455
+    },
+    {
+      "curve": 2,
+      "q": 3.0,
+      "id": "168db002f3da83c56677f3a59a8584ae3e45335ee44b72e5acbb81128c4d1043",
+      "both_improve": true,
+      "true_gains": [
+        0.03996747359633446,
+        0.03602706268429756
+      ],
+      "initial": {
+        "log_probability": -14.184290826320648,
+        "prediction": [
+          -0.1714751273393631,
+          -0.1714751273393631
+        ]
+      },
+      "latest": {
+        "log_probability": -14.15653657913208,
+        "prediction": [
+          0.07850991189479828,
+          0.07743142545223236
+        ]
+      },
+      "delta_log_probability": 0.027754247188568115
+    },
+    {
+      "curve": 2,
+      "q": 3.0,
+      "id": "a1dd1f61930249f2ea0c547b427429424fb14add0b19a7942fd777273533a19d",
+      "both_improve": true,
+      "true_gains": [
+        0.04997491464018822,
+        0.04588431492447853
+      ],
+      "initial": {
+        "log_probability": -9.021809101104736,
+        "prediction": [
+          0.2087683379650116,
+          0.2087683379650116
+        ]
+      },
+      "latest": {
+        "log_probability": -9.006313025951385,
+        "prediction": [
+          0.33894991874694824,
+          0.3203350603580475
+        ]
+      },
+      "delta_log_probability": 0.01549607515335083
+    },
+    {
+      "curve": 2,
+      "q": 4.0,
+      "id": "580b1b81959d3116e9dd10ea5571c1e2f6c5a29a2ddbad737f523e02c6583d5a",
+      "both_improve": false,
+      "true_gains": [
+        -0.020885411649942398,
+        -0.0197647362947464
+      ],
+      "initial": {
+        "log_probability": -15.945368945598602,
+        "prediction": [
+          -0.09640219807624817,
+          -0.09640219807624817
+        ]
+      },
+      "latest": {
+        "log_probability": -15.955477178096771,
+        "prediction": [
+          0.035035163164138794,
+          0.009267613291740417
+        ]
+      },
+      "delta_log_probability": -0.010108232498168945
+    },
+    {
+      "curve": 2,
+      "q": 4.0,
+      "id": "275759f64279cb9fb9167d23a1251a50d02fe07a1f3f846c7ce99d955f74c4c1",
+      "both_improve": false,
+      "true_gains": [
+        -0.03072216361761093,
+        -0.02972855418920517
+      ],
+      "initial": {
+        "log_probability": -13.655567348003387,
+        "prediction": [
+          -0.3493158221244812,
+          -0.3493158221244812
+        ]
+      },
+      "latest": {
+        "log_probability": -13.664692461490631,
+        "prediction": [
+          -0.10050179064273834,
+          -0.1101098358631134
+        ]
+      },
+      "delta_log_probability": -0.009125113487243652
+    }
+  ],
+  "input_sha256": {
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000001_q_1.75.pth": "e9453a0bce7aa55bbfdec7492d5947794b0222843a4a1d87cdb0285d2b29edb3",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000001_q_2.0.pth": "c1679d671507288188a8e94868af981d15fb4cbe0e154892d6281b7ed713d166",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000001_q_2.25.pth": "5a49cc47562f63a8ab1614d3abed5e9bf7510818d2b3467d9026782967964587",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000001_q_2.5.pth": "5405a10f0b2f54c549e1491b540c642db2d868028a82201b483968c420549062",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000001_q_3.0.pth": "ac31e13f185c39cf77ffcf3806115dc2b7df1aefef26e5cc77a4b045a1cf1eaf",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000001_q_4.0.pth": "2f3df657197a1997a0417abd724315a4233324246c6b8699709c2308571fdd8a",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000002_q_1.75.pth": "98e598495bcd829f0434f0f068c1c1cdcd4932828a891aaf0fafdc87e3cc434e",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000002_q_2.0.pth": "3e8e92825f9ddb00360adae596916d017d651652f061cf79cb07ed5190a7f0d5",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000002_q_2.25.pth": "1b1dfbdcd140c509afad1de325828e6f418d4f4a4352346b60fec3b9e737c168",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000002_q_2.5.pth": "6590d53cdbb687614e0661cc0002dd39bc94c36cccef9f9fd13e5184edf05b9a",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000002_q_3.0.pth": "b27519a5bbb7fda703ac1043b5297262e1c0bd11dcc73e9d522c3a4b0b3e391e",
+    "/data/maejima/log/20270102/MyNet_train/073239/elite_replay/curve_000002_q_4.0.pth": "e04b61d278250dec658b687b4acd12764e5e5503fde4dd97d5071c0b0929f196"
+  },
+  "scope": "Same saved self-generated TRAIN states; current forward of heads, not stale PG. No unseen Test or greedy BD claim."
+}

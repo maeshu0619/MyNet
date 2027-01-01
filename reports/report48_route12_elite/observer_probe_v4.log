@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "reports/report48_route12_elite/observer_probe.py", line 47, in <module>
+    if __name__=='__main__':main()
+  File "reports/report48_route12_elite/observer_probe.py", line 31, in main
+    result=forward(*args);owner.score(result[1]);record=capture(owner,args,result,nr,tr)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_observer.py", line 202, in score
+    elif self.stochastic and ref.get('pool_sha256')!=fingerprint(ids):raise ValueError('Reference/current pool order differs')
+ValueError: Reference/current pool order differs

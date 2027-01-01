@@ -1,0 +1,11 @@
+test_current_actor_ce_increases_positive_action_probability (reports.report48_route12_elite.tests.Tests) ... ok
+test_final_negative_only_batch_does_not_drift_actor_momentum (reports.report48_route12_elite.tests.Tests) ... ok
+test_final_replay_honors_first_only_ablation (reports.report48_route12_elite.tests.Tests) ... ok
+test_measured_batch_averages_current_state_losses (reports.report48_route12_elite.tests.Tests) ... ok
+test_teacher_forced_amount_is_current_likelihood (reports.report48_route12_elite.tests.Tests) ... ok
+test_where_prefix_includes_rejections_not_suffix (reports.report48_route12_elite.tests.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.013s
+
+OK

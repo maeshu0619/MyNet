@@ -1,0 +1,973 @@
+{
+  "observer_total": 625792,
+  "observer_registered": 490504,
+  "observer_fixed": 135288,
+  "fixed_observer_parameters": [
+    {
+      "name": "cost_attributor.net.0.weight",
+      "elements": 9984,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cost_attributor.net.0.bias",
+      "elements": 96,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cost_attributor.net.2.weight",
+      "elements": 9216,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cost_attributor.net.2.bias",
+      "elements": 96,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cost_attributor.net.4.weight",
+      "elements": 768,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cost_attributor.net.4.bias",
+      "elements": 8,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cause_aggregator.refine.0.weight",
+      "elements": 288,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cause_aggregator.refine.0.bias",
+      "elements": 32,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cause_aggregator.refine.2.weight",
+      "elements": 256,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "cause_aggregator.refine.2.bias",
+      "elements": 8,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "policy_module.net.0.weight",
+      "elements": 10848,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "policy_module.net.0.bias",
+      "elements": 96,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "policy_module.net.2.weight",
+      "elements": 9216,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "policy_module.net.2.bias",
+      "elements": 96,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "policy_module.net.4.weight",
+      "elements": 672,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "policy_module.net.4.bias",
+      "elements": 7,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "actuator.candidate_local_utility_gate_logits",
+      "elements": 3,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_candidate_actor.exploration_log_scales",
+      "elements": 5,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_candidate_critic.0.weight",
+      "elements": 224,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_candidate_critic.0.bias",
+      "elements": 32,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_candidate_critic.2.weight",
+      "elements": 64,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_candidate_critic.2.bias",
+      "elements": 2,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_candidate_proxy_critic.0.weight",
+      "elements": 224,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "actuator.den6_candidate_proxy_critic.0.bias",
+      "elements": 32,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "actuator.den6_candidate_proxy_critic.2.weight",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "actuator.den6_candidate_proxy_critic.2.bias",
+      "elements": 2,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "actuator.den6_plan_critic.0.weight",
+      "elements": 576,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_plan_critic.0.bias",
+      "elements": 32,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_plan_critic.2.weight",
+      "elements": 1024,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_plan_critic.2.bias",
+      "elements": 32,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_plan_critic.4.weight",
+      "elements": 64,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.den6_plan_critic.4.bias",
+      "elements": 2,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.algorithmic_amount_residual_head.weight",
+      "elements": 56,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "actuator.algorithmic_amount_residual_head.bias",
+      "elements": 1,
+      "forward_hook_seen": true
+    },
+    {
+      "name": "network_only_codec_policy.local_trunk.0.weight",
+      "elements": 2976,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.local_trunk.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.local_trunk.2.weight",
+      "elements": 2304,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.local_trunk.2.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.local_cost_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.local_cost_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.direction_field_head.weight",
+      "elements": 384,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.direction_field_head.bias",
+      "elements": 8,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.global_trunk.0.weight",
+      "elements": 6288,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.global_trunk.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.global_trunk.2.weight",
+      "elements": 2304,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.global_trunk.2.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.global_trunk.4.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.global_trunk.4.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.coefficient_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.coefficient_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.coefficient_scale_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.coefficient_scale_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.amount_head.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.amount_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.amount_scale_head.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.amount_scale_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.share_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.share_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.share_scale_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.share_scale_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.gate_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.gate_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.priority_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.priority_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.threshold_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.threshold_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.temperature_head.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.temperature_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.interaction_head.0.weight",
+      "elements": 3504,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.interaction_head.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.interaction_head.2.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_only_codec_policy.interaction_head.2.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.plan_tokens",
+      "elements": 384,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.slot_ratio_bias",
+      "elements": 40,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.slot_share_bias",
+      "elements": 24,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.slot_order_bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.slot_variant_bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_local_trunk.0.weight",
+      "elements": 2976,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_local_trunk.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_local_trunk.2.weight",
+      "elements": 2304,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_local_trunk.2.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_basis_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_basis_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.fixed_codec_basis_head.weight",
+      "elements": 357,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_direction_head.weight",
+      "elements": 384,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_direction_head.bias",
+      "elements": 8,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_global_trunk.0.weight",
+      "elements": 6288,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_global_trunk.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_global_trunk.2.weight",
+      "elements": 2304,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_global_trunk.2.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_global_trunk.4.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.shared_global_trunk.4.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.token_mixer.0.weight",
+      "elements": 4608,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.token_mixer.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.token_mixer.2.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.token_mixer.2.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.coefficient_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.coefficient_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.amount_head.weight",
+      "elements": 240,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.amount_head.bias",
+      "elements": 5,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.share_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.share_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.order_head.weight",
+      "elements": 288,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.order_head.bias",
+      "elements": 6,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.variant_head.weight",
+      "elements": 288,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.variant_head.bias",
+      "elements": 6,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.direction_delta_head.weight",
+      "elements": 288,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.direction_delta_head.bias",
+      "elements": 6,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.confidence_head.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.confidence_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic.0.weight",
+      "elements": 3696,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic.2.weight",
+      "elements": 1152,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic.2.bias",
+      "elements": 24,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_gain_head.weight",
+      "elements": 24,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_gain_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_geometry_head.weight",
+      "elements": 24,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_geometry_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_interaction_head.weight",
+      "elements": 24,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_interaction_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_uncertainty_head.weight",
+      "elements": 24,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "network_k_proposal_policy.critic_uncertainty_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.local_trunk.0.weight",
+      "elements": 3504,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.local_trunk.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.local_trunk.2.weight",
+      "elements": 2304,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.local_trunk.2.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.local_cost_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.local_cost_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.direct_where_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.direct_where_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.direction_field_head.weight",
+      "elements": 384,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.direction_field_head.bias",
+      "elements": 8,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.global_trunk.0.weight",
+      "elements": 7344,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.global_trunk.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.global_trunk.2.weight",
+      "elements": 2304,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.global_trunk.2.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.global_trunk.4.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.global_trunk.4.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.coefficient_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.coefficient_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.coefficient_scale_head.weight",
+      "elements": 1008,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.coefficient_scale_head.bias",
+      "elements": 21,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.amount_head.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.amount_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.amount_scale_head.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.amount_scale_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.share_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.share_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.share_scale_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.share_scale_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.gate_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.gate_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.priority_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.priority_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.threshold_head.weight",
+      "elements": 144,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.threshold_head.bias",
+      "elements": 3,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.temperature_head.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.temperature_head.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.interaction_head.0.weight",
+      "elements": 3504,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.interaction_head.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.interaction_head.2.weight",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.policy.interaction_head.2.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.utility_head.0.weight",
+      "elements": 1392,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.utility_head.0.bias",
+      "elements": 48,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.utility_head.2.weight",
+      "elements": 192,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "single_plan_student.utility_head.2.bias",
+      "elements": 4,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.trunk.0.weight",
+      "elements": 768,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.trunk.0.bias",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.trunk.2.weight",
+      "elements": 4096,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.trunk.2.bias",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.subtree_select_logit.weight",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.subtree_select_logit.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.subtree_predicted_delta.weight",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.subtree_predicted_delta.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.amount_bin_logits.weight",
+      "elements": 512,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.amount_bin_logits.bias",
+      "elements": 8,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.amount_residual_raw.weight",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.amount_residual_raw.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.predicted_delta_per_amount.weight",
+      "elements": 512,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "algorithmic_proposal_selector.predicted_delta_per_amount.bias",
+      "elements": 8,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.trunk.0.weight",
+      "elements": 3584,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.trunk.0.bias",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.trunk.2.weight",
+      "elements": 4096,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.trunk.2.bias",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.amount_bin_logits.weight",
+      "elements": 384,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.amount_bin_logits.bias",
+      "elements": 6,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.amount_residual_raw.weight",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.amount_residual_raw.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.predicted_delta.weight",
+      "elements": 64,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.predicted_delta.bias",
+      "elements": 1,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.predicted_delta_per_amount.weight",
+      "elements": 384,
+      "forward_hook_seen": false
+    },
+    {
+      "name": "full_cloud_amount_selector.predicted_delta_per_amount.bias",
+      "elements": 6,
+      "forward_hook_seen": false
+    }
+  ],
+  "unused_root": 672,
+  "scope": "Hook seen means executed Forward, not proof its output controls actions; unseen hook is not proof of no use for directly accessed parameters. Fixed parameters are outside this BD policy registration, including other-mode heads.",
+  "observed_curve": 2,
+  "observer_forward_visited_elements": 492621,
+  "fixed_forward_visited_elements": 2117,
+  "registered_forward_visited_elements": 490504
+}

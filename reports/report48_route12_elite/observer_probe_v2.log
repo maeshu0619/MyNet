@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "reports/report48_route12_elite/observer_probe.py", line 46, in <module>
+    if __name__=='__main__':main()
+  File "reports/report48_route12_elite/observer_probe.py", line 32, in main
+    before,probe=loss(owner,record);before.backward()
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/observer_replay.py", line 92, in loss
+    if digest(value[0])!=record['output_sha256']:raise ReplayMismatch('Forced edited point set changed')
+reports.report48_route12_elite.observer_replay.ReplayMismatch: Forced edited point set changed

@@ -1,0 +1,20 @@
+{
+  "run": "/data/maejima/log/20270102/MyNet_train/072203",
+  "curves": 2,
+  "measured_candidates": 24,
+  "positive_candidates": 11,
+  "positive_probability_increases": 9,
+  "positive_probability_decreases": 2,
+  "positive_mean_delta_log_probability": 0.004119965163144198,
+  "scorer_false_negative_initial": 8,
+  "scorer_false_negative_latest": 4,
+  "scorer_rank_initial": {
+    "correct": 26,
+    "total": 36
+  },
+  "scorer_rank_latest": {
+    "correct": 22,
+    "total": 36
+  },
+  "scope": "Same saved self-generated TRAIN states; current forward of heads, not stale PG. No unseen Test or greedy BD claim."
+}

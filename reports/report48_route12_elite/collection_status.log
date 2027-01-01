@@ -1,0 +1,16 @@
+{
+  "report48_pg_control_greedy2": null,
+  "report48_guarded_greedy2_dev4": {
+    "d1": -0.4298920308345789,
+    "d2": -0.5204744958545302,
+    "j_bd": -0.45253764708956673
+  },
+  "report48_gpu_greedy2": null,
+  "report48_final_initial_dev4": {
+    "d1": -0.03825958664772884,
+    "d2": -0.035052582112985266,
+    "j_bd": -0.03579136878544116
+  },
+  "report48_final_greedy2": null,
+  "report48_batched_greedy2": null
+}

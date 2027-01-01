@@ -1,0 +1,111 @@
+usage: train_final.py [-h] [--run-root RUN_ROOT] [--cpu-diagnostic] [--resume]
+                      [--horizon-curves HORIZON_CURVES] [--curves CURVES]
+                      [--series SERIES]
+                      [--observer-stage {fixed,heads,full,auto}] [--seed SEED]
+                      [--budget BUDGET] [--reuse-run REUSE_RUN]
+                      [--epsilon EPSILON] [--epsilon-floor EPSILON_FLOOR]
+                      [--learn {joint,first,second,none}]
+                      [--objective {bd,point-j}]
+                      [--mode {train,initialize,evaluate,infer,plot,plot-csv}]
+                      [--output OUTPUT] [--checkpoint CHECKPOINT]
+                      [--validation-every VALIDATION_EVERY]
+                      [--checkpoint-every CHECKPOINT_EVERY]
+                      [--validation-series VALIDATION_SERIES]
+                      [--minimum-stage-curves MINIMUM_STAGE_CURVES]
+                      [--first-lr FIRST_LR] [--second-lr SECOND_LR]
+                      [--observer-lr OBSERVER_LR] [--adapter-lr ADAPTER_LR]
+                      [--encoder-lr ENCODER_LR] [--credit {curve,replace,rb}]
+                      [--research-warmup RESEARCH_WARMUP]
+                      [--where-band WHERE_BAND] [--temperature TEMPERATURE]
+                      [--cache-only-hybrid] [--clip CLIP]
+                      [--observer-kl OBSERVER_KL] [--fresh-fixed-inputs]
+                      [--geometry-cache-size GEOMETRY_CACHE_SIZE]
+                      [--invalid-curve {stop,penalty}]
+                      [--invalid-cost INVALID_COST] [--input-ply INPUT_PLY]
+                      [--voxel-size VOXEL_SIZE] [--peak PEAK]
+                      [--exploration-profile {controlled,legacy}]
+                      [--amount-sigma-scale AMOUNT_SIGMA_SCALE]
+                      [--scorer-lr-scale SCORER_LR_SCALE]
+                      [--lr-floor LR_FLOOR]
+                      [--elite-observer-updates ELITE_OBSERVER_UPDATES]
+                      [--elite-head-updates ELITE_HEAD_UPDATES]
+                      [--elite-capacity ELITE_CAPACITY]
+                      [--elite-fraction ELITE_FRACTION]
+                      [--elite-weight ELITE_WEIGHT]
+                      [--elite-aux-temperature ELITE_AUX_TEMPERATURE]
+                      [--elite-observer-lr-scale ELITE_OBSERVER_LR_SCALE]
+
+On-policy physical nine-point BD learning with independent development gates.
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --run-root RUN_ROOT
+  --cpu-diagnostic
+  --resume
+  --horizon-curves HORIZON_CURVES
+                        Fixed planned horizon, preserved on resume
+  --curves CURVES       Cumulative target; one curve=9 Training Steps=one
+                        optimizer update
+  --series SERIES       Comma-separated declared training IDs; evaluation also
+                        accepts registered development IDs
+  --observer-stage {fixed,heads,full,auto}
+  --seed SEED
+  --budget BUDGET
+  --reuse-run REUSE_RUN
+  --epsilon EPSILON
+  --epsilon-floor EPSILON_FLOOR
+  --learn {joint,first,second,none}
+  --objective {bd,point-j}
+                        BD remains the main objective; point-j is a labelled
+                        diagnostic
+  --mode {train,initialize,evaluate,infer,plot,plot-csv}
+  --output OUTPUT
+  --checkpoint CHECKPOINT
+  --validation-every VALIDATION_EVERY
+                        Completed curves; 0 disables validation only for
+                        diagnostics
+  --checkpoint-every CHECKPOINT_EVERY
+                        Keep completed-curve checkpoints; 0 keeps
+                        latest/best/stage only
+  --validation-series VALIDATION_SERIES
+                        Empty means every declared development frame; never
+                        independent Test
+  --minimum-stage-curves MINIMUM_STAGE_CURVES
+                        Lower bound on each research stage; combined with
+                        --research-warmup by max
+  --first-lr FIRST_LR
+  --second-lr SECOND_LR
+  --observer-lr OBSERVER_LR
+  --adapter-lr ADAPTER_LR
+  --encoder-lr ENCODER_LR
+  --credit {curve,replace,rb}
+  --research-warmup RESEARCH_WARMUP
+  --where-band WHERE_BAND
+  --temperature TEMPERATURE
+  --cache-only-hybrid
+  --clip CLIP
+  --observer-kl OBSERVER_KL
+  --fresh-fixed-inputs  Disable immutable input-state reuse for paired
+                        regression
+  --geometry-cache-size GEOMETRY_CACHE_SIZE
+                        Original-input KDTree/axis-order LRU; 0 uses inherited
+                        four-entry cache only
+  --invalid-curve {stop,penalty}
+  --invalid-cost INVALID_COST
+                        Explicit feasibility cost, never reported as BD
+  --input-ply INPUT_PLY
+  --voxel-size VOXEL_SIZE
+  --peak PEAK
+  --exploration-profile {controlled,legacy}
+  --amount-sigma-scale AMOUNT_SIGMA_SCALE
+                        Independent conditional Amount noise multiplier;
+                        default unchanged
+  --scorer-lr-scale SCORER_LR_SCALE
+  --lr-floor LR_FLOOR
+  --elite-observer-updates ELITE_OBSERVER_UPDATES
+  --elite-head-updates ELITE_HEAD_UPDATES
+  --elite-capacity ELITE_CAPACITY
+  --elite-fraction ELITE_FRACTION
+  --elite-weight ELITE_WEIGHT
+  --elite-aux-temperature ELITE_AUX_TEMPERATURE
+  --elite-observer-lr-scale ELITE_OBSERVER_LR_SCALE

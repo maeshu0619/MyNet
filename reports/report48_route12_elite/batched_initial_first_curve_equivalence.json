@@ -1,0 +1,40 @@
+{
+  "initial_model_equal": true,
+  "initial_observer_equal": true,
+  "first_curve": {
+    "d1": true,
+    "d2": true,
+    "plan_hashes": true,
+    "prune_hashes": true,
+    "stream_hashes": true,
+    "decoded_hashes": true
+  },
+  "primary_pg_gradient_hash_equal": {
+    "first.root": true,
+    "first.prune": true,
+    "first.fine": true,
+    "first.top": true,
+    "first.local_actor": true,
+    "first.selector": true,
+    "second.actor": true,
+    "second.scorer": true,
+    "observer.encoder": false,
+    "observer.adapter": false,
+    "observer.heads": false
+  },
+  "scope": "Same hybrid; replay changes AFTER the primary update. No assertion of identical final weights after different supervised updates.",
+  "gradient_norm_relative_differences": {
+    "first.root": 0.0,
+    "first.prune": 0.0,
+    "first.fine": 0.0,
+    "first.top": 0.0,
+    "first.local_actor": 0.0,
+    "first.selector": 0.0,
+    "second.actor": 0.0,
+    "second.scorer": 0.0,
+    "observer.encoder": 8.550707730248102e-08,
+    "observer.adapter": 2.3794588239722555e-07,
+    "observer.heads": 6.565035576668206e-14
+  },
+  "gradient_tensor_tolerance_comparison": "Not performed; norm closeness does not prove elementwise closeness"
+}

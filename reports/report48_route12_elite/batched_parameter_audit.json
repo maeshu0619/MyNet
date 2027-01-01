@@ -1,0 +1,183 @@
+{
+  "groups": [
+    {
+      "module": "first.root",
+      "total": 9505,
+      "registered": 8833,
+      "primary_nonzero": 7057,
+      "primary_norm": 0.0026267470729340555,
+      "updated": 7057,
+      "post_clip": {
+        "total": 9505,
+        "trainable": 8833,
+        "present": 8833,
+        "nonzero": 7057,
+        "norm": 0.0026267521366672864,
+        "sha256": "d8d8cfd7748f66e060cce4bc47a8f5de8ab4697204a7c574203d941df8f3cdbf"
+      }
+    },
+    {
+      "module": "first.prune",
+      "total": 650,
+      "registered": 650,
+      "primary_nonzero": 530,
+      "primary_norm": 0.010685404753322959,
+      "updated": 528,
+      "post_clip": {
+        "total": 650,
+        "trainable": 650,
+        "present": 650,
+        "nonzero": 530,
+        "norm": 0.010685420980433936,
+        "sha256": "4ad491d1d926d545fe397936d79b2c9749aae69bf0323f48ae91cb057047737c"
+      }
+    },
+    {
+      "module": "first.fine",
+      "total": 1474,
+      "registered": 1474,
+      "primary_nonzero": 1186,
+      "primary_norm": 0.006318126124566094,
+      "updated": 1142,
+      "post_clip": {
+        "total": 1474,
+        "trainable": 1474,
+        "present": 1474,
+        "nonzero": 1186,
+        "norm": 0.006318120850957174,
+        "sha256": "1208826f2dbb7c18f573b44542ddf9246476861116538752c057c3dd1f791094"
+      }
+    },
+    {
+      "module": "first.top",
+      "total": 1322,
+      "registered": 1322,
+      "primary_nonzero": 938,
+      "primary_norm": 0.00732664079926348,
+      "updated": 885,
+      "post_clip": {
+        "total": 1322,
+        "trainable": 1322,
+        "present": 1322,
+        "nonzero": 938,
+        "norm": 0.007326637028863595,
+        "sha256": "df9155db1c61ef1e5e2a78950b373bebc80f03e425ddddf655af8934af2cdc9b"
+      }
+    },
+    {
+      "module": "first.local_actor",
+      "total": 2717,
+      "registered": 2717,
+      "primary_nonzero": 2340,
+      "primary_norm": 0.983857146285571,
+      "updated": 2339,
+      "post_clip": {
+        "total": 2717,
+        "trainable": 2717,
+        "present": 2717,
+        "nonzero": 2340,
+        "norm": 0.9838496793959917,
+        "sha256": "faeb63371cc9745c08d2eaabc669a3b937e9dd254a7af2db46ed7fd1059e5694"
+      }
+    },
+    {
+      "module": "first.selector",
+      "total": 1202,
+      "registered": 1202,
+      "primary_nonzero": 946,
+      "primary_norm": 0.01117062944394838,
+      "updated": 902,
+      "post_clip": {
+        "total": 1202,
+        "trainable": 1202,
+        "present": 1202,
+        "nonzero": 946,
+        "norm": 0.011170626372452697,
+        "sha256": "2ce99014878c06a0aea3b411c846d728e9e8b95010fc1b8795a57bcc6144decd"
+      }
+    },
+    {
+      "module": "second.actor",
+      "total": 774,
+      "registered": 774,
+      "primary_nonzero": 726,
+      "primary_norm": 0.10527587063992551,
+      "updated": 726,
+      "post_clip": {
+        "total": 774,
+        "trainable": 774,
+        "present": 774,
+        "nonzero": 726,
+        "norm": 0.10527061657932735,
+        "sha256": "df33a95ca331b19c3e4b4852e7f84112e17f898b564d1f43b62177fe79e4ce6e"
+      }
+    },
+    {
+      "module": "second.scorer",
+      "total": 626,
+      "registered": 626,
+      "primary_nonzero": 0,
+      "primary_norm": 0.0,
+      "updated": 554,
+      "post_clip": {
+        "total": 626,
+        "trainable": 626,
+        "present": 626,
+        "nonzero": 554,
+        "norm": 0.055463607841978534,
+        "sha256": "57baac22a2fdbd12a1dbea17d6a5e5e22142d2f3143a224d13ff01ef5bbb2a33"
+      }
+    },
+    {
+      "module": "observer.encoder",
+      "total": 432096,
+      "registered": 432096,
+      "primary_nonzero": 384703,
+      "primary_norm": 2.9669950309016526,
+      "updated": 391917,
+      "post_clip": {
+        "total": 432096,
+        "trainable": 432096,
+        "present": 432096,
+        "nonzero": 391336,
+        "norm": 0.9999997449362282,
+        "sha256": "7711e7f4b8b06ab8440fad46b5d2c9a325015e11a3ec7025b36718ab1cc71122"
+      }
+    },
+    {
+      "module": "observer.adapter",
+      "total": 2344,
+      "registered": 2344,
+      "primary_nonzero": 1960,
+      "primary_norm": 0.8779727002546136,
+      "updated": 1960,
+      "post_clip": {
+        "total": 2344,
+        "trainable": 2344,
+        "present": 2344,
+        "nonzero": 1960,
+        "norm": 0.8779650145974691,
+        "sha256": "d8a9935fd0e88cbe8d1ed7270c2394dc19ad9dbc32cbd396bada6a35aff5ac68"
+      }
+    },
+    {
+      "module": "observer.heads",
+      "total": 56064,
+      "registered": 56064,
+      "primary_nonzero": 31584,
+      "primary_norm": 2416015.0713990456,
+      "updated": 31021,
+      "post_clip": {
+        "total": 56064,
+        "trainable": 56064,
+        "present": 56064,
+        "nonzero": 31731,
+        "norm": 0.9999999999703485,
+        "sha256": "b92a2296fce70c7c0b5d440164f2df98533c9de9bd44f437b01d800c4ef41c34"
+      }
+    }
+  ],
+  "registered": 508102,
+  "updated": 439031,
+  "primary_scopes": "Scorer is supervised, not primary PG"
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "reports/report48_route12_elite/observer_probe.py", line 47, in <module>
+    if __name__=='__main__':main()
+  File "reports/report48_route12_elite/observer_probe.py", line 33, in main
+    before,probe=loss(owner,record);before.backward()
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/observer_replay.py", line 103, in loss
+    if actual!=expected:raise ReplayMismatch('Rejected/conflicting attempts changed: '+str((op,len(actual),len(expected),actual[:2],expected[:2],debug.get('operation_order'))))
+reports.report48_route12_elite.observer_replay.ReplayMismatch: Rejected/conflicting attempts changed: ('Add', 543, 543, ['ctx:fb7cec9b9da9a6ba714a41db', 'ctx:0b1a0af0f4fa14fae018a57a'], ['ctx:fb7cec9b9da9a6ba714a41db', 'ctx:0b1a0af0f4fa14fae018a57a'], 'Add>Adjust>Prune')

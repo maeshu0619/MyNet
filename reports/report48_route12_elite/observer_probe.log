@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "reports/report48_route12_elite/observer_probe.py", line 46, in <module>
+    if __name__=='__main__':main()
+  File "reports/report48_route12_elite/observer_probe.py", line 32, in main
+    before,probe=loss(owner,record);before.backward()
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/observer_replay.py", line 91, in loss
+    value=forward(owner.network,grid,record['source'],record['context'],record['q'],record['training'])
+  File "/home/maejima/MasterEx/myNet/models/route6/model.py", line 91, in forward
+    result = model(points, None, cache_key=str(Path(source).resolve()), return_attr_output=False,
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1128, in _call_impl
+    result = forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/myNet/models/network.py", line 6586, in forward
+    pts_out, final_w, edit_loss, actuator_stats = self.voxel_edit_controller( # 実際に点操作を行う
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/site-packages/torch/nn/modules/module.py", line 1128, in _call_impl
+    result = forward_call(*input, **kwargs)
+  File "/home/maejima/MasterEx/myNet/models/modules/voxel_edit_controller.py", line 12770, in forward
+    exact_plan_result = self.build_joint_voxel_edit_plan(
+  File "/home/maejima/MasterEx/myNet/models/modules/voxel_edit_controller.py", line 3593, in build_joint_voxel_edit_plan
+    return guidance
+  File "/home/maejima/MasterEx/myNet/models/modules/voxel_edit_controller.py", line 3593, in <dictcomp>
+    return guidance
+AttributeError: 'int' object has no attribute 'detach'

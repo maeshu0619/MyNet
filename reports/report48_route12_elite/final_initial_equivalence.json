@@ -1,0 +1,15 @@
+{
+  "initial_model_equal": true,
+  "initial_observer_equal": true,
+  "physical_checks": {
+    "prune_hashes": true,
+    "plan_hashes": true,
+    "stream_hashes": true,
+    "decoded_hashes": true,
+    "d1": true,
+    "d2": true,
+    "pchip": true,
+    "all_nine_bits_psnr": true
+  },
+  "scope": "Both hybrid Native contract; CPU random stream preservation changes sampled training trajectories, not deterministic update-zero. Not a CPU-vs-hybrid assertion."
+}

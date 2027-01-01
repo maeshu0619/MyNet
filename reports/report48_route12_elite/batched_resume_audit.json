@@ -1,0 +1,25 @@
+{
+  "restored": {
+    "model": true,
+    "observer": true,
+    "optimizer": true,
+    "stage": true,
+    "records": true,
+    "validations": true,
+    "baselines": true,
+    "optimizer_updates": true,
+    "observer_reference": true,
+    "rng": true,
+    "torch_rng": true,
+    "numpy_rng": true,
+    "python_rng": true,
+    "observer_rng": true,
+    "cuda_rng": true,
+    "elite_replay": true
+  },
+  "all_equal": true,
+  "protected_assets_unchanged": true,
+  "new_actual": 0,
+  "additional_updates": 0,
+  "uninterrupted_trajectory_equivalence": "Separate paired experiment required"
+}

@@ -1,0 +1,106 @@
+{
+  "before_loss": 2.460000514984131,
+  "after_loss": 5.524863243103027,
+  "before": {
+    "amount_nll": 1.3739157915115356,
+    "where_nll": 5.84688663482666,
+    "where": [
+      {
+        "operation": "Add",
+        "attempted": 543,
+        "behavior_temperature": 2.440817964573701e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -3256.9404296875,
+        "behavior_log_probability": -1379.6859130859375,
+        "mean_nll": 5.998048782348633
+      },
+      {
+        "operation": "Prune",
+        "attempted": 0,
+        "behavior_temperature": 0.004889209133883318,
+        "aux_temperature": 0.004889209133883318,
+        "conditional_log_probability": 0.0,
+        "behavior_log_probability": 0.0,
+        "mean_nll": -0.0
+      },
+      {
+        "operation": "Adjust",
+        "attempted": 319,
+        "behavior_temperature": 3.274786286056042e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -1816.93603515625,
+        "behavior_log_probability": -744.0926513671875,
+        "mean_nll": 5.695724010467529
+      }
+    ],
+    "behavior_log_probability": -2127.9003118276596,
+    "amount_categorical_entropy": 8.317766189575195,
+    "actual_calls": 0,
+    "scope": "Teacher-forced supervised self-imitation, not stale PG",
+    "imitation_log_probability": -2127.900390625,
+    "imitation_nll": 2.460000514984131,
+    "normalization": 865,
+    "loss_type": "exact recorded behavior joint NLL / fixed teacher decision count",
+    "softened_diagnostics_only": true
+  },
+  "after": {
+    "amount_nll": 1.2775790691375732,
+    "where_nll": 5.91672945022583,
+    "where": [
+      {
+        "operation": "Add",
+        "attempted": 543,
+        "behavior_temperature": 2.440817964573701e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -3307.899658203125,
+        "behavior_log_probability": -3794.03515625,
+        "mean_nll": 6.091896057128906
+      },
+      {
+        "operation": "Prune",
+        "attempted": 0,
+        "behavior_temperature": 0.004889209133883318,
+        "aux_temperature": 0.004889209133883318,
+        "conditional_log_probability": -0.0,
+        "behavior_log_probability": -0.0,
+        "mean_nll": 0.0
+      },
+      {
+        "operation": "Adjust",
+        "attempted": 319,
+        "behavior_temperature": 3.274786286056042e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -1831.55859375,
+        "behavior_log_probability": -981.13916015625,
+        "mean_nll": 5.741562843322754
+      }
+    ],
+    "behavior_log_probability": -4779.007053613663,
+    "amount_categorical_entropy": 8.317495346069336,
+    "actual_calls": 0,
+    "scope": "Teacher-forced supervised self-imitation, not stale PG",
+    "imitation_log_probability": -4779.0068359375,
+    "imitation_nll": 5.524863243103027,
+    "normalization": 865,
+    "loss_type": "exact recorded behavior joint NLL / fixed teacher decision count",
+    "softened_diagnostics_only": true
+  },
+  "gradients": {
+    "observer.encoder": {
+      "nonzero": 372780,
+      "norm": 0.007366414365887306
+    },
+    "observer.adapter": {
+      "nonzero": 1896,
+      "norm": 0.002253717288933832
+    },
+    "observer.heads": {
+      "nonzero": 16602,
+      "norm": 2611.516640065697
+    }
+  },
+  "updated_elements": 390674,
+  "seconds": 3.6349621526896954,
+  "new_actual": 0,
+  "scope": "Real training cloud, fresh constructor, forced action likelihood only. No BD teacher or performance assertion."
+}

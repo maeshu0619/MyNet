@@ -1,0 +1,1258 @@
+{
+  "runs": {
+    "015335": {
+      "root": "/data/maejima/log/20270102/MyNet_train/015335",
+      "native_contract": "01e7da8bdac82535e3957678ef09e6628fecb3a751059e22bfb9c8d14eebaa34",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 91.23990664957091,
+          "update_seconds": 164.8891268670559,
+          "new_actual": 0,
+          "trainable": 508102,
+          "updated": 435480,
+          "optimizer_updates": 6,
+          "pg_optimizer_updates": 1,
+          "replay_optimizer_updates": 5,
+          "main_peak_rss_mib": 9532.6484375
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.3786009859437374,
+          "d2": -0.6342632026309301,
+          "j_bd": -0.44251654011553554,
+          "pchip": [
+            -0.4503690734632597,
+            -0.6270058986097901
+          ],
+          "valid": true,
+          "seconds": 554.5740543333814,
+          "update_seconds": 604.6921320278198,
+          "new_actual": 25,
+          "trainable": 508102,
+          "updated": 439568,
+          "optimizer_updates": 12,
+          "pg_optimizer_updates": 2,
+          "replay_optimizer_updates": 10,
+          "main_peak_rss_mib": 10011.0546875
+        }
+      ],
+      "budget": {
+        "used": 25
+      },
+      "mean_exploration_d1": -0.6955365572036099,
+      "mean_exploration_d2": -0.9957841167201142,
+      "mean_exploration_j": -0.770598447082736,
+      "mean_cycle_seconds": 384.7906294474378,
+      "mean_collection_seconds": 322.90698049147613,
+      "mean_post_collection_seconds": 61.88364895596169,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "015439": {
+      "root": "/data/maejima/log/20270102/MyNet_train/015439",
+      "native_contract": "01e7da8bdac82535e3957678ef09e6628fecb3a751059e22bfb9c8d14eebaa34",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 93.44323477800936,
+          "update_seconds": 93.85836130101234,
+          "new_actual": 0,
+          "trainable": 0,
+          "updated": 0,
+          "optimizer_updates": 0,
+          "pg_optimizer_updates": 0,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 6403.50390625
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": 0.10908950513476032,
+          "d2": -0.31350273646879895,
+          "j_bd": 0.003441444733870501,
+          "pchip": [
+            0.1308002317718506,
+            -0.31138607467852747
+          ],
+          "valid": true,
+          "seconds": 461.1545277140103,
+          "update_seconds": 461.5614218460396,
+          "new_actual": 20,
+          "trainable": 0,
+          "updated": 0,
+          "optimizer_updates": 0,
+          "pg_optimizer_updates": 0,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 6424.1953125
+        }
+      ],
+      "budget": {
+        "used": 20
+      },
+      "mean_exploration_d1": -0.451691311664361,
+      "mean_exploration_d2": -0.8354038836390487,
+      "mean_exploration_j": -0.547619454658033,
+      "mean_cycle_seconds": 277.70989157352597,
+      "mean_collection_seconds": 277.29888124600984,
+      "mean_post_collection_seconds": 0.41101032751612365,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "020508": {
+      "root": "/data/maejima/log/20270102/MyNet_train/020508",
+      "native_contract": "01e7da8bdac82535e3957678ef09e6628fecb3a751059e22bfb9c8d14eebaa34",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 83.71776132006198,
+          "update_seconds": 150.91564587596804,
+          "new_actual": 0,
+          "trainable": 508102,
+          "updated": 436652,
+          "optimizer_updates": 6,
+          "pg_optimizer_updates": 1,
+          "replay_optimizer_updates": 5,
+          "main_peak_rss_mib": 9797.29296875
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.35865313514427866,
+          "d2": -0.625910411504723,
+          "j_bd": -0.42546745423438975,
+          "pchip": [
+            -0.4284382442381377,
+            -0.616299534000333
+          ],
+          "valid": true,
+          "seconds": 369.351816163864,
+          "update_seconds": 421.35871268901974,
+          "new_actual": 17,
+          "trainable": 508102,
+          "updated": 438054,
+          "optimizer_updates": 12,
+          "pg_optimizer_updates": 2,
+          "replay_optimizer_updates": 10,
+          "main_peak_rss_mib": 9797.29296875
+        }
+      ],
+      "budget": {
+        "used": 17
+      },
+      "mean_exploration_d1": -0.6855626318038806,
+      "mean_exploration_d2": -0.9916077211570107,
+      "mean_exploration_j": -0.762073904142163,
+      "mean_cycle_seconds": 286.1371792824939,
+      "mean_collection_seconds": 226.53478874196298,
+      "mean_post_collection_seconds": 59.602390540530905,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "003312": {
+      "root": "/data/maejima/log/20270102/MyNet_train/003312",
+      "native_contract": "01e7da8bdac82535e3957678ef09e6628fecb3a751059e22bfb9c8d14eebaa34",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 400.77170507470146,
+          "update_seconds": 471.4218472219072,
+          "new_actual": 23,
+          "trainable": 508102,
+          "updated": 426460,
+          "optimizer_updates": 1,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 11871.9921875
+        },
+        {
+          "series": "redandblack",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.8790108030729554,
+          "d2": -1.1320973361101658,
+          "j_bd": -0.9422824363322579,
+          "pchip": [
+            -0.8612314311131044,
+            -1.1360150157575768
+          ],
+          "valid": true,
+          "seconds": 452.57873625308275,
+          "update_seconds": 455.7641819026321,
+          "new_actual": 27,
+          "trainable": 508102,
+          "updated": 431327,
+          "optimizer_updates": 2,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 11871.9921875
+        },
+        {
+          "series": "david",
+          "curve": 3,
+          "training_step": 27,
+          "d1": -1.417911561721762,
+          "d2": -2.4012475105959146,
+          "j_bd": -1.6637455489403,
+          "pchip": [
+            -1.3486409343866357,
+            -2.400107681345761
+          ],
+          "valid": true,
+          "seconds": 148.18405881989747,
+          "update_seconds": 157.78738987492397,
+          "new_actual": 28,
+          "trainable": 508102,
+          "updated": 439145,
+          "optimizer_updates": 3,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 11871.9921875
+        },
+        {
+          "series": "loot",
+          "curve": 4,
+          "training_step": 36,
+          "d1": -0.6801926988140093,
+          "d2": -0.8345592932848737,
+          "j_bd": -0.7187843474317255,
+          "pchip": [
+            -0.6868773214163405,
+            -0.8588908793523267
+          ],
+          "valid": true,
+          "seconds": 466.53656029794365,
+          "update_seconds": 563.4444485469721,
+          "new_actual": 27,
+          "trainable": 508102,
+          "updated": 439554,
+          "optimizer_updates": 4,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "redandblack",
+          "curve": 5,
+          "training_step": 45,
+          "d1": -0.7120369974815686,
+          "d2": -0.6817500507834253,
+          "j_bd": -0.6893217874579611,
+          "pchip": [
+            -0.680230168796459,
+            -0.6692786275618422
+          ],
+          "valid": true,
+          "seconds": 522.6371176610701,
+          "update_seconds": 535.8694155551493,
+          "new_actual": 26,
+          "trainable": 508102,
+          "updated": 439578,
+          "optimizer_updates": 5,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "david",
+          "curve": 6,
+          "training_step": 54,
+          "d1": -1.1242408177238647,
+          "d2": -1.1692376669495939,
+          "j_bd": -1.135490030030297,
+          "pchip": [
+            -1.0786361010141445,
+            -1.1754522445051738
+          ],
+          "valid": true,
+          "seconds": 201.08580851601437,
+          "update_seconds": 228.991031259764,
+          "new_actual": 26,
+          "trainable": 508102,
+          "updated": 440306,
+          "optimizer_updates": 6,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "loot",
+          "curve": 7,
+          "training_step": 63,
+          "d1": -0.10014606373173543,
+          "d2": -0.6724452850746784,
+          "j_bd": -0.24322086906747115,
+          "pchip": [
+            -0.16866948753312855,
+            -0.7132498602770129
+          ],
+          "valid": true,
+          "seconds": 532.4027758878656,
+          "update_seconds": 577.3550623948686,
+          "new_actual": 29,
+          "trainable": 508102,
+          "updated": 440253,
+          "optimizer_updates": 7,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "redandblack",
+          "curve": 8,
+          "training_step": 72,
+          "d1": -0.13235330572786932,
+          "d2": -0.1285013094202762,
+          "j_bd": -0.1294643084971745,
+          "pchip": [
+            -0.14410148050982657,
+            -0.14324735316233372
+          ],
+          "valid": true,
+          "seconds": 398.5311638941057,
+          "update_seconds": 411.4666452477686,
+          "new_actual": 24,
+          "trainable": 508102,
+          "updated": 439179,
+          "optimizer_updates": 8,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "david",
+          "curve": 9,
+          "training_step": 81,
+          "d1": -0.7897719488841456,
+          "d2": -1.1096123350588996,
+          "j_bd": -0.8697320454278341,
+          "pchip": [
+            -0.7698467036182193,
+            -1.0627369341921553
+          ],
+          "valid": true,
+          "seconds": 165.66891968622804,
+          "update_seconds": 176.8540398660116,
+          "new_actual": 29,
+          "trainable": 508102,
+          "updated": 440129,
+          "optimizer_updates": 9,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "loot",
+          "curve": 10,
+          "training_step": 90,
+          "d1": -0.4233380791922337,
+          "d2": -0.8092689429891627,
+          "j_bd": -0.519820795141466,
+          "pchip": [
+            -0.4333821119769759,
+            -0.784941116913783
+          ],
+          "valid": true,
+          "seconds": 389.1196239273995,
+          "update_seconds": 411.6141586881131,
+          "new_actual": 27,
+          "trainable": 508102,
+          "updated": 435586,
+          "optimizer_updates": 10,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "redandblack",
+          "curve": 11,
+          "training_step": 99,
+          "d1": -0.4265572597320552,
+          "d2": -0.4308997292390166,
+          "j_bd": -0.42764287710879556,
+          "pchip": [
+            -0.42968183859704473,
+            -0.43190184644587604
+          ],
+          "valid": true,
+          "seconds": 352.02329903282225,
+          "update_seconds": 357.05905294883996,
+          "new_actual": 27,
+          "trainable": 508102,
+          "updated": 439716,
+          "optimizer_updates": 11,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "david",
+          "curve": 12,
+          "training_step": 108,
+          "d1": -0.546501852258807,
+          "d2": -0.6686371443368874,
+          "j_bd": -0.5770356752783271,
+          "pchip": [
+            -0.6386337672252513,
+            -0.7761254532779174
+          ],
+          "valid": true,
+          "seconds": 122.31843575183302,
+          "update_seconds": 126.13190667284653,
+          "new_actual": 28,
+          "trainable": 508102,
+          "updated": 438627,
+          "optimizer_updates": 12,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "loot",
+          "curve": 13,
+          "training_step": 117,
+          "d1": -0.7904609546069258,
+          "d2": -0.9825281560833079,
+          "j_bd": -0.8384777549760214,
+          "pchip": [
+            -0.8051635280807844,
+            -0.9592401321942229
+          ],
+          "valid": true,
+          "seconds": 361.18048641784117,
+          "update_seconds": 406.78741627186537,
+          "new_actual": 26,
+          "trainable": 508102,
+          "updated": 436311,
+          "optimizer_updates": 13,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "redandblack",
+          "curve": 14,
+          "training_step": 126,
+          "d1": -0.9540952550219424,
+          "d2": -1.0191708505727466,
+          "j_bd": -0.9703641539096435,
+          "pchip": [
+            -0.9708549270340927,
+            -1.046103750124599
+          ],
+          "valid": true,
+          "seconds": 330.5443267310038,
+          "update_seconds": 381.05410375166684,
+          "new_actual": 25,
+          "trainable": 508102,
+          "updated": 438369,
+          "optimizer_updates": 14,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "david",
+          "curve": 15,
+          "training_step": 135,
+          "d1": -0.4612852613905605,
+          "d2": -1.920458695816597,
+          "j_bd": -0.8260786199970696,
+          "pchip": [
+            -0.40720718937262357,
+            -1.9455940444618667
+          ],
+          "valid": true,
+          "seconds": 142.51204383885488,
+          "update_seconds": 145.9184794286266,
+          "new_actual": 31,
+          "trainable": 508102,
+          "updated": 439101,
+          "optimizer_updates": 15,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        },
+        {
+          "series": "loot",
+          "curve": 16,
+          "training_step": 144,
+          "d1": -0.8401659612038448,
+          "d2": -1.1723555695516548,
+          "j_bd": -0.9232133632907973,
+          "pchip": [
+            -0.8158860271965409,
+            -1.1529295213691546
+          ],
+          "valid": true,
+          "seconds": 362.08947325125337,
+          "update_seconds": 398.38583720615134,
+          "new_actual": 26,
+          "trainable": 508102,
+          "updated": 432691,
+          "optimizer_updates": 16,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": 15238.01171875
+        }
+      ],
+      "budget": {
+        "used": 784
+      },
+      "mean_exploration_d1": -0.7056588093142351,
+      "mean_exploration_d2": -1.030629681667281,
+      "mean_exploration_j": -0.7858346854335674,
+      "mean_cycle_seconds": 362.8690635523817,
+      "mean_collection_seconds": 334.2615334401198,
+      "mean_post_collection_seconds": 28.607530112261884,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "064557": {
+      "root": "/data/maejima/log/20270102/MyNet_train/064557",
+      "native_contract": "01e7da8bdac82535e3957678ef09e6628fecb3a751059e22bfb9c8d14eebaa34",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 75.49825999513268,
+          "update_seconds": 127.61692287307233,
+          "new_actual": 0,
+          "trainable": 508102,
+          "updated": 426460,
+          "optimizer_updates": 1,
+          "pg_optimizer_updates": 1,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 9737.85546875
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.33986849455614726,
+          "d2": -1.2083563645952162,
+          "j_bd": -0.5569904620659145,
+          "pchip": [
+            -0.3503486840572176,
+            -1.2148860530580123
+          ],
+          "valid": true,
+          "seconds": 341.70704595791176,
+          "update_seconds": 374.2259995052591,
+          "new_actual": 17,
+          "trainable": 508102,
+          "updated": 432610,
+          "optimizer_updates": 2,
+          "pg_optimizer_updates": 2,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 9865.5546875
+        }
+      ],
+      "budget": {
+        "used": 17
+      },
+      "mean_exploration_d1": -0.6761703115098148,
+      "mean_exploration_d2": -1.2828306977022574,
+      "mean_exploration_j": -0.8278354080579254,
+      "mean_cycle_seconds": 250.9214611891657,
+      "mean_collection_seconds": 208.60265297652222,
+      "mean_post_collection_seconds": 42.31880821264349,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "065831": {
+      "root": "/data/maejima/log/20270102/MyNet_train/065831",
+      "native_contract": "b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0487448153117866,
+          "d2": -1.3334402086841506,
+          "j_bd": -1.1199186636548777,
+          "pchip": [
+            -1.046076995597591,
+            -1.3569724564833718
+          ],
+          "valid": true,
+          "seconds": 130.87664130376652,
+          "update_seconds": 133.34251820435748,
+          "new_actual": 23,
+          "trainable": 508102,
+          "updated": 435170,
+          "optimizer_updates": 6,
+          "pg_optimizer_updates": 1,
+          "replay_optimizer_updates": 5,
+          "main_peak_rss_mib": 6953.23828125
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.3016003443829051,
+          "d2": -0.5999470042494158,
+          "j_bd": -0.37618700934953275,
+          "pchip": [
+            -0.3023499729966237,
+            -0.5942832042026351
+          ],
+          "valid": true,
+          "seconds": 127.99687859788537,
+          "update_seconds": 132.73927263822407,
+          "new_actual": 27,
+          "trainable": 508102,
+          "updated": 438075,
+          "optimizer_updates": 12,
+          "pg_optimizer_updates": 2,
+          "replay_optimizer_updates": 10,
+          "main_peak_rss_mib": 7007.91796875
+        }
+      ],
+      "budget": {
+        "used": 50
+      },
+      "mean_exploration_d1": -0.6751725798473459,
+      "mean_exploration_d2": -0.9666936064667833,
+      "mean_exploration_j": -0.7480528365022052,
+      "mean_cycle_seconds": 133.04089542129077,
+      "mean_collection_seconds": 129.43675995082594,
+      "mean_post_collection_seconds": 3.6041354704648256,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "070715": {
+      "root": "/data/maejima/log/20270102/MyNet_train/070715",
+      "native_contract": "b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0487448153117866,
+          "d2": -1.3334402086841506,
+          "j_bd": -1.1199186636548777,
+          "pchip": [
+            -1.046076995597591,
+            -1.3569724564833718
+          ],
+          "valid": true,
+          "seconds": 34.74412840884179,
+          "update_seconds": 35.11640388891101,
+          "new_actual": 0,
+          "trainable": 0,
+          "updated": 0,
+          "optimizer_updates": 0,
+          "pg_optimizer_updates": 0,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 6960.390625
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.08751616167326659,
+          "d2": -0.32929075523020146,
+          "j_bd": -0.1479598100625003,
+          "pchip": [
+            -0.04985764892984448,
+            -0.3372571302841044
+          ],
+          "valid": true,
+          "seconds": 106.13649543793872,
+          "update_seconds": 106.53510613366961,
+          "new_actual": 14,
+          "trainable": 0,
+          "updated": 0,
+          "optimizer_updates": 0,
+          "pg_optimizer_updates": 0,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 6990.34375
+        }
+      ],
+      "budget": {
+        "used": 14
+      },
+      "mean_exploration_d1": -0.5681304884925267,
+      "mean_exploration_d2": -0.8313654819571761,
+      "mean_exploration_j": -0.633939236858689,
+      "mean_cycle_seconds": 70.82575501129031,
+      "mean_collection_seconds": 70.44031192339025,
+      "mean_post_collection_seconds": 0.38544308790005744,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "072203": {
+      "root": "/data/maejima/log/20270102/MyNet_train/072203",
+      "native_contract": "b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 63.570968818385154,
+          "update_seconds": 66.42691901233047,
+          "new_actual": 7,
+          "trainable": 508102,
+          "updated": 434563,
+          "optimizer_updates": 18,
+          "pg_optimizer_updates": 1,
+          "replay_optimizer_updates": 17,
+          "main_peak_rss_mib": 6916.25
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.3383891895984072,
+          "d2": -0.6073341078321308,
+          "j_bd": -0.40562541915683814,
+          "pchip": [
+            -0.40733519917833083,
+            -0.5971392059715084
+          ],
+          "valid": true,
+          "seconds": 113.59693744685501,
+          "update_seconds": 118.76668562460691,
+          "new_actual": 23,
+          "trainable": 508102,
+          "updated": 436024,
+          "optimizer_updates": 36,
+          "pg_optimizer_updates": 2,
+          "replay_optimizer_updates": 34,
+          "main_peak_rss_mib": 6606.01171875
+        }
+      ],
+      "budget": {
+        "used": 30
+      },
+      "mean_exploration_d1": -0.6754306590309448,
+      "mean_exploration_d2": -0.9823195693207146,
+      "mean_exploration_j": -0.7521528866033873,
+      "mean_cycle_seconds": 92.59680231846869,
+      "mean_collection_seconds": 88.58395313262008,
+      "mean_post_collection_seconds": 4.012849185848609,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "072916": {
+      "root": "/data/maejima/log/20270102/MyNet_train/072916",
+      "native_contract": "b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 92.15394786838442,
+          "update_seconds": 92.5150832599029,
+          "new_actual": 16,
+          "trainable": 0,
+          "updated": 0,
+          "optimizer_updates": 0,
+          "pg_optimizer_updates": 0,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 6884.73046875
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": 0.10908950513476032,
+          "d2": -0.31350273646879895,
+          "j_bd": 0.003441444733870501,
+          "pchip": [
+            0.1308002317718506,
+            -0.31138607467852747
+          ],
+          "valid": true,
+          "seconds": 99.8223862349987,
+          "update_seconds": 100.19009868288413,
+          "new_actual": 19,
+          "trainable": 0,
+          "updated": 0,
+          "optimizer_updates": 0,
+          "pg_optimizer_updates": 0,
+          "replay_optimizer_updates": 0,
+          "main_peak_rss_mib": 6898.38671875
+        }
+      ],
+      "budget": {
+        "used": 35
+      },
+      "mean_exploration_d1": -0.451691311664361,
+      "mean_exploration_d2": -0.8354038836390487,
+      "mean_exploration_j": -0.547619454658033,
+      "mean_cycle_seconds": 96.35259097139351,
+      "mean_collection_seconds": 95.98816705169156,
+      "mean_post_collection_seconds": 0.36442391970194876,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    },
+    "073239": {
+      "root": "/data/maejima/log/20270102/MyNet_train/073239",
+      "native_contract": "b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1",
+      "curves": [
+        {
+          "series": "loot",
+          "curve": 1,
+          "training_step": 9,
+          "d1": -1.0124721284634823,
+          "d2": -1.3573050308092984,
+          "j_bd": -1.0986803540499364,
+          "pchip": [
+            -0.9997539270324941,
+            -1.377679658378163
+          ],
+          "valid": true,
+          "seconds": 91.47810239577666,
+          "update_seconds": 94.54604122508317,
+          "new_actual": 16,
+          "trainable": 508102,
+          "updated": 434565,
+          "optimizer_updates": 34,
+          "pg_optimizer_updates": 1,
+          "replay_optimizer_updates": 33,
+          "main_peak_rss_mib": 6900.65625
+        },
+        {
+          "series": "loot",
+          "curve": 2,
+          "training_step": 18,
+          "d1": -0.33069096714736385,
+          "d2": -0.5980498962222419,
+          "j_bd": -0.3975306994160833,
+          "pchip": [
+            -0.39968699799708357,
+            -0.5888292460973561
+          ],
+          "valid": true,
+          "seconds": 31.45355161000043,
+          "update_seconds": 35.098061389289796,
+          "new_actual": 2,
+          "trainable": 508102,
+          "updated": 439031,
+          "optimizer_updates": 68,
+          "pg_optimizer_updates": 2,
+          "replay_optimizer_updates": 66,
+          "main_peak_rss_mib": 6935.8125
+        }
+      ],
+      "budget": {
+        "used": 18
+      },
+      "mean_exploration_d1": -0.6715815478054231,
+      "mean_exploration_d2": -0.9776774635157701,
+      "mean_exploration_j": -0.7481055267330099,
+      "mean_cycle_seconds": 64.82205130718648,
+      "mean_collection_seconds": 61.465827002888545,
+      "mean_post_collection_seconds": 3.356224304297939,
+      "timing_definition": "update_seconds begins BEFORE collect; do NOT add seconds again. Excludes subsequent plotting/checkpoint overhead and initialization/GPU-lock wait."
+    }
+  },
+  "evaluations": {
+    "report48_pg_control_greedy2": {
+      "training": [
+        {
+          "series": "loot",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.6661731307084089,
+          "d2": -0.957434885876276,
+          "j_bd": -0.7389885695003757,
+          "pchip": [
+            -0.6521637926215309,
+            -0.9464939603698446
+          ],
+          "valid": true,
+          "seconds": 621.1789002912119,
+          "update_seconds": null,
+          "new_actual": 35,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        }
+      ],
+      "development": [],
+      "development_four_mean": null,
+      "complete_development_four": false,
+      "raw_root": "/data/maejima/log/independent_experiments/report48_pg_control_greedy2"
+    },
+    "report48_guarded_greedy2_dev4": {
+      "training": [
+        {
+          "series": "loot",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.6598938778932573,
+          "d2": -0.9905554006677972,
+          "j_bd": -0.7425592585868923,
+          "pchip": [
+            -0.6381721729286773,
+            -0.9781941362868456
+          ],
+          "valid": true,
+          "seconds": 517.8949312800542,
+          "update_seconds": null,
+          "new_actual": 26,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        }
+      ],
+      "development": [
+        {
+          "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.20106136070072483,
+          "d2": -0.3556932949112443,
+          "j_bd": -0.2397193442533547,
+          "pchip": [
+            -0.1933984350202418,
+            -0.3454447288302487
+          ],
+          "valid": true,
+          "seconds": 598.9122268008068,
+          "update_seconds": null,
+          "new_actual": 26,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        },
+        {
+          "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.29751673784648747,
+          "d2": -0.36936114325061564,
+          "j_bd": -0.3154778391975195,
+          "pchip": [
+            -0.29804978349196254,
+            -0.3683542121902245
+          ],
+          "valid": true,
+          "seconds": 472.9436582569033,
+          "update_seconds": null,
+          "new_actual": 26,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        },
+        {
+          "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.5268539890094687,
+          "d2": -0.5937287773560993,
+          "j_bd": -0.5435726860961263,
+          "pchip": [
+            -0.5204470564883199,
+            -0.5838865096420907
+          ],
+          "valid": true,
+          "seconds": 431.8287275512703,
+          "update_seconds": null,
+          "new_actual": 26,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        },
+        {
+          "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.6941360357816346,
+          "d2": -0.7631147679001615,
+          "j_bd": -0.7113807188112664,
+          "pchip": [
+            -0.699817042534739,
+            -0.6969927149281754
+          ],
+          "valid": true,
+          "seconds": 434.7833893490024,
+          "update_seconds": null,
+          "new_actual": 26,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        }
+      ],
+      "development_four_mean": {
+        "d1": -0.4298920308345789,
+        "d2": -0.5204744958545302,
+        "j_bd": -0.45253764708956673
+      },
+      "complete_development_four": true,
+      "raw_root": "/data/maejima/log/independent_experiments/report48_guarded_greedy2_dev4"
+    },
+    "report48_gpu_greedy2": {
+      "training": [
+        {
+          "series": "loot",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.6432180667544781,
+          "d2": -0.6427035188139535,
+          "j_bd": -0.6428321557990846,
+          "pchip": [
+            -0.6219267761019582,
+            -0.6376284094467523
+          ],
+          "valid": true,
+          "seconds": 162.29095619078726,
+          "update_seconds": null,
+          "new_actual": 17,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        }
+      ],
+      "development": [],
+      "development_four_mean": null,
+      "complete_development_four": false,
+      "raw_root": "/data/maejima/log/independent_experiments/report48_gpu_greedy2"
+    },
+    "report48_final_initial_dev4": {
+      "training": [],
+      "development": [
+        {
+          "series": "development/8i_soldier_soldier_vox10_0687_7a2d41df",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.01284793870175254,
+          "d2": -0.01115119905968971,
+          "j_bd": -0.011575383970205418,
+          "pchip": [
+            -0.013368003580439705,
+            -0.011645481912137124
+          ],
+          "valid": true,
+          "seconds": 111.22788750799373,
+          "update_seconds": null,
+          "new_actual": 2,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        },
+        {
+          "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.0011779154001795693,
+          "d2": -0.0016816310900195429,
+          "j_bd": -0.0013038443226395628,
+          "pchip": [
+            -0.001309649573394091,
+            -0.001745446322227664
+          ],
+          "valid": true,
+          "seconds": 93.62163331406191,
+          "update_seconds": null,
+          "new_actual": 1,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        },
+        {
+          "series": "development/8i_loot_loot_vox10_1152_9f7fd7c6",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.019078496566445845,
+          "d2": -0.016769134613536654,
+          "j_bd": -0.01734647510176395,
+          "pchip": [
+            -0.018538467841464654,
+            -0.016014720229770966
+          ],
+          "valid": true,
+          "seconds": 82.52773105818778,
+          "update_seconds": null,
+          "new_actual": 2,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        },
+        {
+          "series": "development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.11993399592253741,
+          "d2": -0.11060836368869514,
+          "j_bd": -0.1129397717471557,
+          "pchip": [
+            -0.11853791880598148,
+            -0.11087324503730701
+          ],
+          "valid": true,
+          "seconds": 84.39135427167639,
+          "update_seconds": null,
+          "new_actual": 4,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        }
+      ],
+      "development_four_mean": {
+        "d1": -0.03825958664772884,
+        "d2": -0.035052582112985266,
+        "j_bd": -0.03579136878544116
+      },
+      "complete_development_four": true,
+      "raw_root": "/data/maejima/log/independent_experiments/report48_final_initial_dev4"
+    },
+    "report48_final_greedy2": {
+      "training": [
+        {
+          "series": "loot",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.6621187151192026,
+          "d2": -0.9825233277351988,
+          "j_bd": -0.7422198682732017,
+          "pchip": [
+            -0.6402793970968188,
+            -0.9708056639337156
+          ],
+          "valid": true,
+          "seconds": 136.1373780569993,
+          "update_seconds": null,
+          "new_actual": 17,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        }
+      ],
+      "development": [
+        {
+          "series": "development/8i_longdress_longdress_vox10_1301_59162967",
+          "curve": null,
+          "training_step": null,
+          "d1": -0.25656108751333306,
+          "d2": -0.33151734117585424,
+          "j_bd": -0.27530015092896337,
+          "pchip": [
+            -0.25766720816899735,
+            -0.32986005834281373
+          ],
+          "valid": true,
+          "seconds": 142.41964326892048,
+          "update_seconds": null,
+          "new_actual": 19,
+          "trainable": null,
+          "updated": null,
+          "optimizer_updates": null,
+          "pg_optimizer_updates": null,
+          "replay_optimizer_updates": null,
+          "main_peak_rss_mib": null
+        }
+      ],
+      "development_four_mean": null,
+      "complete_development_four": false,
+      "raw_root": "/data/maejima/log/independent_experiments/report48_final_greedy2"
+    },
+    "report48_batched_greedy2": {
+      "training": [],
+      "development": [],
+      "development_four_mean": null,
+      "complete_development_four": false,
+      "raw_root": "/data/maejima/log/independent_experiments/report48_batched_greedy2"
+    }
+  },
+  "scope": "Every backend/revision stays separate. Exploration means are not greedy Validation. Train loot is excluded from development means."
+}

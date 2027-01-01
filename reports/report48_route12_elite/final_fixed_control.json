@@ -1,0 +1,16 @@
+{
+  "fixed_model_unchanged": true,
+  "fixed_observer_unchanged": true,
+  "optimizer_updates": 0,
+  "initial_model_equal": true,
+  "initial_observer_equal": true,
+  "first_sampled_curve_equal": {
+    "d1": true,
+    "d2": true,
+    "plan_hashes": true,
+    "prune_hashes": true,
+    "stream_hashes": true,
+    "decoded_hashes": true
+  },
+  "scope": "Same fresh weights, seed, horizon8, epsilon schedule and hybrid; no update control. Actual cap180 shared, actual consumption logged separately."
+}

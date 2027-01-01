@@ -1,0 +1,86 @@
+{
+  "before_loss": 7.220802307128906,
+  "after_loss": 7.027734756469727,
+  "before": {
+    "amount_nll": 1.3739157915115356,
+    "where_nll": 5.84688663482666,
+    "where": [
+      {
+        "operation": "Add",
+        "attempted": 543,
+        "behavior_temperature": 2.440817964573701e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -3256.9404296875,
+        "mean_nll": 5.998048782348633
+      },
+      {
+        "operation": "Prune",
+        "attempted": 0,
+        "behavior_temperature": 0.004889209133883318,
+        "aux_temperature": 0.004889209133883318,
+        "conditional_log_probability": 0.0,
+        "mean_nll": -0.0
+      },
+      {
+        "operation": "Adjust",
+        "attempted": 319,
+        "behavior_temperature": 3.274786286056042e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -1816.93603515625,
+        "mean_nll": 5.695724010467529
+      }
+    ],
+    "actual_calls": 0,
+    "scope": "Teacher-forced supervised self-imitation, not stale PG"
+  },
+  "after": {
+    "amount_nll": 1.2775135040283203,
+    "where_nll": 5.750221252441406,
+    "where": [
+      {
+        "operation": "Add",
+        "attempted": 543,
+        "behavior_temperature": 2.440817964573701e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -3188.0361328125,
+        "mean_nll": 5.871152877807617
+      },
+      {
+        "operation": "Prune",
+        "attempted": 0,
+        "behavior_temperature": 0.004889209133883318,
+        "aux_temperature": 0.004889209133883318,
+        "conditional_log_probability": 0.0,
+        "mean_nll": -0.0
+      },
+      {
+        "operation": "Adjust",
+        "attempted": 319,
+        "behavior_temperature": 3.274786286056042e-05,
+        "aux_temperature": 0.001,
+        "conditional_log_probability": -1795.743408203125,
+        "mean_nll": 5.629289627075195
+      }
+    ],
+    "actual_calls": 0,
+    "scope": "Teacher-forced supervised self-imitation, not stale PG"
+  },
+  "gradients": {
+    "observer.encoder": {
+      "nonzero": 372780,
+      "norm": 0.0007027850880757952
+    },
+    "observer.adapter": {
+      "nonzero": 1896,
+      "norm": 0.0002927042347841195
+    },
+    "observer.heads": {
+      "nonzero": 16602,
+      "norm": 3210.296409530373
+    }
+  },
+  "updated_elements": 390534,
+  "seconds": 3.2245653942227364,
+  "new_actual": 0,
+  "scope": "Real training cloud, fresh constructor, forced action likelihood only. No BD teacher or performance assertion."
+}

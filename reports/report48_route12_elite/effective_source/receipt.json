@@ -1,0 +1,9 @@
+{
+  "sha256": "cefdaad50d97f8c675505faebfe25621c3da5202b77423a65723fddd029bbb6b",
+  "new_actual": 0,
+  "new_runs": 0,
+  "contains_historical_initial_torch_load": false,
+  "contains_fresh_factory": true,
+  "contains_replay": true,
+  "purpose": "Auditable actual function body, not a standalone alternative CLI. Globals/helpers are the sealed source modules. Legacy Corpus metadata/copy dependencies remain disclosed; this does not certify a clean environment."
+}
