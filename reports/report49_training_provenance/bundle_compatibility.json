@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "source_entries": 4,
+    "source_elements": 630,
+    "matching_entries": 4
+  },
+  "scorer": {
+    "source_entries": 4,
+    "source_elements": 626,
+    "matching_entries": 4
+  },
+  "actor_extra": {
+    "elements": 144,
+    "all_zero": true
+  },
+  "observation": {
+    "source_entries": 512,
+    "matching_entries": 512,
+    "missing": [],
+    "different": []
+  },
+  "source_files": [
+    "/data/maejima/log/20261219/MyNetwork_train/SparsePCGC/001400_route10_verified/episode_0002.pth",
+    "/data/maejima/log/20261231/MyNet_train/195607/initial.pth"
+  ],
+  "new_forwards": 0
+}

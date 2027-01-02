@@ -1,0 +1,20 @@
+{
+  "changed_assets": {
+    "report48": [],
+    "completed_training": []
+  },
+  "protected_unchanged": true,
+  "interrupted_evaluation": {
+    "source": "/data/maejima/log/independent_experiments/report48_batched_greedy2/partial_curve.json",
+    "complete": false,
+    "completed_points": 1,
+    "training": false
+  },
+  "completed_training_curves": {
+    "072203": 2,
+    "072916": 2,
+    "073239": 2
+  },
+  "new_training_started": false,
+  "new_codec_evaluation_started": false
+}

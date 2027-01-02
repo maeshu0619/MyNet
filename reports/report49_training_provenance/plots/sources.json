@@ -1,0 +1,27 @@
+{
+  "inputs": {
+    "/data/maejima/log/20261231/MyNet_train/195607/history.json": "adbc6cc5b803c5fef09e546aed092e47f012db4d5ba7633fc2474ca28bf21a04",
+    "/data/maejima/log/20261231/MyNet_train/195607/validation_history.json": "e93da79917c089c535cedd38c0246ec3751f30d9f7dbb1a40a11331a2b84b430",
+    "/data/maejima/log/20270102/MyNet_train/072203/history.json": "ba210374fbc707c4d234789f9a75abdcdc710081d9b3a1e0cf36cb5f4a5b65df",
+    "/data/maejima/log/20270102/MyNet_train/072203/validation_history.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "relations": [
+    {
+      "series_id": "run_195607",
+      "run": "/data/maejima/log/20261231/MyNet_train/195607",
+      "initial_edit_sha256": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+      "observer_sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+      "initialization": null,
+      "relation": "manifest_declared_initialization; independent step origin, no concatenation"
+    },
+    {
+      "series_id": "run_072203",
+      "run": "/data/maejima/log/20270102/MyNet_train/072203",
+      "initial_edit_sha256": null,
+      "observer_sha256": null,
+      "initialization": "scratch-v1",
+      "relation": "manifest_declared_initialization; independent step origin, no concatenation"
+    }
+  ],
+  "step_rule": "Each run retains its own completed environment-step axis; no fictional global training counter"
+}

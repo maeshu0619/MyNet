@@ -148,3 +148,87 @@ ROUTE9_GPU_WAIT 別のRoute9 workerの完了待ち seconds=720.1
 ROUTE9_GPU_WAIT 別のRoute9 workerの完了待ち seconds=725.1
 ROUTE9_NATIVE_LOADING seconds=5.0
 ROUTE9_NATIVE_READY {"ready": true, "contract": "b1416219b79295d48b932a7d7ba16d1a83c4f7fb96e8a93bbb8dec1355e0a9c1", "signature": {"version": "route9_cpu_fused_sopa_native_sr_direct_v1", "backend": "hybrid", "threads": 2, "weights": {"sp_checkpoint": "b3e1c1bd30f7f54c4671c94f13c126f9c2d5ba0ff240565de490a74329885831", "sp_ae_checkpoint": "d843e5b24e51e8e4e2eb167a31ea91a3d88e58d042d5c1004fbf7343ce07a5d2", "sp_sr_checkpoint": "8e60478469f9518223f3e12d0cc1261a30c461f71a8c1153a02fdcb4a6029948"}, "torch": "1.10.0+cu113", "tf32": false, "gpu": "NVIDIA RTX A6000", "sr_tiled": false, "source_sha256": {"experiments/route9/fused_sopa.py": "2d61da3b4c0239cdb9803ff73f2157a5e86fe3b5212d10034034a2dfe170f3c0", "experiments/route9/native_compact.py": "2755bc177a1716337d9719798412ab530cf685e488a9068839edae44df2330b4", "experiments/route9/sr_memory.py": "718bd6990eed1c4f57185606897ea89d3a6c58c17cc71cc84c505547f0fd5bad", "experiments/route9/sr_tiled.py": "0cfb04273caf87e2b2ef3e072b4922fd16505b2116c1df3d00371fd0dd14cfc4"}}, "SR_verification": {"inplace_native_features_exact": true}}
+BD_POINT loot 1.0 deterministic
+Traceback (most recent call last):
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 135, in main
+    try:entry.main(inner)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py", line 61, in main
+    return namespace['main'](argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 280, in main
+    if a.mode!='infer' and any(n not in corpus.records for n in train_names):p.error('Unknown registered frame ID')
+  File "/home/maejima/MasterEx/myNet/experiments/route12/validation_guard.py", line 33, in wrapped
+    try:return function(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 255, in deterministic
+    set_stage(gate.stage)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 194, in collect
+    from .full_replay import replay_factory
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/elite.py", line 162, in point_wrapper
+    with patch.object(planning_input,'forward',forward):result=previous(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal_runtime.py", line 57, in point
+    result=original_point(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/protocol.py", line 64, in point_audit
+    value=full_point._update(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_point.py", line 74, in _update
+    anchor=env.ensure_quality(anchor)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/runtime.py", line 133, in ensure_quality
+    q = env.metric.evaluate(row["actual"]["decoded_path"], folder/"metric")
+  File "/home/maejima/MasterEx/myNet/experiments/route9/cached_metric.py", line 37, in evaluate
+    value=self._evaluate(decoded,folder);save_json(path,value)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/cached_metric.py", line 47, in _evaluate
+    run_command(cmd,folder,'pc_error',3600);output=(folder/'pc_error.stdout.txt').read_text()
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 96, in run_command
+    status["returncode"] = proc.wait(timeout=min(30.0, remaining))
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/subprocess.py", line 1083, in wait
+    return self._wait(timeout=timeout)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/subprocess.py", line 1816, in _wait
+    time.sleep(delay)
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "reports/report48_route12_elite/train_batched.py", line 23, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+  File "reports/report48_route12_elite/train_batched.py", line 21, in main
+    return train_final.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/train_final.py", line 39, in main
+    return train_hybrid.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/train_hybrid.py", line 26, in main
+    return train_guarded.main(options)
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/train_guarded.py", line 22, in main
+    return train_exact.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/train_exact.py", line 23, in main
+    return train.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/train.py", line 72, in main
+    return cached_cpu.main(options)
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/broad_amount.py", line 50, in main
+    return base.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report47_route12_scratch/train.py", line 58, in main
+    return formal.main(argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal.py", line 135, in main
+    try:entry.main(inner)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py", line 61, in main
+    return namespace['main'](argv)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 280, in main
+  File "/home/maejima/MasterEx/myNet/experiments/route12/validation_guard.py", line 33, in wrapped
+    try:return function(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 255, in deterministic
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/entry.py:materialized", line 194, in collect
+  File "/home/maejima/MasterEx/myNet/reports/report48_route12_elite/elite.py", line 162, in point_wrapper
+    with patch.object(planning_input,'forward',forward):result=previous(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/formal_runtime.py", line 57, in point
+    result=original_point(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/reports/report46_route12_final/protocol.py", line 64, in point_audit
+    value=full_point._update(*args,**kwargs)
+  File "/home/maejima/MasterEx/myNet/experiments/route12/full_point.py", line 74, in _update
+    anchor=env.ensure_quality(anchor)
+  File "/home/maejima/MasterEx/myNet/experiments/route11/runtime.py", line 133, in ensure_quality
+    q = env.metric.evaluate(row["actual"]["decoded_path"], folder/"metric")
+  File "/home/maejima/MasterEx/myNet/experiments/route9/cached_metric.py", line 37, in evaluate
+    value=self._evaluate(decoded,folder);save_json(path,value)
+  File "/home/maejima/MasterEx/myNet/experiments/route9/cached_metric.py", line 47, in _evaluate
+    run_command(cmd,folder,'pc_error',3600);output=(folder/'pc_error.stdout.txt').read_text()
+  File "/home/maejima/MasterEx/myNet/utils/bdrate/io.py", line 96, in run_command
+    status["returncode"] = proc.wait(timeout=min(30.0, remaining))
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/subprocess.py", line 1083, in wait
+    return self._wait(timeout=timeout)
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/subprocess.py", line 1816, in _wait
+    time.sleep(delay)
+KeyboardInterrupt

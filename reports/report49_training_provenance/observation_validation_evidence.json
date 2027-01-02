@@ -1,0 +1,50 @@
+{
+  "path": "/data/maejima/log/20261104/MyNetwork_train/SparsePCGC/174041.txt",
+  "sha256": "42872ecc2a950563c5c889cdb4860873b2962f70e2c87e879a79cb2acbedd5c4",
+  "lines": [
+    {
+      "line": 4,
+      "text": "Date of Training: 20261104-174041"
+    },
+    {
+      "line": 9,
+      "text": "Geometry Loss Type: cd"
+    },
+    {
+      "line": 11,
+      "text": "Optimization Modes: geometry=ste_hard, compression=sparsepcgc_surrogate"
+    },
+    {
+      "line": 29,
+      "text": "Profiling: log_step_time=True, log_gpu_memory=True, profile_interval=100, actual_eval_interval=1, disable_actual_codec_during_train=False, actual_codec_fallback_to_proxy_on_error=False, skip_optimizer_on_actual_fallback=True"
+    },
+    {
+      "line": 30,
+      "text": "Checkpoint Selection: primary=actual_total_bit_percent(fresh only), geom_gate=True(rel=1.2, abs=0), safety_gate=True(repair_abs=10, node_abs=100, single_abs=100, op_ratio_max=100), metric_csv[compression=False, operation=False, checkpoint=True]"
+    },
+    {
+      "line": 54,
+      "text": "RepKPU encoder loaded: repkpu_model/ckpt-best.pth"
+    },
+    {
+      "line": 55,
+      "text": "PointTransformerNodeFeatures: enabled=True, encoder_frozen=True, bottleneck_dim=8, fusion=bounded_warmup_structure_residual, feature_scale=0.25, gate_max=0.1, warmup_steps=0, lr_scale=0.1, coarse_max_points=8192, ram_cache=True, disk_cache=True"
+    },
+    {
+      "line": 57,
+      "text": "MoreTraining: disabled. Start training from current initialized model."
+    },
+    {
+      "line": 68,
+      "text": "FixedEpisodeFrames: unique_frames=100, matched_views=1, steps=100, per_dataset=100, allocation=[25, 25, 25, 25], manifest=/data/maejima/log/20261104/MyNetwork_train/SparsePCGC/174041_training_frames.json"
+    },
+    {
+      "line": 70,
+      "text": "ExplorationSchedule: training_episodes=382, schedule_episodes=382, policy_mode=annealed, policy_constant_multiplier=0.5, anneal_active=True, constant_legacy_phase=n/a, fraction=0.25, smooth_tail=0.25, plateau=0.4, where_change_fraction=0.5, where_change_cap=0, where_tail_fraction=1, where_full_safe_pool=True, anneal_steps=38200, exploration_end_step=9550, exploration_end_episode=95.500, total_train_steps=38200, source=training_limit"
+    },
+    {
+      "line": 1310,
+      "text": "FixedFullCloudValidationSet: count=5, files=longdress_vox10_1151.ply,longdress_vox10_1152.ply,longdress_vox10_1153.ply,longdress_vox10_1154.ply,longdress_vox10_1155.ply, train_count=100, overlap=0"
+    }
+  ]
+}

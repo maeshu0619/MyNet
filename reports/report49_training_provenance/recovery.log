@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "reports/report49_training_provenance/recover.py", line 188, in <module>
+    if __name__=='__main__':main()
+  File "reports/report49_training_provenance/recover.py", line 130, in main
+    add('route10_original',cohort,step,name,rows,root/'summary.json',checkpoints[step],'recalculated_from_saved_physical_rd')
+  File "reports/report49_training_provenance/recover.py", line 109, in add
+    rows=sorted(rows,key=lambda r:float(r['voxel_size']));base=sorted(baseline(frame_name),key=lambda r:float(r['voxel_size']))
+  File "reports/report49_training_provenance/recover.py", line 106, in baseline
+    baselines[name]=read(f)if f.exists()else read(Path(r['reuse']))['baseline']
+  File "reports/report49_training_provenance/recover.py", line 24, in read
+    p=Path(p);INPUTS[str(p)]=sha(p);return json.loads(p.read_text())
+  File "reports/report49_training_provenance/recover.py", line 19, in sha
+    with p.open('rb')as f:
+  File "/home/maejima/miniconda3/envs/myOA/lib/python3.8/pathlib.py", line 1222, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+IsADirectoryError: [Errno 21] Is a directory: '/data/maejima/log/independent_experiments/route7_20261205_0025/teachers/train_01'

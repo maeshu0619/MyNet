@@ -1,0 +1,7 @@
+{
+  "time": "2027-01-02T07:57:25.826556",
+  "pid": 3588093,
+  "command": "/home/maejima/miniconda3/envs/myOA/bin/python -B reports/report48_route12_elite/train_batched.py --run-root /data/maejima/log/independent_experiments/report48_batched_source2 --mode evaluate --checkpoint /data/maejima/log/independent_experiments/report48_batched_source2/curve_000002.pth --series loot,development/8i_longdress_longdress_vox10_1301_59162967,development/8i_loot_loot_vox10_1152_9f7fd7c6,development/8i_redandblack_redandblack_vox10_1602_ea4dfeb0,development/8i_soldier_soldier_vox10_0687_7a2d41df --output /data/maejima/log/independent_experiments/report48_batched_greedy2 --reuse-run /data/maejima/log/20270102/MyNet_train/073239 --reuse-run /data/maejima/log/independent_experiments/report48_final_initial_dev4 --reuse-run /data/maejima/log/20270102/MyNet_train/072203 --budget 200 ",
+  "signal": "SIGINT",
+  "scope": "Our evaluation only; no training update in progress. Atomic physical/partial-point records remain. All other experiments had completed."
+}

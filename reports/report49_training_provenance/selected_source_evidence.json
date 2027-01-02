@@ -1,0 +1,10 @@
+{
+  "curve8_file": "/data/maejima/log/20261231/MyNet_train/195607/curve_000008.pth",
+  "curve8_sha256": "25681d653689a83ca901146ed10586f34f03fa6dbc0d9e14bc0e028b1296969e",
+  "best_file": "/data/maejima/log/20261231/MyNet_train/195607/best.pth",
+  "best_sha256": "25681d653689a83ca901146ed10586f34f03fa6dbc0d9e14bc0e028b1296969e",
+  "curve8_records": 8,
+  "best_records": 8,
+  "model_parameters_equal": true,
+  "observation_state_equal": true
+}

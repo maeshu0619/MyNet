@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "frame_curves": true,
+    "invalid_curves": true,
+    "point_rows": true,
+    "observer_episodes": true,
+    "observer_file42_episode": true,
+    "observer_file42_step": true,
+    "separate_metric_tables": true,
+    "best_d1_reproduced": true,
+    "best_d2_reproduced": true,
+    "old_assets_unchanged": true,
+    "syntax": true
+  },
+  "old_asset_changes": {
+    "report48": [],
+    "completed_training": []
+  },
+  "new_codec_calls": 0,
+  "new_training_updates": 0
+}

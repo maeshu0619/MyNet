@@ -1,0 +1,132 @@
+{
+  "components": [
+    {
+      "component": "actor64.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/actor64.pth",
+      "sha256": "a6a933458874dc59b8e9c14245b34844726e8d8e653c36ceb9f1d90fb5148def",
+      "counters": {
+        "phase": 3,
+        "base_sha256": "453012fb757a742a4d133729b0689988296c0d9399c14c126c1d9c7bd5c987d0"
+      },
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    },
+    {
+      "component": "root.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/root.pth",
+      "sha256": "6c443ebd128eb5c1ede21f712eebccb243eb720d2beec6ae8ef4aee076024ce1",
+      "counters": {
+        "step": 16
+      },
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    },
+    {
+      "component": "top.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/top.pth",
+      "sha256": "1b1f55174563bf48c3354b382fce79beb9291c883efb8ee4c26abe8b1c823e8a",
+      "counters": {},
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    },
+    {
+      "component": "observations_42.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/observations_42.pth",
+      "sha256": "4bf0b0108ef1a50ae941f16cb3c5f28fdee1f8df648d9b5bcd9112df70aa0667",
+      "counters": {},
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    },
+    {
+      "component": "selector64.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/selector64.pth",
+      "sha256": "d1e9e9f80f8eb9e1396cf563f441ac85cf72c0c29edd1b6bfcea9458a1e430d8",
+      "counters": {},
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    },
+    {
+      "component": "fine.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/fine.pth",
+      "sha256": "82205ea832d1b15d3d019035b4798797fa2aa8c27482fda6bf94c9ec0ead23eb",
+      "counters": {
+        "update": 40,
+        "phase": 3,
+        "reference": "bcf0dfe7a5772224fa14e20dc4465d7726d91647d4d661cdc1a002e71dbb3f97"
+      },
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    },
+    {
+      "component": "prune.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/protected/prune.pth",
+      "sha256": "bcf0dfe7a5772224fa14e20dc4465d7726d91647d4d661cdc1a002e71dbb3f97",
+      "counters": {
+        "step": 8,
+        "reference_sha256": "6c443ebd128eb5c1ede21f712eebccb243eb720d2beec6ae8ef4aee076024ce1"
+      },
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    },
+    {
+      "component": "route10_initial.pth",
+      "path": "/data/maejima/log/20261228/MyNetwork_train/SparsePCGC/110500_route12_ruvdui0b/route10_initial.pth",
+      "sha256": "d377bad9e3f79b8dcec39e0c9be826195a76e2a94d5a9681f718e346beb91232",
+      "counters": {
+        "optimizer_version": 2
+      },
+      "source": "phase3/checkpoint_lineage_metadata.json; reused prior verified inventory"
+    }
+  ],
+  "edges": [
+    {
+      "parent": "repkpu_model/ckpt-best.pth",
+      "child": "observation 0..337 encoder",
+      "kind": "encoder_weight_initialization; input-channel mean adaptation; frozen in recorded run"
+    },
+    {
+      "parent": "observation epoch1..43",
+      "child": "42.pth",
+      "kind": "same-run zero-based save index; contains non-encoder updates"
+    },
+    {
+      "parent": "root release",
+      "child": "prune training",
+      "kind": "measured_reference; not same-shaped weight inheritance"
+    },
+    {
+      "parent": "prune release",
+      "child": "fine training",
+      "kind": "measured_reference; not same-shaped weight inheritance"
+    },
+    {
+      "parent": "fine release",
+      "child": "top training",
+      "kind": "measured_reference; not same-shaped weight inheritance"
+    },
+    {
+      "parent": "Route10 initial",
+      "child": "Route10 episode1 / step8",
+      "kind": "same-run additional Actor/Scorer updates"
+    },
+    {
+      "parent": "Route10 episode1 / step8",
+      "child": "Route10 episode2 / step16",
+      "kind": "same-run additional Actor/Scorer updates"
+    },
+    {
+      "parent": "Route10 step16 + protected basic bundle + 42.pth",
+      "child": "run195607 initial",
+      "kind": "verified tensor initialization; actor residual144 zero"
+    },
+    {
+      "parent": "run195607 initial",
+      "child": "run195607 curves8..32",
+      "kind": "same-run joint updates"
+    },
+    {
+      "parent": null,
+      "child": "run072203",
+      "kind": "independent constructors; NOT a weight child of run195607"
+    }
+  ],
+  "unresolved": [
+    "Root earliest complete training chain",
+    "local Actor parent complete training history",
+    "Selector full calibration iteration history",
+    "External encoder upstream training dataset and steps"
+  ]
+}

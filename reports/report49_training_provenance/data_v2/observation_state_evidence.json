@@ -1,0 +1,29 @@
+{
+  "zero_to_42_encoder_state_entries": 250,
+  "zero_to_42_encoder_equal": 250,
+  "external_checkpoint": "/home/maejima/MasterEx/myNet/repkpu_model/ckpt-best.pth",
+  "external_sha256": "cb917b6905668766ec2bf7954919b1dd45f4ff9dad6338afcc2f278ac5cedd56",
+  "external_encoder_common": 250,
+  "external_encoder_equal": 249,
+  "external_encoder_differences": [
+    {
+      "name": "encoder.stem.0.weight",
+      "stored_shape": [
+        64,
+        1,
+        1
+      ],
+      "external_shape": [
+        64,
+        3,
+        1
+      ]
+    }
+  ],
+  "earliest_optimizer_state_entries": 71,
+  "earliest_optimizer_step_range": [
+    100,
+    100
+  ],
+  "stem_equals_external_channel_mean": true
+}
